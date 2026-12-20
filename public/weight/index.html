@@ -332,7 +332,7 @@
           const t = day / gapDays;
           const x = hist[i][0] + (hist[i + 1][0] - hist[i][0]) * t;
           const y = hist[i][1] + (hist[i + 1][1] - hist[i][1]) * t;
-          out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="${bg}" stroke="${accent}" stroke-width="1.5" />`;
+          out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="${bg}" stroke="${accent}" stroke-width="1" />`;
         }
       }
       out += `<line x1="${xDiv.toFixed(1)}" x2="${xDiv.toFixed(1)}" y1="${padT}" y2="${axisY}" stroke="${accent}" stroke-opacity="0.5" stroke-dasharray="4 4" />`;
