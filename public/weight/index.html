@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <title>Weightalytics Pro — Weight, BMI &amp; NIH Hall Forecast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #000000;
+      --surface: #0d0b0a;
+      --hover: #141210;
+      --fg: #ffffff;
+      --fg-2: #aaa39d;
+      --fg-3: #77716c;
+      --line: #1c1a18;
+      --line-2: #36312d;
+      --accent: #c5ac98;
+      --good: #56ca80;
+      --warn: #d48a6a;
+    }
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #ffffff;
+      --surface: #f8f6f3;
+      --hover: #f1eeea;
+      --fg: #20201e;
+      --fg-2: #625d57;
+      --fg-3: #77716c;
+      --line: #e8e4df;
+      --line-2: #ccc5be;
+      --accent: #806047;
+      --good: #218347;
+      --warn: #b85d3b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+    }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    .app {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 0 28px 28px;
+    }
+    .header {
+      min-height: 68px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand-group { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .brand {
+      font-size: 24px;
+      font-weight: 450;
+      letter-spacing: -1.1px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .brand .w-accent { color: var(--accent); }
+    .pro-badge {
+      margin-left: 9px;
+      font-size: 9.5px;
+      font-weight: 650;
+      letter-spacing: 1.1px;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .sub {
+      font-size: 12.5px;
+      color: var(--fg-3);
+      padding-left: 14px;
+      border-left: 1px solid var(--line-2);
+    }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line-2);
+      background: var(--surface);
+      color: var(--fg-2);
+      font-size: 11.5px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .chip[aria-pressed="true"] {
+      border-color: var(--accent);
+      color: var(--fg);
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px 14px;
+      padding: 14px 0 10px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .kpi small { display: block; font-size: 10px; font-weight: 600; letter-spacing: 0.85px; text-transform: uppercase; color: var(--fg-3); }
+    .kpi p { font-size: 11.2px; color: var(--fg-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .kpi-r { display: flex; align-items: baseline; gap: 8px; flex-shrink: 0; }
+    .kpi strong { font-size: 21px; font-weight: 550; font-variant-numeric: tabular-nums; letter-spacing: -0.5px; white-space: nowrap; }
+    .kpi strong.good { color: var(--good); }
+    .kpi strong.accent { color: var(--accent); }
+    .pill-delta {
+      font-size: 10.8px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: var(--good);
+      background: color-mix(in srgb, var(--good) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--good) 32%, transparent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .chart-box {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      padding: 12px;
+      margin-top: 6px;
+    }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+    .tooltip {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 268px;
+      background: var(--surface);
+      border: 1px solid var(--line-2);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 12px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+    .tooltip.show { opacity: 1; }
+    .tt-title { font-weight: 600; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .tt-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-top: 1px solid var(--line);
+      font-variant-numeric: tabular-nums;
+    }
+    .tt-row span { color: var(--fg-2); }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 12px;
+      font-size: 11px;
+      color: var(--fg-3);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    @media (max-width: 1020px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sub { display: none; }
+    }
+    @media (max-width: 640px) {
+      .kpis { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand-group">
+        <div class="brand"><span class="w-accent">weight</span>alytics<span class="pro-badge">PRO</span></div>
+        <div class="sub">179 cm · Male · Age 25 · 34 Weigh-ins · Dual Weight &amp; BMI</div>
+      </div>
+      <div class="controls">
+        <button class="chip" id="t-bmi" aria-pressed="true">BMI Zones</button>
+        <button class="chip" id="t-bench" aria-pressed="true">Benchmarks</button>
+        <button class="chip" id="t-fc" aria-pressed="true">NIH Hall Forecast</button>
+        <button class="chip" id="t-opt" aria-pressed="true">Optimized Pace</button>
+        <button class="chip" id="t-theme" aria-pressed="false">Light Mode</button>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi">
+        <div><small>Current Weight &amp; Progress</small><p>Start 170.1 kg · Peak 128.8 kg (−41.3 kg)</p></div>
+        <div class="kpi-r"><strong>134.7 kg</strong><span class="pill-delta">−35.4 kg</span></div>
+      </div>
+      <div class="kpi">
+        <div><small>Current BMI (Obese III)</small><p>From 53.1 (Peak 40.2) · Healthy &lt; 25 (≤79.8 kg)</p></div>
+        <div class="kpi-r"><strong class="accent">42.0</strong><span class="pill-delta">−11.1 BMI</span></div>
+      </div>
+      <div class="kpi">
+        <div><small>7d Weigh-in Pace &amp; Benchmark</small><p>88% win rate (gap ≤ 7d) · 4.6× Avg Dieter</p></div>
+        <div class="kpi-r"><strong class="good">−1.48 kg/wk</strong></div>
+      </div>
+      <div class="kpi">
+        <div><small>BMR (Mifflin-St Jeor)</small><p>Resting burn @ 134.7 kg · 179 cm · 25y Male</p></div>
+        <div class="kpi-r"><strong>2,346 kcal/d</strong></div>
+      </div>
+      <div class="kpi">
+        <div><small>Estimated TDEE</small><p>Lightly Active (×1.375 · 60m walk) · Sedentary 2,815</p></div>
+        <div class="kpi-r"><strong class="accent">3,226 kcal/d</strong></div>
+      </div>
+      <div class="kpi">
+        <div><small>Implied Daily Deficit (Weight Trend)</small><p>47-wk net · Active ≤7d: −1,628 · Jan–Oct: −1,228</p></div>
+        <div class="kpi-r"><strong class="good">−829 kcal/d</strong></div>
+      </div>
+    </section>
+
+    <section class="chart-box">
+      <svg id="pro-svg" viewBox="0 0 1516 642" role="img" aria-label="Weightalytics Pro Weight, BMI and Forecast"></svg>
+      <div class="tooltip" id="tooltip"></div>
+    </section>
+
+    <footer class="foot">
+      <div>BMI Zones (179 cm): Normal ≤79.8 kg · Overweight 80.1–95.8 kg · Obese ≥96.1 kg</div>
+      <div>Synced Dec 19, 2026 · 20:28 · diet_tracker.db + NIH Hall Model</div>
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {"profile": {"height_cm": 179.0, "height_m": 1.79, "h2": 3.2041, "birth_date": "2001-12-15", "sex": "male", "age": 25}, "bmi_zones": {"healthy_target_bmi": 24.9, "healthy_target_kg": 79.8, "overweight_min_kg": 80.1, "overweight_max_kg": 95.8, "obese_min_kg": 96.1, "obese2_min_kg": 112.1, "obese3_min_kg": 128.2}, "history": [{"index": 0, "date": "2026-01-24", "wk": 0.0, "weight": 170.1, "bmi": 53.1, "delta": 0.0, "step": 0.0, "is_new_low": true}, {"index": 1, "date": "2026-01-31", "wk": 1.0, "weight": 169.0, "bmi": 52.7, "delta": -1.1, "step": -1.1, "is_new_low": true}, {"index": 2, "date": "2026-02-07", "wk": 2.0, "weight": 165.7, "bmi": 51.7, "delta": -4.4, "step": -3.3, "is_new_low": true}, {"index": 3, "date": "2026-02-14", "wk": 3.0, "weight": 164.3, "bmi": 51.3, "delta": -5.8, "step": -1.4, "is_new_low": true}, {"index": 4, "date": "2026-02-21", "wk": 4.0, "weight": 161.4, "bmi": 50.4, "delta": -8.7, "step": -2.9, "is_new_low": true}, {"index": 5, "date": "2026-02-28", "wk": 5.0, "weight": 159.5, "bmi": 49.8, "delta": -10.6, "step": -1.9, "is_new_low": true}, {"index": 6, "date": "2026-03-07", "wk": 6.0, "weight": 157.8, "bmi": 49.2, "delta": -12.3, "step": -1.7, "is_new_low": true}, {"index": 7, "date": "2026-03-14", "wk": 7.0, "weight": 155.0, "bmi": 48.4, "delta": -15.1, "step": -2.8, "is_new_low": true}, {"index": 8, "date": "2026-03-28", "wk": 9.0, "weight": 152.8, "bmi": 47.7, "delta": -17.3, "step": -2.2, "is_new_low": true}, {"index": 9, "date": "2026-04-04", "wk": 10.0, "weight": 151.1, "bmi": 47.2, "delta": -19.0, "step": -1.7, "is_new_low": true}, {"index": 10, "date": "2026-04-11", "wk": 11.0, "weight": 149.5, "bmi": 46.7, "delta": -20.6, "step": -1.6, "is_new_low": true}, {"index": 11, "date": "2026-04-18", "wk": 12.0, "weight": 148.3, "bmi": 46.3, "delta": -21.8, "step": -1.2, "is_new_low": true}, {"index": 12, "date": "2026-04-25", "wk": 13.0, "weight": 146.2, "bmi": 45.6, "delta": -23.9, "step": -2.1, "is_new_low": true}, {"index": 13, "date": "2026-05-02", "wk": 14.0, "weight": 145.1, "bmi": 45.3, "delta": -25.0, "step": -1.1, "is_new_low": true}, {"index": 14, "date": "2026-05-09", "wk": 15.0, "weight": 143.9, "bmi": 44.9, "delta": -26.2, "step": -1.2, "is_new_low": true}, {"index": 15, "date": "2026-05-16", "wk": 16.0, "weight": 142.4, "bmi": 44.4, "delta": -27.7, "step": -1.5, "is_new_low": true}, {"index": 16, "date": "2026-05-23", "wk": 17.0, "weight": 140.9, "bmi": 44.0, "delta": -29.2, "step": -1.5, "is_new_low": true}, {"index": 17, "date": "2026-06-06", "wk": 19.0, "weight": 139.0, "bmi": 43.4, "delta": -31.1, "step": -1.9, "is_new_low": true}, {"index": 18, "date": "2026-06-21", "wk": 21.143, "weight": 135.4, "bmi": 42.3, "delta": -34.7, "step": -3.6, "is_new_low": true}, {"index": 19, "date": "2026-06-27", "wk": 22.0, "weight": 136.0, "bmi": 42.4, "delta": -34.1, "step": 0.6, "is_new_low": false}, {"index": 20, "date": "2026-07-04", "wk": 23.0, "weight": 134.9, "bmi": 42.1, "delta": -35.2, "step": -1.1, "is_new_low": true}, {"index": 21, "date": "2026-07-11", "wk": 24.0, "weight": 134.0, "bmi": 41.8, "delta": -36.1, "step": -0.9, "is_new_low": true}, {"index": 22, "date": "2026-07-18", "wk": 25.0, "weight": 133.2, "bmi": 41.6, "delta": -36.9, "step": -0.8, "is_new_low": true}, {"index": 23, "date": "2026-07-25", "wk": 26.0, "weight": 131.2, "bmi": 40.9, "delta": -38.9, "step": -2.0, "is_new_low": true}, {"index": 24, "date": "2026-08-01", "wk": 27.0, "weight": 132.1, "bmi": 41.2, "delta": -38.0, "step": 0.9, "is_new_low": false}, {"index": 25, "date": "2026-08-08", "wk": 28.0, "weight": 131.2, "bmi": 40.9, "delta": -38.9, "step": -0.9, "is_new_low": false}, {"index": 26, "date": "2026-08-22", "wk": 30.0, "weight": 131.2, "bmi": 40.9, "delta": -38.9, "step": 0.0, "is_new_low": false}, {"index": 27, "date": "2026-08-29", "wk": 31.0, "weight": 130.4, "bmi": 40.7, "delta": -39.7, "step": -0.8, "is_new_low": true}, {"index": 28, "date": "2026-09-05", "wk": 32.0, "weight": 131.6, "bmi": 41.1, "delta": -38.5, "step": 1.2, "is_new_low": false}, {"index": 29, "date": "2026-10-03", "wk": 36.0, "weight": 131.2, "bmi": 40.9, "delta": -38.9, "step": -0.4, "is_new_low": false}, {"index": 30, "date": "2026-10-10", "wk": 37.0, "weight": 128.8, "bmi": 40.2, "delta": -41.3, "step": -2.4, "is_new_low": true}, {"index": 31, "date": "2026-11-09", "wk": 41.286, "weight": 133.9, "bmi": 41.8, "delta": -36.2, "step": 5.1, "is_new_low": false}, {"index": 32, "date": "2026-12-12", "wk": 46.0, "weight": 139.7, "bmi": 43.6, "delta": -30.4, "step": 5.8, "is_new_low": false}, {"index": 33, "date": "2026-12-19", "wk": 47.0, "weight": 134.7, "bmi": 42.0, "delta": -35.4, "step": -5.0, "is_new_low": false}], "avg_dieter": [{"date": "2026-01-24", "delta": -0.0, "weight": 170.1}, {"date": "2026-01-28", "delta": -0.65, "weight": 169.45}, {"date": "2026-01-31", "delta": -1.11, "weight": 168.99}, {"date": "2026-02-03", "delta": -1.56, "weight": 168.54}, {"date": "2026-02-07", "delta": -2.13, "weight": 167.97}, {"date": "2026-02-11", "delta": -2.67, "weight": 167.43}, {"date": "2026-02-14", "delta": -3.06, "weight": 167.04}, {"date": "2026-02-17", "delta": -3.44, "weight": 166.66}, {"date": "2026-02-21", "delta": -3.91, "weight": 166.19}, {"date": "2026-02-25", "delta": -4.37, "weight": 165.73}, {"date": "2026-02-28", "delta": -4.69, "weight": 165.41}, {"date": "2026-03-03", "delta": -5.0, "weight": 165.1}, {"date": "2026-03-07", "delta": -5.4, "weight": 164.7}, {"date": "2026-03-11", "delta": -5.78, "weight": 164.32}, {"date": "2026-03-14", "delta": -6.04, "weight": 164.06}, {"date": "2026-03-17", "delta": -6.3, "weight": 163.8}, {"date": "2026-03-21", "delta": -6.63, "weight": 163.47}, {"date": "2026-03-25", "delta": -6.93, "weight": 163.17}, {"date": "2026-03-28", "delta": -7.15, "weight": 162.95}, {"date": "2026-03-31", "delta": -7.36, "weight": 162.74}, {"date": "2026-04-04", "delta": -7.62, "weight": 162.48}, {"date": "2026-04-08", "delta": -7.87, "weight": 162.23}, {"date": "2026-04-11", "delta": -8.04, "weight": 162.06}, {"date": "2026-04-14", "delta": -8.21, "weight": 161.89}, {"date": "2026-04-18", "delta": -8.41, "weight": 161.69}, {"date": "2026-04-22", "delta": -8.61, "weight": 161.49}, {"date": "2026-04-25", "delta": -8.74, "weight": 161.36}, {"date": "2026-04-28", "delta": -8.87, "weight": 161.23}, {"date": "2026-05-02", "delta": -9.03, "weight": 161.07}, {"date": "2026-05-06", "delta": -9.18, "weight": 160.92}, {"date": "2026-05-09", "delta": -9.28, "weight": 160.82}, {"date": "2026-05-12", "delta": -9.38, "weight": 160.72}, {"date": "2026-05-16", "delta": -9.5, "weight": 160.6}, {"date": "2026-05-20", "delta": -9.6, "weight": 160.5}, {"date": "2026-05-23", "delta": -9.68, "weight": 160.42}, {"date": "2026-05-26", "delta": -9.75, "weight": 160.35}, {"date": "2026-05-30", "delta": -9.83, "weight": 160.27}, {"date": "2026-06-03", "delta": -9.9, "weight": 160.2}, {"date": "2026-06-06", "delta": -9.95, "weight": 160.15}, {"date": "2026-06-09", "delta": -10.0, "weight": 160.1}, {"date": "2026-06-13", "delta": -10.05, "weight": 160.05}, {"date": "2026-06-17", "delta": -10.09, "weight": 160.01}, {"date": "2026-06-20", "delta": -10.12, "weight": 159.98}, {"date": "2026-06-23", "delta": -10.14, "weight": 159.96}, {"date": "2026-06-27", "delta": -10.17, "weight": 159.93}, {"date": "2026-07-01", "delta": -10.19, "weight": 159.91}, {"date": "2026-07-04", "delta": -10.2, "weight": 159.9}, {"date": "2026-07-07", "delta": -10.2, "weight": 159.9}, {"date": "2026-07-11", "delta": -10.21, "weight": 159.89}, {"date": "2026-07-15", "delta": -10.2, "weight": 159.9}, {"date": "2026-07-18", "delta": -10.2, "weight": 159.9}, {"date": "2026-07-21", "delta": -10.19, "weight": 159.91}, {"date": "2026-07-25", "delta": -10.17, "weight": 159.93}, {"date": "2026-07-29", "delta": -10.15, "weight": 159.95}, {"date": "2026-08-01", "delta": -10.13, "weight": 159.97}, {"date": "2026-08-04", "delta": -10.11, "weight": 159.99}, {"date": "2026-08-08", "delta": -10.08, "weight": 160.02}, {"date": "2026-08-12", "delta": -10.04, "weight": 160.06}, {"date": "2026-08-15", "delta": -10.01, "weight": 160.09}, {"date": "2026-08-18", "delta": -9.98, "weight": 160.12}, {"date": "2026-08-22", "delta": -9.94, "weight": 160.16}, {"date": "2026-08-26", "delta": -9.89, "weight": 160.21}, {"date": "2026-08-29", "delta": -9.85, "weight": 160.25}, {"date": "2026-09-01", "delta": -9.81, "weight": 160.29}, {"date": "2026-09-05", "delta": -9.75, "weight": 160.35}, {"date": "2026-09-09", "delta": -9.69, "weight": 160.41}, {"date": "2026-09-12", "delta": -9.64, "weight": 160.46}, {"date": "2026-09-15", "delta": -9.6, "weight": 160.5}, {"date": "2026-09-19", "delta": -9.53, "weight": 160.57}, {"date": "2026-09-23", "delta": -9.46, "weight": 160.64}, {"date": "2026-09-26", "delta": -9.41, "weight": 160.69}, {"date": "2026-09-29", "delta": -9.36, "weight": 160.74}, {"date": "2026-10-03", "delta": -9.29, "weight": 160.81}, {"date": "2026-10-07", "delta": -9.21, "weight": 160.89}, {"date": "2026-10-10", "delta": -9.15, "weight": 160.95}, {"date": "2026-10-13", "delta": -9.1, "weight": 161.0}, {"date": "2026-10-17", "delta": -9.02, "weight": 161.08}, {"date": "2026-10-21", "delta": -8.94, "weight": 161.16}, {"date": "2026-10-24", "delta": -8.88, "weight": 161.22}, {"date": "2026-10-27", "delta": -8.82, "weight": 161.28}, {"date": "2026-10-31", "delta": -8.73, "weight": 161.37}, {"date": "2026-11-04", "delta": -8.65, "weight": 161.45}, {"date": "2026-11-07", "delta": -8.59, "weight": 161.51}, {"date": "2026-11-10", "delta": -8.52, "weight": 161.58}, {"date": "2026-11-14", "delta": -8.44, "weight": 161.66}, {"date": "2026-11-18", "delta": -8.35, "weight": 161.75}, {"date": "2026-11-21", "delta": -8.29, "weight": 161.81}, {"date": "2026-11-24", "delta": -8.22, "weight": 161.88}, {"date": "2026-11-28", "delta": -8.13, "weight": 161.97}, {"date": "2026-12-02", "delta": -8.04, "weight": 162.06}, {"date": "2026-12-05", "delta": -7.98, "weight": 162.12}, {"date": "2026-12-08", "delta": -7.91, "weight": 162.19}, {"date": "2026-12-12", "delta": -7.82, "weight": 162.28}, {"date": "2026-12-16", "delta": -7.73, "weight": 162.37}, {"date": "2026-12-19", "delta": -7.67, "weight": 162.43}], "gold_std": [{"date": "2026-01-24", "delta": 0.0, "weight": 170.1}, {"date": "2026-01-28", "delta": -0.73, "weight": 169.37}, {"date": "2026-01-31", "delta": -1.28, "weight": 168.82}, {"date": "2026-02-03", "delta": -1.82, "weight": 168.28}, {"date": "2026-02-07", "delta": -2.54, "weight": 167.56}, {"date": "2026-02-11", "delta": -3.26, "weight": 166.84}, {"date": "2026-02-14", "delta": -3.8, "weight": 166.3}, {"date": "2026-02-17", "delta": -4.33, "weight": 165.77}, {"date": "2026-02-21", "delta": -5.05, "weight": 165.05}, {"date": "2026-02-25", "delta": -5.75, "weight": 164.35}, {"date": "2026-02-28", "delta": -6.28, "weight": 163.82}, {"date": "2026-03-03", "delta": -6.81, "weight": 163.29}, {"date": "2026-03-07", "delta": -7.51, "weight": 162.59}, {"date": "2026-03-11", "delta": -8.21, "weight": 161.89}, {"date": "2026-03-14", "delta": -8.73, "weight": 161.37}, {"date": "2026-03-17", "delta": -9.25, "weight": 160.85}, {"date": "2026-03-21", "delta": -9.94, "weight": 160.16}, {"date": "2026-03-25", "delta": -10.63, "weight": 159.47}, {"date": "2026-03-28", "delta": -11.14, "weight": 158.96}, {"date": "2026-03-31", "delta": -11.66, "weight": 158.44}, {"date": "2026-04-04", "delta": -12.34, "weight": 157.76}, {"date": "2026-04-08", "delta": -13.01, "weight": 157.09}, {"date": "2026-04-11", "delta": -13.52, "weight": 156.58}, {"date": "2026-04-14", "delta": -14.02, "weight": 156.08}, {"date": "2026-04-18", "delta": -14.69, "weight": 155.41}, {"date": "2026-04-22", "delta": -15.36, "weight": 154.74}, {"date": "2026-04-25", "delta": -15.86, "weight": 154.24}, {"date": "2026-04-28", "delta": -16.36, "weight": 153.74}, {"date": "2026-05-02", "delta": -17.02, "weight": 153.08}, {"date": "2026-05-06", "delta": -17.67, "weight": 152.43}, {"date": "2026-05-09", "delta": -18.16, "weight": 151.94}, {"date": "2026-05-12", "delta": -18.65, "weight": 151.45}, {"date": "2026-05-16", "delta": -19.3, "weight": 150.8}, {"date": "2026-05-20", "delta": -19.95, "weight": 150.15}, {"date": "2026-05-23", "delta": -20.43, "weight": 149.67}, {"date": "2026-05-26", "delta": -20.92, "weight": 149.18}, {"date": "2026-05-30", "delta": -21.56, "weight": 148.54}, {"date": "2026-06-03", "delta": -22.19, "weight": 147.91}, {"date": "2026-06-06", "delta": -22.67, "weight": 147.43}, {"date": "2026-06-09", "delta": -23.15, "weight": 146.95}, {"date": "2026-06-13", "delta": -23.78, "weight": 146.32}, {"date": "2026-06-17", "delta": -24.4, "weight": 145.7}, {"date": "2026-06-20", "delta": -24.87, "weight": 145.23}, {"date": "2026-06-23", "delta": -25.34, "weight": 144.76}, {"date": "2026-06-27", "delta": -25.96, "weight": 144.14}, {"date": "2026-07-01", "delta": -26.58, "weight": 143.52}, {"date": "2026-07-04", "delta": -27.04, "weight": 143.06}, {"date": "2026-07-07", "delta": -27.5, "weight": 142.6}, {"date": "2026-07-11", "delta": -28.12, "weight": 141.98}, {"date": "2026-07-15", "delta": -28.73, "weight": 141.37}, {"date": "2026-07-18", "delta": -29.18, "weight": 140.92}, {"date": "2026-07-21", "delta": -29.64, "weight": 140.46}, {"date": "2026-07-25", "delta": -30.24, "weight": 139.86}, {"date": "2026-07-29", "delta": -30.84, "weight": 139.26}, {"date": "2026-08-01", "delta": -31.29, "weight": 138.81}, {"date": "2026-08-04", "delta": -31.73, "weight": 138.37}, {"date": "2026-08-08", "delta": -32.33, "weight": 137.77}, {"date": "2026-08-12", "delta": -32.92, "weight": 137.18}, {"date": "2026-08-15", "delta": -33.36, "weight": 136.74}, {"date": "2026-08-18", "delta": -33.8, "weight": 136.3}, {"date": "2026-08-22", "delta": -34.39, "weight": 135.71}, {"date": "2026-08-26", "delta": -34.97, "weight": 135.13}, {"date": "2026-08-29", "delta": -35.41, "weight": 134.69}, {"date": "2026-09-01", "delta": -35.84, "weight": 134.26}, {"date": "2026-09-05", "delta": -36.42, "weight": 133.68}, {"date": "2026-09-09", "delta": -36.99, "weight": 133.11}, {"date": "2026-09-12", "delta": -37.42, "weight": 132.68}, {"date": "2026-09-15", "delta": -37.85, "weight": 132.25}, {"date": "2026-09-19", "delta": -38.41, "weight": 131.69}, {"date": "2026-09-23", "delta": -38.98, "weight": 131.12}, {"date": "2026-09-26", "delta": -39.4, "weight": 130.7}, {"date": "2026-09-29", "delta": -39.82, "weight": 130.28}, {"date": "2026-10-03", "delta": -40.38, "weight": 129.72}, {"date": "2026-10-07", "delta": -40.94, "weight": 129.16}, {"date": "2026-10-10", "delta": -41.35, "weight": 128.75}, {"date": "2026-10-13", "delta": -41.77, "weight": 128.33}, {"date": "2026-10-17", "delta": -42.32, "weight": 127.78}, {"date": "2026-10-21", "delta": -42.87, "weight": 127.23}, {"date": "2026-10-24", "delta": -43.28, "weight": 126.82}, {"date": "2026-10-27", "delta": -43.69, "weight": 126.41}, {"date": "2026-10-31", "delta": -44.23, "weight": 125.87}, {"date": "2026-11-04", "delta": -44.77, "weight": 125.33}, {"date": "2026-11-07", "delta": -45.17, "weight": 124.93}, {"date": "2026-11-10", "delta": -45.58, "weight": 124.52}, {"date": "2026-11-14", "delta": -46.11, "weight": 123.99}, {"date": "2026-11-18", "delta": -46.64, "weight": 123.46}, {"date": "2026-11-21", "delta": -47.04, "weight": 123.06}, {"date": "2026-11-24", "delta": -47.44, "weight": 122.66}, {"date": "2026-11-28", "delta": -47.96, "weight": 122.14}, {"date": "2026-12-02", "delta": -48.49, "weight": 121.61}, {"date": "2026-12-05", "delta": -48.88, "weight": 121.22}, {"date": "2026-12-08", "delta": -49.27, "weight": 120.83}, {"date": "2026-12-12", "delta": -49.79, "weight": 120.31}, {"date": "2026-12-16", "delta": -50.3, "weight": 119.8}, {"date": "2026-12-19", "delta": -50.69, "weight": 119.41}], "forecast": [{"date": "2026-12-19", "hall_delta": -35.4, "p10_delta": -35.4, "p90_delta": -35.4, "opt_delta": -35.4, "hall": 134.7, "hall_bmi": 42.0, "p10": 134.7, "p90": 134.7, "opt": 134.7, "opt_bmi": 42.0}, {"date": "2027-01-02", "hall_delta": -37.58, "p10_delta": -38.53, "p90_delta": -36.54, "opt_delta": -38.29, "hall": 132.52, "hall_bmi": 41.4, "p10": 131.57, "p90": 133.56, "opt": 131.81, "opt_bmi": 41.1}, {"date": "2027-01-16", "hall_delta": -38.93, "p10_delta": -40.16, "p90_delta": -37.62, "opt_delta": -40.16, "hall": 131.17, "hall_bmi": 40.9, "p10": 129.94, "p90": 132.48, "opt": 129.94, "opt_bmi": 40.6}, {"date": "2027-01-30", "hall_delta": -40.22, "p10_delta": -41.71, "p90_delta": -38.55, "opt_delta": -41.94, "hall": 129.88, "hall_bmi": 40.5, "p10": 128.39, "p90": 131.55, "opt": 128.16, "opt_bmi": 40.0}, {"date": "2027-02-13", "hall_delta": -41.47, "p10_delta": -43.36, "p90_delta": -39.45, "opt_delta": -43.66, "hall": 128.63, "hall_bmi": 40.1, "p10": 126.74, "p90": 130.65, "opt": 126.44, "opt_bmi": 39.5}, {"date": "2027-02-27", "hall_delta": -42.68, "p10_delta": -44.84, "p90_delta": -40.27, "opt_delta": -45.33, "hall": 127.42, "hall_bmi": 39.8, "p10": 125.26, "p90": 129.83, "opt": 124.77, "opt_bmi": 38.9}, {"date": "2027-03-13", "hall_delta": -43.85, "p10_delta": -46.32, "p90_delta": -41.08, "opt_delta": -46.95, "hall": 126.25, "hall_bmi": 39.4, "p10": 123.78, "p90": 129.02, "opt": 123.15, "opt_bmi": 38.4}, {"date": "2027-03-27", "hall_delta": -44.98, "p10_delta": -47.82, "p90_delta": -41.85, "opt_delta": -48.52, "hall": 125.12, "hall_bmi": 39.0, "p10": 122.28, "p90": 128.25, "opt": 121.58, "opt_bmi": 37.9}, {"date": "2027-04-10", "hall_delta": -46.07, "p10_delta": -49.26, "p90_delta": -42.59, "opt_delta": -50.05, "hall": 124.03, "hall_bmi": 38.7, "p10": 120.84, "p90": 127.51, "opt": 120.05, "opt_bmi": 37.5}, {"date": "2027-04-24", "hall_delta": -47.13, "p10_delta": -50.56, "p90_delta": -43.32, "opt_delta": -51.53, "hall": 122.97, "hall_bmi": 38.4, "p10": 119.54, "p90": 126.78, "opt": 118.57, "opt_bmi": 37.0}, {"date": "2027-05-08", "hall_delta": -48.16, "p10_delta": -51.85, "p90_delta": -44.01, "opt_delta": -52.96, "hall": 121.94, "hall_bmi": 38.1, "p10": 118.25, "p90": 126.09, "opt": 117.14, "opt_bmi": 36.6}, {"date": "2027-05-22", "hall_delta": -49.15, "p10_delta": -53.13, "p90_delta": -44.68, "opt_delta": -54.35, "hall": 120.95, "hall_bmi": 37.7, "p10": 116.97, "p90": 125.42, "opt": 115.75, "opt_bmi": 36.1}, {"date": "2027-06-05", "hall_delta": -50.11, "p10_delta": -54.32, "p90_delta": -45.33, "opt_delta": -55.7, "hall": 119.99, "hall_bmi": 37.4, "p10": 115.78, "p90": 124.77, "opt": 114.4, "opt_bmi": 35.7}, {"date": "2027-06-19", "hall_delta": -51.04, "p10_delta": -55.47, "p90_delta": -46.01, "opt_delta": -57.01, "hall": 119.06, "hall_bmi": 37.2, "p10": 114.63, "p90": 124.09, "opt": 113.09, "opt_bmi": 35.3}, {"date": "2027-07-03", "hall_delta": -51.94, "p10_delta": -56.76, "p90_delta": -46.63, "opt_delta": -58.28, "hall": 118.16, "hall_bmi": 36.9, "p10": 113.34, "p90": 123.47, "opt": 111.82, "opt_bmi": 34.9}, {"date": "2027-07-17", "hall_delta": -52.81, "p10_delta": -57.83, "p90_delta": -47.13, "opt_delta": -59.51, "hall": 117.29, "hall_bmi": 36.6, "p10": 112.27, "p90": 122.97, "opt": 110.59, "opt_bmi": 34.5}, {"date": "2027-07-31", "hall_delta": -53.65, "p10_delta": -58.96, "p90_delta": -47.68, "opt_delta": -60.71, "hall": 116.45, "hall_bmi": 36.3, "p10": 111.14, "p90": 122.42, "opt": 109.39, "opt_bmi": 34.1}, {"date": "2027-08-14", "hall_delta": -54.47, "p10_delta": -59.89, "p90_delta": -48.28, "opt_delta": -61.87, "hall": 115.63, "hall_bmi": 36.1, "p10": 110.21, "p90": 121.82, "opt": 108.23, "opt_bmi": 33.8}, {"date": "2027-08-28", "hall_delta": -55.26, "p10_delta": -61.01, "p90_delta": -48.73, "opt_delta": -62.99, "hall": 114.84, "hall_bmi": 35.8, "p10": 109.09, "p90": 121.37, "opt": 107.11, "opt_bmi": 33.4}, {"date": "2027-09-11", "hall_delta": -56.02, "p10_delta": -61.89, "p90_delta": -49.28, "opt_delta": -64.08, "hall": 114.08, "hall_bmi": 35.6, "p10": 108.21, "p90": 120.82, "opt": 106.02, "opt_bmi": 33.1}, {"date": "2027-09-25", "hall_delta": -56.76, "p10_delta": -62.89, "p90_delta": -49.78, "opt_delta": -65.14, "hall": 113.34, "hall_bmi": 35.4, "p10": 107.21, "p90": 120.32, "opt": 104.96, "opt_bmi": 32.8}, {"date": "2027-10-09", "hall_delta": -57.48, "p10_delta": -63.86, "p90_delta": -50.27, "opt_delta": -66.16, "hall": 112.62, "hall_bmi": 35.1, "p10": 106.24, "p90": 119.83, "opt": 103.94, "opt_bmi": 32.4}, {"date": "2027-10-23", "hall_delta": -58.17, "p10_delta": -64.85, "p90_delta": -50.66, "opt_delta": -67.16, "hall": 111.93, "hall_bmi": 34.9, "p10": 105.25, "p90": 119.44, "opt": 102.94, "opt_bmi": 32.1}, {"date": "2027-11-06", "hall_delta": -58.84, "p10_delta": -65.59, "p90_delta": -51.05, "opt_delta": -68.12, "hall": 111.26, "hall_bmi": 34.7, "p10": 104.51, "p90": 119.05, "opt": 101.98, "opt_bmi": 31.8}, {"date": "2027-11-20", "hall_delta": -59.49, "p10_delta": -66.31, "p90_delta": -51.62, "opt_delta": -69.06, "hall": 110.61, "hall_bmi": 34.5, "p10": 103.79, "p90": 118.48, "opt": 101.04, "opt_bmi": 31.5}, {"date": "2027-12-04", "hall_delta": -60.11, "p10_delta": -67.28, "p90_delta": -52.05, "opt_delta": -69.97, "hall": 109.99, "hall_bmi": 34.3, "p10": 102.82, "p90": 118.05, "opt": 100.13, "opt_bmi": 31.3}, {"date": "2027-12-18", "hall_delta": -60.72, "p10_delta": -68.04, "p90_delta": -52.44, "opt_delta": -70.85, "hall": 109.38, "hall_bmi": 34.1, "p10": 102.06, "p90": 117.66, "opt": 99.25, "opt_bmi": 31.0}, {"date": "2027-12-19", "hall_delta": -60.8, "p10_delta": -68.1, "p90_delta": -52.5, "opt_delta": -70.9, "hall": 109.3, "hall_bmi": 34.1, "p10": 102.0, "p90": 117.6, "opt": 99.2, "opt_bmi": 31.0}], "kpis": {"n_weighins": 34, "total_weeks": 47, "start_weight": 170.1, "start_bmi": 53.1, "start_date": "2026-01-24", "peak_weight": 128.8, "peak_bmi": 40.2, "peak_delta": -41.3, "peak_bmi_drop": -12.9, "peak_date": "2026-10-10", "latest_weight": 134.7, "latest_bmi": 42.0, "latest_bmi_cat": "Obese III", "bmi_drop": -11.1, "latest_delta": -35.4, "latest_date": "2026-12-19", "to_healthy_kg": 54.9, "healthy_target_kg": 79.8, "bmr_kcal": 2346, "tdee_sedentary": 2815, "tdee_light": 3226, "tdee_moderate": 3636, "net_rate_wk": -0.75, "implied_deficit_net": -829, "implied_deficit_descent": -1228, "implied_deficit_active_7d": -1628, "avg_dieter_end": -7.7, "avg_dieter_end_kg": 162.4, "gold_std_end": -50.7, "gold_std_end_kg": 119.4, "vs_avg_ratio": 4.6, "rate_7d": -1.48, "win_pct_7d": 88, "best_streak": 19, "ramadan_drop": -9.3, "rebound_days": 63, "rebound_kg": 10.9, "rebound_date": "2026-12-12", "rebound_weight": 139.7, "rebound_bmi": 43.6, "next10_opt_date": "2027-02-28", "next10_hall_date": "2027-04-02", "reclaim_opt_date": "2027-01-25", "reclaim_hall_date": "2027-02-12", "m50_weight": 120.1, "m50_opt_date": "2027-04-10", "m50_hall_date": "2027-06-04", "hall_12m_delta": -60.8, "opt_12m_delta": -70.9, "hall_12m_kg": 109.3, "opt_12m_kg": 99.2, "hall_12m_bmi": 34.1, "opt_12m_bmi": 31.0, "p10_12m_kg": 102.0, "p90_12m_kg": 117.6}};
+    const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const st = { bmi: true, bench: true, fc: true, opt: true, hoverX: null };
+
+    function parseISO(s) { const [y,m,d] = s.split("-").map(Number); return Date.UTC(y, m-1, d); }
+    function fmtD(v) { return Math.abs(v) < 0.05 ? "0.0 kg" : `${v > 0 ? "+" : "−"}${Math.abs(v).toFixed(1)} kg`; }
+    function fmtDate(s) { const d = new Date(parseISO(s)); return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`; }
+    function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+    function bmiCat(b) { return b < 18.5 ? "Underweight" : b < 25 ? "Healthy" : b < 30 ? "Overweight" : b < 35 ? "Obese I" : b < 40 ? "Obese II" : "Obese III"; }
+
+    function render() {
+      const svg = document.getElementById("pro-svg");
+      const W = 1516, H = 642, padL = 78, padR = 176, padT = 38, padB = 50;
+      const plotW = W - padL - padR, plotH = H - padT - padB, axisY = padT + plotH, xRight = W - padR;
+      const minT = parseISO("2026-01-15"), maxT = parseISO("2027-12-24"), spanT = maxT - minT;
+      const yMax = 175, yMin = 72, ySpan = yMax - yMin;
+      const sx = s => padL + ((parseISO(s) - minT) / spanT) * plotW;
+      const sy = v => padT + ((yMax - v) / ySpan) * plotH;
+      const pathOf = arr => arr.map((p,i) => `${i?"L":"M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+
+      const bg = css("--bg"), fg = css("--fg"), fg2 = css("--fg-2"), fg3 = css("--fg-3");
+      const line = css("--line"), line2 = css("--line-2"), accent = css("--accent"), good = css("--good"), warn = css("--warn");
+      const k = DATA.kpis, bz = DATA.bmi_zones, h2 = DATA.profile.h2;
+      const xDiv = sx(k.latest_date);
+      const yObese = sy(bz.obese_min_kg), yOverLow = sy(bz.overweight_min_kg), yHealthy = sy(bz.healthy_target_kg);
+
+      let out = `<defs>
+        <linearGradient id="hGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <rect width="${W}" height="${H}" fill="${bg}" />
+      <rect x="${xDiv.toFixed(1)}" y="${padT}" width="${(xRight-xDiv).toFixed(1)}" height="${plotH}" fill="${accent}" fill-opacity="0.03" />
+      <text x="${padL-12}" y="${padT-14}" text-anchor="end" fill="${fg2}" font-size="11" font-weight="600">WEIGHT</text>
+      <text x="${xRight+11}" y="${padT-14}" fill="${fg2}" font-size="11" font-weight="600">BMI</text>
+      <text x="${xRight+44}" y="${padT-14}" fill="${fg3}" font-size="10" font-weight="550">DEC '27 / TARGET</text>`;
+
+      if (st.bmi) {
+        out += `<rect x="${padL}" y="${yObese.toFixed(1)}" width="${plotW}" height="${(yOverLow-yObese).toFixed(1)}" fill="${warn}" fill-opacity="0.06" />
+          <rect x="${padL}" y="${yOverLow.toFixed(1)}" width="${plotW}" height="${(axisY-yOverLow).toFixed(1)}" fill="${good}" fill-opacity="0.1" />
+          <line x1="${padL}" x2="${xRight}" y1="${yObese.toFixed(1)}" y2="${yObese.toFixed(1)}" stroke="${warn}" stroke-opacity="0.45" stroke-dasharray="5 5" />
+          <line x1="${padL}" x2="${xRight}" y1="${yHealthy.toFixed(1)}" y2="${yHealthy.toFixed(1)}" stroke="${good}" stroke-opacity="0.78" stroke-width="1.4" stroke-dasharray="6 4" />
+          <text x="${padL+10}" y="${(yObese-7).toFixed(1)}" fill="${warn}" fill-opacity="0.72" font-size="9.8" font-weight="600">OBESE · BMI ≥ 30 (≥ ${bz.obese_min_kg.toFixed(1)} kg)</text>
+          <text x="${padL+10}" y="${(yObese+16).toFixed(1)}" fill="${warn}" fill-opacity="0.86" font-size="9.8" font-weight="600">OVERWEIGHT · BMI 25–29.9 (${bz.overweight_min_kg.toFixed(1)}–${bz.overweight_max_kg.toFixed(1)} kg)</text>
+          <text x="${padL+10}" y="${(yHealthy+22).toFixed(1)}" fill="${good}" font-size="10.2" font-weight="650">HEALTHY WEIGHT TARGET · ≤ ${bz.healthy_target_kg.toFixed(1)} kg (BMI 24.9)</text>`;
+      }
+
+      for (const yv of [170,160,150,140,130,120,110,100,90,80]) {
+        const yy = sy(yv);
+        out += `<line x1="${padL}" x2="${xRight}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${line}" stroke-dasharray="2 6" />
+          <text x="${padL-12}" y="${(yy+4).toFixed(1)}" text-anchor="end" fill="${fg3}" font-size="11.5">${yv} kg</text>`;
+      }
+
+      out += `<line x1="${xRight}" x2="${xRight}" y1="${padT}" y2="${axisY}" stroke="${line2}" />`;
+      for (const bv of [50,45,40,35,30,25]) {
+        const yy = sy(bv * h2);
+        const col = bv === 25 ? good : bv === 30 ? warn : bv === 40 ? fg2 : fg3;
+        out += `<line x1="${xRight}" x2="${xRight+6}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${col}" stroke-opacity="0.7" />
+          <text x="${xRight+11}" y="${(yy+4).toFixed(1)}" fill="${col}" font-size="11" font-weight="${bv<=30?650:500}">${bv}</text>`;
+      }
+
+      out += `<line x1="${padL}" x2="${xRight}" y1="${axisY}" y2="${axisY}" stroke="${line2}" />`;
+      for (const iso of ["2026-01-24","2026-03-01","2026-05-01","2026-07-01","2026-09-01","2026-11-01","2027-01-01","2027-03-01","2027-05-01","2027-07-01","2027-09-01","2027-11-01","2027-12-01"]) {
+        const xx = sx(iso), d = new Date(parseISO(iso));
+        const lbl = d.getUTCMonth()===0 ? `Jan '${String(d.getUTCFullYear()).slice(2)}` : (d.getUTCFullYear()===2027 && d.getUTCMonth()===11 ? "Dec '27" : MONTHS[d.getUTCMonth()]);
+        out += `<line x1="${xx.toFixed(1)}" x2="${xx.toFixed(1)}" y1="${axisY}" y2="${axisY+6}" stroke="${line2}" />
+          <text x="${xx.toFixed(1)}" y="${axisY+22}" text-anchor="middle" fill="${fg3}" font-size="11.5">${lbl}</text>`;
+      }
+
+      const pill = (yc, l1, l2, col) => `<g transform="translate(${xRight+42},${(yc-16.5).toFixed(1)})">
+        <rect width="128" height="33" rx="6" fill="${css('--surface')}" stroke="${col}" stroke-opacity="0.45" />
+        <text x="9" y="14" fill="${col}" font-size="11" font-weight="650">${l1}</text>
+        <text x="9" y="27" fill="${fg2}" font-size="9.8">${l2}</text></g>`;
+
+      if (st.fc) {
+        const p90 = DATA.forecast.map(p => [sx(p.date), sy(p.p90)]);
+        const p10 = DATA.forecast.map(p => [sx(p.date), sy(p.p10)]);
+        out += `<path d="${pathOf(p90.concat(p10.reverse()))} Z" fill="rgba(197,172,152,0.13)" />`;
+        const hall = DATA.forecast.map(p => [sx(p.date), sy(p.hall)]);
+        out += `<path d="${pathOf(hall)}" fill="none" stroke="${accent}" stroke-width="2.35" stroke-dasharray="8 5" />`;
+        out += pill(hall[hall.length-1][1], `Hall ${k.hall_12m_kg.toFixed(1)} kg`, `BMI ${k.hall_12m_bmi.toFixed(1)} · ${fmtD(k.hall_12m_delta)}`, accent);
+      }
+      if (st.opt) {
+        const opt = DATA.forecast.map(p => [sx(p.date), sy(p.opt)]);
+        out += `<path d="${pathOf(opt)}" fill="none" stroke="${good}" stroke-width="2.55" stroke-dasharray="2.5 5.5" />`;
+        out += pill(opt[opt.length-1][1], `Opt ${k.opt_12m_kg.toFixed(1)} kg`, `BMI ${k.opt_12m_bmi.toFixed(1)} · ${fmtD(k.opt_12m_delta)}`, good);
+      }
+      if (st.bmi) {
+        out += pill(yHealthy, `Target ${bz.healthy_target_kg.toFixed(1)} kg`, `BMI ${bz.healthy_target_bmi.toFixed(1)} · Healthy`, good);
+      }
+      if (st.bench) {
+        out += `<path d="${pathOf(DATA.avg_dieter.map(p => [sx(p.date), sy(p.weight)]))}" fill="none" stroke="${fg3}" stroke-width="1.8" stroke-dasharray="6 5" />`;
+        out += `<path d="${pathOf(DATA.gold_std.map(p => [sx(p.date), sy(p.weight)]))}" fill="none" stroke="${good}" stroke-width="1.85" stroke-dasharray="7 5" opacity="0.72" />`;
+      }
+
+      const hist = DATA.history.map(h => [sx(h.date), sy(h.weight)]);
+      const hPath = pathOf(hist);
+      out += `<path d="${hPath} L${hist[hist.length-1][0].toFixed(1)},${yObese.toFixed(1)} L${hist[0][0].toFixed(1)},${yObese.toFixed(1)} Z" fill="url(#hGrad)" />`;
+      out += `<path d="${hPath}" fill="none" stroke="${accent}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />`;
+      out += `<line x1="${xDiv.toFixed(1)}" x2="${xDiv.toFixed(1)}" y1="${padT}" y2="${axisY}" stroke="${accent}" stroke-opacity="0.5" stroke-dasharray="4 4" />`;
+
+      for (let i = 0; i < DATA.history.length; i++) {
+        const [x, y] = hist[i];
+        const isLast = i === DATA.history.length - 1;
+        out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isLast?5.5:3.4}" fill="${isLast?warn:accent}" stroke="${bg}" stroke-width="1.5" />`;
+      }
+
+      if (st.hoverX !== null) {
+        out += `<line x1="${st.hoverX.toFixed(1)}" x2="${st.hoverX.toFixed(1)}" y1="${padT}" y2="${axisY}" stroke="${accent}" stroke-opacity="0.45" stroke-dasharray="3 3" />`;
+      }
+
+      svg.innerHTML = out;
+    }
+
+    const svgEl = document.getElementById("pro-svg");
+    const tt = document.getElementById("tooltip");
+    svgEl.addEventListener("mousemove", e => {
+      const rect = svgEl.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 1516;
+      const minT = parseISO("2026-01-15"), maxT = parseISO("2027-12-24");
+      const t = minT + ((x - 78) / (1516 - 78 - 176)) * (maxT - minT);
+      if (x < 78 || x > 1340) { tt.classList.remove("show"); st.hoverX = null; render(); return; }
+      st.hoverX = x;
+      const divT = parseISO(DATA.kpis.latest_date);
+      if (t <= divT) {
+        let best = DATA.history[0], bestD = Infinity;
+        for (const h of DATA.history) { const d = Math.abs(parseISO(h.date) - t); if (d < bestD) { bestD = d; best = h; } }
+        tt.innerHTML = `<div class="tt-title"><span>${fmtDate(best.date)}</span><span style="color:var(--accent)">Actual</span></div>
+          <div class="tt-row"><span>Weight</span><b>${best.weight.toFixed(1)} kg</b></div>
+          <div class="tt-row"><span>BMI</span><b>${best.bmi.toFixed(1)} (${bmiCat(best.bmi)})</b></div>
+          <div class="tt-row"><span>Δ from Start</span><b style="color:var(--good)">${fmtD(best.delta)}</b></div>
+          <div class="tt-row"><span>Step Δ</span><b>${best.index===0?"Start":fmtD(best.step)}</b></div>`;
+      } else {
+        let best = DATA.forecast[0], bestD = Infinity;
+        for (const f of DATA.forecast) { const d = Math.abs(parseISO(f.date) - t); if (d < bestD) { bestD = d; best = f; } }
+        tt.innerHTML = `<div class="tt-title"><span>${fmtDate(best.date)}</span><span style="color:var(--accent)">Forecast</span></div>
+          <div class="tt-row"><span>NIH Hall Central</span><b>${best.hall.toFixed(1)} kg (BMI ${best.hall_bmi.toFixed(1)})</b></div>
+          <div class="tt-row"><span>80% CI Band</span><b>${best.p10.toFixed(1)}–${best.p90.toFixed(1)} kg</b></div>
+          <div class="tt-row"><span>Optimized Pace</span><b style="color:var(--good)">${best.opt.toFixed(1)} kg (BMI ${best.opt_bmi.toFixed(1)})</b></div>`;
+      }
+      tt.classList.add("show");
+      render();
+    });
+    svgEl.addEventListener("mouseleave", () => { tt.classList.remove("show"); st.hoverX = null; render(); });
+
+    function bindToggle(id, key) {
+      document.getElementById(id).onclick = (e) => {
+        st[key] = !st[key];
+        e.currentTarget.setAttribute("aria-pressed", String(st[key]));
+        render();
+      };
+    }
+    bindToggle("t-bmi", "bmi");
+    bindToggle("t-bench", "bench");
+    bindToggle("t-fc", "fc");
+    bindToggle("t-opt", "opt");
+    document.getElementById("t-theme").onclick = (e) => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      e.currentTarget.textContent = isDark ? "Dark Mode" : "Light Mode";
+      e.currentTarget.setAttribute("aria-pressed", String(isDark));
+      render();
+    };
+    render();
+  </script>
+</body>
+</html>
