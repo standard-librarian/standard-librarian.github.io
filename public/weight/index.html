@@ -190,41 +190,23 @@
     <header class="header">
       <div class="brand-group">
         <div class="brand"><span class="w-accent">weight</span>alytics<span class="pro-badge">PRO</span></div>
-        <div class="sub">179 cm · Male · Age 25 · 34 Weigh-ins · Dual Weight &amp; BMI</div>
+        <div class="sub">Weight progress · updated Dec 19, 2026</div>
       </div>
-      <div class="controls">
-        <button class="chip" id="t-bmi" aria-pressed="true">BMI Zones</button>
-        <button class="chip" id="t-bench" aria-pressed="true">Benchmarks</button>
-        <button class="chip" id="t-fc" aria-pressed="true">NIH Hall Forecast</button>
-        <button class="chip" id="t-opt" aria-pressed="true">Optimized Pace</button>
-        <button class="chip" id="t-theme" aria-pressed="false">Light Mode</button>
-      </div>
+      <div class="controls"><button class="chip" id="t-theme" aria-pressed="false">Light mode</button></div>
     </header>
 
     <section class="kpis">
       <div class="kpi">
-        <div><small>Current Weight &amp; Progress</small><p>Start 170.1 kg · Peak 128.8 kg (−41.3 kg)</p></div>
+        <div><small>Current weight</small><p>Last recorded · Dec 19, 2026</p></div>
         <div class="kpi-r"><strong>134.7 kg</strong><span class="pill-delta">−35.4 kg</span></div>
       </div>
       <div class="kpi">
-        <div><small>Current BMI (Obese III)</small><p>From 53.1 (Peak 40.2) · Healthy &lt; 25 (≤79.8 kg)</p></div>
+        <div><small>BMI</small><p>At 179 cm</p></div>
         <div class="kpi-r"><strong class="accent">42.0</strong><span class="pill-delta">−11.1 BMI</span></div>
       </div>
       <div class="kpi">
-        <div><small>7d Weigh-in Pace &amp; Benchmark</small><p>88% win rate (gap ≤ 7d) · 4.6× Avg Dieter</p></div>
+        <div><small>Recent rate</small><p>Based on the latest 7 days</p></div>
         <div class="kpi-r"><strong class="good">−1.48 kg/wk</strong></div>
-      </div>
-      <div class="kpi">
-        <div><small>BMR (Mifflin-St Jeor)</small><p>Resting burn @ 134.7 kg · 179 cm · 25y Male</p></div>
-        <div class="kpi-r"><strong>2,346 kcal/d</strong></div>
-      </div>
-      <div class="kpi">
-        <div><small>Estimated TDEE</small><p>Lightly Active (×1.375 · 60m walk) · Sedentary 2,815</p></div>
-        <div class="kpi-r"><strong class="accent">3,226 kcal/d</strong></div>
-      </div>
-      <div class="kpi">
-        <div><small>Implied Daily Deficit (Weight Trend)</small><p>47-wk net · Active ≤7d: −1,628 · Jan–Oct: −1,228</p></div>
-        <div class="kpi-r"><strong class="good">−829 kcal/d</strong></div>
       </div>
     </section>
 
@@ -234,8 +216,8 @@
     </section>
 
     <footer class="foot">
-      <div>BMI Zones (179 cm): Normal ≤79.8 kg · Overweight 80.1–95.8 kg · Obese ≥96.1 kg</div>
-      <div>Synced Dec 19, 2026 · 20:28 · diet_tracker.db + NIH Hall Model</div>
+      <div>Actual weigh-ins through Dec 19, 2026. Forecasts are estimates.</div>
+      <div>For discussion with your clinician.</div>
     </footer>
   </div>
 
@@ -393,10 +375,6 @@
         render();
       };
     }
-    bindToggle("t-bmi", "bmi");
-    bindToggle("t-bench", "bench");
-    bindToggle("t-fc", "fc");
-    bindToggle("t-opt", "opt");
     document.getElementById("t-theme").onclick = (e) => {
       const root = document.documentElement;
       const isDark = root.getAttribute("data-theme") === "dark";
