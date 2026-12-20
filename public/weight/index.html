@@ -328,6 +328,7 @@
         const a = DATA.history[i], b = DATA.history[i + 1];
         const gapDays = (parseISO(b.date) - parseISO(a.date)) / 86400000;
         for (let day = 7; day < gapDays - 0.01; day += 7) {
+          if (gapDays - day <= 2) continue; // avoid a duplicate beside the next actual reading
           const t = day / gapDays;
           const x = hist[i][0] + (hist[i + 1][0] - hist[i][0]) * t;
           const y = hist[i][1] + (hist[i + 1][1] - hist[i][1]) * t;
