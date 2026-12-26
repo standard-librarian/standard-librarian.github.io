@@ -363,7 +363,7 @@
     .card-cover {
       position: relative;
       aspect-ratio: 3 / 2;
-      background: var(--surface);
+      background: #ffffff;
       overflow: hidden;
       border-bottom: 1px solid var(--line);
       cursor: pointer;
@@ -371,7 +371,7 @@
     .card-cover img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
       transition: transform 0.25s ease;
     }
@@ -663,9 +663,9 @@
     .modal-cover {
       width: 100%;
       aspect-ratio: 16 / 10;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
-      background: var(--surface);
+      background: #ffffff;
       border-bottom: 1px solid var(--line);
     }
     .modal-body {
