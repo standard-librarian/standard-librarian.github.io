@@ -145,6 +145,23 @@ export async function getCacheEntry<T>(key: string): Promise<T | null> {
   return JSON.parse(result.rows[0].data as string) as T;
 }
 
+let _weightsReady: Promise<void> | undefined;
+
+export async function ensureWeightsSchema(): Promise<void> {
+  if (!_weightsReady) {
+    _weightsReady = getDb().execute(`
+      CREATE TABLE IF NOT EXISTS weights (
+        date       TEXT PRIMARY KEY,
+        weight_kg  REAL NOT NULL,
+        source     TEXT NOT NULL DEFAULT 'curl',
+        notes      TEXT NOT NULL DEFAULT '',
+        updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+      )
+    `).then(() => undefined);
+  }
+  return _weightsReady;
+}
+
 // Proxy so callers can write `db.execute(...)` without calling getDb() explicitly
 export const db = new Proxy({} as Client, {
   get(_target, prop: string | symbol) {

@@ -1,130 +1,186 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#000000" />
-  <title>Foodalytics — Calories, Macros, Sodium &amp; Potassium</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Foods · Nutrition &amp; Electrolytes</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #000000;
-      --surface: #0d0b0a;
-      --hover: #141210;
-      --fg: #ffffff;
-      --fg-2: #aaa39d;
-      --fg-3: #77716c;
-      --line: #1c1a18;
-      --line-2: #36312d;
-      --accent: #c5ac98;
-      --good: #56ca80;
-      --warn: #d48a6a;
-      --protein: #56ca80;
-      --carbs: #c5ac98;
-      --fat: #d48a6a;
-      --sodium: #e09f5a;
-      --potassium: #7db4d8;
-    }
-    [data-theme="light"] {
       color-scheme: light;
       --bg: #ffffff;
-      --surface: #f8f6f3;
-      --hover: #f1eeea;
-      --fg: #20201e;
-      --fg-2: #625d57;
-      --fg-3: #77716c;
-      --line: #e8e4df;
-      --line-2: #ccc5be;
-      --accent: #806047;
-      --good: #218347;
-      --warn: #b85d3b;
-      --protein: #218347;
-      --carbs: #806047;
-      --fat: #b85d3b;
-      --sodium: #b36b1e;
-      --potassium: #2c6d99;
+      --surface: #f7f6f3;
+      --card: #ffffff;
+      --hover: rgba(55, 53, 47, 0.045);
+      --active-bg: rgba(55, 53, 47, 0.08);
+      --fg: #37352f;
+      --fg-2: #6b6a65;
+      --fg-3: #9b9a97;
+      --line: rgba(55, 53, 47, 0.09);
+      --line-2: rgba(55, 53, 47, 0.16);
+      --shadow: 0 1px 2px rgba(15, 15, 15, 0.06), 0 0 0 1px rgba(55, 53, 47, 0.09);
+      --shadow-hover: 0 4px 14px rgba(15, 15, 15, 0.08), 0 0 0 1px rgba(55, 53, 47, 0.16);
+      --modal-shadow: 0 18px 48px rgba(15, 15, 15, 0.22), 0 0 0 1px rgba(55, 53, 47, 0.12);
+
+      --tag-gray-bg: #f1f1ef;     --tag-gray-fg: #5c5b57;
+      --tag-green-bg: #dbeddb;    --tag-green-fg: #1c3829;
+      --tag-blue-bg: #d3e5ef;     --tag-blue-fg: #183347;
+      --tag-orange-bg: #fadec9;   --tag-orange-fg: #49290e;
+      --tag-yellow-bg: #fdecc8;   --tag-yellow-fg: #402c1b;
+      --tag-purple-bg: #e8deee;   --tag-purple-fg: #412454;
+      --tag-pink-bg: #f5e0e9;     --tag-pink-fg: #4c2337;
+
+      --protein: #2b7a4b;
+      --carbs: #9a6b25;
+      --fat: #b5542b;
+      --sodium: #c46825;
+      --potassium: #23689b;
+      --accent: #2383e2;
     }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #191919;
+      --surface: #202020;
+      --card: #202020;
+      --hover: rgba(255, 255, 255, 0.055);
+      --active-bg: rgba(255, 255, 255, 0.09);
+      --fg: rgba(255, 255, 255, 0.88);
+      --fg-2: rgba(255, 255, 255, 0.62);
+      --fg-3: rgba(255, 255, 255, 0.42);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-2: rgba(255, 255, 255, 0.16);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      --shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.16);
+      --modal-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.12);
+
+      --tag-gray-bg: #2f2f2f;     --tag-gray-fg: #c7c7c5;
+      --tag-green-bg: #243b2c;    --tag-green-fg: #8fd1a6;
+      --tag-blue-bg: #1f3444;     --tag-blue-fg: #8ac4ea;
+      --tag-orange-bg: #462c1c;   --tag-orange-fg: #f0b183;
+      --tag-yellow-bg: #40341d;   --tag-yellow-fg: #eccb83;
+      --tag-purple-bg: #362742;   --tag-purple-fg: #cfa8eb;
+      --tag-pink-bg: #422634;     --tag-pink-fg: #eba3c2;
+
+      --protein: #6bc48e;
+      --carbs: #dfb36b;
+      --fat: #e08b65;
+      --sodium: #e69d5c;
+      --potassium: #77b7e5;
+      --accent: #529cca;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       background: var(--bg);
       color: var(--fg);
-      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
       min-height: 100dvh;
+      line-height: 1.45;
     }
     button, input, select { font: inherit; color: inherit; }
     button { background: none; border: 0; cursor: pointer; }
     a { color: inherit; text-decoration: none; }
 
-    .app {
-      max-width: 1560px;
-      margin: 0 auto;
-      padding: 0 28px 36px;
-    }
-    .header {
-      min-height: 68px;
-      border-bottom: 1px solid var(--line);
+    /* Notion top utility bar */
+    .topbar {
+      height: 44px;
+      padding: 0 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 10px 0;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
     }
-    .brand-group { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .brand {
-      font-size: 24px;
-      font-weight: 450;
-      letter-spacing: -1.1px;
-      display: inline-flex;
+    .breadcrumbs {
+      display: flex;
       align-items: center;
-    }
-    .brand .w-accent { color: var(--accent); }
-    .pro-badge {
-      margin-left: 9px;
-      font-size: 9.5px;
-      font-weight: 650;
-      letter-spacing: 1.1px;
-      color: var(--accent);
-      background: color-mix(in srgb, var(--accent) 14%, transparent);
-      border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
-      padding: 2px 7px;
-      border-radius: 5px;
-    }
-    .sub {
-      font-size: 12.5px;
-      color: var(--fg-3);
-      padding-left: 14px;
-      border-left: 1px solid var(--line-2);
-    }
-    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .chip {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--line-2);
-      background: var(--surface);
+      gap: 6px;
+      font-size: 13.5px;
       color: var(--fg-2);
-      font-size: 11.5px;
-      transition: border-color 0.15s, color 0.15s, background 0.15s;
+      min-width: 0;
+    }
+    .breadcrumbs a:hover { color: var(--fg); text-decoration: underline; }
+    .breadcrumbs .sep { color: var(--fg-3); }
+    .breadcrumbs .current {
+      color: var(--fg);
+      font-weight: 500;
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
     }
-    .chip:hover { border-color: var(--accent); color: var(--fg); }
-    .chip[aria-pressed="true"], .chip.active {
-      border-color: var(--accent);
-      color: var(--fg);
-      background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-btn {
+      padding: 4px 9px;
+      border-radius: 5px;
+      font-size: 13px;
+      color: var(--fg-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.12s, color 0.12s;
+    }
+    .nav-btn:hover { background: var(--hover); color: var(--fg); }
+
+    /* Page canvas */
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 40px 56px;
     }
 
-    /* Summary KPI strip */
-    .summary-wrap {
-      padding: 14px 0 8px;
+    /* Notion Page Title Block */
+    .page-head {
+      margin-bottom: 22px;
     }
-    .summary-head {
+    .page-icon-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .page-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--fg-2);
+      flex-shrink: 0;
+    }
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .page-desc {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--fg-2);
+    }
+
+    /* Notion Callout / Live Totals Bar */
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+    }
+    .callout-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -132,129 +188,257 @@
       margin-bottom: 10px;
       flex-wrap: wrap;
     }
-    .summary-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      color: var(--fg-3);
+    .callout-title {
+      font-size: 12.5px;
+      color: var(--fg-2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .summary-label strong { color: var(--accent); font-weight: 650; }
-    .kpis {
+    .callout-title strong { color: var(--fg); font-weight: 600; }
+    .subtle-btn {
+      font-size: 12px;
+      color: var(--fg-2);
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--line-2);
+      background: var(--bg);
+      transition: background 0.12s, color 0.12s;
+    }
+    .subtle-btn:hover { background: var(--hover); color: var(--fg); }
+
+    .metrics {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 10px;
+      gap: 8px;
     }
-    .kpi {
-      background: var(--surface);
+    .metric {
+      background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 11px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      border-radius: 6px;
+      padding: 9px 11px;
     }
-    .kpi small {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.85px;
-      text-transform: uppercase;
+    .metric small {
+      display: block;
+      font-size: 11px;
       color: var(--fg-3);
+      font-weight: 500;
     }
-    .kpi-val {
+    .metric-val {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 6px;
+      margin-top: 3px;
     }
-    .kpi strong {
-      font-size: 20px;
-      font-weight: 560;
+    .metric strong {
+      font-size: 18px;
+      font-weight: 650;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.02em;
       white-space: nowrap;
     }
-    .kpi span.unit {
+    .metric span.unit {
       font-size: 11px;
-      color: var(--fg-2);
+      color: var(--fg-3);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
-    .kpi strong.protein { color: var(--protein); }
-    .kpi strong.carbs { color: var(--carbs); }
-    .kpi strong.fat { color: var(--fat); }
-    .kpi strong.sodium { color: var(--sodium); }
-    .kpi strong.potassium { color: var(--potassium); }
+    .metric strong.protein { color: var(--protein); }
+    .metric strong.carbs { color: var(--carbs); }
+    .metric strong.fat { color: var(--fat); }
+    .metric strong.sodium { color: var(--sodium); }
+    .metric strong.potassium { color: var(--potassium); }
 
-    /* Toolbar */
-    .toolbar {
+    /* Notion Database View Tabs + Toolbar */
+    .db-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
-      padding: 12px 0 14px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .filters { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .search-sort { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .search-box, .sort-select {
-      background: var(--surface);
+    .view-tabs {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .view-tab {
+      padding: 7px 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--fg-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.12s, background 0.12s;
+      border-radius: 4px 4px 0 0;
+    }
+    .view-tab:hover { background: var(--hover); color: var(--fg); }
+    .view-tab.active {
+      color: var(--fg);
+      border-bottom-color: var(--fg);
+    }
+
+    .db-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .search-input, .sort-select {
+      height: 30px;
+      background: var(--bg);
       border: 1px solid var(--line-2);
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 12px;
+      border-radius: 5px;
+      padding: 0 9px;
+      font-size: 12.5px;
       color: var(--fg);
       outline: none;
     }
-    .search-box { width: 220px; }
-    .search-box:focus, .sort-select:focus { border-color: var(--accent); }
-    .search-box::placeholder { color: var(--fg-3); }
+    .search-input { width: 200px; }
+    .search-input:focus, .sort-select:focus { border-color: var(--accent); }
+    .search-input::placeholder { color: var(--fg-3); }
 
-    /* Grid View */
+    /* Category Filter Pills */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .filter-pill {
+      font-size: 12.5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line-2);
+      color: var(--fg-2);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+    .filter-pill:hover { background: var(--hover); color: var(--fg); }
+    .filter-pill.active {
+      background: var(--active-bg);
+      color: var(--fg);
+      border-color: var(--fg-3);
+      font-weight: 500;
+    }
+    .filter-pill .cnt { font-size: 11px; color: var(--fg-3); }
+
+    /* Notion Gallery Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
     }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px;
+      background: var(--card);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      transition: border-color 0.15s, background 0.15s;
+      transition: box-shadow 0.15s ease, transform 0.15s ease;
     }
     .card:hover {
-      border-color: var(--line-2);
-      background: var(--hover);
+      box-shadow: var(--shadow-hover);
     }
     .card.in-plate {
-      border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
+      box-shadow: 0 0 0 2px var(--accent), 0 2px 8px rgba(35, 131, 226, 0.14);
     }
-    .card-top {
+    .card.focused {
+      box-shadow: 0 0 0 2px var(--accent), 0 6px 20px rgba(35, 131, 226, 0.22);
+    }
+
+    /* Card Cover Image */
+    .card-cover {
+      position: relative;
+      aspect-ratio: 3 / 2;
+      background: var(--surface);
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .card:hover .card-cover img {
+      transform: scale(1.03);
+    }
+    .cover-actions {
+      position: absolute;
+      top: 8px;
+      right: 8px;
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      gap: 5px;
     }
-    .card-title-wrap { min-width: 0; }
-    .brand-tag {
-      font-size: 10px;
-      font-weight: 650;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      color: var(--accent);
+    .cover-btn {
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 5px;
+      background: rgba(25, 25, 25, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: background 0.12s;
+    }
+    .cover-btn:hover { background: rgba(25, 25, 25, 0.9); }
+    .kcal-chip {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(25, 25, 25, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Card Body (Notion Database Properties) */
+    .card-body {
+      padding: 12px 14px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+    .card-header-click { cursor: pointer; }
+    .card-brand {
+      font-size: 11px;
+      color: var(--fg-3);
+      font-weight: 500;
     }
     .card-title {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 600;
-      letter-spacing: -0.3px;
-      margin-top: 2px;
-      line-height: 1.25;
+      line-height: 1.3;
+      margin-top: 1px;
     }
+    .card-header-click:hover .card-title { text-decoration: underline; }
     .card-ar {
       font-size: 12px;
       color: var(--fg-2);
@@ -262,181 +446,104 @@
       direction: rtl;
       text-align: left;
     }
-    .kcal-box {
-      text-align: right;
-      flex-shrink: 0;
-    }
-    .kcal-num {
-      font-size: 24px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.8px;
-      line-height: 1;
-    }
-    .kcal-unit {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      color: var(--fg-3);
-      margin-top: 3px;
-    }
 
-    .meta-row {
+    /* Notion pastel tags */
+    .tags {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
     }
-    .serving-text {
+    .tag {
+      display: inline-flex;
+      align-items: center;
       font-size: 11.5px;
-      color: var(--fg-2);
-      font-variant-numeric: tabular-nums;
-    }
-    .badges { display: flex; gap: 5px; flex-wrap: wrap; }
-    .badge {
-      font-size: 10px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 999px;
-      border: 1px solid var(--line-2);
-      color: var(--fg-2);
+      font-weight: 500;
+      padding: 1px 7px;
+      border-radius: 4px;
+      line-height: 1.5;
       white-space: nowrap;
     }
-    .badge.good {
-      color: var(--good);
-      border-color: color-mix(in srgb, var(--good) 38%, transparent);
-      background: color-mix(in srgb, var(--good) 11%, transparent);
-    }
-    .badge.warn {
-      color: var(--warn);
-      border-color: color-mix(in srgb, var(--warn) 38%, transparent);
-      background: color-mix(in srgb, var(--warn) 11%, transparent);
-    }
-    .badge.accent {
-      color: var(--accent);
-      border-color: color-mix(in srgb, var(--accent) 38%, transparent);
-      background: color-mix(in srgb, var(--accent) 11%, transparent);
-    }
+    .tag.gray   { background: var(--tag-gray-bg);   color: var(--tag-gray-fg); }
+    .tag.green  { background: var(--tag-green-bg);  color: var(--tag-green-fg); }
+    .tag.blue   { background: var(--tag-blue-bg);   color: var(--tag-blue-fg); }
+    .tag.orange { background: var(--tag-orange-bg); color: var(--tag-orange-fg); }
+    .tag.yellow { background: var(--tag-yellow-bg); color: var(--tag-yellow-fg); }
+    .tag.purple { background: var(--tag-purple-bg); color: var(--tag-purple-fg); }
+    .tag.pink   { background: var(--tag-pink-bg);   color: var(--tag-pink-fg); }
 
-    /* Macro bar */
+    /* Compact Notion property list */
+    .prop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-top: 2px;
+      font-size: 12.5px;
+    }
+    .prop-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .prop-key {
+      color: var(--fg-3);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .prop-val {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      font-weight: 500;
+    }
+    .prop-val .muted { color: var(--fg-3); font-weight: 400; font-size: 11.5px; }
+    .c-p { color: var(--protein); }
+    .c-c { color: var(--carbs); }
+    .c-f { color: var(--fat); }
+    .c-na { color: var(--sodium); }
+    .c-k { color: var(--potassium); }
+
     .macro-bar {
-      height: 5px;
+      height: 4px;
       border-radius: 999px;
       background: var(--line);
       overflow: hidden;
       display: flex;
-      gap: 2px;
+      gap: 1.5px;
     }
     .macro-bar > span { height: 100%; display: block; border-radius: 999px; }
     .bar-p { background: var(--protein); }
     .bar-c { background: var(--carbs); }
     .bar-f { background: var(--fat); }
 
-    /* Stats grid inside card */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .stat {
-      background: color-mix(in srgb, var(--bg) 55%, var(--surface));
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 8px 10px;
-    }
-    .stat small {
-      display: block;
-      font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: 0.75px;
-      text-transform: uppercase;
-      color: var(--fg-3);
-    }
-    .stat strong {
-      display: block;
-      font-size: 14.5px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      margin-top: 2px;
-    }
-    .stat .sub-stat {
-      display: block;
-      font-size: 10px;
-      color: var(--fg-3);
-      margin-top: 1px;
-      font-variant-numeric: tabular-nums;
-    }
-    .stat strong.p { color: var(--protein); }
-    .stat strong.c { color: var(--carbs); }
-    .stat strong.f { color: var(--fat); }
-
-    /* Electrolytes strip */
-    .electrolytes {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .elec {
-      background: color-mix(in srgb, var(--bg) 55%, var(--surface));
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 8px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 6px;
-    }
-    .elec small {
-      font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: 0.75px;
-      text-transform: uppercase;
-      color: var(--fg-3);
-    }
-    .elec strong {
-      font-size: 13.5px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-    .elec strong.na { color: var(--sodium); }
-    .elec strong.k { color: var(--potassium); }
-    .elec .dv {
-      font-size: 10px;
-      color: var(--fg-3);
-      margin-left: 3px;
-      font-weight: 450;
-    }
-
-    /* Card footer: portion toggle + plate counter */
+    /* Card footer */
     .card-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
       margin-top: auto;
+      padding-top: 9px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
     .portion-toggle {
       display: inline-flex;
       border: 1px solid var(--line-2);
-      border-radius: 7px;
+      border-radius: 5px;
       overflow: hidden;
-      font-size: 10.5px;
+      font-size: 11px;
     }
     .portion-toggle button {
-      padding: 4px 8px;
+      padding: 3px 7px;
       color: var(--fg-2);
     }
     .portion-toggle button.active {
-      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      background: var(--active-bg);
       color: var(--fg);
       font-weight: 600;
     }
-    .note-inline {
-      font-size: 10.8px;
+    .source-hint {
+      font-size: 11px;
       color: var(--fg-3);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -445,155 +552,313 @@
     .stepper {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
     .step-btn {
       width: 24px;
       height: 24px;
-      border-radius: 6px;
+      border-radius: 5px;
       border: 1px solid var(--line-2);
       background: var(--bg);
       color: var(--fg);
-      font-size: 14px;
+      font-size: 13px;
       line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
-    .step-btn:hover { border-color: var(--accent); }
+    .step-btn:hover { background: var(--hover); }
     .step-qty {
-      min-width: 18px;
+      min-width: 16px;
       text-align: center;
       font-size: 12px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
-      color: var(--accent);
+      color: var(--fg);
     }
 
-    /* Table View */
+    /* Notion Table View */
     .table-wrap {
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 8px;
       overflow-x: auto;
-      background: var(--surface);
+      background: var(--card);
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 13px;
       font-variant-numeric: tabular-nums;
     }
     th, td {
-      padding: 11px 14px;
+      padding: 9px 12px;
       text-align: left;
       border-bottom: 1px solid var(--line);
       white-space: nowrap;
     }
     th {
-      font-size: 10px;
-      font-weight: 650;
-      letter-spacing: 0.85px;
-      text-transform: uppercase;
+      font-size: 11.5px;
+      font-weight: 500;
       color: var(--fg-3);
-      background: color-mix(in srgb, var(--bg) 50%, var(--surface));
+      background: var(--surface);
     }
     th.num, td.num { text-align: right; }
     tr:last-child td { border-bottom: 0; }
     tr:hover td { background: var(--hover); }
+    .tbl-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .tbl-thumb {
+      width: 40px;
+      height: 28px;
+      border-radius: 4px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      padding: 4px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--line-2);
+      font-size: 11.5px;
+      color: var(--fg-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .icon-btn:hover { background: var(--hover); color: var(--fg); }
+
+    /* Notion Center-Peek Modal (for shared ?item=<id> links & card inspection) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 15, 15, 0.52);
+      backdrop-filter: blur(2px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 580px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--bg);
+      border-radius: 10px;
+      box-shadow: var(--modal-shadow);
+    }
+    .modal-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .modal-cover {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .modal-body {
+      padding: 20px 24px 24px;
+    }
+    .modal-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-top: 4px;
+    }
+    .modal-props {
+      margin-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .modal-prop-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+      align-items: center;
+    }
+    .modal-prop-label { color: var(--fg-3); font-size: 12.5px; }
+    .modal-prop-val { font-variant-numeric: tabular-nums; font-weight: 500; }
+    .modal-share-box {
+      margin-top: 16px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .modal-share-url {
+      font-size: 12px;
+      color: var(--fg-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-all;
+    }
+    .primary-btn {
+      padding: 6px 12px;
+      border-radius: 5px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .primary-btn:hover { opacity: 0.92; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: #2f2f2f;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 80;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
     .hidden { display: none !important; }
 
     .foot {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
-      padding-top: 16px;
-      margin-top: 18px;
-      border-top: 1px solid var(--line);
-      font-size: 11px;
-      color: var(--fg-3);
+      gap: 10px;
       flex-wrap: wrap;
-      gap: 8px;
+      font-size: 12px;
+      color: var(--fg-3);
     }
 
-    @media (max-width: 1140px) {
+    @media (max-width: 1020px) {
+      .page { padding: 24px 20px 44px; }
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-    @media (max-width: 720px) {
-      .app { padding: 0 14px 28px; }
+    @media (max-width: 680px) {
+      .page { padding: 20px 14px 36px; }
+      .page-title { font-size: 26px; }
       .grid { grid-template-columns: 1fr; }
-      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sub { display: none; }
-      .search-box { width: 100%; }
-      .search-sort { width: 100%; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .search-input { width: 100%; }
+      .db-tools { width: 100%; }
+      .modal-prop-row { grid-template-columns: 115px 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="header">
-      <div class="brand-group">
-        <div class="brand"><span class="w-accent">food</span>alytics<span class="pro-badge">GRID</span></div>
-        <div class="sub">Personal pantry · calories, macros, Na &amp; K · updated Dec 26, 2026</div>
-      </div>
-      <div class="controls">
-        <a class="chip" href="/weight">Weightalytics</a>
-        <button class="chip active" id="v-grid" aria-pressed="true">Grid</button>
-        <button class="chip" id="v-table" aria-pressed="false">Table</button>
-        <button class="chip" id="t-theme" aria-pressed="false">Light mode</button>
-      </div>
-    </header>
+  <header class="topbar">
+    <div class="breadcrumbs">
+      <a href="/">mdht.me</a>
+      <span class="sep">/</span>
+      <span class="current">Foods</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="nav-btn" href="/weight">Weight</a>
+      <button class="nav-btn" id="t-theme" aria-pressed="false">Dark mode</button>
+    </div>
+  </header>
 
-    <section class="summary-wrap">
-      <div class="summary-head">
-        <div class="summary-label" id="summary-label">All visible items (<strong id="summary-count">0</strong>) · click <strong>+</strong> on cards to build a plate</div>
-        <div class="controls">
-          <button class="chip" id="btn-clear-plate">Clear plate</button>
-        </div>
+  <div class="page">
+    <div class="page-head">
+      <div class="page-icon-title">
+        <span class="page-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </span>
+        <h1 class="page-title">Foods</h1>
       </div>
-      <div class="kpis">
-        <div class="kpi">
+      <p class="page-desc">Personal pantry database with calories, macros, sodium, potassium, and shareable item links. Click any card for details or use + to total a plate.</p>
+    </div>
+
+    <section class="callout">
+      <div class="callout-head">
+        <div class="callout-title" id="summary-label">All visible items (<strong id="summary-count">0</strong>) · click <strong>+</strong> on any card to build a plate</div>
+        <button class="subtle-btn" id="btn-clear-plate">Clear plate</button>
+      </div>
+      <div class="metrics">
+        <div class="metric">
           <small>Calories</small>
-          <div class="kpi-val"><strong id="sum-kcal">0</strong><span class="unit">kcal</span></div>
+          <div class="metric-val"><strong id="sum-kcal">0</strong><span class="unit">kcal</span></div>
         </div>
-        <div class="kpi">
+        <div class="metric">
           <small>Protein</small>
-          <div class="kpi-val"><strong class="protein" id="sum-p">0g</strong><span class="unit" id="sum-p-pct">0% kcal</span></div>
+          <div class="metric-val"><strong class="protein" id="sum-p">0g</strong><span class="unit" id="sum-p-pct">0% kcal</span></div>
         </div>
-        <div class="kpi">
-          <small>Carbs / Sugar</small>
-          <div class="kpi-val"><strong class="carbs" id="sum-c">0g</strong><span class="unit" id="sum-sugar">0g sugar</span></div>
+        <div class="metric">
+          <small>Carbs</small>
+          <div class="metric-val"><strong class="carbs" id="sum-c">0g</strong><span class="unit" id="sum-sugar">0g sugar</span></div>
         </div>
-        <div class="kpi">
+        <div class="metric">
           <small>Fat</small>
-          <div class="kpi-val"><strong class="fat" id="sum-f">0g</strong><span class="unit" id="sum-fiber">0g fiber</span></div>
+          <div class="metric-val"><strong class="fat" id="sum-f">0g</strong><span class="unit" id="sum-fiber">0g fiber</span></div>
         </div>
-        <div class="kpi">
+        <div class="metric">
           <small>Sodium (Na)</small>
-          <div class="kpi-val"><strong class="sodium" id="sum-na">0 mg</strong><span class="unit" id="sum-na-dv">0% DV</span></div>
+          <div class="metric-val"><strong class="sodium" id="sum-na">0 mg</strong><span class="unit" id="sum-na-dv">0% DV</span></div>
         </div>
-        <div class="kpi">
+        <div class="metric">
           <small>Potassium (K)</small>
-          <div class="kpi-val"><strong class="potassium" id="sum-k">0 mg</strong><span class="unit" id="sum-k-ratio">K:Na —</span></div>
+          <div class="metric-val"><strong class="potassium" id="sum-k">0 mg</strong><span class="unit" id="sum-k-ratio">K:Na -</span></div>
         </div>
       </div>
     </section>
 
-    <section class="toolbar">
-      <div class="filters" id="cat-filters"></div>
-      <div class="search-sort">
-        <input class="search-box" id="search-input" type="search" placeholder="Filter item, brand, or Arabic..." />
+    <section class="db-bar">
+      <div class="view-tabs">
+        <button class="view-tab active" id="v-grid" aria-pressed="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Gallery
+        </button>
+        <button class="view-tab" id="v-table" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          Table
+        </button>
+      </div>
+      <div class="db-tools">
+        <input class="search-input" id="search-input" type="search" placeholder="Filter name, brand, Arabic..." />
         <select class="sort-select" id="sort-select" aria-label="Sort items">
           <option value="default">Sort: Added order</option>
-          <option value="kcal-asc">Calories: Low → High</option>
-          <option value="kcal-desc">Calories: High → Low</option>
-          <option value="protein-desc">Protein: High → Low</option>
-          <option value="na-asc">Sodium: Low → High</option>
-          <option value="k-desc">Potassium: High → Low</option>
+          <option value="kcal-asc">Calories: Low to High</option>
+          <option value="kcal-desc">Calories: High to Low</option>
+          <option value="protein-desc">Protein: High to Low</option>
+          <option value="na-asc">Sodium: Low to High</option>
+          <option value="k-desc">Potassium: High to Low</option>
         </select>
       </div>
     </section>
+
+    <div class="filter-row" id="cat-filters"></div>
 
     <main>
       <div class="grid" id="food-grid"></div>
@@ -602,14 +867,16 @@
           <thead>
             <tr>
               <th>Item</th>
+              <th>Category</th>
               <th>Serving</th>
               <th class="num">kcal</th>
               <th class="num">Protein</th>
               <th class="num">Carbs (Sugar)</th>
               <th class="num">Fat</th>
-              <th class="num">Sodium (Na)</th>
-              <th class="num">Potassium (K)</th>
+              <th class="num">Sodium</th>
+              <th class="num">Potassium</th>
               <th class="num">Plate</th>
+              <th class="num">Link</th>
             </tr>
           </thead>
           <tbody id="food-table-body"></tbody>
@@ -618,34 +885,51 @@
     </main>
 
     <footer class="foot">
-      <div>DV baselines: Sodium 2,300 mg · Potassium 3,400 mg (adult male AI). Items marked ~ are USDA/ingredient estimates where Egyptian labels omit K/Na.</div>
+      <div>DV baselines: Sodium 2,300 mg · Potassium 3,400 mg (adult male AI). Values marked ~ are USDA/ingredient estimates where labels omit K/Na.</div>
       <div>mdht.me/foods · Dec 26, 2026</div>
     </footer>
   </div>
 
+  <!-- Notion Peek Modal -->
+  <div class="modal-backdrop hidden" id="item-modal" role="dialog" aria-modal="true">
+    <div class="modal-card" id="item-modal-card"></div>
+  </div>
+
+  <div class="toast" id="toast">Link copied</div>
+
   <script>
-    // Personal food & electrolyte catalog — add new items here anytime.
+    const SHARE_BASE = "https://mdht.me/foods";
+
+    const CAT_TONE = {
+      Dairy: "purple",
+      Sweets: "pink",
+      Coffee: "orange",
+      Drinks: "blue"
+    };
+
     const FOODS = [
       {
         id: "wonderfit-greek-blueberry",
+        image: "/foods/images/wonderfit-greek-blueberry.jpg",
         brand: "Wonderfit",
-        name: "Frozen Greek Yoghurt — Blueberries",
+        name: "Frozen Greek Yoghurt (Blueberries)",
         ar: "زبادي يوناني مجمد بالتوت الأزرق بدون سكر مضاف",
         category: "Dairy",
-        badges: [{ text: "No Added Sugar", tone: "good" }, { text: "90 kcal cup", tone: "accent" }],
+        badges: [{ text: "No Added Sugar", tone: "green" }, { text: "90 kcal cup", tone: "gray" }],
         portions: [
           { label: "1 cup (180 ml)", kcal: 90, p: 6.0, c: 12.5, sugar: 4.5, fiber: 0.8, f: 2.0, na: 55, k: 210 }
         ],
         mineralSource: "~Na/K est. (Greek yogurt + blueberry)",
-        note: "Guilt-free frozen dessert cup"
+        note: "Frozen dessert cup with solid protein and potassium"
       },
       {
         id: "milkman-light-yoghurt",
+        image: "/foods/images/milkman-light-yoghurt.jpg",
         brand: "The Milkman · Artisan Dairy",
         name: "Farm Fresh Pasteurized Light Yoghurt",
         ar: "زبادي لايت طبيعي مبستر",
         category: "Dairy",
-        badges: [{ text: "High Protein", tone: "good" }, { text: "Light", tone: "accent" }],
+        badges: [{ text: "High Protein", tone: "green" }, { text: "Light", tone: "blue" }],
         portions: [
           { label: "1 jar (170 g)", kcal: 125, p: 8.2, c: 14.0, sugar: 9.0, fiber: 0.0, f: 3.3, na: 75, k: 270 }
         ],
@@ -654,24 +938,26 @@
       },
       {
         id: "verde-jelly-raspberry",
+        image: "/foods/images/verde-jelly-raspberry.jpg",
         brand: "Verde",
-        name: "Keto Jelly — Raspberry (Stevia)",
+        name: "Keto Jelly (Raspberry, Stevia)",
         ar: "جيلي توت 100% كيتو محلّى بالستيفيا",
         category: "Sweets",
-        badges: [{ text: "100% Keto", tone: "good" }, { text: "0g Sugar", tone: "good" }],
+        badges: [{ text: "100% Keto", tone: "green" }, { text: "0g Sugar", tone: "green" }],
         portions: [
           { label: "1 pack (20 g dry / ~300 ml)", kcal: 20, p: 2.0, c: 4.0, sugar: 0.0, fiber: 0.0, f: 0.0, na: 1, k: 5 }
         ],
         mineralSource: "Label Na (0.6 mg), ~K est.",
-        note: "Halal beef gelatin + stevia, virtually zero sodium"
+        note: "Halal beef gelatin + stevia, almost zero sodium"
       },
       {
         id: "verde-wafer-vanilla",
+        image: "/foods/images/verde-wafer-vanilla.jpg",
         brand: "Verde",
-        name: "Sugar Free Wafer — Vanilla Cream",
+        name: "Sugar Free Wafer (Vanilla Cream)",
         ar: "ويفر محشي بكريمة الفانيليا بدون سكر (3 قطع)",
         category: "Sweets",
-        badges: [{ text: "0% Sugar", tone: "good" }, { text: "Stevia", tone: "accent" }],
+        badges: [{ text: "0% Sugar", tone: "green" }, { text: "Stevia", tone: "gray" }],
         portions: [
           { label: "3 pcs pack (22.5 g)", kcal: 105, p: 0.5, c: 12.0, sugar: 0.0, fiber: 1.2, f: 6.0, na: 0, k: 25 },
           { label: "1 piece (7.5 g)", kcal: 35, p: 0.2, c: 4.0, sugar: 0.0, fiber: 0.4, f: 2.0, na: 0, k: 8 }
@@ -681,25 +967,27 @@
       },
       {
         id: "verde-sweet-hazelnut-choc",
+        image: "/foods/images/verde-sweet-hazelnut-choc.jpg",
         brand: "Verde Sweet",
-        name: "Classic Chocolate Bar — Hazelnut",
+        name: "Classic Chocolate Bar (Hazelnut)",
         ar: "شوكولاتة كلاسيك بندق 0% سكر",
         category: "Sweets",
-        badges: [{ text: "0% Sugar", tone: "good" }, { text: "3 pcs = 34 kcal", tone: "accent" }],
+        badges: [{ text: "0% Sugar", tone: "green" }, { text: "3 pcs = 34 kcal", tone: "yellow" }],
         portions: [
           { label: "3 squares (15 g)", kcal: 34, p: 1.0, c: 3.0, sugar: 0.0, fiber: 1.0, f: 2.5, na: 0, k: 70 },
           { label: "Full bar (90 g)", kcal: 204, p: 6.0, c: 18.0, sugar: 0.0, fiber: 6.0, f: 15.0, na: 0, k: 420 }
         ],
         mineralSource: "Label Na (0 mg), ~K est. (cocoa + hazelnut)",
-        note: "18 squares per 90 g bar · cocoa & hazelnut rich in K"
+        note: "18 squares per 90 g bar · cocoa and hazelnut rich in potassium"
       },
       {
         id: "city-cafe-creamy",
+        image: "/foods/images/city-cafe-creamy.jpg",
         brand: "City Café",
         name: "Creamy 3-in-1 Instant Coffee Mix",
         ar: "سيتي كافيه كريمي 3×1 (19.8 جم)",
         category: "Coffee",
-        badges: [{ text: "12g Sugar", tone: "warn" }, { text: "Liquid kcal", tone: "warn" }],
+        badges: [{ text: "12g Sugar", tone: "orange" }, { text: "Liquid kcal", tone: "yellow" }],
         portions: [
           { label: "1 sachet (19.8 g)", kcal: 85, p: 0.4, c: 15.4, sugar: 12.0, fiber: 0.4, f: 2.4, na: 53, k: 95 }
         ],
@@ -708,24 +996,26 @@
       },
       {
         id: "diet-lemon-lime-can",
+        image: "/foods/images/diet-lemon-lime-can.jpg",
         brand: "Zero Sugar Soda",
         name: "Diet Lemon-Lime Soda Can (7UP Free / Zero)",
         ar: "كانز صودا ليمون دايت زيرو سكر",
         category: "Drinks",
-        badges: [{ text: "0 kcal", tone: "good" }, { text: "0g Sugar", tone: "good" }],
+        badges: [{ text: "0 kcal", tone: "green" }, { text: "0g Sugar", tone: "green" }],
         portions: [
           { label: "1 can (330 ml)", kcal: 0, p: 0.0, c: 0.0, sugar: 0.0, fiber: 0.0, f: 0.0, na: 35, k: 0 }
         ],
         mineralSource: "~Na/K (regional zero lemon-lime formula)",
-        note: "Zero-calorie fizzy drink (check label if V7 Diet: ~2 mg Na)"
+        note: "Zero-calorie fizzy drink (if V7 Diet: ~2 mg Na)"
       },
       {
         id: "nestle-pure-life-water",
+        image: "/foods/images/nestle-pure-life-water.jpg",
         brand: "Nestlé Pure Life",
         name: "Natural Drinking Water",
         ar: "مياه نستله بيور لايف (صوت التكة أمان)",
         category: "Drinks",
-        badges: [{ text: "0 kcal", tone: "good" }, { text: "Hydration", tone: "accent" }],
+        badges: [{ text: "0 kcal", tone: "green" }, { text: "Hydration", tone: "blue" }],
         portions: [
           { label: "1 bottle (600 ml)", kcal: 0, p: 0.0, c: 0.0, sugar: 0.0, fiber: 0.0, f: 0.0, na: 14, k: 1 },
           { label: "Large (1.5 L)", kcal: 0, p: 0.0, c: 0.0, sugar: 0.0, fiber: 0.0, f: 0.0, na: 35, k: 2 }
@@ -743,12 +1033,62 @@
       category: "All",
       search: "",
       sort: "default",
+      activeItemId: null,
       portionIdx: Object.fromEntries(FOODS.map(f => [f.id, 0])),
-      plate: {} // id -> qty
+      plate: {}
     };
+
+    const LINK_ICON = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
+
+    function getShareUrl(id) {
+      return `${SHARE_BASE}?item=${encodeURIComponent(id)}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    async function copyShareLink(id) {
+      const url = getShareUrl(id);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(url);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = url;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        showToast(`Copied link: ${url.replace("https://", "")}`);
+      } catch (_) {
+        showToast(url);
+      }
+    }
+
+    function setUrlItemParam(id) {
+      try {
+        const u = new URL(window.location.href);
+        if (id) u.searchParams.set("item", id);
+        else u.searchParams.delete("item");
+        window.history.replaceState({}, "", u.pathname + u.search);
+      } catch (_) {}
+    }
 
     function getPortion(food) {
       return food.portions[state.portionIdx[food.id] || 0];
+    }
+
+    function fmtNum(v, decimals = 1) {
+      return Number.isInteger(v) ? String(v) : v.toFixed(decimals);
     }
 
     function filteredFoods() {
@@ -777,10 +1117,6 @@
       return list;
     }
 
-    function fmtNum(v, decimals = 1) {
-      return Number.isInteger(v) ? String(v) : v.toFixed(decimals);
-    }
-
     function renderSummary(visible) {
       const plateEntries = Object.entries(state.plate).filter(([, q]) => q > 0);
       const usingPlate = plateEntries.length > 0;
@@ -804,9 +1140,9 @@
 
       const lbl = document.getElementById("summary-label");
       if (usingPlate) {
-        lbl.innerHTML = `Selected plate (<strong>${totalQty}</strong> item${totalQty === 1 ? "" : "s"}) · live total`;
+        lbl.innerHTML = `Plate total (<strong>${totalQty}</strong> item${totalQty === 1 ? "" : "s"})`;
       } else {
-        lbl.innerHTML = `All visible items (<strong>${visible.length}</strong>) · click <strong>+</strong> on cards to build a plate`;
+        lbl.innerHTML = `Showing <strong>${visible.length}</strong> items · click <strong>+</strong> on any card to build a plate`;
       }
 
       document.getElementById("sum-kcal").textContent = Math.round(kcal).toLocaleString();
@@ -820,7 +1156,7 @@
       document.getElementById("sum-na").textContent = `${Math.round(na)} mg`;
       document.getElementById("sum-na-dv").textContent = `${Math.round((na / DV_NA) * 100)}% DV`;
       document.getElementById("sum-k").textContent = `${Math.round(k)} mg`;
-      const ratio = na > 0 ? `${(k / na).toFixed(1)}:1` : (k > 0 ? "∞" : "—");
+      const ratio = na > 0 ? `${(k / na).toFixed(1)}:1` : (k > 0 ? "inf" : "-");
       document.getElementById("sum-k-ratio").textContent = `K:Na ${ratio}`;
     }
 
@@ -829,7 +1165,7 @@
       const wrap = document.getElementById("cat-filters");
       wrap.innerHTML = cats.map(c => {
         const count = c === "All" ? FOODS.length : FOODS.filter(f => f.category === c).length;
-        return `<button class="chip ${state.category === c ? "active" : ""}" data-cat="${c}" aria-pressed="${state.category === c}">${c} <span style="opacity:.65">${count}</span></button>`;
+        return `<button class="filter-pill ${state.category === c ? "active" : ""}" data-cat="${c}" aria-pressed="${state.category === c}">${c} <span class="cnt">${count}</span></button>`;
       }).join("");
       wrap.querySelectorAll("button").forEach(btn => {
         btn.onclick = () => {
@@ -851,91 +1187,77 @@
         const fW = totMacroKcal > 0 ? (fKcal / totMacroKcal) * 100 : 0;
         const naDv = Math.round((pt.na / DV_NA) * 100);
         const kDv = Math.round((pt.k / DV_K) * 100);
+        const catTone = CAT_TONE[food.category] || "gray";
 
         const portionHtml = food.portions.length > 1
           ? `<div class="portion-toggle">${food.portions.map((po, idx) =>
               `<button class="${(state.portionIdx[food.id] || 0) === idx ? "active" : ""}" data-portion="${food.id}:${idx}">${po.label.split(" (")[0]}</button>`
             ).join("")}</div>`
-          : `<span class="note-inline" title="${food.mineralSource}">${food.mineralSource}</span>`;
+          : `<span class="source-hint" title="${food.mineralSource}">${pt.label}</span>`;
 
-        return `<article class="card ${qty > 0 ? "in-plate" : ""}">
-          <div class="card-top">
-            <div class="card-title-wrap">
-              <div class="brand-tag">${food.brand}</div>
+        return `<article class="card ${qty > 0 ? "in-plate" : ""} ${state.activeItemId === food.id ? "focused" : ""}" data-card-id="${food.id}">
+          <div class="card-cover" data-open="${food.id}">
+            <img src="${food.image}" alt="${food.brand} ${food.name}" loading="lazy" />
+            <span class="kcal-chip">${pt.kcal} kcal</span>
+            <div class="cover-actions">
+              <button class="cover-btn" data-share="${food.id}" title="Copy shareable link">${LINK_ICON} Share</button>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="card-header-click" data-open="${food.id}">
+              <div class="card-brand">${food.brand}</div>
               <h2 class="card-title">${food.name}</h2>
               <div class="card-ar">${food.ar}</div>
             </div>
-            <div class="kcal-box">
-              <div class="kcal-num">${pt.kcal}</div>
-              <div class="kcal-unit">kcal</div>
-            </div>
-          </div>
 
-          <div class="meta-row">
-            <span class="serving-text">${pt.label}</span>
-            <div class="badges">${food.badges.map(b => `<span class="badge ${b.tone}">${b.text}</span>`).join("")}</div>
-          </div>
+            <div class="tags">
+              <span class="tag ${catTone}">${food.category}</span>
+              ${food.badges.map(b => `<span class="tag ${b.tone}">${b.text}</span>`).join("")}
+            </div>
 
-          <div class="macro-bar" title="Calorie split: P ${Math.round(pW)}% · C ${Math.round(cW)}% · F ${Math.round(fW)}%">
-            <span class="bar-p" style="width:${pW.toFixed(1)}%"></span>
-            <span class="bar-c" style="width:${cW.toFixed(1)}%"></span>
-            <span class="bar-f" style="width:${fW.toFixed(1)}%"></span>
-          </div>
+            <div class="macro-bar" title="Macro split: P ${Math.round(pW)}% · C ${Math.round(cW)}% · F ${Math.round(fW)}%">
+              <span class="bar-p" style="width:${pW.toFixed(1)}%"></span>
+              <span class="bar-c" style="width:${cW.toFixed(1)}%"></span>
+              <span class="bar-f" style="width:${fW.toFixed(1)}%"></span>
+            </div>
 
-          <div class="stats-grid">
-            <div class="stat">
-              <small>Protein</small>
-              <strong class="p">${fmtNum(pt.p)}g</strong>
-              <span class="sub-stat">${pt.kcal > 0 ? Math.round((pKcal / pt.kcal) * 100) : 0}% kcal</span>
+            <div class="prop-list">
+              <div class="prop-row">
+                <span class="prop-key">Macros</span>
+                <span class="prop-val">
+                  <span class="c-p">${fmtNum(pt.p)}g P</span> ·
+                  <span class="c-c">${fmtNum(pt.c)}g C</span> ·
+                  <span class="c-f">${fmtNum(pt.f)}g F</span>
+                </span>
+              </div>
+              <div class="prop-row">
+                <span class="prop-key">Sugar / Fiber</span>
+                <span class="prop-val">${fmtNum(pt.sugar)}g <span class="muted">sugar</span> · ${fmtNum(pt.fiber)}g <span class="muted">fiber</span></span>
+              </div>
+              <div class="prop-row">
+                <span class="prop-key">Sodium (Na)</span>
+                <span class="prop-val c-na">${pt.na} mg <span class="muted">(${naDv}% DV)</span></span>
+              </div>
+              <div class="prop-row">
+                <span class="prop-key">Potassium (K)</span>
+                <span class="prop-val c-k">${pt.k} mg <span class="muted">(${kDv}% DV)</span></span>
+              </div>
             </div>
-            <div class="stat">
-              <small>Carbs</small>
-              <strong class="c">${fmtNum(pt.c)}g</strong>
-              <span class="sub-stat">${fmtNum(pt.sugar)}g sug · ${fmtNum(pt.fiber)}g fib</span>
-            </div>
-            <div class="stat">
-              <small>Fat</small>
-              <strong class="f">${fmtNum(pt.f)}g</strong>
-              <span class="sub-stat">${pt.kcal > 0 ? Math.round((fKcal / pt.kcal) * 100) : 0}% kcal</span>
-            </div>
-          </div>
 
-          <div class="electrolytes">
-            <div class="elec">
-              <small>Sodium (Na)</small>
-              <strong class="na">${pt.na} mg<span class="dv">${naDv}%</span></strong>
-            </div>
-            <div class="elec">
-              <small>Potassium (K)</small>
-              <strong class="k">${pt.k} mg<span class="dv">${kDv}%</span></strong>
-            </div>
-          </div>
-
-          <div class="card-foot">
-            ${portionHtml}
-            <div class="stepper">
-              <button class="step-btn" data-step="${food.id}:-1" aria-label="Remove one">−</button>
-              <span class="step-qty">${qty}</span>
-              <button class="step-btn" data-step="${food.id}:1" aria-label="Add one">+</button>
+            <div class="card-foot">
+              ${portionHtml}
+              <div class="stepper">
+                <button class="step-btn" data-step="${food.id}:-1" aria-label="Remove one">-</button>
+                <span class="step-qty">${qty}</span>
+                <button class="step-btn" data-step="${food.id}:1" aria-label="Add one">+</button>
+              </div>
             </div>
           </div>
         </article>`;
       }).join("");
 
-      grid.querySelectorAll("[data-portion]").forEach(btn => {
-        btn.onclick = () => {
-          const [id, idx] = btn.dataset.portion.split(":");
-          state.portionIdx[id] = Number(idx);
-          render();
-        };
-      });
-      grid.querySelectorAll("[data-step]").forEach(btn => {
-        btn.onclick = () => {
-          const [id, delta] = btn.dataset.step.split(":");
-          state.plate[id] = Math.max(0, (state.plate[id] || 0) + Number(delta));
-          render();
-        };
-      });
+      bindCommonHandlers(grid);
     }
 
     function renderTable(list) {
@@ -943,29 +1265,174 @@
       tbody.innerHTML = list.map(food => {
         const pt = getPortion(food);
         const qty = state.plate[food.id] || 0;
+        const catTone = CAT_TONE[food.category] || "gray";
         return `<tr>
           <td>
-            <div style="font-weight:600">${food.brand} · ${food.name}</div>
-            <div style="font-size:11px;color:var(--fg-3)">${food.ar}</div>
+            <div class="tbl-item" data-open="${food.id}">
+              <img class="tbl-thumb" src="${food.image}" alt="${food.name}" loading="lazy" />
+              <div>
+                <div style="font-weight:600">${food.brand} · ${food.name}</div>
+                <div style="font-size:11.5px;color:var(--fg-3)">${food.ar}</div>
+              </div>
+            </div>
           </td>
+          <td><span class="tag ${catTone}">${food.category}</span></td>
           <td style="color:var(--fg-2)">${pt.label}</td>
           <td class="num" style="font-weight:600">${pt.kcal}</td>
-          <td class="num" style="color:var(--protein);font-weight:600">${fmtNum(pt.p)}g</td>
-          <td class="num" style="color:var(--carbs)">${fmtNum(pt.c)}g <span style="color:var(--fg-3)">(${fmtNum(pt.sugar)}g)</span></td>
-          <td class="num" style="color:var(--fat)">${fmtNum(pt.f)}g</td>
-          <td class="num" style="color:var(--sodium);font-weight:600">${pt.na} mg</td>
-          <td class="num" style="color:var(--potassium);font-weight:600">${pt.k} mg</td>
+          <td class="num c-p" style="font-weight:600">${fmtNum(pt.p)}g</td>
+          <td class="num c-c">${fmtNum(pt.c)}g <span style="color:var(--fg-3)">(${fmtNum(pt.sugar)}g)</span></td>
+          <td class="num c-f">${fmtNum(pt.f)}g</td>
+          <td class="num c-na" style="font-weight:600">${pt.na} mg</td>
+          <td class="num c-k" style="font-weight:600">${pt.k} mg</td>
           <td class="num">
             <div class="stepper">
-              <button class="step-btn" data-step="${food.id}:-1">−</button>
+              <button class="step-btn" data-step="${food.id}:-1">-</button>
               <span class="step-qty">${qty}</span>
               <button class="step-btn" data-step="${food.id}:1">+</button>
             </div>
           </td>
+          <td class="num">
+            <button class="icon-btn" data-share="${food.id}" title="Copy shareable link">${LINK_ICON} Copy</button>
+          </td>
         </tr>`;
       }).join("");
-      tbody.querySelectorAll("[data-step]").forEach(btn => {
-        btn.onclick = () => {
+
+      bindCommonHandlers(tbody);
+    }
+
+    function renderModal() {
+      const backdrop = document.getElementById("item-modal");
+      const card = document.getElementById("item-modal-card");
+      const food = FOODS.find(f => f.id === state.activeItemId);
+      if (!food) {
+        backdrop.classList.add("hidden");
+        return;
+      }
+
+      const pt = getPortion(food);
+      const qty = state.plate[food.id] || 0;
+      const naDv = Math.round((pt.na / DV_NA) * 100);
+      const kDv = Math.round((pt.k / DV_K) * 100);
+      const ratio = pt.na > 0 ? `${(pt.k / pt.na).toFixed(1)}:1` : (pt.k > 0 ? "inf" : "-");
+      const catTone = CAT_TONE[food.category] || "gray";
+      const shareUrl = getShareUrl(food.id);
+
+      const portionRow = food.portions.length > 1
+        ? `<div class="portion-toggle">${food.portions.map((po, idx) =>
+            `<button class="${(state.portionIdx[food.id] || 0) === idx ? "active" : ""}" data-portion="${food.id}:${idx}">${po.label}</button>`
+          ).join("")}</div>`
+        : `<span>${pt.label}</span>`;
+
+      card.innerHTML = `
+        <div class="modal-top-bar">
+          <div class="breadcrumbs">
+            <span>Foods</span>
+            <span class="sep">/</span>
+            <span class="current">${food.brand}</span>
+          </div>
+          <button class="nav-btn" id="modal-close">Close</button>
+        </div>
+        <img class="modal-cover" src="${food.image}" alt="${food.brand} ${food.name}" />
+        <div class="modal-body">
+          <div class="card-brand">${food.brand}</div>
+          <h2 class="modal-title">${food.name}</h2>
+          <div class="card-ar" style="margin-top:4px">${food.ar}</div>
+          <div class="tags" style="margin-top:10px">
+            <span class="tag ${catTone}">${food.category}</span>
+            ${food.badges.map(b => `<span class="tag ${b.tone}">${b.text}</span>`).join("")}
+          </div>
+
+          <div class="modal-props">
+            <div class="modal-prop-row">
+              <div class="modal-prop-label">Serving</div>
+              <div class="modal-prop-val">${portionRow}</div>
+            </div>
+            <div class="modal-prop-row">
+              <div class="modal-prop-label">Calories</div>
+              <div class="modal-prop-val">${pt.kcal} kcal</div>
+            </div>
+            <div class="modal-prop-row">
+              <div class="modal-prop-label">Protein</div>
+              <div class="modal-prop-val c-p">${fmtNum(pt.p)}g</div>
+            </div>
+            <div class="modal-prop-row">
+              <div class="modal-prop-label">Carbs</div>
+              <div class="modal-prop-val c-c">${fmtNum(pt.c)}g (${fmtNum(pt.sugar)}g sugar · ${fmtNum(pt.fiber)}g fiber)</div>
+            </div>
+            <div class="modal-prop-row">
+              <div class="modal-prop-label">Fat</div>
+              <div class="modal-prop-val c-f">${fmtNum(pt.f)}g</div>
+            </div>
+            <div class="modal-prop-row">
+              <div class="modal-prop-label">Sodium (Na)</div>
+              <div class="modal-prop-val c-na">${pt.na} mg (${naDv}% DV)</div>
+            </div>
+            <div class="modal-prop-row">
+              <div class="modal-prop-label">Potassium (K)</div>
+              <div class="modal-prop-val c-k">${pt.k} mg (${kDv}% DV · K:Na ${ratio})</div>
+            </div>
+            <div class="modal-prop-row">
+              <div class="modal-prop-label">Notes</div>
+              <div class="modal-prop-val" style="font-weight:400;color:var(--fg-2)">${food.note} · ${food.mineralSource}</div>
+            </div>
+            <div class="modal-prop-row">
+              <div class="modal-prop-label">Add to plate</div>
+              <div class="modal-prop-val">
+                <div class="stepper">
+                  <button class="step-btn" data-step="${food.id}:-1">-</button>
+                  <span class="step-qty">${qty}</span>
+                  <button class="step-btn" data-step="${food.id}:1">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-share-box">
+            <span class="modal-share-url">${shareUrl}</span>
+            <button class="primary-btn" data-share="${food.id}">${LINK_ICON} Copy link</button>
+          </div>
+        </div>
+      `;
+
+      backdrop.classList.remove("hidden");
+      document.getElementById("modal-close").onclick = closeModal;
+      bindCommonHandlers(card);
+    }
+
+    function openModal(id) {
+      if (!FOODS.some(f => f.id === id)) return;
+      state.activeItemId = id;
+      setUrlItemParam(id);
+      render();
+    }
+
+    function closeModal() {
+      state.activeItemId = null;
+      setUrlItemParam(null);
+      render();
+    }
+
+    function bindCommonHandlers(root) {
+      root.querySelectorAll("[data-share]").forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          copyShareLink(btn.dataset.share);
+        };
+      });
+      root.querySelectorAll("[data-open]").forEach(el => {
+        el.onclick = () => openModal(el.dataset.open);
+      });
+      root.querySelectorAll("[data-portion]").forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const [id, idx] = btn.dataset.portion.split(":");
+          state.portionIdx[id] = Number(idx);
+          render();
+        };
+      });
+      root.querySelectorAll("[data-step]").forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
           const [id, delta] = btn.dataset.step.split(":");
           state.plate[id] = Math.max(0, (state.plate[id] || 0) + Number(delta));
           render();
@@ -988,6 +1455,7 @@
         tableWrap.classList.remove("hidden");
         renderTable(list);
       }
+      renderModal();
     }
 
     document.getElementById("v-grid").onclick = () => {
@@ -1018,13 +1486,36 @@
       state.plate = {};
       render();
     };
-    document.getElementById("t-theme").onclick = (e) => {
-      const root = document.documentElement;
-      const isDark = root.getAttribute("data-theme") === "dark";
-      root.setAttribute("data-theme", isDark ? "light" : "dark");
-      e.currentTarget.textContent = isDark ? "Dark mode" : "Light mode";
-      e.currentTarget.setAttribute("aria-pressed", String(isDark));
+    document.getElementById("item-modal").onclick = (e) => {
+      if (e.target.id === "item-modal") closeModal();
     };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && state.activeItemId) closeModal();
+    });
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#191919" : "#ffffff");
+      const btn = document.getElementById("t-theme");
+      btn.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+      btn.setAttribute("aria-pressed", String(theme === "dark"));
+      try { localStorage.setItem("foods-theme", theme); } catch (_) {}
+    }
+    document.getElementById("t-theme").onclick = () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "dark" ? "light" : "dark");
+    };
+    try {
+      const saved = localStorage.getItem("foods-theme");
+      if (saved === "dark" || saved === "light") applyTheme(saved);
+    } catch (_) {}
+
+    // Deep-link support: https://mdht.me/foods?item=<id>
+    const initialItem = new URLSearchParams(window.location.search).get("item");
+    if (initialItem && FOODS.some(f => f.id === initialItem)) {
+      state.activeItemId = initialItem;
+    }
 
     render();
   </script>
