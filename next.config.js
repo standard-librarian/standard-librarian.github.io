@@ -6,6 +6,8 @@ const nextConfig = {
       { source: "/weights", destination: "/weight", permanent: false },
       { source: "/food", destination: "/foods", permanent: false },
       { source: "/macros", destination: "/foods", permanent: false },
+      { source: "/log", destination: "/days", permanent: false },
+      { source: "/diary", destination: "/days", permanent: false },
     ];
   },
 };

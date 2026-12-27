@@ -162,6 +162,48 @@ export async function ensureWeightsSchema(): Promise<void> {
   return _weightsReady;
 }
 
+let _dailyFoodReady: Promise<void> | undefined;
+
+export async function ensureDailyFoodSchema(): Promise<void> {
+  if (!_dailyFoodReady) {
+    const client = getDb();
+    _dailyFoodReady = client.execute(`
+      CREATE TABLE IF NOT EXISTS daily_food_logs (
+        date           TEXT PRIMARY KEY,
+        total_calories INTEGER,
+        total_protein  INTEGER,
+        water_liters   REAL NOT NULL DEFAULT 0,
+        walk_minutes   INTEGER NOT NULL DEFAULT 0,
+        status         TEXT NOT NULL DEFAULT 'in_progress',
+        notes          TEXT NOT NULL DEFAULT '',
+        updated_at     TEXT NOT NULL DEFAULT (datetime('now'))
+      )
+    `)
+      .then(() =>
+        client.execute(`
+          CREATE TABLE IF NOT EXISTS daily_food_items (
+            id           TEXT PRIMARY KEY,
+            date         TEXT NOT NULL,
+            time         TEXT NOT NULL DEFAULT '',
+            title        TEXT NOT NULL,
+            calories     INTEGER NOT NULL DEFAULT 0,
+            protein_g    REAL NOT NULL DEFAULT 0,
+            carbs_g      REAL,
+            fat_g        REAL,
+            sodium_mg    INTEGER,
+            potassium_mg INTEGER,
+            image_url    TEXT NOT NULL DEFAULT '',
+            note         TEXT NOT NULL DEFAULT '',
+            sort_order   INTEGER NOT NULL DEFAULT 0,
+            updated_at   TEXT NOT NULL DEFAULT (datetime('now'))
+          )
+        `)
+      )
+      .then(() => undefined);
+  }
+  return _dailyFoodReady;
+}
+
 // Proxy so callers can write `db.execute(...)` without calling getDb() explicitly
 export const db = new Proxy({} as Client, {
   get(_target, prop: string | symbol) {
