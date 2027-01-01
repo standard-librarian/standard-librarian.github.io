@@ -12,8 +12,8 @@ import {
   decodeFoodIngestPayload,
   extractDataParamFromHash,
   isValidIsoDatePure,
-  parseFoodIngestJson,
   parseFoodIngestSearchParams,
+  parseSmartFoodInput,
   validateFoodIngestInput,
   type DayStatus,
   type FoodIngestItem,
@@ -207,6 +207,36 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
     return () => window.removeEventListener("hashchange", loadFromLocation);
   }, [loadFromLocation]);
 
+  // Global Cmd+V / Ctrl+V paste support when not focused on a form field
+  useEffect(() => {
+    function onWindowPaste(e: ClipboardEvent) {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      const text = e.clipboardData?.getData("text/plain") || "";
+      if (!text.trim()) return;
+      const res = parseSmartFoodInput(text, defaultDate);
+      if (res.ok) {
+        e.preventDefault();
+        applyPayload(
+          res.payload,
+          res.warnings,
+          `Pasted ${res.payload.items.length} item${res.payload.items.length === 1 ? "" : "s"} from clipboard`
+        );
+        setShowManualJson(false);
+      }
+    }
+    window.addEventListener("paste", onWindowPaste);
+    return () => window.removeEventListener("paste", onWindowPaste);
+  }, [applyPayload, defaultDate]);
+
   // Check existing owner cookie auth & restore tab-scoped key if saved
   useEffect(() => {
     try {
@@ -383,7 +413,7 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
   }
 
   function handleParseManualJson() {
-    const res = parseFoodIngestJson(manualJson, defaultDate);
+    const res = parseSmartFoodInput(manualJson, defaultDate);
     if (!res.ok) {
       setParseError(res.error);
       return;
@@ -391,9 +421,34 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
     applyPayload(
       res.payload,
       res.warnings,
-      `Parsed ${res.payload.items.length} item${res.payload.items.length === 1 ? "" : "s"} from pasted JSON`
+      `Loaded ${res.payload.items.length} item${res.payload.items.length === 1 ? "" : "s"} from pasted input`
     );
     setShowManualJson(false);
+  }
+
+  async function handlePasteClipboard() {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (!text.trim()) {
+        setShowManualJson(true);
+        return;
+      }
+      const res = parseSmartFoodInput(text, defaultDate);
+      if (res.ok) {
+        applyPayload(
+          res.payload,
+          res.warnings,
+          `Loaded ${res.payload.items.length} item${res.payload.items.length === 1 ? "" : "s"} from clipboard`
+        );
+        setShowManualJson(false);
+      } else {
+        setManualJson(text);
+        setShowManualJson(true);
+        setParseError(res.error);
+      }
+    } catch {
+      setShowManualJson(true);
+    }
   }
 
   async function handleCopyPrompt() {
@@ -544,17 +599,24 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
         <div className="fl-nav-group">
           <button
             type="button"
-            className={`fl-btn ${showPrompt ? "active" : ""}`}
-            onClick={() => setShowPrompt((v) => !v)}
+            className="fl-btn active"
+            onClick={handlePasteClipboard}
           >
-            Gemini Prompt
+            Paste from Clipboard
           </button>
           <button
             type="button"
             className={`fl-btn ${showManualJson ? "active" : ""}`}
             onClick={() => setShowManualJson((v) => !v)}
           >
-            Paste JSON
+            Paste Link / JSON
+          </button>
+          <button
+            type="button"
+            className={`fl-btn ${showPrompt ? "active" : ""}`}
+            onClick={() => setShowPrompt((v) => !v)}
+          >
+            Gemini Prompt
           </button>
           <Link className="fl-btn" href="/days">
             Days
@@ -599,11 +661,11 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
         <section className="ing-card">
           <div className="ing-card-head">
             <div>
-              <strong>Paste Raw JSON Payload</strong>
-              <span className="ing-muted">Fallback if a chat link was truncated or you copied JSON directly.</span>
+              <strong>Smart Paste (Link, Gemini Reply, or Raw JSON)</strong>
+              <span className="ing-muted">Accepts mdht.me links, Google-wrapped Gemini links, raw JSON, or a full pasted chat reply.</span>
             </div>
             <button type="button" className="fl-btn active" onClick={handleParseManualJson}>
-              Load JSON
+              Load Payload
             </button>
           </div>
           <textarea
@@ -611,7 +673,7 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
             rows={5}
             value={manualJson}
             onChange={(e) => setManualJson(e.target.value)}
-            placeholder='{"items":[{"time":"14:00","title":"Grilled chicken + rice","calories":560,"protein_g":52}]}'
+            placeholder='Paste https://mdht.me/days/ingest#data=..., a Gemini link, or {"items":[...]}'
           />
         </section>
       )}

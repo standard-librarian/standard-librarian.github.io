@@ -7,6 +7,7 @@ import {
   encodeFoodIngestPayload,
   extractDataParamFromHash,
   parseFoodIngestSearchParams,
+  parseSmartFoodInput,
   validateFoodIngestInput,
 } from "@/lib/food-ingest";
 
@@ -145,5 +146,22 @@ describe("food-ingest Base64URL UTF-8 & schema validation", () => {
         note: "200g",
       });
     }
+  });
+
+  it("unwraps Gemini google.com/search?q= sanitized links and full chat replies", () => {
+    const geminiWrapped =
+      "سندوتشين توست حبة كاملة\n[Log to mdht.me](https://www.google.com/search?q=https://mdht.me/days/ingest%23data%3DeyJpdGVtcyI6W3sidGltZSI6IjExOjQ1IiwidGl0bGUiOiLYs9mG2K_ZiNiq2LTZitmGINiq2YjYs9iqINit2KjYqSDZg9in2YXZhNipICjYqNmK2LYg2LnZhNmJINmB2YjZhCkiLCJjYWxvcmllcyI6NTkwLCJwcm90ZWluX2ciOjMwLCJjYXJic19nIjo2NywiZmF0X2ciOjIyLCJub3RlIjoiNCDYtNix2KfYptitINiq2YjYs9iqINit2KjYqSDZg9in2YXZhNipICsg2KjZiti22KrZitmGICsgfjEwMCDYrNmFINmB2YjZhCDYqNiy2YrYqiDYrtmB2YrZgSJ9XX0)";
+
+    const res = parseSmartFoodInput(geminiWrapped, "2027-01-01");
+    expect(res.ok).toBe(true);
+    if (!res.ok) return;
+
+    expect(res.payload.date).toBe("2027-01-01");
+    expect(res.payload.mode).toBe("append");
+    expect(res.payload.items).toHaveLength(1);
+    expect(res.payload.items[0].time).toBe("11:45");
+    expect(res.payload.items[0].calories).toBe(590);
+    expect(res.payload.items[0].protein_g).toBe(30);
+    expect(res.payload.items[0].title).toContain("بيض على فول");
   });
 });

@@ -417,12 +417,118 @@ export function buildFoodIngestUrl(
   return `${origin.replace(/\/$/, "")}/days/ingest#data=${encoded}`;
 }
 
-export const GEMINI_FOOD_INGEST_PROMPT = `When I tell you what I ate, estimate calories and macros accurately and return ONE clickable Markdown link using this exact format:
+/**
+ * Smart parser that accepts ANY of:
+ * - Raw JSON (or JSON inside ```json ... ``` fences)
+ * - A direct https://mdht.me/days/ingest#data=... URL
+ * - A Gemini-sanitized https://www.google.com/search?q=https://mdht.me/days/ingest%23data%3D... URL
+ * - A query-param URL (?title=...&calories=...)
+ * - A bare Base64URL payload (eyJ...)
+ * - An entire pasted AI chat message containing any of the above
+ */
+export function parseSmartFoodInput(
+  rawText: string,
+  fallbackDate?: string
+): FoodIngestParseResult {
+  const trimmed = rawText.trim();
+  if (!trimmed) {
+    return { ok: false, error: "Nothing to parse. Paste a link, JSON, or Gemini reply." };
+  }
+
+  // 1. Direct JSON or fenced JSON block
+  if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+    return parseFoodIngestJson(trimmed, fallbackDate);
+  }
+  const fencedJson = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fencedJson && fencedJson[1]) {
+    const inner = fencedJson[1].trim();
+    if (inner.startsWith("{") || inner.startsWith("[")) {
+      const jsonRes = parseFoodIngestJson(inner, fallbackDate);
+      if (jsonRes.ok) return jsonRes;
+    }
+  }
+
+  // 2. Look for Google Search wrapper (?q=https://mdht.me/...) or direct #data= / %23data%3D anywhere in text
+  const googleWrapped = trimmed.match(/https?:\/\/(?:www\.)?google\.com\/search\?[^\s)]+/i);
+  if (googleWrapped) {
+    try {
+      const u = new URL(googleWrapped[0]);
+      const q = u.searchParams.get("q");
+      if (q) {
+        const innerRes = parseSmartFoodInput(q, fallbackDate);
+        if (innerRes.ok) return innerRes;
+      }
+    } catch {
+      // fall through
+    }
+  }
+
+  // Decode percent-encoded #data= if present (e.g., %23data%3D...)
+  const decodedCandidates = [trimmed];
+  if (/%23data%3D/i.test(trimmed) || /%3F/i.test(trimmed)) {
+    try {
+      decodedCandidates.push(decodeURIComponent(trimmed));
+    } catch {
+      // ignore malformed URI sequences
+    }
+  }
+
+  for (const candidate of decodedCandidates) {
+    const hashMatch = candidate.match(/#(?:[^#\s)]*&)?data=([A-Za-z0-9\-_+=]+)/);
+    if (hashMatch && hashMatch[1]) {
+      const res = decodeFoodIngestPayload(hashMatch[1], fallbackDate);
+      if (res.ok) return res;
+    }
+
+    // Check for query-param URL (?title=... or ?data=...)
+    const urlMatch = candidate.match(/https?:\/\/[^\s)]+/i);
+    if (urlMatch) {
+      try {
+        const parsedUrl = new URL(urlMatch[0]);
+        const fromHash = extractDataParamFromHash(parsedUrl.hash);
+        if (fromHash) {
+          const res = decodeFoodIngestPayload(fromHash, fallbackDate);
+          if (res.ok) return res;
+        }
+        const fromQuery = parseFoodIngestSearchParams(parsedUrl.searchParams, fallbackDate);
+        if (fromQuery) return fromQuery;
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  // 3. Bare Base64URL token (e.g. eyJ...)
+  if (/^[A-Za-z0-9\-_+/]+={0,2}$/.test(trimmed) && trimmed.length >= 16) {
+    const b64Res = decodeFoodIngestPayload(trimmed, fallbackDate);
+    if (b64Res.ok) return b64Res;
+  }
+
+  // 4. Embedded JSON object inside free-form chat text
+  const firstBrace = trimmed.indexOf("{");
+  const lastBrace = trimmed.lastIndexOf("}");
+  if (firstBrace !== -1 && lastBrace > firstBrace) {
+    const slice = trimmed.slice(firstBrace, lastBrace + 1);
+    const embedded = parseFoodIngestJson(slice, fallbackDate);
+    if (embedded.ok) return embedded;
+  }
+
+  return {
+    ok: false,
+    error: "Could not find a valid mdht.me ingest link, Base64URL payload, or JSON object.",
+  };
+}
+
+export const GEMINI_FOOD_INGEST_PROMPT = `When I tell you what I ate, estimate calories and macros accurately and output:
+1) A short 1–3 line macro summary.
+2) ONE single-line fenced code block containing ONLY the exact URL below (do NOT use Markdown [label](url) links, because Gemini rewrites them into Google Search links):
+
+\`\`\`
 https://mdht.me/days/ingest#data=<BASE64URL_UTF8_JSON>
+\`\`\`
 
 Rules:
 - Encode compact UTF-8 JSON with Base64URL (replace + with -, / with _, strip trailing =).
 - JSON schema:
   {"items":[{"time":"HH:MM","title":"Meal name","calories":500,"protein_g":42,"carbs_g":45,"fat_g":14,"note":"optional portion"}]}
-- Optional top-level fields: "date":"YYYY-MM-DD" (omit for today Cairo time), "mode":"append" (default), "water_liters":2.5, "walk_minutes":45, "notes":"...".
-- Give a short 1–3 line macro summary + the single clickable link: [Log to mdht.me](https://mdht.me/days/ingest#data=...)`;
+- Optional top-level fields: "date":"YYYY-MM-DD" (omit for today Cairo time), "mode":"append" (default), "water_liters":2.5, "walk_minutes":45, "notes":"...".`;
