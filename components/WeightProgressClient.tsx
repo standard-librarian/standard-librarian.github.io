@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import type { WeightProgressPoint, WeightProgressSummary } from "@/lib/weights";
 import { CopyLinkButton } from "@/components/FoodLogClient";
 
@@ -338,15 +339,15 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
           </span>
         </div>
 
-        <div className="fl-stat-cell">
-          <span className="fl-stat-label">vs Avg Dieter</span>
+        <Link href="/weight/avg-dieter" className="fl-stat-cell fl-stat-link">
+          <span className="fl-stat-label">vs Avg Dieter ↗</span>
           <span className="fl-stat-val" style={{ color: "var(--fl-blue)" }}>
             {summary.vs_avg_ratio.toFixed(1)}×
           </span>
           <span className="fl-stat-sub">
-            {fmtDelta(summary.total_delta_kg)} vs {fmtDelta(summary.avg_dieter_end_delta_kg)}
+            {fmtDelta(summary.total_delta_kg)} vs {fmtDelta(summary.avg_dieter_end_delta_kg)} · methodology
           </span>
-        </div>
+        </Link>
       </section>
 
       {/* UNIFIED COMPONENT: Vernier Scrubber + Web Audio 'Play 48 Weeks' Synth */}
@@ -734,8 +735,19 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
         </div>
 
         <div className="fl-checkin-list">
+          <div className="fl-checkin-header" aria-hidden="true">
+            <span>Date</span>
+            <span>Week</span>
+            <div className="fl-step-axis-labels">
+              <span className="is-gain">← +gain</span>
+              <span>0</span>
+              <span className="is-loss">−loss →</span>
+            </div>
+            <span style={{ textAlign: "right" }}>Step</span>
+            <span style={{ textAlign: "right" }}>Total Δ</span>
+          </div>
           {shownRows.map((p) => {
-            const barPct = Math.min(100, Math.round((Math.abs(p.step_kg) / maxStepMag) * 100));
+            const halfPct = Math.min(50, (Math.abs(p.step_kg) / maxStepMag) * 50);
             const isDown = p.step_kg < 0;
             const isUp = p.step_kg > 0;
             return (
@@ -747,14 +759,11 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
                 <span style={{ fontWeight: 500 }}>{fmtDate(p.date)}</span>
                 <span style={{ color: "var(--muted)" }}>Wk {p.wk.toFixed(0)}</span>
                 <div className="fl-step-bar-wrap">
+                  <span className="fl-step-zero" aria-hidden="true" />
                   {p.step_kg !== 0 && (
                     <div
-                      className="fl-step-bar"
-                      style={{
-                        width: `${Math.max(6, barPct)}%`,
-                        background: isDown ? "var(--fl-good)" : "var(--fl-orange)",
-                        opacity: isDown ? 0.78 : 0.65,
-                      }}
+                      className={`fl-step-bar ${isDown ? "is-loss" : "is-gain"}`}
+                      style={{ width: `${Math.max(2, halfPct).toFixed(1)}%` }}
                     />
                   )}
                 </div>
@@ -762,7 +771,7 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
                   style={{
                     textAlign: "right",
                     fontWeight: 600,
-                    color: isDown ? "var(--fl-good)" : isUp ? "var(--fl-orange)" : "var(--muted)",
+                    color: isDown ? "#4ade80" : isUp ? "#f87171" : "var(--muted)",
                   }}
                 >
                   {fmtDelta(p.step_kg)}

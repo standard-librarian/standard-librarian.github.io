@@ -892,6 +892,35 @@
   display: flex;
   flex-direction: column;
 }
+.fl-checkin-header {
+  display: grid;
+  grid-template-columns: 120px 64px minmax(0, 1fr) 92px 92px;
+  gap: 14px;
+  align-items: center;
+  padding: 0 8px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.fl-step-axis-labels {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+}
+.fl-step-axis-labels .is-gain {
+  color: #f87171;
+  text-align: right;
+  padding-right: 8px;
+}
+.fl-step-axis-labels .is-loss {
+  color: #4ade80;
+  text-align: left;
+  padding-left: 8px;
+}
 .fl-checkin-row {
   display: grid;
   grid-template-columns: 120px 64px minmax(0, 1fr) 92px 92px;
@@ -912,16 +941,150 @@
   background: var(--surface-2);
 }
 .fl-step-bar-wrap {
-  height: 6px;
+  position: relative;
+  height: 8px;
   background: rgba(255, 255, 255, 0.05);
   border-radius: 999px;
   overflow: hidden;
-  display: flex;
-  align-items: center;
+}
+.fl-step-zero {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.34);
+  z-index: 2;
 }
 .fl-step-bar {
-  height: 100%;
-  border-radius: 999px;
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+}
+.fl-step-bar.is-loss {
+  left: 50%;
+  background: #4ade80;
+  opacity: 0.82;
+  border-radius: 0 999px 999px 0;
+}
+.fl-step-bar.is-gain {
+  right: 50%;
+  background: #ef4444;
+  opacity: 0.82;
+  border-radius: 999px 0 0 999px;
+}
+
+/* Clickable stat cell */
+.fl-stat-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+.fl-stat-link:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* /weight/avg-dieter Benchmark Page */
+.ad-section {
+  margin-bottom: 28px;
+}
+.ad-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.ad-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+.ad-table th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+.ad-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.ad-table tr:last-child td {
+  border-bottom: 0;
+}
+.ad-table td.good {
+  color: #4ade80;
+  font-weight: 600;
+}
+.ad-table td.muted {
+  color: var(--muted);
+}
+.ad-trials-grid,
+.ad-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ad-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.ad-card strong {
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+.ad-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ad-cite {
+  margin: 4px 0 10px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.ad-card-meta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: #d4d4d8;
+  font-variant-numeric: tabular-nums;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+.ad-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.ad-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.ad-list strong {
+  color: var(--ink);
+  font-size: 0.82rem;
 }
 
 /* Floating Pantry Plate Bar (only appears when plate has items) */
@@ -1361,13 +1524,19 @@
   .fl-ms-node {
     padding: 10px;
   }
+  .fl-checkin-header,
   .fl-checkin-row {
     grid-template-columns: 98px 50px 1fr 76px;
     gap: 8px;
     font-size: 0.78rem;
   }
+  .fl-checkin-header .fl-step-axis-labels,
   .fl-checkin-row .fl-step-bar-wrap {
     display: none;
+  }
+  .ad-trials-grid,
+  .ad-two-col {
+    grid-template-columns: 1fr;
   }
 }
 
