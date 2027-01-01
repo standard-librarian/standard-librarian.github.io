@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@/src/layouts/BaseLayout.astro";
-import BlueprintHero from "@/src/components/svelte/BlueprintHero.svelte";
+import HybridHero from "@/src/components/svelte/HybridHero.svelte";
 import AwsSftpCostComparator from "@/src/components/svelte/AwsSftpCostComparator.svelte";
 import EdgeLatencyProof from "@/src/components/svelte/EdgeLatencyProof.svelte";
 import LibrarySpines from "@/src/components/svelte/LibrarySpines.svelte";
@@ -54,7 +54,7 @@ const featuredSystems = [
 ---
 
 <BaseLayout>
-  <BlueprintHero
+  <HybridHero
     postCount={allPosts.length}
     weightDeltaLabel={weightDeltaLabel}
     weightWeeks={weightWeeks}

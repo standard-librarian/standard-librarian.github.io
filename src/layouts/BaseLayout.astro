@@ -1,10 +1,12 @@
 ---
 import "@/src/styles/globals.css";
 import "@/src/styles/awwwards-system.css";
+import "@/src/styles/themes-u12-u18.css";
 import { site } from "@/lib/site";
 import CommandPalette from "@/src/components/svelte/CommandPalette.svelte";
 import SwissIndex from "@/src/components/svelte/SwissIndex.svelte";
 import ReadingProgressPill from "@/src/components/svelte/ReadingProgressPill.svelte";
+import ThemeSwitcher from "@/src/components/svelte/ThemeSwitcher.svelte";
 
 interface Props {
   title?: string;
@@ -74,12 +76,24 @@ const SPECULATION_RULES = JSON.stringify({
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="crimson">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#d61f1f" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem("mdht_theme");
+          if (t === "crimson" || t === "platinum" || t === "obsidian") {
+            document.documentElement.dataset.theme = t;
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute("content", t === "crimson" ? "#d61f1f" : t === "platinum" ? "#5d7799" : "#050507");
+          }
+        } catch (_) {}
+      })();
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
@@ -185,6 +199,7 @@ const SPECULATION_RULES = JSON.stringify({
               })}
             </nav>
             <div class="nav-actions">
+              <ThemeSwitcher client:load />
               <button
                 class="search-trigger"
                 type="button"
@@ -225,6 +240,13 @@ const SPECULATION_RULES = JSON.stringify({
       <ReadingProgressPill client:idle />
 
       <main>
+        <!-- Classic Mac OS 9 Platinum Window Titlebar (active in OS 9 theme) -->
+        <div class="os9-window-bar no-print" aria-hidden="true">
+          <span class="os9-win-box"></span>
+          <span class="os9-pinstripes"></span>
+          <span class="os9-win-title">Mdht HD — {pathname === "/" ? "Desktop" : pathname}</span>
+          <span class="os9-pinstripes"></span>
+        </div>
         <slot />
       </main>
 
@@ -283,7 +305,7 @@ const SPECULATION_RULES = JSON.stringify({
           </div>
 
           <div class="sf-bottom">
-            <span>Astro 5 · Svelte 5 · SW v9 Offline-First</span>
+            <span>Astro 5 · Svelte 5 · SW v11 Offline-First</span>
             <span>Press / or ⌘K to search · Press M for Swiss Index</span>
           </div>
         </div>
