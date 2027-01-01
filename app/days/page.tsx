@@ -10,7 +10,7 @@ import {
 import { DateJumpInput } from "@/components/FoodLogClient";
 import "@/components/food-log.css";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Daily Food Log · Archive",

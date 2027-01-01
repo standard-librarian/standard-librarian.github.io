@@ -15,7 +15,7 @@ import {
 import { CopyLinkButton, DateJumpInput } from "@/components/FoodLogClient";
 import "@/components/food-log.css";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 interface PageProps {
   params: { year: string; month: string; day: string };

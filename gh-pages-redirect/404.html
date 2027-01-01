@@ -1,15 +1,49 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="refresh" content="0; url=https://standard-librarian.vercel.app" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Redirecting…</title>
-    <script>
-      window.location.replace("https://standard-librarian.vercel.app");
-    </script>
+    <title>Mdht</title>
+    <link rel="preconnect" href="https://mdht.vercel.app" crossorigin />
+    <link rel="dns-prefetch" href="https://mdht.vercel.app" />
+    <link rel="icon" href="https://mdht.vercel.app/favicon.ico" />
+    <style>
+      * { margin: 0; padding: 0; }
+      html, body, iframe { width: 100%; height: 100%; border: none; display: block; background: #000; }
+    </style>
   </head>
   <body>
-    <p>Redirecting to <a href="https://standard-librarian.vercel.app">standard-librarian.vercel.app</a>…</p>
+    <iframe id="f" title="mdht"></iframe>
+    <script>
+      (function () {
+        var ORIGIN = "https://mdht.vercel.app";
+        var frame = document.getElementById("f");
+        var initialPath = window.location.pathname + window.location.search + window.location.hash;
+        frame.src = ORIGIN + initialPath;
+
+        var lastPath = initialPath;
+        window.addEventListener("message", function (e) {
+          if (e.origin !== ORIGIN || !e.data || e.data.type !== "mdht:nav") return;
+          var nextPath = typeof e.data.path === "string" && e.data.path.charAt(0) === "/" ? e.data.path : null;
+          if (nextPath && nextPath !== lastPath) {
+            lastPath = nextPath;
+            try { window.history.pushState(null, "", nextPath); } catch (_) {}
+          }
+          if (typeof e.data.title === "string" && e.data.title) {
+            document.title = e.data.title;
+          }
+        });
+
+        window.addEventListener("popstate", function () {
+          var curPath = window.location.pathname + window.location.search + window.location.hash;
+          lastPath = curPath;
+          try {
+            frame.contentWindow.postMessage({ type: "mdht:parent-pop", path: curPath }, ORIGIN);
+          } catch (_) {
+            frame.src = ORIGIN + curPath;
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -11,10 +11,7 @@ interface Zap {
   maxLife: number;
 }
 
-function buildZap(
-  x: number,
-  y: number,
-): [number, number][] {
+function buildZap(x: number, y: number): [number, number][] {
   const segments = 3 + Math.floor(Math.random() * 3);
   const length = 8 + Math.random() * 16;
   const angle = Math.random() * Math.PI * 2;
@@ -30,58 +27,70 @@ function buildZap(
   return pts;
 }
 
+/**
+ * Zero-cost-when-idle electric selection overlay.
+ * Only allocates canvas backing store and runs requestAnimationFrame while text is selected.
+ */
 export default function ElectricSelection() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const zapsRef = useRef<Zap[]>([]);
-  const rectsRef = useRef<DOMRect[]>([]);
-  const rafRef = useRef<number>(0);
 
   useEffect(() => {
-    const canvas = canvasRef.current!;
-    const ctx = canvas.getContext("2d")!;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resize();
-    window.addEventListener("resize", resize);
+    let zaps: Zap[] = [];
+    let rects: DOMRect[] = [];
+    let rafId = 0;
+    let tick = 0;
 
-    function onSelectionChange() {
-      const sel = window.getSelection();
-      if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
-        rectsRef.current = [];
-        zapsRef.current = [];
-        return;
+    function ensureSized() {
+      if (!canvas) return;
+      if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
       }
-      rectsRef.current = Array.from(sel.getRangeAt(0).getClientRects()).filter(
-        (r) => r.width > 2,
-      );
     }
-    document.addEventListener("selectionchange", onSelectionChange);
+
+    function stopLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      if (canvas && (canvas.width !== 0 || canvas.height !== 0)) {
+        canvas.width = 0;
+        canvas.height = 0;
+      }
+    }
 
     function spawnZap() {
-      const rects = rectsRef.current;
       if (!rects.length) return;
       const rect = rects[Math.floor(Math.random() * rects.length)];
       const x = rect.left + Math.random() * rect.width;
       const y = rect.top + Math.random() * rect.height;
       const maxLife = 5 + Math.floor(Math.random() * 8);
-      zapsRef.current.push({ points: buildZap(x, y), life: maxLife, maxLife });
+      zaps.push({ points: buildZap(x, y), life: maxLife, maxLife });
     }
 
-    let tick = 0;
     function frame() {
+      if (!canvas || !ctx) return;
+      if (rects.length === 0 && zaps.length === 0) {
+        stopLoop();
+        return;
+      }
+
+      ensureSized();
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      if (rectsRef.current.length > 0) {
+      if (rects.length > 0) {
         if (tick % 3 === 0) spawnZap();
         if (Math.random() < 0.5) spawnZap();
       }
 
-      zapsRef.current = zapsRef.current.filter((z) => z.life > 0);
+      zaps = zaps.filter((z) => z.life > 0);
 
-      for (const zap of zapsRef.current) {
+      for (const zap of zaps) {
         const alpha = zap.life / zap.maxLife;
         ctx.save();
         ctx.globalAlpha = alpha;
@@ -102,14 +111,34 @@ export default function ElectricSelection() {
       }
 
       tick++;
-      rafRef.current = requestAnimationFrame(frame);
+      rafId = requestAnimationFrame(frame);
     }
 
-    rafRef.current = requestAnimationFrame(frame);
+    function onSelectionChange() {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
+        rects = [];
+        zaps = [];
+        stopLoop();
+        return;
+      }
+      rects = Array.from(sel.getRangeAt(0).getClientRects()).filter((r) => r.width > 2);
+      if (rects.length > 0 && !rafId) {
+        ensureSized();
+        rafId = requestAnimationFrame(frame);
+      }
+    }
+
+    function onResize() {
+      if (rafId) ensureSized();
+    }
+
+    document.addEventListener("selectionchange", onSelectionChange, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
 
     return () => {
-      cancelAnimationFrame(rafRef.current);
-      window.removeEventListener("resize", resize);
+      stopLoop();
+      window.removeEventListener("resize", onResize);
       document.removeEventListener("selectionchange", onSelectionChange);
     };
   }, []);
@@ -117,6 +146,8 @@ export default function ElectricSelection() {
   return (
     <canvas
       ref={canvasRef}
+      width={0}
+      height={0}
       style={{
         position: "fixed",
         inset: 0,

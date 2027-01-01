@@ -44,40 +44,40 @@ export async function ensureTableHasColumn(
 export async function ensureSchema(): Promise<void> {
   if (!_schemaReady) {
     const db = getDb();
-    _schemaReady = db.execute(`
-      CREATE TABLE IF NOT EXISTS posts (
-        slug         TEXT PRIMARY KEY,
-        title        TEXT NOT NULL,
-        date         TEXT NOT NULL,
-        tags         TEXT NOT NULL DEFAULT '[]',
-        summary      TEXT NOT NULL DEFAULT '',
-        content      TEXT NOT NULL DEFAULT '',
-        reading_time TEXT NOT NULL DEFAULT '',
-        is_unlisted  INTEGER NOT NULL DEFAULT 0,
-        created_at   TEXT NOT NULL DEFAULT (datetime('now')),
-        updated_at   TEXT NOT NULL DEFAULT (datetime('now'))
+    _schemaReady = db
+      .batch(
+        [
+          `CREATE TABLE IF NOT EXISTS posts (
+            slug         TEXT PRIMARY KEY,
+            title        TEXT NOT NULL,
+            date         TEXT NOT NULL,
+            tags         TEXT NOT NULL DEFAULT '[]',
+            summary      TEXT NOT NULL DEFAULT '',
+            content      TEXT NOT NULL DEFAULT '',
+            reading_time TEXT NOT NULL DEFAULT '',
+            is_unlisted  INTEGER NOT NULL DEFAULT 0,
+            created_at   TEXT NOT NULL DEFAULT (datetime('now')),
+            updated_at   TEXT NOT NULL DEFAULT (datetime('now'))
+          )`,
+          `CREATE TABLE IF NOT EXISTS widgets (
+            id          TEXT PRIMARY KEY,
+            name        TEXT NOT NULL,
+            description TEXT NOT NULL DEFAULT '',
+            definition  TEXT NOT NULL,
+            status      TEXT NOT NULL DEFAULT 'pending',
+            author      TEXT NOT NULL DEFAULT '',
+            created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+            updated_at  TEXT NOT NULL DEFAULT (datetime('now'))
+          )`,
+          `CREATE TABLE IF NOT EXISTS previews (
+            id         TEXT PRIMARY KEY,
+            content    TEXT NOT NULL,
+            expires_at TEXT NOT NULL DEFAULT (datetime('now', '+30 minutes'))
+          )`,
+        ],
+        "write"
       )
-    `)
       .then(() => ensureTableHasColumn("posts", "is_unlisted", "INTEGER NOT NULL DEFAULT 0"))
-      .then(() => db.execute(`
-      CREATE TABLE IF NOT EXISTS widgets (
-        id          TEXT PRIMARY KEY,
-        name        TEXT NOT NULL,
-        description TEXT NOT NULL DEFAULT '',
-        definition  TEXT NOT NULL,
-        status      TEXT NOT NULL DEFAULT 'pending',
-        author      TEXT NOT NULL DEFAULT '',
-        created_at  TEXT NOT NULL DEFAULT (datetime('now')),
-        updated_at  TEXT NOT NULL DEFAULT (datetime('now'))
-      )
-    `))
-      .then(() => db.execute(`
-      CREATE TABLE IF NOT EXISTS previews (
-        id         TEXT PRIMARY KEY,
-        content    TEXT NOT NULL,
-        expires_at TEXT NOT NULL DEFAULT (datetime('now', '+30 minutes'))
-      )
-    `))
       .then(() => undefined);
   }
   return _schemaReady;
@@ -167,21 +167,20 @@ let _dailyFoodReady: Promise<void> | undefined;
 export async function ensureDailyFoodSchema(): Promise<void> {
   if (!_dailyFoodReady) {
     const client = getDb();
-    _dailyFoodReady = client.execute(`
-      CREATE TABLE IF NOT EXISTS daily_food_logs (
-        date           TEXT PRIMARY KEY,
-        total_calories INTEGER,
-        total_protein  INTEGER,
-        water_liters   REAL NOT NULL DEFAULT 0,
-        walk_minutes   INTEGER NOT NULL DEFAULT 0,
-        status         TEXT NOT NULL DEFAULT 'in_progress',
-        notes          TEXT NOT NULL DEFAULT '',
-        updated_at     TEXT NOT NULL DEFAULT (datetime('now'))
-      )
-    `)
-      .then(() =>
-        client.execute(`
-          CREATE TABLE IF NOT EXISTS daily_food_items (
+    _dailyFoodReady = client
+      .batch(
+        [
+          `CREATE TABLE IF NOT EXISTS daily_food_logs (
+            date           TEXT PRIMARY KEY,
+            total_calories INTEGER,
+            total_protein  INTEGER,
+            water_liters   REAL NOT NULL DEFAULT 0,
+            walk_minutes   INTEGER NOT NULL DEFAULT 0,
+            status         TEXT NOT NULL DEFAULT 'in_progress',
+            notes          TEXT NOT NULL DEFAULT '',
+            updated_at     TEXT NOT NULL DEFAULT (datetime('now'))
+          )`,
+          `CREATE TABLE IF NOT EXISTS daily_food_items (
             id           TEXT PRIMARY KEY,
             date         TEXT NOT NULL,
             time         TEXT NOT NULL DEFAULT '',
@@ -196,8 +195,9 @@ export async function ensureDailyFoodSchema(): Promise<void> {
             note         TEXT NOT NULL DEFAULT '',
             sort_order   INTEGER NOT NULL DEFAULT 0,
             updated_at   TEXT NOT NULL DEFAULT (datetime('now'))
-          )
-        `)
+          )`,
+        ],
+        "write"
       )
       .then(() => undefined);
   }

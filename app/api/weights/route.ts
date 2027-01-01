@@ -1,3 +1,4 @@
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { ensureWeightsSchema, getDb } from "@/lib/db";
@@ -44,29 +45,38 @@ function todayCairoISO(): string {
 }
 
 export async function GET(req: NextRequest) {
-  const entries = await loadMergedWeights();
+  const entries = await loadMergedWeights({ fresh: true });
   const progress = buildPublicWeightProgress(entries);
+  revalidateTag("weights");
+  revalidatePath("/weight");
   const headers = {
-    "Cache-Control": "no-store, max-age=0",
+    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
     "Access-Control-Allow-Origin": "*",
   };
 
   // Absolute weights are only returned to authenticated requests with ?full=1
   const wantsFull = req.nextUrl.searchParams.get("full") === "1";
   if (wantsFull && isAuthorized(req)) {
-    const latest = entries[entries.length - 1] ?? null;
-    const start = entries[0] ?? null;
+    const freshEntries = await loadMergedWeights({ fresh: true });
+    const freshProgress = buildPublicWeightProgress(freshEntries);
+    const latest = freshEntries[freshEntries.length - 1] ?? null;
+    const start = freshEntries[0] ?? null;
     return NextResponse.json(
       {
         ok: true,
-        count: entries.length,
+        count: freshEntries.length,
         start,
         latest,
-        total_change_kg: progress.total_delta_kg,
-        entries,
-        progress,
+        total_change_kg: freshProgress.total_delta_kg,
+        entries: freshEntries,
+        progress: freshProgress,
       },
-      { headers }
+      {
+        headers: {
+          "Cache-Control": "no-store, max-age=0",
+          "Access-Control-Allow-Origin": "*",
+        },
+      }
     );
   }
 
@@ -140,8 +150,10 @@ export async function POST(req: NextRequest) {
     args: [date, roundedKg, source, notes, now],
   });
 
-  const entries = await loadMergedWeights();
+  const entries = await loadMergedWeights({ fresh: true });
   const progress = buildPublicWeightProgress(entries);
+  revalidateTag("weights");
+  revalidatePath("/weight");
 
   return NextResponse.json(
     {
@@ -170,6 +182,8 @@ export async function DELETE(req: NextRequest) {
 
   await ensureWeightsSchema();
   await getDb().execute({ sql: "DELETE FROM weights WHERE date = ?", args: [date] });
-  const entries = await loadMergedWeights();
+  const entries = await loadMergedWeights({ fresh: true });
+  revalidateTag("weights");
+  revalidatePath("/weight");
   return NextResponse.json({ ok: true, deleted: date, total_entries: entries.length });
 }

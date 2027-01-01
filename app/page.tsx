@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getAllPosts } from "@/lib/posts";
+import { getPostSummaries } from "@/lib/posts";
 import { InteractiveTerminal } from "@/components/InteractiveTerminal";
 
 const terminalCommands: Record<string, string> = {
@@ -13,10 +13,10 @@ const terminalCommands: Record<string, string> = {
     "Go, TypeScript, Postgres, Redis",
 };
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export default async function HomePage() {
-  const posts = (await getAllPosts()).slice(0, 3);
+  const posts = (await getPostSummaries()).slice(0, 3);
 
   return (
     <>

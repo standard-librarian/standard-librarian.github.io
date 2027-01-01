@@ -6,21 +6,21 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { site } from "@/lib/site";
 import { CommandPalette } from "@/components/CommandPalette";
-import { getSearchItems } from "@/lib/search";
 import ElectricSelection from "@/components/ElectricSelection";
+import { IframeUrlBridge } from "@/components/IframeUrlBridge";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
-  display: "swap"
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: site.title,
-    template: `%s | ${site.title}`
+    template: `%s | ${site.title}`,
   },
   description: site.description,
   openGraph: {
@@ -28,35 +28,34 @@ export const metadata: Metadata = {
     description: site.description,
     url: site.url,
     siteName: site.title,
-    type: "website"
+    type: "website",
   },
   icons: {
     icon: "/icon.png",
-    apple: "/apple-icon.png"
+    apple: "/apple-icon.png",
   },
   twitter: {
     card: "summary_large_image",
     title: site.title,
-    description: site.description
-  }
+    description: site.description,
+  },
 };
 
-export default async function RootLayout({
-  children
+export default function RootLayout({
+  children,
 }: {
   children: React.ReactNode;
 }) {
-  const searchItems = await getSearchItems();
-
   return (
     <html lang="en">
       <body className={spaceGrotesk.variable}>
         <div className="page">
           <SiteHeader />
-          <CommandPalette items={searchItems} />
+          <CommandPalette />
           <main>{children}</main>
           <SiteFooter />
         </div>
+        <IframeUrlBridge />
         <ElectricSelection />
         <Analytics />
       </body>

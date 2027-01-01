@@ -1,70 +1,120 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import Fuse from "fuse.js";
+import type FuseType from "fuse.js";
 import type { SearchItem } from "@/lib/search";
 
 type CommandPaletteProps = {
-  items: SearchItem[];
+  items?: SearchItem[];
 };
 
 const MAX_RESULTS = 8;
 
-export function CommandPalette({ items }: CommandPaletteProps) {
+const STATIC_PAGES: SearchItem[] = [
+  { id: "page:posts", title: "All posts", summary: "Browse every blog post.", type: "page", url: "/posts" },
+  { id: "page:foods", title: "Foods", summary: "Latest 7 days of food logs and pantry macros.", type: "page", url: "/foods" },
+  { id: "page:foods-latest", title: "Latest 7 days (Food log)", summary: "Shareable rolling 7-day nutrition log.", type: "page", url: "/foods/latest" },
+  { id: "page:weight", title: "Weight progress", summary: "Relative weight-loss progress and pace.", type: "page", url: "/weight" },
+  { id: "page:days", title: "Daily food archive", summary: "Day-by-day food log archive.", type: "page", url: "/days" },
+  { id: "page:about", title: "About", summary: "Background and focus areas.", type: "page", url: "/about" },
+  { id: "page:now", title: "Now", summary: "Current focus and priorities.", type: "page", url: "/now" },
+];
+
+export function CommandPalette({ items: initialItems }: CommandPaletteProps) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
+  const [items, setItems] = useState<SearchItem[]>(initialItems ?? STATIC_PAGES);
+  const [fuse, setFuse] = useState<FuseType<SearchItem> | null>(null);
+  const fetchedRef = useRef(Boolean(initialItems));
 
-  const fuse = useMemo(
-    () =>
-      new Fuse(items, {
-        keys: ["title", "summary", "tags"],
-        includeScore: true,
-        threshold: 0.35
-      }),
-    [items]
-  );
+  // Lazily load /api/search + fuse.js ONLY when user actually opens the palette
+  useEffect(() => {
+    if (!open) return;
+
+    let cancelled = false;
+
+    async function hydrate() {
+      let latestItems = items;
+      if (!fetchedRef.current) {
+        fetchedRef.current = true;
+        try {
+          const res = await fetch("/api/search");
+          if (res.ok) {
+            const data = (await res.json()) as { items?: SearchItem[] };
+            if (!cancelled && Array.isArray(data.items) && data.items.length > 0) {
+              latestItems = data.items;
+              setItems(data.items);
+            }
+          }
+        } catch {
+          // keep STATIC_PAGES fallback
+        }
+      }
+
+      const { default: Fuse } = await import("fuse.js");
+      if (!cancelled) {
+        setFuse(
+          new Fuse(latestItems, {
+            keys: ["title", "summary", "tags"],
+            includeScore: true,
+            threshold: 0.35,
+          })
+        );
+      }
+    }
+
+    hydrate();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   const results = useMemo(() => {
-    if (!query.trim()) {
+    const trimmed = query.trim();
+    if (!trimmed) {
       return items.slice(0, MAX_RESULTS);
     }
-    return fuse.search(query).map((res) => res.item).slice(0, MAX_RESULTS);
+    if (fuse) {
+      return fuse.search(trimmed).map((res) => res.item).slice(0, MAX_RESULTS);
+    }
+    const q = trimmed.toLowerCase();
+    return items
+      .filter(
+        (it) =>
+          it.title.toLowerCase().includes(q) ||
+          (it.summary && it.summary.toLowerCase().includes(q)) ||
+          (it.tags && it.tags.some((t) => t.toLowerCase().includes(q)))
+      )
+      .slice(0, MAX_RESULTS);
   }, [items, fuse, query]);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setOpen(true);
+        setOpen((prev) => !prev);
         return;
       }
 
-      if (!open) {
-        return;
-      }
+      if (!open) return;
 
       if (event.key === "Escape") {
         setOpen(false);
-      }
-
-      if (event.key === "ArrowDown") {
+      } else if (event.key === "ArrowDown") {
         event.preventDefault();
         if (results.length > 0) {
           setActiveIndex((prev) => Math.min(prev + 1, results.length - 1));
         }
-      }
-
-      if (event.key === "ArrowUp") {
+      } else if (event.key === "ArrowUp") {
         event.preventDefault();
         if (results.length > 0) {
           setActiveIndex((prev) => Math.max(prev - 1, 0));
         }
-      }
-
-      if (event.key === "Enter") {
+      } else if (event.key === "Enter") {
         const selected = results[activeIndex];
         if (selected) {
           setOpen(false);

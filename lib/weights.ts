@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { ensureWeightsSchema, getDb } from "@/lib/db";
 import { BASELINE_WEIGHTS, type WeightEntry } from "@/lib/weights-baseline";
 
@@ -57,7 +58,7 @@ export function avgDieterDeltaAtWeek(wk: number): number {
   return round2(Math.min(0, loss + regain));
 }
 
-export async function loadMergedWeights(): Promise<WeightEntry[]> {
+async function loadMergedWeightsUncached(): Promise<WeightEntry[]> {
   const byDate = new Map<string, WeightEntry>();
   for (const row of BASELINE_WEIGHTS) {
     byDate.set(row.date, { ...row });
@@ -87,6 +88,19 @@ export async function loadMergedWeights(): Promise<WeightEntry[]> {
   }
 
   return Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
+}
+
+const loadMergedWeightsCached = unstable_cache(
+  loadMergedWeightsUncached,
+  ["weights-merged"],
+  { revalidate: 300, tags: ["weights"] }
+);
+
+export async function loadMergedWeights(opts?: { fresh?: boolean }): Promise<WeightEntry[]> {
+  if (opts?.fresh || process.env.VITEST) {
+    return loadMergedWeightsUncached();
+  }
+  return loadMergedWeightsCached();
 }
 
 /**

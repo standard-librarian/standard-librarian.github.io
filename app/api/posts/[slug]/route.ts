@@ -1,3 +1,4 @@
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { getPostBySlug } from "@/lib/posts";
 import { db, ensureSchema } from "@/lib/db";
@@ -55,6 +56,13 @@ export async function PUT(
     ],
   });
 
+  if (!process.env.VITEST) {
+    revalidateTag("posts");
+    revalidatePath("/");
+    revalidatePath("/posts");
+    revalidatePath(`/posts/${normalizedSlug}`);
+  }
+
   return NextResponse.json({ ok: true });
 }
 
@@ -71,5 +79,12 @@ export async function DELETE(
     sql: "DELETE FROM posts WHERE slug = ?",
     args: [params.slug],
   });
+
+  if (!process.env.VITEST) {
+    revalidateTag("posts");
+    revalidatePath("/");
+    revalidatePath("/posts");
+  }
+
   return NextResponse.json({ ok: true });
 }

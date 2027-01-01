@@ -1,4 +1,4 @@
-import { getAllPosts } from "@/lib/posts";
+import { getPostSummaries } from "@/lib/posts";
 
 export type SearchItem = {
   id: string;
@@ -11,7 +11,7 @@ export type SearchItem = {
 };
 
 export async function getSearchItems(): Promise<SearchItem[]> {
-  const posts = (await getAllPosts()).map((post) => ({
+  const posts = (await getPostSummaries()).map((post) => ({
     id: `post:${post.slug}`,
     title: post.title,
     summary: post.summary,

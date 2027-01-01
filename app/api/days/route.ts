@@ -1,3 +1,4 @@
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { ensureDailyFoodSchema, getDb } from "@/lib/db";
@@ -41,7 +42,7 @@ export async function GET(req: NextRequest) {
   const endParam = (req.nextUrl.searchParams.get("end") || "").trim();
 
   const headers = {
-    "Cache-Control": "no-store, max-age=0",
+    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
     "Access-Control-Allow-Origin": "*",
   };
 
@@ -205,7 +206,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Upsert day-level summary row if any day fields provided (or create shell row from items)
-  const existing = await loadDailyFood(date);
+  const existing = await loadDailyFood(date, { fresh: true });
   const totalCalories =
     body.total_calories !== undefined && body.total_calories !== null
       ? Math.round(Number(body.total_calories))
@@ -249,7 +250,13 @@ export async function POST(req: NextRequest) {
     args: [date, totalCalories, totalProtein, waterLiters, walkMinutes, status, notes, now],
   });
 
-  const saved = await loadDailyFood(date);
+  const saved = await loadDailyFood(date, { fresh: true });
+  revalidateTag("daily-food");
+  revalidatePath("/foods");
+  revalidatePath("/foods/latest");
+  revalidatePath("/days");
+  revalidatePath("/this-week");
+  revalidatePath("/last-week");
   return NextResponse.json({ ok: true, date, day: saved }, { status: 201 });
 }
 
@@ -271,9 +278,17 @@ export async function DELETE(req: NextRequest) {
   const db = getDb();
   if (itemId) {
     await db.execute({ sql: "DELETE FROM daily_food_items WHERE date = ? AND id = ?", args: [date, itemId] });
+    revalidateTag("daily-food");
+    revalidatePath("/foods");
+    revalidatePath("/foods/latest");
+    revalidatePath("/days");
     return NextResponse.json({ ok: true, date, deletedItemId: itemId });
   }
   await db.execute({ sql: "DELETE FROM daily_food_items WHERE date = ?", args: [date] });
   await db.execute({ sql: "DELETE FROM daily_food_logs WHERE date = ?", args: [date] });
+  revalidateTag("daily-food");
+  revalidatePath("/foods");
+  revalidatePath("/foods/latest");
+  revalidatePath("/days");
   return NextResponse.json({ ok: true, deletedDate: date });
 }

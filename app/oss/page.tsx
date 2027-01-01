@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "Open source contributions, featured projects, and PR activity.",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 async function getGitHubData(): Promise<GitHubCache | null> {
   try {

@@ -1,3 +1,4 @@
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { getAllPosts } from "@/lib/posts";
 import { db, ensureSchema } from "@/lib/db";
@@ -37,6 +38,12 @@ export async function POST(request: NextRequest) {
       isUnlisted ? 1 : 0,
     ],
   });
+
+  if (!process.env.VITEST) {
+    revalidateTag("posts");
+    revalidatePath("/");
+    revalidatePath("/posts");
+  }
 
   return NextResponse.json({ ok: true });
 }

@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { ensureDailyFoodSchema, getDb } from "@/lib/db";
 import {
   BASELINE_DAILY_FOODS,
@@ -143,7 +144,7 @@ export function formatShortDate(isoDate: string): string {
   }).format(new Date(Date.UTC(y, m - 1, d)));
 }
 
-export async function loadAllDailyFoods(): Promise<DailyFoodLog[]> {
+async function loadAllDailyFoodsUncached(): Promise<DailyFoodLog[]> {
   const map = new Map<string, DailyFoodLog>();
   for (const d of BASELINE_DAILY_FOODS) {
     map.set(d.date, {
@@ -235,7 +236,20 @@ export async function loadAllDailyFoods(): Promise<DailyFoodLog[]> {
   return Array.from(map.values()).sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export async function loadDailyFood(isoDate: string): Promise<DailyFoodLog | null> {
-  const all = await loadAllDailyFoods();
+const loadAllDailyFoodsCached = unstable_cache(
+  loadAllDailyFoodsUncached,
+  ["daily-food-all"],
+  { revalidate: 300, tags: ["daily-food"] }
+);
+
+export async function loadAllDailyFoods(opts?: { fresh?: boolean }): Promise<DailyFoodLog[]> {
+  if (opts?.fresh || process.env.VITEST) {
+    return loadAllDailyFoodsUncached();
+  }
+  return loadAllDailyFoodsCached();
+}
+
+export async function loadDailyFood(isoDate: string, opts?: { fresh?: boolean }): Promise<DailyFoodLog | null> {
+  const all = await loadAllDailyFoods(opts);
   return all.find((d) => d.date === isoDate) ?? null;
 }

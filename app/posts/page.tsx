@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { getAllPosts } from "@/lib/posts";
+import { getPostSummaries } from "@/lib/posts";
 import { CollapsibleTopics } from "@/components/CollapsibleTopics";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export const metadata = {
   title: "Posts",
@@ -13,7 +13,7 @@ export default async function PostsPage({
 }: {
   searchParams: { tag?: string };
 }) {
-  const allPosts = await getAllPosts();
+  const allPosts = await getPostSummaries();
   const allTags = Array.from(new Set(allPosts.flatMap((p) => p.tags))).sort();
   const activeTag = searchParams.tag;
   const posts = activeTag ? allPosts.filter((p) => p.tags.includes(activeTag)) : allPosts;

@@ -3,7 +3,7 @@ import { buildPublicWeightProgress, loadMergedWeights } from "@/lib/weights";
 import { WeightProgressClient } from "@/components/WeightProgressClient";
 import "@/components/food-log.css";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   const entries = await loadMergedWeights();
