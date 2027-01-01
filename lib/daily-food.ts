@@ -1,5 +1,5 @@
-import { unstable_cache } from "next/cache";
 import { ensureDailyFoodSchema, getDb } from "@/lib/db";
+import { cachedByTag } from "@/lib/core/ttl-cache";
 import {
   BASELINE_DAILY_FOODS,
   type DailyFoodLog,
@@ -112,17 +112,14 @@ async function loadAllDailyFoodsUncached(): Promise<DailyFoodLog[]> {
   return Array.from(map.values()).sort((a, b) => b.date.localeCompare(a.date));
 }
 
-const loadAllDailyFoodsCached = unstable_cache(
-  loadAllDailyFoodsUncached,
-  ["daily-food-all"],
-  { revalidate: 300, tags: ["daily-food"] }
-);
-
 export async function loadAllDailyFoods(opts?: { fresh?: boolean }): Promise<DailyFoodLog[]> {
   if (opts?.fresh || process.env.VITEST) {
     return loadAllDailyFoodsUncached();
   }
-  return loadAllDailyFoodsCached();
+  return cachedByTag("daily-food-all", loadAllDailyFoodsUncached, {
+    ttlSeconds: 300,
+    tags: ["daily-food"],
+  });
 }
 
 export async function loadDailyFood(isoDate: string, opts?: { fresh?: boolean }): Promise<DailyFoodLog | null> {

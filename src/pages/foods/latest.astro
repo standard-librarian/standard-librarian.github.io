@@ -1,0 +1,87 @@
+---
+import "@/src/styles/food-log.css";
+import BaseLayout from "@/src/layouts/BaseLayout.astro";
+import CopyLinkButton from "@/src/components/svelte/CopyLinkButton.svelte";
+import FoodTimeline from "@/src/components/svelte/FoodTimeline.svelte";
+import {
+  formatShortDate,
+  getLatestNDays,
+  isValidIsoDate,
+  loadAllDailyFoods,
+  shiftIsoDate,
+  todayCairoISO,
+} from "@/lib/daily-food";
+
+Astro.response.headers.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=600");
+
+const allDays = await loadAllDailyFoods();
+const endParam = Astro.url.searchParams.get("end")?.trim() || undefined;
+const daysParam = Astro.url.searchParams.get("days")?.trim() || undefined;
+
+const daysNum = daysParam ? Number(daysParam) : 7;
+const count = Number.isFinite(daysNum) && daysNum >= 1 && daysNum <= 31 ? Math.round(daysNum) : 7;
+const today = todayCairoISO();
+const latestLogged = allDays[0]?.date ?? today;
+const defaultAnchor = latestLogged > today ? latestLogged : today;
+const anchor = endParam && isValidIsoDate(endParam) ? endParam : defaultAnchor;
+const win = { ...getLatestNDays(count, anchor), count, isCustom: Boolean(endParam || daysParam) };
+
+const prevEnd = shiftIsoDate(win.endIso, -win.count);
+const nextEnd = shiftIsoDate(win.endIso, win.count);
+const pinnedPath =
+  win.count === 7
+    ? `/foods/latest?end=${win.endIso}`
+    : `/foods/latest?end=${win.endIso}&days=${win.count}`;
+
+const byDate = new Map(allDays.map((d) => [d.date, d]));
+const complete = win.dates
+  .map((d) => byDate.get(d))
+  .filter((x): x is NonNullable<typeof x> =>
+    Boolean(x && (x.status === "on_track" || x.status === "maintenance"))
+  );
+const avgKcal = complete.length
+  ? Math.round(complete.reduce((a, d) => a + d.total_calories, 0) / complete.length)
+  : 0;
+const avgP = complete.length
+  ? Math.round(complete.reduce((a, d) => a + d.total_protein, 0) / complete.length)
+  : 0;
+
+const pageTitle = `Latest ${win.count} Days · Food Log (${formatShortDate(win.startIso)} – ${formatShortDate(win.endIso)})`;
+const pageDesc = complete.length
+  ? `Complete days avg: ${avgKcal.toLocaleString()} kcal, ${avgP}g protein (${win.startIso} to ${win.endIso}).`
+  : `Rolling ${win.count}-day food log from ${win.startIso} to ${win.endIso}.`;
+---
+
+<BaseLayout title={pageTitle} description={pageDesc}>
+  <div class="fl-page">
+    <div class="fl-topbar">
+      <div class="fl-crumbs">
+        <a href="/foods">Foods</a>
+        <span class="sep">/</span>
+        <span class="cur">Latest {win.count} days</span>
+      </div>
+
+      <div class="fl-nav-group">
+        <a class="fl-btn subtle" href={`/foods/latest?end=${prevEnd}&days=${win.count}`}>← Prev</a>
+        {win.isCustom && <a class="fl-btn subtle" href="/foods/latest">Latest</a>}
+        <a class="fl-btn subtle" href={`/foods/latest?end=${nextEnd}&days=${win.count}`}>Next →</a>
+        <CopyLinkButton path={win.isCustom ? pinnedPath : "/foods/latest"} label="Copy link" client:idle />
+      </div>
+    </div>
+
+    <header class="fl-head">
+      <div class="fl-title-row">
+        <div>
+          <h1 class="fl-title">
+            {formatShortDate(win.startIso)} – {formatShortDate(win.endIso)}
+          </h1>
+          <p class="fl-sub">Rolling {win.count}-day nutrition log · Africa/Cairo</p>
+        </div>
+
+        <CopyLinkButton path={pinnedPath} label="Pin exact dates" client:idle />
+      </div>
+    </header>
+
+    <FoodTimeline dates={win.dates} allDays={allDays} title={`${win.count}-day rhythm`} client:load />
+  </div>
+</BaseLayout>

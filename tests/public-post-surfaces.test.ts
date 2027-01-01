@@ -1,31 +1,41 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { NextRequest } from "next/server";
+import type { APIContext } from "astro";
 import { ensureSchema, getDb } from "@/lib/db";
 import { getSearchItems } from "@/lib/search";
-import sitemap from "@/app/sitemap";
-import { GET as getRss } from "@/app/rss.xml/route";
-import { GET as getLlmsTxt } from "@/app/llms.txt/route";
-import { GET as getLlmsFullTxt } from "@/app/llms-full.txt/route";
-import { GET as listPosts, POST as createPost } from "@/app/api/posts/route";
-import { GET as getPostRoute, PUT as updatePostRoute } from "@/app/api/posts/[slug]/route";
-import { buildPostMetadata } from "@/lib/post-metadata";
+import { GET as getSitemap } from "@/src/pages/sitemap.xml";
+import { GET as getRss } from "@/src/pages/rss.xml";
+import { GET as getLlmsTxt } from "@/src/pages/llms.txt";
+import { GET as getLlmsFullTxt } from "@/src/pages/llms-full.txt";
+import { GET as listPosts, POST as createPost } from "@/src/pages/api/posts/index";
+import { GET as getPostRoute, PUT as updatePostRoute } from "@/src/pages/api/posts/[slug]";
 import { getPostBySlug } from "@/lib/posts";
 import { createAdminSessionToken } from "@/lib/auth";
+import { invalidateTag } from "@/lib/core/ttl-cache";
 
 const cleanupSlugs = new Set<string>();
 const adminPassword = "test-admin-password";
+
+function ctx(request: Request, params: Record<string, string> = {}): APIContext {
+  return {
+    request,
+    url: new URL(request.url),
+    params,
+  } as unknown as APIContext;
+}
 
 function uniqueSlug(prefix: string): string {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-function makeFixture(overrides: Partial<{
-  slug: string;
-  title: string;
-  summary: string;
-  content: string;
-  is_unlisted: number;
-}> = {}) {
+function makeFixture(
+  overrides: Partial<{
+    slug: string;
+    title: string;
+    summary: string;
+    content: string;
+    is_unlisted: number;
+  }> = {}
+) {
   const slug = overrides.slug ?? uniqueSlug("surface-post");
   cleanupSlugs.add(slug);
 
@@ -57,23 +67,23 @@ async function insertFixture(fixture: ReturnType<typeof makeFixture>) {
       fixture.is_unlisted,
     ],
   });
+  invalidateTag("posts");
 }
 
 beforeEach(() => {
   process.env.ADMIN_PASSWORD = adminPassword;
+  invalidateTag("posts");
 });
 
 afterEach(async () => {
-  if (cleanupSlugs.size === 0) {
-    return;
-  }
-
+  if (cleanupSlugs.size === 0) return;
   await ensureSchema();
   const db = getDb();
   for (const slug of cleanupSlugs) {
     await db.execute({ sql: "DELETE FROM posts WHERE slug = ?", args: [slug] });
   }
   cleanupSlugs.clear();
+  invalidateTag("posts");
 });
 
 describe("public surfaces", () => {
@@ -94,23 +104,19 @@ describe("public surfaces", () => {
     expect(searchItems.some((item) => item.url === `/posts/${publicPost.slug}`)).toBe(true);
     expect(searchItems.some((item) => item.url === `/posts/${unlistedPost.slug}`)).toBe(false);
 
-    const sitemapEntries = await sitemap();
-    expect(sitemapEntries.some((entry) => entry.url.endsWith(`/posts/${publicPost.slug}`))).toBe(
-      true
-    );
-    expect(
-      sitemapEntries.some((entry) => entry.url.endsWith(`/posts/${unlistedPost.slug}`))
-    ).toBe(false);
+    const sitemapXml = await (await getSitemap(ctx(new Request("http://localhost/sitemap.xml")))).text();
+    expect(sitemapXml).toContain(`/posts/${publicPost.slug}`);
+    expect(sitemapXml).not.toContain(`/posts/${unlistedPost.slug}`);
 
-    const rssXml = await (await getRss()).text();
+    const rssXml = await (await getRss(ctx(new Request("http://localhost/rss.xml")))).text();
     expect(rssXml).toContain(`/posts/${publicPost.slug}`);
     expect(rssXml).not.toContain(`/posts/${unlistedPost.slug}`);
 
-    const llmsTxt = await (await getLlmsTxt()).text();
+    const llmsTxt = await (await getLlmsTxt(ctx(new Request("http://localhost/llms.txt")))).text();
     expect(llmsTxt).toContain(`/posts/${publicPost.slug}`);
     expect(llmsTxt).not.toContain(`/posts/${unlistedPost.slug}`);
 
-    const llmsFullTxt = await (await getLlmsFullTxt()).text();
+    const llmsFullTxt = await (await getLlmsFullTxt(ctx(new Request("http://localhost/llms-full.txt")))).text();
     expect(llmsFullTxt).toContain(`/posts/${publicPost.slug}`);
     expect(llmsFullTxt).not.toContain(`/posts/${unlistedPost.slug}`);
   });
@@ -126,33 +132,19 @@ describe("public surfaces", () => {
     await insertFixture(publicPost);
     await insertFixture(unlistedPost);
 
-    const listResponse = await listPosts();
+    const listResponse = await listPosts(ctx(new Request("http://localhost/api/posts")));
     const listedPosts = await listResponse.json();
     expect(listedPosts.some((post: { slug: string }) => post.slug === publicPost.slug)).toBe(true);
-    expect(listedPosts.some((post: { slug: string }) => post.slug === unlistedPost.slug)).toBe(
-      false
-    );
+    expect(listedPosts.some((post: { slug: string }) => post.slug === unlistedPost.slug)).toBe(false);
 
     const slugResponse = await getPostRoute(
-      new NextRequest(`http://localhost/api/posts/${unlistedPost.slug}`),
-      { params: { slug: unlistedPost.slug } }
+      ctx(new Request(`http://localhost/api/posts/${unlistedPost.slug}`), {
+        slug: unlistedPost.slug,
+      })
     );
     const body = await slugResponse.json();
     expect(body.slug).toBe(unlistedPost.slug);
     expect(body.isUnlisted).toBe(true);
-  });
-
-  it("marks unlisted post pages as noindex", async () => {
-    const unlistedPost = makeFixture({
-      slug: uniqueSlug("metadata-brief"),
-      title: "Metadata Hidden Post",
-      is_unlisted: 1,
-    });
-    await insertFixture(unlistedPost);
-
-    const post = await getPostBySlug(unlistedPost.slug);
-    const metadata = buildPostMetadata(post!);
-    expect(metadata.robots).toEqual({ index: false, follow: false });
   });
 });
 
@@ -163,27 +155,28 @@ describe("post routes", () => {
     const sessionToken = await createAdminSessionToken(adminPassword);
 
     const response = await createPost(
-      new NextRequest("http://localhost/api/posts", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          cookie: `admin-session=${sessionToken}`,
-        },
-        body: JSON.stringify({
-          slug,
-          title: "Client Delivery Walkthrough",
-          date: "2026-03-01",
-          tags: ["client", "process"],
-          summary: "A private workflow explainer.",
-          content: "## Discovery\n\nWe turn rough ideas into implementable scope.",
-          reading_time: "1 min read",
-          isUnlisted: true,
-        }),
-      })
+      ctx(
+        new Request("http://localhost/api/posts", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            cookie: `admin-session=${sessionToken}`,
+          },
+          body: JSON.stringify({
+            slug,
+            title: "Client Delivery Walkthrough",
+            date: "2026-03-01",
+            tags: ["client", "process"],
+            summary: "A private workflow explainer.",
+            content: "## Discovery\n\nWe turn rough ideas into implementable scope.",
+            reading_time: "1 min read",
+            isUnlisted: true,
+          }),
+        })
+      )
     );
 
     expect(response.status).toBe(200);
-
     const post = await getPostBySlug(slug);
     expect(post).not.toBeNull();
     expect(post!.isUnlisted).toBe(true);
@@ -198,24 +191,26 @@ describe("post routes", () => {
     const sessionToken = await createAdminSessionToken(adminPassword);
 
     const response = await updatePostRoute(
-      new NextRequest(`http://localhost/api/posts/${original.slug}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          cookie: `admin-session=${sessionToken}`,
-        },
-        body: JSON.stringify({
-          slug: updatedSlug,
-          title: "Updated Client Flow",
-          date: original.date,
-          tags: original.tags,
-          summary: original.summary,
-          content: original.content,
-          reading_time: original.reading_time,
-          isUnlisted: true,
+      ctx(
+        new Request(`http://localhost/api/posts/${original.slug}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            cookie: `admin-session=${sessionToken}`,
+          },
+          body: JSON.stringify({
+            slug: updatedSlug,
+            title: "Updated Client Flow",
+            date: original.date,
+            tags: original.tags,
+            summary: original.summary,
+            content: original.content,
+            reading_time: original.reading_time,
+            isUnlisted: true,
+          }),
         }),
-      }),
-      { params: { slug: original.slug } }
+        { slug: original.slug }
+      )
     );
 
     expect(response.status).toBe(200);

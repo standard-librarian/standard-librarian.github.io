@@ -1,0 +1,18 @@
+---
+import BaseLayout from "@/src/layouts/BaseLayout.astro";
+Astro.response.status = 404;
+---
+
+<BaseLayout title="Page not found" noIndex={true}>
+  <section class="section">
+    <div class="container">
+      <div class="reveal">
+        <h1 class="section-title">Page not found</h1>
+        <p class="card-summary">
+          The page you are looking for does not exist. Head back to the homepage.
+        </p>
+        <a class="btn primary" href="/">Return home</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

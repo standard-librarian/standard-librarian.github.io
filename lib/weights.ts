@@ -1,5 +1,5 @@
-import { unstable_cache } from "next/cache";
 import { ensureWeightsSchema, getDb } from "@/lib/db";
+import { cachedByTag } from "@/lib/core/ttl-cache";
 import { BASELINE_WEIGHTS, type WeightEntry } from "@/lib/weights-baseline";
 import { avgDieterDeltaAtWeek } from "@/lib/avg-dieter";
 
@@ -81,17 +81,14 @@ async function loadMergedWeightsUncached(): Promise<WeightEntry[]> {
   return Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
 }
 
-const loadMergedWeightsCached = unstable_cache(
-  loadMergedWeightsUncached,
-  ["weights-merged"],
-  { revalidate: 300, tags: ["weights"] }
-);
-
 export async function loadMergedWeights(opts?: { fresh?: boolean }): Promise<WeightEntry[]> {
   if (opts?.fresh || process.env.VITEST) {
     return loadMergedWeightsUncached();
   }
-  return loadMergedWeightsCached();
+  return cachedByTag("weights-merged", loadMergedWeightsUncached, {
+    ttlSeconds: 300,
+    tags: ["weights"],
+  });
 }
 
 /**

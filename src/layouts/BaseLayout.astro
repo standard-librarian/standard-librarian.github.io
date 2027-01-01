@@ -1,0 +1,292 @@
+---
+import "@/src/styles/globals.css";
+import { site } from "@/lib/site";
+import CommandPalette from "@/src/components/svelte/CommandPalette.svelte";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  noIndex?: boolean;
+}
+
+const { title, description = site.description, ogImage, noIndex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.title}` : site.title;
+const pathname = Astro.url.pathname;
+const canonicalUrl = `${site.url}${pathname}`;
+
+const NAV_ITEMS = [
+  { href: "/posts", label: "Posts" },
+  { href: "/foods", label: "Foods" },
+  { href: "/weight", label: "Weight" },
+  { href: "/oss", label: "OSS" },
+  { href: "/about", label: "About" },
+  { href: "/resume", label: "Resume" },
+  { href: "/hire", label: "Hire" },
+];
+
+const SPECULATION_RULES = JSON.stringify({
+  prerender: [
+    {
+      where: {
+        and: [
+          { href_matches: "/*" },
+          { not: { href_matches: "/admin/*" } },
+          { not: { href_matches: "/days/ingest*" } },
+          { not: { href_matches: "/api/*" } },
+        ],
+      },
+      eagerness: "moderate",
+    },
+  ],
+  prefetch: [
+    {
+      urls: [
+        "/",
+        "/posts",
+        "/foods",
+        "/foods/latest",
+        "/days",
+        "/weight",
+        "/weight/avg-dieter",
+        "/oss",
+        "/about",
+        "/resume",
+        "/hire",
+      ],
+      eagerness: "eager",
+    },
+  ],
+});
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/apple-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={site.title} href={`${site.url}/rss.xml`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={site.title} />
+    <meta property="og:type" content="website" />
+    {ogImage && <meta property="og:image" content={ogImage.startsWith("http") ? ogImage : `${site.url}${ogImage}`} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <style is:global>
+      :root {
+        --font-sans: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+    </style>
+    <slot name="head" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="container">
+          <div class="nav-shell">
+            <a class="logo" href="/">Mdht</a>
+            <nav class="nav-links" aria-label="Main navigation">
+              {NAV_ITEMS.map((item) => {
+                const active =
+                  pathname === item.href ||
+                  (item.href !== "/" && pathname.startsWith(`${item.href}/`));
+                return (
+                  <a
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    class={active ? "is-active" : undefined}
+                    style={item.href === "/hire" ? `color:${active ? "#4ade80" : "#86efac"}` : undefined}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+            </nav>
+            <button
+              class="search-trigger"
+              type="button"
+              id="mdht-search-trigger"
+              aria-label="Search site"
+            >
+              <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5" />
+                <path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <span class="search-label">Search</span>
+              <span class="search-keys">
+                <kbd class="search-key">⌘</kbd>
+                <kbd class="search-key">K</kbd>
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <CommandPalette client:idle />
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div>
+            <p class="footer-title">{site.title}</p>
+            <p class="footer-copy">Backend &amp; AI systems engineering — Go, MCP, distributed infra.</p>
+          </div>
+          <div class="footer-links">
+            <a href="/hire">Hire</a>
+            <a href="/api/mcp">MCP</a>
+            <a href="/llms.txt">llms.txt</a>
+            <a href="/rss.xml">RSS</a>
+            <a href={site.socials.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="speculationrules" set:html={SPECULATION_RULES} />
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById("mdht-search-trigger");
+        if (btn) {
+          btn.addEventListener("click", function () {
+            window.dispatchEvent(new Event("cmdk:open"));
+          });
+        }
+
+        // Delegate copy-code buttons in server-rendered articles (0 framework JS!)
+        document.addEventListener("click", function (e) {
+          var t = e.target;
+          if (!(t instanceof Element)) return;
+          var copyBtn = t.closest("[data-copy-code]");
+          if (!copyBtn) return;
+          var block = copyBtn.closest(".code-block");
+          var codeEl = block && block.querySelector("code");
+          if (!codeEl) return;
+          var text = codeEl.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copyBtn.textContent = "Copied";
+              setTimeout(function () { copyBtn.textContent = "Copy"; }, 1600);
+            }).catch(function () {});
+          }
+        });
+
+        var CORE = ["/", "/posts", "/foods", "/foods/latest", "/days", "/weight", "/weight/avg-dieter", "/oss", "/about", "/resume", "/hire", "/api/search", "/api/weights"];
+        var conn = navigator.connection;
+        var canWarm = !(conn && (conn.saveData || conn.effectiveType === "slow-2g" || conn.effectiveType === "2g"));
+        var swReg = null;
+
+        if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+          navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).then(function (reg) {
+            swReg = reg;
+            if (!canWarm) return;
+            var warm = function () {
+              var w = reg.active || navigator.serviceWorker.controller;
+              if (w) w.postMessage({ type: "PREWARM", urls: CORE });
+            };
+            if (reg.active) setTimeout(warm, 800);
+            else navigator.serviceWorker.ready.then(function () { setTimeout(warm, 800); });
+          }).catch(function () {});
+
+          navigator.serviceWorker.addEventListener("message", function (ev) {
+            var d = ev.data;
+            if (!d || d.type !== "mdht:sw-updated" || d.path !== location.pathname) return;
+            var tag = document.activeElement && document.activeElement.tagName;
+            if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+            if (sessionStorage.getItem("mdht_reloaded_etag") === d.hash) return;
+            sessionStorage.setItem("mdht_reloaded_etag", d.hash || String(Date.now()));
+            location.reload();
+          });
+        }
+
+        if ("BroadcastChannel" in window) {
+          try {
+            var ch = new BroadcastChannel("mdht-sync");
+            ch.onmessage = function (ev) {
+              var msg = ev.data;
+              if (msg && msg.type === "food-updated") {
+                var p = location.pathname;
+                if (p.indexOf("/foods") === 0 || p.indexOf("/days") === 0 || p.indexOf("/this-week") === 0 || p.indexOf("/last-week") === 0 || /^\/\d{4}\/\d{2}\/\d{2}/.test(p)) {
+                  location.reload();
+                }
+              }
+            };
+          } catch (_) {}
+        }
+
+        // Hover prewarm into SW cache (35ms intent) + Mousedown instant navigation (~100ms head-start!)
+        var hoverTimer = null;
+        var resolveSafeLink = function (target) {
+          if (!(target instanceof Element)) return null;
+          var a = target.closest("a[href]");
+          if (!a || a.hasAttribute("download") || (a.target && a.target !== "_self") || a.origin !== location.origin) return null;
+          var p = a.pathname;
+          if (p.indexOf("/admin") === 0 || p.indexOf("/days/ingest") === 0 || p.indexOf("/api/") === 0) return null;
+          if (p === location.pathname && a.search === location.search && a.hash) return null;
+          return a;
+        };
+
+        document.addEventListener("pointerover", function (e) {
+          if (e.pointerType !== "mouse" || !canWarm) return;
+          var a = resolveSafeLink(e.target);
+          if (!a) return;
+          clearTimeout(hoverTimer);
+          hoverTimer = setTimeout(function () {
+            var w = (swReg && swReg.active) || (navigator.serviceWorker && navigator.serviceWorker.controller);
+            if (w) w.postMessage({ type: "PREWARM", urls: [a.pathname + a.search] });
+          }, 35);
+        }, { passive: true });
+
+        document.addEventListener("mousedown", function (e) {
+          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
+          var a = resolveSafeLink(e.target);
+          if (!a) return;
+          if (a.pathname + a.search === location.pathname + location.search) return;
+          location.assign(a.href);
+        });
+
+        window.__mdhtPerf = async function () {
+          var nav = performance.getEntriesByType("navigation")[0];
+          var swStats = null;
+          var w = (swReg && swReg.active) || (navigator.serviceWorker && navigator.serviceWorker.controller);
+          if (w) {
+            swStats = await new Promise(function (resolve) {
+              var mc = new MessageChannel();
+              mc.port1.onmessage = function (ev) { resolve(ev.data); };
+              setTimeout(function () { resolve(null); }, 800);
+              w.postMessage({ type: "STATS" }, [mc.port2]);
+            });
+          }
+          return {
+            engine: "Astro 5 + Svelte 5 + Bun",
+            prerendered: Boolean(nav && nav.activationStart > 0),
+            ttfbMs: nav ? Math.round(nav.responseStart - nav.requestStart) : null,
+            domInteractiveMs: nav ? Math.round(nav.domInteractive) : null,
+            sw: swStats
+          };
+        };
+      })();
+    </script>
+  </body>
+</html>

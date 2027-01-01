@@ -1,0 +1,9 @@
+---
+import "@/src/styles/admin.css";
+import BaseLayout from "@/src/layouts/BaseLayout.astro";
+import AdminLogin from "@/src/components/svelte/AdminLogin.svelte";
+---
+
+<BaseLayout title="Admin Login" noIndex={true}>
+  <AdminLogin client:load />
+</BaseLayout>

@@ -1,0 +1,112 @@
+---
+import "@/src/styles/post-article.css";
+import BaseLayout from "@/src/layouts/BaseLayout.astro";
+import PostEnhancements from "@/src/components/svelte/PostEnhancements.svelte";
+import MermaidHydrator from "@/src/components/svelte/MermaidHydrator.svelte";
+import { getPostBySlug, getPostSummaries } from "@/lib/posts";
+import { renderMarkdownToHtml } from "@/lib/markdown";
+import { getReactionsForPost } from "@/lib/db";
+import { site } from "@/lib/site";
+
+const slug = Astro.params.slug;
+if (!slug) {
+  return new Response(null, { status: 404 });
+}
+
+const post = await getPostBySlug(slug);
+if (!post) {
+  Astro.response.status = 404;
+  return Astro.redirect("/404");
+}
+
+Astro.response.headers.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=600");
+
+const [rendered, reactions, summaries] = await Promise.all([
+  renderMarkdownToHtml(post.content),
+  getReactionsForPost(post.slug).catch(() => []),
+  post.isUnlisted ? Promise.resolve([]) : getPostSummaries().catch(() => []),
+]);
+
+const postUrl = `${site.url}/posts/${post.slug}`;
+const currentIdx = summaries.findIndex((p) => p.slug === post.slug);
+const newerPost = currentIdx > 0 ? summaries[currentIdx - 1] : null;
+const olderPost =
+  currentIdx >= 0 && currentIdx < summaries.length - 1 ? summaries[currentIdx + 1] : null;
+---
+
+<BaseLayout
+  title={post.title}
+  description={post.summary}
+  noIndex={post.isUnlisted}
+>
+  <section class="post-shell">
+    <div class="container">
+      <header class="post-header reveal">
+        <p class="post-meta">
+          {new Date(post.date).toLocaleDateString("en-US", {
+            month: "long",
+            day: "2-digit",
+            year: "numeric",
+          })}
+          {` • ${post.readingTime}`}
+        </p>
+        <h1 class="post-title">{post.title}</h1>
+        <div class="tag-row">
+          {post.tags.map((tag) => (
+            <a href={`/posts?tag=${tag}`} class="tag">#{tag}</a>
+          ))}
+        </div>
+      </header>
+
+      <PostEnhancements
+        slug={post.slug}
+        title={post.title}
+        url={postUrl}
+        initialReactions={reactions}
+        position="top"
+        client:visible
+      />
+
+      <article class="reveal delay-1" set:html={rendered.html} />
+
+      <PostEnhancements
+        slug={post.slug}
+        title={post.title}
+        url={postUrl}
+        initialReactions={reactions}
+        position="bottom"
+        client:visible
+      />
+
+      {rendered.hasMermaid && <MermaidHydrator client:visible />}
+
+      {(newerPost || olderPost) && (
+        <nav
+          aria-label="Adjacent posts"
+          style="margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;"
+        >
+          {olderPost ? (
+            <a
+              href={`/posts/${olderPost.slug}`}
+              style="padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface);"
+            >
+              <div style="font-size: 0.75rem; color: var(--muted); margin-bottom: 4px;">← Earlier</div>
+              <div style="font-weight: 600;">{olderPost.title}</div>
+            </a>
+          ) : (
+            <div />
+          )}
+          {newerPost && (
+            <a
+              href={`/posts/${newerPost.slug}`}
+              style="padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); text-align: right;"
+            >
+              <div style="font-size: 0.75rem; color: var(--muted); margin-bottom: 4px;">Newer →</div>
+              <div style="font-weight: 600;">{newerPost.title}</div>
+            </a>
+          )}
+        </nav>
+      )}
+    </div>
+  </section>
+</BaseLayout>

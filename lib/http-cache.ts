@@ -1,7 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
-
 /**
- * Fast, deterministic FNV-1a 32-bit weak ETag generator (microseconds, zero crypto overhead).
+ * Fast, deterministic FNV-1a weak ETag generator + standard Web Response helper.
  */
 export function computeWeakEtag(payload: string): string {
   let h1 = 0x811c9dc5;
@@ -17,15 +15,24 @@ export function computeWeakEtag(payload: string): string {
   return `W/"${payload.length.toString(16)}-${hex}"`;
 }
 
-/**
- * Returns 304 Not Modified (0 bytes) when the client's If-None-Match matches the payload ETag,
- * otherwise returns 200 OK with ETag + Cache-Control + CORS headers.
- */
+export function jsonResponse(
+  data: unknown,
+  init?: { status?: number; headers?: Record<string, string> }
+): Response {
+  return new Response(JSON.stringify(data), {
+    status: init?.status ?? 200,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      ...(init?.headers ?? {}),
+    },
+  });
+}
+
 export function jsonWithEtag(
-  req: NextRequest,
+  req: Request,
   data: unknown,
   opts: { cacheControl: string; cors?: boolean }
-): NextResponse {
+): Response {
   const body = JSON.stringify(data);
   const etag = computeWeakEtag(body);
 
@@ -40,8 +47,8 @@ export function jsonWithEtag(
 
   const inm = req.headers.get("if-none-match");
   if (inm && inm.split(",").some((tag) => tag.trim() === etag)) {
-    return new NextResponse(null, { status: 304, headers });
+    return new Response(null, { status: 304, headers });
   }
 
-  return new NextResponse(body, { status: 200, headers });
+  return new Response(body, { status: 200, headers });
 }

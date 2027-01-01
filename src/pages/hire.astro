@@ -1,0 +1,204 @@
+---
+import "@/src/styles/resume.css";
+import BaseLayout from "@/src/layouts/BaseLayout.astro";
+import HireInteractiveProof from "@/src/components/svelte/HireInteractiveProof.svelte";
+
+Astro.response.headers.set("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
+
+const offers = [
+  {
+    name: "Production AI Agents & Custom MCP Servers",
+    price: "$2,000 – $5,000 / 2-week sprint",
+    summary:
+      "Turn fragile LLM demos into deterministic production systems, or connect your internal docs, databases, and Slack to Claude Code, Cursor, and Windsurf via custom OAuth 2.0 PKCE MCP servers.",
+    deliverables: [
+      "Deterministic state-machine orchestration + structured JSON extraction (zero hallucinated IDs)",
+      "Hand-rolled JSON-RPC 2.0 MCP servers with OAuth 2.0 PKCE & scoped tool permissions",
+      "PostgreSQL + pgvector / Qdrant hybrid search, WebSockets/SSE, Whisper STT/TTS & Arabic/English NLP",
+    ],
+    proof: "Built 4Sale's AI Listing Agent (10-state Go machine) & o16g (48-tool MCP server across 8 IDEs).",
+  },
+  {
+    name: "Go Microservices, Payments & Developer Platforms",
+    price: "$3,500 – $6,000 / mo retainer · or $55–$85/hr",
+    summary:
+      "High-throughput backend architecture for scaling marketplaces, fintechs, and SaaS platforms hitting monolith or messaging bottlenecks.",
+    deliverables: [
+      "Clean/Hexagonal Go services (Echo, Gin, PostgreSQL, Redis) with Godog BDD + Testcontainers",
+      "Public developer APIs: API keys, bulk ingestion endpoints, HMAC-signed webhooks & usage analytics",
+      "Payment gateways (Stripe, KNet, Mada), wallets, subscriptions & Kafka / RabbitMQ Super Streams Sagas",
+    ],
+    proof: "Shipped 4Sale's Developer Platform, Cashier/Kafka Saga & open-sourced shapeshifter + rabbitmq-super-stream.",
+  },
+  {
+    name: "Cloud Cost Reduction & Centralized Auth (Keycloak / SFTP / K8s)",
+    price: "$1,500 – $4,000 fixed scope",
+    summary:
+      "Replace painful AWS managed-service bills with audited, self-hosted Go infrastructure and consolidate fragmented admin logins into unified SSO/RBAC.",
+    deliverables: [
+      "Self-hosted SFTPGo + MinIO replacements eliminating AWS Transfer Family ($0.30/GB) fees",
+      "Centralized Keycloak SSO, RBAC, MFA & unified multi-panel admin consoles",
+      "Docker, Kubernetes CI/CD hardening & Java Spring Boot microservice modernization",
+    ],
+    proof: "Open-sourced sftpgo-manager (replaced AWS Transfer Family) & unified SSO across 6+ internal panels.",
+  },
+  {
+    name: "3-Day Architecture Audit & Implementation Spike",
+    price: "$750 – $1,200 fixed",
+    summary:
+      "A fast, low-risk starting point when scope is unclear or a production system is stalling. You get a concrete diagnosis, working proof-of-concept, and a fixed quote for full execution.",
+    deliverables: [
+      "Deep codebase, database query, messaging & security/auth audit",
+      "Prioritized remediation roadmap with exact effort estimates",
+      "Working PoC PR or critical hotfix merged into your repository",
+    ],
+    proof: "Fastest way to de-risk a build or unblock a stalled engineering sprint.",
+  },
+];
+
+const proofLinks = [
+  {
+    name: "sftpgo-manager",
+    desc: "Self-hosted multi-tenant SFTP replacing AWS Transfer Family ($0.30/GB eliminated).",
+    href: "https://github.com/standard-librarian/sftpgo-manager",
+  },
+  {
+    name: "shapeshifter",
+    desc: "Versioned JSON HTTP contract middleware for Go (Echo, Gin, Chi, Fiber).",
+    href: "https://github.com/standard-librarian/shapeshifter",
+  },
+  {
+    name: "rabbitmq-super-stream",
+    desc: "PHP + embedded Go sidecar on Packagist for zero-downtime legacy migrations.",
+    href: "https://github.com/standard-librarian/rabbitmq-super-stream",
+  },
+  {
+    name: "context-engineer",
+    desc: "AI-native organizational knowledge graph & local semantic search.",
+    href: "https://github.com/standard-librarian/context-engineer",
+  },
+];
+---
+
+<BaseLayout
+  title="Hire Me — Backend & AI Systems Consulting"
+  description="Independent Backend & AI Systems Engineer (Go, Distributed Systems, Custom MCP Servers, Production AI Agents, Cloud Infra). Available for fixed-scope sprints & remote contracts."
+>
+  <section class="section">
+    <div class="container" style="max-width: 900px;">
+      <div class="reveal">
+        <div style="margin-bottom: 48px;">
+          <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
+            <span
+              class="tag"
+              style="border-color: rgba(34, 197, 94, 0.45); color: #4ade80; background: rgba(34, 197, 94, 0.08);"
+            >
+              ● Available for Freelance &amp; Contract Work
+            </span>
+            <span class="tag">Cairo (GMT+2) · EU / GCC / US East Overlap</span>
+          </div>
+
+          <h1 class="hero-title" style="font-size: clamp(2rem, 3.8vw, 3.2rem);">
+            Production Go Backends, AI Agents &amp; MCP Systems — Shipped Fast.
+          </h1>
+
+          <p class="hero-lead" style="max-width: 68ch;">
+            I&apos;m <strong>Medhat Mohammed</strong>, a senior backend &amp; AI systems engineer
+            (ex-4Sale International, ex-Opream). I help startups and engineering teams ship
+            reliable Go/Java microservices, custom MCP servers, payment &amp; webhook platforms,
+            and lower-cost self-hosted infrastructure — without fragile demo code or bloated
+            agency overhead.
+          </p>
+
+          <div class="hero-cta" style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a class="btn primary" href="#scope">Send 20-Sec Brief</a>
+            <a class="btn ghost" href="mailto:mdht.muhd@gmail.com?subject=Consulting%20%2F%20Project%20Inquiry">
+              mdht.muhd@gmail.com
+            </a>
+            <a
+              class="btn ghost"
+              href="https://wa.me/201032123841?text=Hi%20Medhat%2C%20I%27d%20like%20to%20discuss%20a%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp Direct
+            </a>
+            <a class="btn ghost" href="/resume">View Full Resume</a>
+          </div>
+        </div>
+
+        <HireInteractiveProof client:visible />
+
+        <div style="margin-bottom: 56px;">
+          <h2 class="section-title">How We Can Work Together</h2>
+          <div style="display: grid; gap: 20px;">
+            {offers.map((offer) => (
+              <div style="background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 24px 26px;">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px;">
+                  <h3 style="margin: 0; font-size: 1.18rem; font-weight: 600;">{offer.name}</h3>
+                  <span class="tag" style="color: var(--ink);">{offer.price}</span>
+                </div>
+                <p style="margin: 0 0 14px; color: var(--muted); font-size: 0.96rem;">{offer.summary}</p>
+                <ul class="resume-bullets" style="margin-bottom: 14px;">
+                  {offer.deliverables.map((d) => (
+                    <li class="resume-bullet">{d}</li>
+                  ))}
+                </ul>
+                <div style="font-size: 0.86rem; color: var(--muted);">
+                  <strong style="color: var(--ink);">Proven in production:</strong> {offer.proof}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div style="margin-bottom: 56px;">
+          <h2 class="section-title">Public Engineering Proof</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+            {proofLinks.map((item) => (
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                style="display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px;"
+              >
+                <div style="font-weight: 600; margin-bottom: 6px;">{item.name} ↗</div>
+                <div style="font-size: 0.88rem; color: var(--muted);">{item.desc}</div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div style="background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 12px; padding: 24px 26px; margin-bottom: 48px;">
+          <h2 style="margin: 0 0 8px; font-size: 1.2rem;">Need a Full Product Team (Mobile + Web + Backend)?</h2>
+          <p style="margin: 0 0 14px; color: var(--muted); font-size: 0.95rem;">
+            For GCC &amp; global startups launching turnkey marketplaces, booking platforms,
+            telehealth, or fintech MVPs, I also collaborate with a senior Cairo-based product
+            delivery squad covering <strong>Native iOS (Swift 6)</strong>,
+            <strong>Android (Kotlin/Compose)</strong>, <strong>Next.js</strong>,
+            <strong>Go/Temporal/Spring Boot</strong>, and GCC payment &amp; regulatory compliance
+            (Mada, Apple Pay, KNet, PDPL/SDAIA).
+          </p>
+          <a class="btn primary" href="mailto:mdht.muhd@gmail.com?subject=Full-Squad%20Product%20Build%20Inquiry">
+            Request Squad Capabilities Deck
+          </a>
+        </div>
+
+        <div style="border-top: 1px solid var(--line); padding-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;">
+          <div>
+            <div style="font-weight: 600; font-size: 1.05rem;">Have a repo, spec, or bottleneck?</div>
+            <div style="color: var(--muted); font-size: 0.92rem;">
+              Send a short note — I reply within 12 hours with concrete technical thoughts.
+            </div>
+          </div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a class="btn primary" href="mailto:mdht.muhd@gmail.com">mdht.muhd@gmail.com</a>
+            <a class="btn ghost" href="https://www.linkedin.com/in/mdht-mohd/" target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

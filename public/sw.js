@@ -1,23 +1,20 @@
 /* eslint-disable no-restricted-globals */
 /**
- * mdht.me v2 Offline-First & Sub-Millisecond SWR Service Worker
+ * mdht.me v3 Offline-First & Sub-Millisecond SWR Service Worker (Astro 5 + Svelte 5)
  *
- * Martial-arts optimizations:
- *   - Partitioned caches (static / html / rsc / api) prevent HTML/RSC collisions
- *   - Navigation Preload eliminates cold SW boot latency
- *   - Fast FNV-1a content diffing detects updates even on ETag-less Next.js RSC streams
- *   - Instant INVALIDATE_PREFIXES + background rewarm right after mutations (0 stale flash!)
- *   - Strict Network-Only bypass for auth, /admin, /days/ingest, mutations, and ?fresh=1
+ * Ultra-lean 3-bucket architecture (zero RSC Flight overhead):
+ *   - mdht-static-v3 : immutable /_astro/* chunks, fonts, WebP/JPEG -> Cache-First (~1ms)
+ *   - mdht-html-v3   : pure HTML documents -> SWR (~1-3ms + Navigation Preload + FNV-1a diff)
+ *   - mdht-api-v3    : public read-only JSON APIs -> SWR (~2ms + ETag/304)
  */
 
-const VERSION = "v2";
+const VERSION = "v3";
 const STATIC_CACHE = `mdht-static-${VERSION}`;
 const HTML_CACHE = `mdht-html-${VERSION}`;
-const RSC_CACHE = `mdht-rsc-${VERSION}`;
 const API_CACHE = `mdht-api-${VERSION}`;
-const ALL_CACHES = new Set([STATIC_CACHE, HTML_CACHE, RSC_CACHE, API_CACHE]);
+const ALL_CACHES = new Set([STATIC_CACHE, HTML_CACHE, API_CACHE]);
 
-const CORE_PREWARM_PAGES = [
+const CORE_PREWARM = [
   "/",
   "/posts",
   "/foods",
@@ -29,9 +26,9 @@ const CORE_PREWARM_PAGES = [
   "/about",
   "/resume",
   "/hire",
+  "/api/search",
+  "/api/weights",
 ];
-
-const CORE_PREWARM_APIS = ["/api/search", "/api/weights"];
 
 function fnv1a(str) {
   let h = 0x811c9dc5;
@@ -65,7 +62,7 @@ function isBypassPath(url) {
 function isStaticAsset(url) {
   const p = url.pathname;
   return (
-    p.startsWith("/_next/static/") ||
+    p.startsWith("/_astro/") ||
     p.startsWith("/days/images/") ||
     p.startsWith("/foods/images/") ||
     /\.(?:woff2?|png|jpe?g|webp|avif|svg|ico|css|js)$/i.test(p)
@@ -77,15 +74,6 @@ function isPublicApi(url) {
   return p === "/api/search" || p === "/api/weights" || p === "/api/days";
 }
 
-function buildRscCacheKey(request, url) {
-  const tree = request.headers.get("next-router-state-tree") || "";
-  const prefetch = request.headers.get("next-router-prefetch") || "";
-  const seg = request.headers.get("next-router-segment-prefetch") || "";
-  const keyUrl = new URL(url.href);
-  keyUrl.searchParams.set("__sw_rsc", `${prefetch}|${seg}|${tree.slice(0, 120)}`);
-  return new Request(keyUrl.href, { method: "GET" });
-}
-
 function notifyClients(message) {
   self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clients) => {
     for (const client of clients) {
@@ -94,17 +82,17 @@ function notifyClients(message) {
   });
 }
 
-async function hasResponseChanged(prevRes, nextRes) {
-  if (!prevRes || !nextRes) return false;
+async function diffHash(prevRes, nextRes) {
+  if (!prevRes || !nextRes) return null;
   const prevEtag = prevRes.headers.get("etag");
   const nextEtag = nextRes.headers.get("etag");
-  if (prevEtag && nextEtag) return prevEtag !== nextEtag;
+  if (prevEtag && nextEtag) return prevEtag !== nextEtag ? nextEtag : null;
   try {
     const [a, b] = await Promise.all([prevRes.clone().text(), nextRes.clone().text()]);
-    if (a.length !== b.length) return true;
-    return fnv1a(a) !== fnv1a(b);
+    const hb = fnv1a(b);
+    return a.length !== b.length || fnv1a(a) !== hb ? hb : null;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -126,14 +114,13 @@ async function staleWhileRevalidate(event, request, cacheName, cacheKey, broadca
 
   const networkPromise = (async () => {
     try {
-      // Use Navigation Preload response if browser already started fetching in parallel with SW boot
       const preloaded = request.mode === "navigate" ? await event.preloadResponse : null;
       const fresh = preloaded || (await fetch(request));
       if (fresh && fresh.ok && fresh.type === "basic") {
-        const changed = cached && broadcastPath ? await hasResponseChanged(cached, fresh) : false;
+        const changedHash = cached && broadcastPath ? await diffHash(cached, fresh) : null;
         await cache.put(cacheKey, fresh.clone());
-        if (changed) {
-          notifyClients({ type: "mdht:sw-updated", path: broadcastPath });
+        if (changedHash) {
+          notifyClients({ type: "mdht:sw-updated", path: broadcastPath, hash: changedHash });
         }
       }
       return fresh;
@@ -195,23 +182,19 @@ async function prewarmUrls(urls, forceRefresh = false) {
 }
 
 async function invalidatePrefixes(prefixes, rewarm) {
-  const targetCaches = [HTML_CACHE, RSC_CACHE, API_CACHE];
-  await Promise.all(
-    targetCaches.map(async (name) => {
-      const cache = await caches.open(name);
-      const keys = await cache.keys();
-      await Promise.all(
-        keys.map((req) => {
-          const p = new URL(req.url).pathname;
-          if (prefixes.some((prefix) => p === prefix || p.startsWith(prefix))) {
-            return cache.delete(req);
-          }
-          return Promise.resolve(false);
-        })
-      );
-    })
-  );
-
+  for (const name of [HTML_CACHE, API_CACHE]) {
+    const cache = await caches.open(name);
+    const keys = await cache.keys();
+    await Promise.all(
+      keys.map((req) => {
+        const p = new URL(req.url).pathname;
+        if (prefixes.some((prefix) => p === prefix || p.startsWith(prefix))) {
+          return cache.delete(req);
+        }
+        return Promise.resolve(false);
+      })
+    );
+  }
   if (Array.isArray(rewarm) && rewarm.length > 0) {
     await prewarmUrls(rewarm, true);
   }
@@ -235,7 +218,7 @@ self.addEventListener("activate", (event) => {
         try {
           await self.registration.navigationPreload.enable();
         } catch {
-          // ignore if unsupported
+          // ignore
         }
       }
       await self.clients.claim();
@@ -248,9 +231,7 @@ self.addEventListener("message", (event) => {
   if (!data || typeof data !== "object") return;
 
   if (data.type === "PREWARM") {
-    const urls = Array.isArray(data.urls)
-      ? data.urls
-      : [...CORE_PREWARM_PAGES, ...CORE_PREWARM_APIS];
+    const urls = Array.isArray(data.urls) ? data.urls : CORE_PREWARM;
     event.waitUntil(prewarmUrls(urls, Boolean(data.force)));
     return;
   }
@@ -292,30 +273,17 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (isBypassPath(url)) return;
 
-  // 1. Immutable Next.js chunks, fonts, and media -> Cache-First (~1ms)
   if (isStaticAsset(url)) {
     event.respondWith(cacheFirst(request, STATIC_CACHE));
     return;
   }
 
-  // 2. Next.js App Router RSC Flight transitions -> isolated SWR cache + content-hash diff
-  if (request.headers.get("rsc") === "1") {
-    const key = buildRscCacheKey(request, url);
-    const isPrefetch = request.headers.get("next-router-prefetch") === "1";
-    event.respondWith(
-      staleWhileRevalidate(event, request, RSC_CACHE, key, isPrefetch ? null : url.pathname)
-    );
-    return;
-  }
-
-  // 3. Full document navigations -> isolated HTML SWR cache + Navigation Preload
   if (request.mode === "navigate") {
     const key = new Request(url.href, { method: "GET" });
     event.respondWith(staleWhileRevalidate(event, request, HTML_CACHE, key, url.pathname));
     return;
   }
 
-  // 4. Public read-only JSON APIs -> isolated API SWR cache
   if (isPublicApi(url)) {
     event.respondWith(staleWhileRevalidate(event, request, API_CACHE, url.href, null));
   }

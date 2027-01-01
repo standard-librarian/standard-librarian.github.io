@@ -1,0 +1,192 @@
+---
+import "@/src/styles/food-log.css";
+import BaseLayout from "@/src/layouts/BaseLayout.astro";
+import CopyLinkButton from "@/src/components/svelte/CopyLinkButton.svelte";
+import DateJumpInput from "@/src/components/svelte/DateJumpInput.svelte";
+import { DAILY_TARGETS } from "@/lib/daily-food-baseline";
+import {
+  dateToPath,
+  formatShortDate,
+  getWeekEndingSaturday,
+  loadAllDailyFoods,
+  shiftIsoDate,
+} from "@/lib/daily-food";
+
+Astro.response.headers.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=600");
+
+function statusBadge(status: string): { label: string; tone: string } {
+  if (status === "on_track") return { label: "Complete", tone: "green" };
+  if (status === "maintenance") return { label: "Maintenance", tone: "yellow" };
+  if (status === "partial") return { label: "Partial", tone: "orange" };
+  if (status === "in_progress") return { label: "In progress", tone: "blue" };
+  return { label: "No log", tone: "gray" };
+}
+
+const requestedEnd = Astro.url.searchParams.get("end")?.trim() || undefined;
+const week = getWeekEndingSaturday(requestedEnd);
+const allDays = await loadAllDailyFoods();
+const byDate = new Map(allDays.map((d) => [d.date, d]));
+
+const prevWeekEnd = shiftIsoDate(week.endIso, -7);
+const nextWeekEnd = shiftIsoDate(week.endIso, 7);
+
+const dayRows = week.dates.map((iso) => ({
+  iso,
+  log: byDate.get(iso) ?? null,
+}));
+
+const loggedDays = dayRows
+  .map((r) => r.log)
+  .filter((x): x is NonNullable<typeof x> => x !== null && x.total_calories > 0);
+const completeDays = loggedDays.filter((d) => d.status === "on_track" || d.status === "maintenance");
+const avgBasis = completeDays.length > 0 ? completeDays : loggedDays;
+const avgKcal = avgBasis.length
+  ? Math.round(avgBasis.reduce((a, d) => a + d.total_calories, 0) / avgBasis.length)
+  : 0;
+const avgProtein = avgBasis.length
+  ? Math.round(avgBasis.reduce((a, d) => a + d.total_protein, 0) / avgBasis.length)
+  : 0;
+const totalWalk = loggedDays.reduce((a, d) => a + d.walk_minutes, 0);
+const avgWater = loggedDays.length
+  ? (loggedDays.reduce((a, d) => a + d.water_liters, 0) / loggedDays.length).toFixed(1)
+  : "0.0";
+const onTrackCount = completeDays.filter((d) => d.total_calories <= DAILY_TARGETS.calories_cap + 100).length;
+
+const latestLoggedDate = allDays[0]?.date;
+const latestLoggedWeek = latestLoggedDate ? getWeekEndingSaturday(latestLoggedDate) : null;
+const showJumpToLatestWeek =
+  loggedDays.length === 0 && latestLoggedWeek && latestLoggedWeek.endIso !== week.endIso;
+const sharePath = requestedEnd ? `/last-week?end=${week.endIso}` : "/last-week";
+---
+
+<BaseLayout
+  title="Last Week · Food Log (Ending Saturday)"
+  description="Seven-day Sunday to Saturday food log summary with meal photos, calories, protein, water, and walking."
+>
+  <div class="fl-page">
+    <div class="fl-topbar">
+      <div class="fl-crumbs">
+        <a href="/">mdht.me</a>
+        <span class="sep">/</span>
+        <a href="/days">Days</a>
+        <span class="sep">/</span>
+        <span class="cur">Last week</span>
+      </div>
+
+      <div class="fl-nav-group">
+        <a class="fl-btn" href={`/last-week?end=${prevWeekEnd}`}>Prev week</a>
+        <a class="fl-btn" href="/this-week">This week</a>
+        <a class="fl-btn active" href="/last-week">Last week</a>
+        <a class="fl-btn" href={`/last-week?end=${nextWeekEnd}`}>Next week</a>
+        <DateJumpInput currentDate={week.endIso} client:idle />
+        <a class="fl-btn" href="/foods">Foods</a>
+        <a class="fl-btn" href="/weight">Weight</a>
+        <CopyLinkButton path={sharePath} client:idle />
+      </div>
+    </div>
+
+    <header class="fl-head">
+      <div class="fl-title-row">
+        <h1 class="fl-title">{formatShortDate(week.startIso)} to {formatShortDate(week.endIso)}</h1>
+        <span class="fl-tag purple">Sun to Sat (Ending Saturday)</span>
+      </div>
+      <p class="fl-sub">
+        7-day food review ending Saturday {week.endIso}. Click any day card to open its full photo log at /YYYY/MM/DD.
+      </p>
+    </header>
+
+    <section class="fl-callout">
+      <div class="fl-metrics">
+        <div class="fl-metric">
+          <small>Avg Calories</small>
+          <strong>{avgKcal ? `${avgKcal.toLocaleString()} kcal` : "0 kcal"}</strong>
+          <span class="fl-m-sub">Cap {DAILY_TARGETS.calories_cap} kcal</span>
+        </div>
+        <div class="fl-metric">
+          <small>Avg Protein</small>
+          <strong style="color: var(--fl-green-fg);">{avgProtein}g</strong>
+          <span class="fl-m-sub">Goal {DAILY_TARGETS.protein_g}g / day</span>
+        </div>
+        <div class="fl-metric">
+          <small>Total Walk</small>
+          <strong style="color: var(--fl-purple-fg);">{totalWalk} min</strong>
+          <span class="fl-m-sub">{Math.round(totalWalk / 7)} min / day avg</span>
+        </div>
+        <div class="fl-metric">
+          <small>Avg Water</small>
+          <strong style="color: var(--fl-blue-fg);">{avgWater} L</strong>
+          <span class="fl-m-sub">Goal {DAILY_TARGETS.water_liters} L</span>
+        </div>
+        <div class="fl-metric">
+          <small>Days Logged</small>
+          <strong>{loggedDays.length} / 7</strong>
+          <span class="fl-m-sub">{onTrackCount} on track</span>
+        </div>
+      </div>
+      {showJumpToLatestWeek && latestLoggedWeek && (
+        <div class="fl-note-bar" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <span>No meals logged yet for {week.startIso} to {week.endIso}.</span>
+          <a class="fl-btn active" href={`/last-week?end=${latestLoggedWeek.endIso}`}>
+            Open latest logged week ({formatShortDate(latestLoggedWeek.startIso)} to {formatShortDate(latestLoggedWeek.endIso)})
+          </a>
+        </div>
+      )}
+    </section>
+
+    <section class="fl-week-grid">
+      {dayRows.map(({ iso, log }) => {
+        const badge = statusBadge(log?.status ?? "empty");
+        const thumbs = (log?.items ?? []).slice(0, 3);
+        const stripClass = thumbs.length === 1 ? "single" : thumbs.length === 2 ? "double" : "";
+
+        return (
+          <a href={dateToPath(iso)} class={`fl-day-card ${log ? "" : "empty"}`}>
+            {thumbs.length > 0 ? (
+              <div class={`fl-thumb-strip ${stripClass}`}>
+                {thumbs.map((it) => (
+                  <img src={it.image_url} alt={it.title} loading="lazy" />
+                ))}
+              </div>
+            ) : (
+              <div class="fl-thumb-placeholder">No meal photos logged</div>
+            )}
+
+            <div class="fl-day-body">
+              <div class="fl-day-head">
+                <div>
+                  <div class="fl-day-name">{formatShortDate(iso)}</div>
+                  <div class="fl-day-url">{dateToPath(iso)}</div>
+                </div>
+                <span class={`fl-tag ${badge.tone}`}>{badge.label}</span>
+              </div>
+
+              {log ? (
+                <>
+                  <div class="fl-props" style="border-top: 0; padding-top: 0; margin-top: 0;">
+                    <span class="fl-tag gray">{log.total_calories} kcal</span>
+                    <span class="fl-tag green">{log.total_protein}g P</span>
+                    {log.water_liters > 0 && <span class="fl-tag blue">{log.water_liters} L</span>}
+                    {log.walk_minutes > 0 && <span class="fl-tag purple">{log.walk_minutes}m walk</span>}
+                  </div>
+                  {log.items.length > 0 && (
+                    <ul class="fl-meal-preview">
+                      {log.items.slice(0, 3).map((it) => (
+                        <li dir="auto">
+                          {it.time ? `${it.time} · ` : ""}
+                          {it.title}
+                        </li>
+                      ))}
+                      {log.items.length > 3 && <li>+{log.items.length - 3} more item(s)</li>}
+                    </ul>
+                  )}
+                </>
+              ) : (
+                <p class="fl-card-note">Open day to view or log meals.</p>
+              )}
+            </div>
+          </a>
+        );
+      })}
+    </section>
+  </div>
+</BaseLayout>

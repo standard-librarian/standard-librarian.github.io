@@ -1,0 +1,141 @@
+---
+import "@/src/styles/oss.css";
+import BaseLayout from "@/src/layouts/BaseLayout.astro";
+import PRList from "@/src/components/svelte/PRList.svelte";
+import { getCacheEntry } from "@/lib/db";
+import type { GitHubCache, GitHubRepo } from "@/lib/github";
+import { fetchGitHubCache } from "@/lib/github";
+
+Astro.response.headers.set("Cache-Control", "public, s-maxage=300, stale-while-revalidate=3600");
+
+async function getGitHubData(): Promise<GitHubCache | null> {
+  try {
+    const cached = await getCacheEntry<GitHubCache>("github:data");
+    if (cached) return cached;
+  } catch {
+    // DB not available
+  }
+  try {
+    return await fetchGitHubCache();
+  } catch {
+    return null;
+  }
+}
+
+function formatRelativeTime(iso: string): string {
+  const diff = Date.now() - new Date(iso).getTime();
+  const mins = Math.floor(diff / 60000);
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins}m ago`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `${hours}h ago`;
+  return `${Math.floor(hours / 24)}d ago`;
+}
+
+function formatRepoFooter(repo: GitHubRepo): string {
+  const parts: string[] = [];
+  if (repo.language) parts.push(repo.language);
+  if (repo.stargazers_count > 0) {
+    parts.push(
+      `${repo.stargazers_count >= 1000 ? `${(repo.stargazers_count / 1000).toFixed(1)}k` : repo.stargazers_count} ★`
+    );
+  }
+  if (repo.forks_count > 0) parts.push(`${repo.forks_count} forks`);
+  const days = Math.floor((Date.now() - new Date(repo.updated_at).getTime()) / 86400000);
+  const ago =
+    days === 0
+      ? "today"
+      : days === 1
+        ? "1d ago"
+        : days < 30
+          ? `${days}d ago`
+          : days < 365
+            ? `${Math.floor(days / 30)}mo ago`
+            : `${Math.floor(days / 365)}y ago`;
+  parts.push(`updated ${ago}`);
+  return parts.join(" · ");
+}
+
+const data = await getGitHubData();
+const totalPRs = data?.prs.length ?? 0;
+const mergedPRs = data?.prs.filter((p) => p.merged_at).length ?? 0;
+const totalRepos = data?.repos.length ?? 0;
+---
+
+<BaseLayout title="OSS" description="Open source contributions, featured projects, and PR activity.">
+  <section class="section">
+    <div class="container">
+      <div class="reveal">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap;">
+          <h1 class="section-title" style="margin: 0;">Open source</h1>
+          {data && (
+            <span style="font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em;">
+              synced {formatRelativeTime(data.last_updated)}
+            </span>
+          )}
+        </div>
+
+        {data && (
+          <div class="oss-stats">
+            <div>
+              <span class="oss-stat-value">{totalPRs}</span>
+              <span class="oss-stat-label">Pull requests</span>
+            </div>
+            <div>
+              <span class="oss-stat-value">{mergedPRs}</span>
+              <span class="oss-stat-label">Merged</span>
+            </div>
+            {totalRepos > 0 && (
+              <div>
+                <span class="oss-stat-value">{totalRepos}</span>
+                <span class="oss-stat-label">Own repos</span>
+              </div>
+            )}
+          </div>
+        )}
+
+        {!data && (
+          <p class="oss-empty">
+            GitHub data is not yet available.{" "}
+            <code style="font-size: 0.88em; background: var(--surface-2); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--line);">
+              GET /api/cron/github
+            </code>{" "}
+            to populate it.
+          </p>
+        )}
+
+        {data && data.repos.length > 0 && (
+          <div style="margin-bottom: 52px;">
+            <p class="oss-section-label">Featured repos</p>
+            <div class="oss-repo-grid">
+              {data.repos.map((repo) => (
+                <a href={repo.html_url} target="_blank" rel="noopener noreferrer" class="oss-repo">
+                  <span class="oss-repo-name">{repo.name}</span>
+                  <span class="oss-repo-desc">{repo.description ?? "No description."}</span>
+                  <span class="oss-repo-footer">{formatRepoFooter(repo)}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {data && data.prs.length > 0 && (
+          <div>
+            <p class="oss-section-label">PR activity</p>
+            <PRList prs={data.prs} client:visible />
+          </div>
+        )}
+
+        {data && data.repos.length === 0 && data.prs.length === 0 && (
+          <p class="oss-empty">
+            No data yet. Tag a GitHub repo with the topic{" "}
+            <code style="font-size: 0.88em; background: var(--surface-2); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--line);">
+              blog-featured
+            </code>{" "}
+            to surface it here.
+          </p>
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

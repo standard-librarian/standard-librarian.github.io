@@ -1,0 +1,18 @@
+---
+import "@/src/styles/food-log.css";
+import BaseLayout from "@/src/layouts/BaseLayout.astro";
+import VernierWeight from "@/src/components/svelte/VernierWeight.svelte";
+import { buildPublicWeightProgress, loadMergedWeights } from "@/lib/weights";
+
+Astro.response.headers.set("Cache-Control", "public, s-maxage=300, stale-while-revalidate=3600");
+
+const entries = await loadMergedWeights();
+const summary = buildPublicWeightProgress(entries);
+const sign = summary.total_delta_kg > 0 ? "+" : "−";
+const abs = Math.abs(summary.total_delta_kg).toFixed(1);
+const description = `${sign}${abs} kg relative progress across ${summary.total_weeks} weeks (${summary.count} check-ins).`;
+---
+
+<BaseLayout title="Weight Progress" description={description}>
+  <VernierWeight summary={summary} client:load />
+</BaseLayout>

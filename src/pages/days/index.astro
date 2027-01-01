@@ -1,0 +1,105 @@
+---
+import "@/src/styles/food-log.css";
+import BaseLayout from "@/src/layouts/BaseLayout.astro";
+import DateJumpInput from "@/src/components/svelte/DateJumpInput.svelte";
+import { dateToPath, formatShortDate, loadAllDailyFoods, todayCairoISO } from "@/lib/daily-food";
+
+Astro.response.headers.set("Cache-Control", "public, s-maxage=120, stale-while-revalidate=1200");
+
+function statusBadge(status: string): { label: string; tone: string } {
+  if (status === "on_track") return { label: "Complete", tone: "green" };
+  if (status === "maintenance") return { label: "Maintenance", tone: "yellow" };
+  if (status === "partial") return { label: "Partial", tone: "orange" };
+  if (status === "in_progress") return { label: "In progress", tone: "blue" };
+  return { label: "Logged", tone: "gray" };
+}
+
+const days = await loadAllDailyFoods();
+const today = todayCairoISO();
+---
+
+<BaseLayout
+  title="Daily Food Log · Archive"
+  description="Day-by-day food log with meal photos, calories, protein, water, and walking."
+>
+  <div class="fl-page">
+    <div class="fl-topbar">
+      <div class="fl-crumbs">
+        <a href="/">mdht.me</a>
+        <span class="sep">/</span>
+        <span class="cur">Days</span>
+      </div>
+
+      <div class="fl-nav-group">
+        <DateJumpInput currentDate={days[0]?.date ?? today} client:idle />
+        <a class="fl-btn active" href="/days/ingest">Log / Gemini</a>
+        <a class="fl-btn" href="/foods/latest">Latest 7d</a>
+        <a class="fl-btn" href="/this-week">This week</a>
+        <a class="fl-btn" href="/last-week">Last week</a>
+        <a class="fl-btn" href="/foods">Foods</a>
+        <a class="fl-btn" href="/weight">Weight</a>
+      </div>
+    </div>
+
+    <header class="fl-head">
+      <div class="fl-title-row">
+        <h1 class="fl-title">Daily Food Log</h1>
+        <span class="fl-tag gray">{days.length} days logged</span>
+      </div>
+      <p class="fl-sub">
+        Everything eaten each day with meal photos. Every day has its own permanent link like /2026/12/15 or /2026/12/18.
+      </p>
+    </header>
+
+    <section class="fl-week-grid">
+      {days.map((day) => {
+        const badge = statusBadge(day.status);
+        const thumbs = day.items.slice(0, 3);
+        const stripClass = thumbs.length === 1 ? "single" : thumbs.length === 2 ? "double" : "";
+
+        return (
+          <a href={dateToPath(day.date)} class="fl-day-card">
+            {thumbs.length > 0 ? (
+              <div class={`fl-thumb-strip ${stripClass}`}>
+                {thumbs.map((it) => (
+                  <img src={it.image_url} alt={it.title} loading="lazy" />
+                ))}
+              </div>
+            ) : (
+              <div class="fl-thumb-placeholder">No meal photos</div>
+            )}
+
+            <div class="fl-day-body">
+              <div class="fl-day-head">
+                <div>
+                  <div class="fl-day-name">{formatShortDate(day.date)}</div>
+                  <div class="fl-day-url">{dateToPath(day.date)}</div>
+                </div>
+                <span class={`fl-tag ${badge.tone}`}>{badge.label}</span>
+              </div>
+
+              <div class="fl-props" style="border-top: 0; padding-top: 0; margin-top: 0;">
+                <span class="fl-tag gray">{day.total_calories} kcal</span>
+                <span class="fl-tag green">{day.total_protein}g P</span>
+                {day.water_liters > 0 && <span class="fl-tag blue">{day.water_liters} L</span>}
+                {day.walk_minutes > 0 && <span class="fl-tag purple">{day.walk_minutes}m walk</span>}
+              </div>
+
+              {day.items.length > 0 && (
+                <ul class="fl-meal-preview">
+                  {day.items.slice(0, 3).map((it) => (
+                    <li dir="auto">
+                      {it.time ? `${it.time} · ` : ""}
+                      {it.title}
+                    </li>
+                  ))}
+                  {day.items.length > 3 && <li>+{day.items.length - 3} more item(s)</li>}
+                </ul>
+              )}
+            </div>
+          </a>
+        );
+      })}
+    </section>
+  </div>
+</BaseLayout>

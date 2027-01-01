@@ -1,7 +1,6 @@
-import { revalidatePath, revalidateTag } from "next/cache";
 import { ensureDailyFoodSchema, getDb } from "@/lib/db";
+import { invalidateTag } from "@/lib/core/ttl-cache";
 import {
-  dateToPath,
   loadDailyFood,
   todayCairoISO,
 } from "@/lib/daily-food";
@@ -224,13 +223,7 @@ export async function persistDailyFoodIngest(
   });
 
   const saved = await loadDailyFood(date, { fresh: true });
-  revalidateTag("daily-food");
-  revalidatePath(dateToPath(date));
-  revalidatePath("/foods");
-  revalidatePath("/foods/latest");
-  revalidatePath("/days");
-  revalidatePath("/this-week");
-  revalidatePath("/last-week");
+  invalidateTag("daily-food");
 
   return {
     ok: true,

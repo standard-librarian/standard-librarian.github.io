@@ -1,0 +1,18 @@
+---
+import "@/src/styles/food-log.css";
+import BaseLayout from "@/src/layouts/BaseLayout.astro";
+import FoodIngest from "@/src/components/svelte/FoodIngest.svelte";
+import { todayCairoISO } from "@/lib/daily-food";
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+
+const defaultDate = todayCairoISO();
+---
+
+<BaseLayout
+  title="Ingest Daily Food · Days"
+  description="Review, edit, and confirm food log payloads generated from AI chats before saving to mdht.me."
+  noIndex={true}
+>
+  <FoodIngest defaultDate={defaultDate} client:load />
+</BaseLayout>

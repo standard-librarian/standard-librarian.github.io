@@ -1,14 +1,22 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { NextRequest } from "next/server";
+import type { APIContext } from "astro";
 import { createAdminSessionToken, verifyAdminSessionToken } from "@/lib/auth";
-import { GET as getMcpInfo, POST as postMcp } from "@/app/api/mcp/route";
-import { GET as getCronGithub } from "@/app/api/cron/github/route";
-import { POST as postReaction } from "@/app/api/reactions/[slug]/route";
-import { POST as postWidget } from "@/app/api/widgets/route";
-import { POST as postInquiry } from "@/app/api/inquiries/route";
+import { GET as getMcpInfo, POST as postMcp } from "@/src/pages/api/mcp";
+import { GET as getCronGithub } from "@/src/pages/api/cron/github";
+import { POST as postReaction } from "@/src/pages/api/reactions/[slug]";
+import { POST as postWidget } from "@/src/pages/api/widgets/index";
+import { POST as postInquiry } from "@/src/pages/api/inquiries";
 import { ensureInquiriesSchema, ensureSchema, getDb } from "@/lib/db";
 
 const adminPassword = "super-secret-admin-pw";
+
+function ctx(request: Request, params: Record<string, string> = {}): APIContext {
+  return {
+    request,
+    url: new URL(request.url),
+    params,
+  } as unknown as APIContext;
+}
 
 beforeEach(() => {
   process.env.ADMIN_PASSWORD = adminPassword;
@@ -33,52 +41,62 @@ describe("signed admin sessions & API hardening", () => {
 
   it("blocks spoofed x-vercel-cron header on /api/cron/github", async () => {
     const res = await getCronGithub(
-      new NextRequest("http://localhost/api/cron/github", {
-        headers: { "x-vercel-cron": "1" },
-      })
+      ctx(
+        new Request("http://localhost/api/cron/github", {
+          headers: { "x-vercel-cron": "1" },
+        })
+      )
     );
     expect(res.status).toBe(401);
   });
 
   it("rejects non-emoji or non-existent post slugs on /api/reactions/[slug]", async () => {
     const badEmoji = await postReaction(
-      new NextRequest("http://localhost/api/reactions/nonexistent", {
-        method: "POST",
-        body: JSON.stringify({ emoji: "<script>", delta: 1 }),
-      }),
-      { params: { slug: "nonexistent" } }
+      ctx(
+        new Request("http://localhost/api/reactions/nonexistent", {
+          method: "POST",
+          body: JSON.stringify({ emoji: "<script>", delta: 1 }),
+        }),
+        { slug: "nonexistent" }
+      )
     );
     expect(badEmoji.status).toBe(400);
 
     await ensureSchema();
     const missingPost = await postReaction(
-      new NextRequest("http://localhost/api/reactions/does-not-exist-xyz", {
-        method: "POST",
-        body: JSON.stringify({ emoji: "🔥", delta: 1 }),
-      }),
-      { params: { slug: "does-not-exist-xyz" } }
+      ctx(
+        new Request("http://localhost/api/reactions/does-not-exist-xyz", {
+          method: "POST",
+          body: JSON.stringify({ emoji: "🔥", delta: 1 }),
+        }),
+        { slug: "does-not-exist-xyz" }
+      )
     );
     expect(missingPost.status).toBe(404);
   });
 
   it("enforces id format and 32 KB limit on /api/widgets", async () => {
     const badId = await postWidget(
-      new NextRequest("http://localhost/api/widgets", {
-        method: "POST",
-        body: JSON.stringify({ id: "../evil", name: "Bad", definition: "{}" }),
-      })
+      ctx(
+        new Request("http://localhost/api/widgets", {
+          method: "POST",
+          body: JSON.stringify({ id: "../evil", name: "Bad", definition: "{}" }),
+        })
+      )
     );
     expect(badId.status).toBe(400);
 
     const huge = await postWidget(
-      new NextRequest("http://localhost/api/widgets", {
-        method: "POST",
-        body: JSON.stringify({
-          id: "valid-huge-widget",
-          name: "Huge",
-          definition: JSON.stringify({ pad: "x".repeat(35000) }),
-        }),
-      })
+      ctx(
+        new Request("http://localhost/api/widgets", {
+          method: "POST",
+          body: JSON.stringify({
+            id: "valid-huge-widget",
+            name: "Huge",
+            definition: JSON.stringify({ pad: "x".repeat(35000) }),
+          }),
+        })
+      )
     );
     expect(huge.status).toBe(413);
   });
@@ -86,31 +104,35 @@ describe("signed admin sessions & API hardening", () => {
 
 describe("MCP server (/api/mcp) & lead inquiries", () => {
   it("serves discovery metadata on GET and JSON-RPC initialize + tools/list on POST", async () => {
-    const infoRes = await getMcpInfo();
+    const infoRes = await getMcpInfo(ctx(new Request("http://localhost/api/mcp")));
     expect(infoRes.status).toBe(200);
     const info = await infoRes.json();
     expect(info.ok).toBe(true);
     expect(info.endpoint).toBe("https://mdht.me/api/mcp");
 
     const initRes = await postMcp(
-      new NextRequest("http://localhost/api/mcp", {
-        method: "POST",
-        body: JSON.stringify({
-          jsonrpc: "2.0",
-          id: 1,
-          method: "initialize",
-          params: { protocolVersion: "2024-11-05" },
-        }),
-      })
+      ctx(
+        new Request("http://localhost/api/mcp", {
+          method: "POST",
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: 1,
+            method: "initialize",
+            params: { protocolVersion: "2024-11-05" },
+          }),
+        })
+      )
     );
     const init = await initRes.json();
     expect(init.result.serverInfo.name).toBe("mdht.me");
 
     const listRes = await postMcp(
-      new NextRequest("http://localhost/api/mcp", {
-        method: "POST",
-        body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" }),
-      })
+      ctx(
+        new Request("http://localhost/api/mcp", {
+          method: "POST",
+          body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" }),
+        })
+      )
     );
     const list = await listRes.json();
     const names = list.result.tools.map((t: { name: string }) => t.name);
@@ -121,32 +143,36 @@ describe("MCP server (/api/mcp) & lead inquiries", () => {
 
   it("calculates AWS->SFTPGo ROI savings and preserves weight privacy", async () => {
     const roiRes = await postMcp(
-      new NextRequest("http://localhost/api/mcp", {
-        method: "POST",
-        body: JSON.stringify({
-          jsonrpc: "2.0",
-          id: 3,
-          method: "tools/call",
-          params: {
-            name: "estimate_consulting_sprint",
-            arguments: { track: "sftp-aws-migration", monthly_transfer_gb: 10000, endpoints: 2 },
-          },
-        }),
-      })
+      ctx(
+        new Request("http://localhost/api/mcp", {
+          method: "POST",
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: 3,
+            method: "tools/call",
+            params: {
+              name: "estimate_consulting_sprint",
+              arguments: { track: "sftp-aws-migration", monthly_transfer_gb: 10000, endpoints: 2 },
+            },
+          }),
+        })
+      )
     );
     const roi = JSON.parse((await roiRes.json()).result.content[0].text);
     expect(roi.estimated_annual_savings_usd).toBeGreaterThan(15000);
 
     const wtRes = await postMcp(
-      new NextRequest("http://localhost/api/mcp", {
-        method: "POST",
-        body: JSON.stringify({
-          jsonrpc: "2.0",
-          id: 4,
-          method: "tools/call",
-          params: { name: "get_weight_progress", arguments: {} },
-        }),
-      })
+      ctx(
+        new Request("http://localhost/api/mcp", {
+          method: "POST",
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: 4,
+            method: "tools/call",
+            params: { name: "get_weight_progress", arguments: {} },
+          }),
+        })
+      )
     );
     const wtText = (await wtRes.json()).result.content[0].text;
     expect(wtText).not.toContain("170.1");
@@ -156,16 +182,18 @@ describe("MCP server (/api/mcp) & lead inquiries", () => {
 
   it("persists valid inquiries via /api/inquiries and ignores honeypot bots", async () => {
     const res = await postInquiry(
-      new NextRequest("http://localhost/api/inquiries", {
-        method: "POST",
-        body: JSON.stringify({
-          name: "CTO Tester",
-          contact: "cto@test-mcp.local",
-          track: "ai-mcp",
-          timeline: "This week",
-          details: "We need a production OAuth 2.0 PKCE MCP server for internal Postgres.",
-        }),
-      })
+      ctx(
+        new Request("http://localhost/api/inquiries", {
+          method: "POST",
+          body: JSON.stringify({
+            name: "CTO Tester",
+            contact: "cto@test-mcp.local",
+            track: "ai-mcp",
+            timeline: "This week",
+            details: "We need a production OAuth 2.0 PKCE MCP server for internal Postgres.",
+          }),
+        })
+      )
     );
     expect(res.status).toBe(201);
     const body = await res.json();
@@ -173,15 +201,17 @@ describe("MCP server (/api/mcp) & lead inquiries", () => {
     expect(body.id).toMatch(/^inq_/);
 
     const botRes = await postInquiry(
-      new NextRequest("http://localhost/api/inquiries", {
-        method: "POST",
-        body: JSON.stringify({
-          name: "Spammer",
-          contact: "spam@test-mcp.local",
-          details: "buy cheap links",
-          website: "https://spam.example",
-        }),
-      })
+      ctx(
+        new Request("http://localhost/api/inquiries", {
+          method: "POST",
+          body: JSON.stringify({
+            name: "Spammer",
+            contact: "spam@test-mcp.local",
+            details: "buy cheap links",
+            website: "https://spam.example",
+          }),
+        })
+      )
     );
     expect(botRes.status).toBe(201);
     expect((await botRes.json()).id).toBe("accepted");

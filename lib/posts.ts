@@ -1,6 +1,6 @@
-import { unstable_cache } from "next/cache";
 import readingTime from "reading-time";
 import { db, ensureSchema } from "@/lib/db";
+import { cachedByTag } from "@/lib/core/ttl-cache";
 
 export type Post = {
   slug: string;
@@ -46,6 +46,7 @@ function rowToPostSummary(row: Record<string, unknown>): PostSummary {
 }
 
 async function fetchPublicPostSummariesUncached(): Promise<PostSummary[]> {
+  if (!process.env.TURSO_DATABASE_URL) return [];
   await ensureSchema();
   const result = await db.execute(
     "SELECT slug, title, date, tags, summary, reading_time, is_unlisted FROM posts WHERE is_unlisted = 0 ORDER BY date DESC"
@@ -53,19 +54,10 @@ async function fetchPublicPostSummariesUncached(): Promise<PostSummary[]> {
   return result.rows.map((r) => rowToPostSummary(r as Record<string, unknown>));
 }
 
-const fetchPublicPostSummariesCached = unstable_cache(
-  fetchPublicPostSummariesUncached,
-  ["public-post-summaries"],
-  { revalidate: 300, tags: ["posts"] }
-);
-
-/**
- * Fast metadata-only listing (never fetches full post markdown bodies).
- * Cached via Next.js Data Cache for 5 min and invalidated on-demand by /api/posts.
- */
 export async function getPostSummaries(
   options: GetAllPostsOptions = {}
 ): Promise<PostSummary[]> {
+  if (!process.env.TURSO_DATABASE_URL) return [];
   if (options.includeUnlisted) {
     await ensureSchema();
     const result = await db.execute(
@@ -73,15 +65,16 @@ export async function getPostSummaries(
     );
     return result.rows.map((r) => rowToPostSummary(r as Record<string, unknown>));
   }
-  if (process.env.VITEST) {
-    return fetchPublicPostSummariesUncached();
-  }
-  return fetchPublicPostSummariesCached();
+  return cachedByTag("public-post-summaries", fetchPublicPostSummariesUncached, {
+    ttlSeconds: 300,
+    tags: ["posts"],
+  });
 }
 
 export async function getAllPosts(
   options: GetAllPostsOptions = {}
 ): Promise<Post[]> {
+  if (!process.env.TURSO_DATABASE_URL) return [];
   await ensureSchema();
   const result = await db.execute(
     options.includeUnlisted
@@ -94,6 +87,7 @@ export async function getAllPosts(
 export async function getPostSlugs(
   options: GetAllPostsOptions = {}
 ): Promise<string[]> {
+  if (!process.env.TURSO_DATABASE_URL) return [];
   await ensureSchema();
   const result = await db.execute(
     options.includeUnlisted
@@ -104,6 +98,7 @@ export async function getPostSlugs(
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
+  if (!process.env.TURSO_DATABASE_URL) return null;
   await ensureSchema();
   const result = await db.execute({
     sql: "SELECT * FROM posts WHERE slug = ?",

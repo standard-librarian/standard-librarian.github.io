@@ -1,0 +1,43 @@
+---
+import "@/src/styles/admin.css";
+import BaseLayout from "@/src/layouts/BaseLayout.astro";
+import { getPostSummaries } from "@/lib/posts";
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+const posts = await getPostSummaries();
+---
+
+<BaseLayout title="Admin" noIndex={true}>
+  <section class="section">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;">
+        <h1 class="section-title" style="margin: 0;">Admin</h1>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a class="btn primary" href="/days/ingest">Log Food</a>
+          <a class="btn ghost" href="/weight">Weight</a>
+          <button
+            type="button"
+            class="btn ghost"
+            onclick="fetch('/api/admin/logout',{method:'POST'}).then(function(){location.assign('/');});"
+          >
+            Log out
+          </button>
+        </div>
+      </div>
+
+      <div class="post-list">
+        {posts.map((post) => (
+          <div class="post-list-item">
+            <a class="post-list-item-link" href={`/posts/${post.slug}`}>
+              <div class="post-list-item-header">
+                <span class="post-list-title">{post.title}</span>
+                <span class="post-list-date">{post.date}</span>
+              </div>
+              <p class="post-list-summary">{post.summary}</p>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
