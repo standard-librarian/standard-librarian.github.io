@@ -5,7 +5,7 @@
 
   const THEMES: { id: SiteTheme; label: string; color: string }[] = [
     { id: "crimson", label: "Swiss", color: "#d61f1f" },
-    { id: "platinum", label: "OS 9", color: "#5d7799" },
+    { id: "platinum", label: "OS 9", color: "#0a0a0c" },
     { id: "obsidian", label: "Dark", color: "#050507" },
   ];
 

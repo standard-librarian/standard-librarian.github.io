@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/src/layouts/BaseLayout.astro";
 import HybridHero from "@/src/components/svelte/HybridHero.svelte";
+import Os9DeskExperience from "@/src/components/svelte/Os9DeskExperience.svelte";
 import AwsSftpCostComparator from "@/src/components/svelte/AwsSftpCostComparator.svelte";
 import EdgeLatencyProof from "@/src/components/svelte/EdgeLatencyProof.svelte";
 import LibrarySpines from "@/src/components/svelte/LibrarySpines.svelte";
@@ -54,7 +55,18 @@ const featuredSystems = [
 ---
 
 <BaseLayout>
-  <HybridHero
+  <div class="hide-in-os9">
+    <HybridHero
+      postCount={allPosts.length}
+      weightDeltaLabel={weightDeltaLabel}
+      weightWeeks={weightWeeks}
+      latestPostSlug={latestPost?.slug}
+      latestPostTitle={latestPost?.title}
+      client:load
+    />
+  </div>
+
+  <Os9DeskExperience
     postCount={allPosts.length}
     weightDeltaLabel={weightDeltaLabel}
     weightWeeks={weightWeeks}

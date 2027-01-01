@@ -2,11 +2,13 @@
 import "@/src/styles/globals.css";
 import "@/src/styles/awwwards-system.css";
 import "@/src/styles/themes-u12-u18.css";
+import "@/src/styles/os9-indx.css";
 import { site } from "@/lib/site";
 import CommandPalette from "@/src/components/svelte/CommandPalette.svelte";
 import SwissIndex from "@/src/components/svelte/SwissIndex.svelte";
 import ReadingProgressPill from "@/src/components/svelte/ReadingProgressPill.svelte";
 import ThemeSwitcher from "@/src/components/svelte/ThemeSwitcher.svelte";
+import Os9MotionControls from "@/src/components/svelte/Os9MotionControls.svelte";
 
 interface Props {
   title?: string;
@@ -89,7 +91,7 @@ const SPECULATION_RULES = JSON.stringify({
           if (t === "crimson" || t === "platinum" || t === "obsidian") {
             document.documentElement.dataset.theme = t;
             var m = document.querySelector('meta[name="theme-color"]');
-            if (m) m.setAttribute("content", t === "crimson" ? "#d61f1f" : t === "platinum" ? "#5d7799" : "#050507");
+            if (m) m.setAttribute("content", t === "crimson" ? "#d61f1f" : t === "platinum" ? "#0a0a0c" : "#050507");
           }
         } catch (_) {}
       })();
@@ -238,15 +240,9 @@ const SPECULATION_RULES = JSON.stringify({
       <CommandPalette client:idle />
       <SwissIndex pathname={pathname} client:idle />
       <ReadingProgressPill client:idle />
+      <Os9MotionControls client:idle />
 
       <main>
-        <!-- Classic Mac OS 9 Platinum Window Titlebar (active in OS 9 theme) -->
-        <div class="os9-window-bar no-print" aria-hidden="true">
-          <span class="os9-win-box"></span>
-          <span class="os9-pinstripes"></span>
-          <span class="os9-win-title">Mdht HD — {pathname === "/" ? "Desktop" : pathname}</span>
-          <span class="os9-pinstripes"></span>
-        </div>
         <slot />
       </main>
 
@@ -304,8 +300,13 @@ const SPECULATION_RULES = JSON.stringify({
             <p class="sf-monument">MDHT.ME</p>
           </div>
 
+          <div class="os9-footer-voxel only-os9" id="mdht-os9-footer-voxel" aria-hidden="true">
+            <canvas width="960" height="170"></canvas>
+            <div class="os9-footer-lockup">MDHT.ME</div>
+          </div>
+
           <div class="sf-bottom">
-            <span>Astro 5 · Svelte 5 · SW v12 Offline-First</span>
+            <span>Astro 5 · Svelte 5 · SW v13 Offline-First</span>
             <span>Press / or ⌘K to search · Press M for Swiss Index</span>
           </div>
         </div>
