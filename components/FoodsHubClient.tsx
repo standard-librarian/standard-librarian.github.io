@@ -7,6 +7,7 @@ import type { DailyFoodLog } from "@/lib/daily-food-baseline";
 import { PANTRY_FOODS, type PantryFood } from "@/lib/pantry-foods";
 import { CopyLinkButton } from "@/components/FoodLogClient";
 import { FoodTimelineView } from "@/components/FoodTimelineView";
+import { copyTextReliably } from "@/lib/clipboard";
 
 const DV_NA = 2300;
 
@@ -109,12 +110,8 @@ export function FoodsHubClient({
 
   async function copyItemLink(id: string) {
     const url = `https://mdht.me/foods?item=${encodeURIComponent(id)}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setToast(`Copied ${url.replace("https://", "")}`);
-    } catch {
-      setToast(url);
-    }
+    await copyTextReliably(url);
+    setToast(`Copied ${url.replace("https://", "")}`);
     setTimeout(() => setToast(null), 1800);
   }
 

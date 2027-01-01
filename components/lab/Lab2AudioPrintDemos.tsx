@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { WeightProgressPoint, WeightProgressSummary } from "@/lib/weights";
 import { DAILY_TARGETS, type DailyFoodLog } from "@/lib/daily-food-baseline";
+import { copyTextReliably } from "@/lib/clipboard";
 
 /* ============================================================================
    R2 #09 — TR-808 / Pocket Operator Meal Step Sequencer
@@ -287,11 +288,7 @@ export function DemoR212BoardingPass() {
 
   async function tearStub() {
     setTorn((t) => !t);
-    try {
-      await navigator.clipboard.writeText("https://mdht.me/foods/latest");
-    } catch {
-      // ignore
-    }
+    await copyTextReliably("https://mdht.me/foods/latest");
   }
 
   return (

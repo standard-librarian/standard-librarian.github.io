@@ -13,7 +13,7 @@
     </style>
   </head>
   <body>
-    <iframe id="f" title="mdht"></iframe>
+    <iframe id="f" title="mdht" allow="clipboard-write; clipboard-read"></iframe>
     <script>
       (function () {
         var ORIGIN = "https://mdht.vercel.app";
@@ -23,7 +23,14 @@
 
         var lastPath = initialPath;
         window.addEventListener("message", function (e) {
-          if (e.origin !== ORIGIN || !e.data || e.data.type !== "mdht:nav") return;
+          if (e.origin !== ORIGIN || !e.data) return;
+          if (e.data.type === "mdht:copy" && typeof e.data.text === "string") {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(e.data.text).catch(function () {});
+            }
+            return;
+          }
+          if (e.data.type !== "mdht:nav") return;
           var nextPath = typeof e.data.path === "string" && e.data.path.charAt(0) === "/" ? e.data.path : null;
           if (nextPath && nextPath !== lastPath) {
             lastPath = nextPath;

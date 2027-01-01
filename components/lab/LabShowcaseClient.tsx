@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { copyTextReliably } from "@/lib/clipboard";
 import type { WeightProgressSummary } from "@/lib/weights";
 import type { DailyFoodLog } from "@/lib/daily-food-baseline";
 import {
@@ -330,13 +331,10 @@ export function LabShowcaseClient({
         return item ? `${item.key} ${item.title}` : k;
       })
       .join(", ");
-    try {
-      await navigator.clipboard.writeText(`My mdht.me picks: ${names}`);
-    } catch {
-      // ignore
-    }
+    const text = `My mdht.me picks: ${names}`;
+    await copyTextReliably(text);
     setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+    setTimeout(() => setCopied(false), 2000);
   }
 
   return (

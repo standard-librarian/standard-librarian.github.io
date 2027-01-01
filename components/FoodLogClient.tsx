@@ -2,19 +2,16 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { copyTextReliably } from "@/lib/clipboard";
 
 export function CopyLinkButton({ path, label = "Share" }: { path: string; label?: string }) {
   const [copied, setCopied] = useState(false);
 
   async function onCopy() {
     const url = `https://mdht.me${path}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-    }
+    const ok = await copyTextReliably(url);
+    setCopied(ok);
+    if (ok) setTimeout(() => setCopied(false), 1800);
   }
 
   return (
