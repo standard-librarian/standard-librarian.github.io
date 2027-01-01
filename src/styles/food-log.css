@@ -1668,6 +1668,7 @@
 
 .ing-ex-title {
   color: var(--ink);
+  text-align: left;
 }
 
 .ing-ex-macros {

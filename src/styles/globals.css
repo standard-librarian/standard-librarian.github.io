@@ -988,10 +988,10 @@ main {
 
     .nav-links {
         grid-area: nav;
-        gap: 9px;
+        gap: 6px;
         justify-content: space-between;
-        font-size: 0.7rem;
-        letter-spacing: 0.04em;
+        font-size: 0.67rem;
+        letter-spacing: 0.02em;
         overflow-x: auto;
         scrollbar-width: none;
         padding: 2px 0;
