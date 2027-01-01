@@ -7,7 +7,6 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { site } from "@/lib/site";
 import { CommandPalette } from "@/components/CommandPalette";
 import ElectricSelection from "@/components/ElectricSelection";
-import { IframeUrlBridge } from "@/components/IframeUrlBridge";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -41,6 +40,11 @@ export const metadata: Metadata = {
     icon: "/icon.png",
     apple: "/apple-icon.png",
   },
+  alternates: {
+    types: {
+      "application/rss+xml": `${site.url}/rss.xml`,
+    },
+  },
   twitter: {
     card: "summary_large_image",
     title: site.title,
@@ -62,7 +66,6 @@ export default function RootLayout({
           <main>{children}</main>
           <SiteFooter />
         </div>
-        <IframeUrlBridge />
         <ElectricSelection />
         <Analytics />
       </body>
