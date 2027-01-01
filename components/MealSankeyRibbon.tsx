@@ -93,9 +93,12 @@ export function MealSankeyRibbon({
   logs: DailyFoodLog[];
   scopeLabel: string;
 }) {
-  const [focus, setFocus] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [pinned, setPinned] = useState<string | null>(null);
 
-  const { buckets, totalKcal, totalP, proteinKcal, otherKcal, proteinPct } = useMemo(() => {
+  const focus = pinned ?? hovered;
+
+  const { buckets, dayCount, avgKcal, avgP, proteinKcal, otherKcal, proteinPct } = useMemo(() => {
     const sums: Record<"bf" | "ln" | "sn" | "dn", { kcal: number; p: number }> = {
       bf: { kcal: 0, p: 0 },
       ln: { kcal: 0, p: 0 },
@@ -103,7 +106,10 @@ export function MealSankeyRibbon({
       dn: { kcal: 0, p: 0 },
     };
 
-    for (const log of logs) {
+    const validLogs = logs.filter((l) => l.items.length > 0);
+    const divisor = Math.max(1, validLogs.length);
+
+    for (const log of validLogs) {
       for (const item of log.items) {
         if (item.calories <= 0 && item.protein_g <= 0) continue;
         const k = classifyMeal(item);
@@ -113,10 +119,10 @@ export function MealSankeyRibbon({
     }
 
     const raw: Bucket[] = [
-      { id: "bf", name: "Breakfast", color: "#60a5fa", ...sums.bf },
-      { id: "ln", name: "Lunch", color: "#4ade80", ...sums.ln },
-      { id: "sn", name: "Snacks & Drinks", color: "#fbbf24", ...sums.sn },
-      { id: "dn", name: "Dinner", color: "#c084fc", ...sums.dn },
+      { id: "bf", name: "Breakfast", color: "#60a5fa", kcal: Math.round(sums.bf.kcal / divisor), p: Math.round((sums.bf.p / divisor) * 10) / 10 },
+      { id: "ln", name: "Lunch", color: "#4ade80", kcal: Math.round(sums.ln.kcal / divisor), p: Math.round((sums.ln.p / divisor) * 10) / 10 },
+      { id: "sn", name: "Snacks & Drinks", color: "#fbbf24", kcal: Math.round(sums.sn.kcal / divisor), p: Math.round((sums.sn.p / divisor) * 10) / 10 },
+      { id: "dn", name: "Dinner", color: "#c084fc", kcal: Math.round(sums.dn.kcal / divisor), p: Math.round((sums.dn.p / divisor) * 10) / 10 },
     ];
 
     const nonEmpty = raw.filter((b) => b.kcal > 0 || b.p > 0);
@@ -128,17 +134,21 @@ export function MealSankeyRibbon({
 
     return {
       buckets: nonEmpty,
-      totalKcal: tk,
-      totalP: tp,
+      dayCount: validLogs.length,
+      avgKcal: tk,
+      avgP: tp,
       proteinKcal: pk,
       otherKcal: ok,
       proteinPct: pct,
     };
   }, [logs]);
 
-  if (buckets.length === 0 || totalKcal <= 0) {
+  if (buckets.length === 0 || avgKcal <= 0) {
     return null;
   }
+
+  const isAvg = dayCount > 1;
+  const unitSuffix = isAvg ? "/day" : "";
 
   const W = 560;
   const H = 212;
@@ -151,21 +161,19 @@ export function MealSankeyRibbon({
   const gap = 8;
   const availH = H - padTop - padBottom - gap * Math.max(0, buckets.length - 1);
 
-  // Allocate left bar heights proportionally so their sum equals availH exactly
-  const rawLeftHeights = buckets.map((b) => Math.max(20, (b.kcal / totalKcal) * availH));
+  const rawLeftHeights = buckets.map((b) => Math.max(20, (b.kcal / avgKcal) * availH));
   const rawLeftSum = rawLeftHeights.reduce((a, h) => a + h, 0);
   const leftHeights = rawLeftHeights.map((h) => (h / rawLeftSum) * availH);
 
   const rightGap = 14;
   const rightTotalH = H - padTop - padBottom - rightGap;
-  const rightProtH = Math.max(38, Math.min(rightTotalH - 42, (proteinKcal / totalKcal) * rightTotalH + 18));
+  const rightProtH = Math.max(38, Math.min(rightTotalH - 42, (proteinKcal / avgKcal) * rightTotalH + 18));
   const rightOtherH = Math.max(38, rightTotalH - rightProtH);
   const rightProtTop = padTop;
   const rightOtherTop = rightProtTop + rightProtH + rightGap;
 
-  // Compute exact protein / other slice heights on the right bars
   const rawProtSlices = buckets.map((b) =>
-    b.p > 0 && totalP > 0 ? (b.p / totalP) * rightProtH : 0
+    b.p > 0 && avgP > 0 ? (b.p / avgP) * rightProtH : 0
   );
   const rawOtherSlices = buckets.map((b) => {
     const bOther = Math.max(0, b.kcal - Math.min(b.kcal, b.p * 4));
@@ -185,22 +193,27 @@ export function MealSankeyRibbon({
       <div className="fl-sankey-head">
         <div>
           <h2 className="fl-section-title" style={{ margin: 0 }}>
-            Meals → Macros Flow
+            Meals → Macros Flow {isAvg ? "· Daily Avg" : ""}
           </h2>
           <span className="fl-sankey-sub">{scopeLabel}</span>
         </div>
-        {activeBucket ? (
-          <button
-            type="button"
-            className="fl-btn subtle"
-            style={{ height: 26, fontSize: "0.74rem" }}
-            onClick={() => setFocus(null)}
-          >
-            Show all
-          </button>
-        ) : (
-          <span className="fl-sankey-hint">Tap a meal to isolate</span>
-        )}
+        <div className="fl-sankey-head-action">
+          {pinned ? (
+            <button
+              type="button"
+              className="fl-btn subtle"
+              style={{ height: 26, fontSize: "0.74rem" }}
+              onClick={() => {
+                setPinned(null);
+                setHovered(null);
+              }}
+            >
+              Show all
+            </button>
+          ) : (
+            <span className="fl-sankey-hint">Hover or tap a meal</span>
+          )}
+        </div>
       </div>
 
       <svg
@@ -208,6 +221,7 @@ export function MealSankeyRibbon({
         className="fl-sankey-svg"
         role="img"
         aria-label="Sankey flow from meals to protein and carbs plus fat"
+        onMouseLeave={() => setHovered(null)}
       >
         {buckets.map((b, idx) => {
           const hL = leftHeights[idx];
@@ -225,7 +239,6 @@ export function MealSankeyRibbon({
           yRP += hP;
           yRO += hO;
 
-          // Keep ribbon ends strictly inside the bar's vertical bounds (2px inset from rounded caps)
           const inset = Math.min(2, hL * 0.12);
           const innerTop = srcY + inset;
           const innerBot = srcY + hL - inset;
@@ -258,10 +271,9 @@ export function MealSankeyRibbon({
             <g
               key={b.id}
               opacity={dimmed ? 0.14 : 1}
-              style={{ cursor: "pointer", transition: "opacity 0.2s ease" }}
-              onMouseEnter={() => setFocus(b.id)}
-              onMouseLeave={() => setFocus(null)}
-              onClick={() => setFocus(focus === b.id ? null : b.id)}
+              style={{ cursor: "pointer", transition: "opacity 0.18s ease" }}
+              onMouseEnter={() => setHovered(b.id)}
+              onClick={() => setPinned((prev) => (prev === b.id ? null : b.id))}
             >
               <rect x={xLeft} y={srcY} width={leftBarW} height={hL} rx="3" fill={b.color} />
               <text
@@ -276,7 +288,6 @@ export function MealSankeyRibbon({
                 {b.name}
               </text>
 
-              {/* Tapered Ribbon to Protein */}
               {hasProt && (
                 <path
                   d={buildTaperedRibbonPath(
@@ -292,7 +303,6 @@ export function MealSankeyRibbon({
                 />
               )}
 
-              {/* Tapered Ribbon to Carbs & Fat */}
               {hasOther && (
                 <path
                   d={buildTaperedRibbonPath(
@@ -330,7 +340,7 @@ export function MealSankeyRibbon({
           fontSize="12"
           fontFamily="var(--font-sans), sans-serif"
         >
-          {totalP}g ({proteinPct}%)
+          {avgP}g{unitSuffix} ({proteinPct}%)
         </text>
 
         {/* Right Node: Carbs & Fat */}
@@ -352,21 +362,32 @@ export function MealSankeyRibbon({
           fontSize="12"
           fontFamily="var(--font-sans), sans-serif"
         >
-          {otherKcal.toLocaleString()} kcal
+          {otherKcal.toLocaleString()} kcal{unitSuffix}
         </text>
       </svg>
 
-      {activeBucket && (
-        <div className="fl-sankey-readout">
-          <strong>{activeBucket.name}</strong> ·{" "}
-          <span style={{ color: "#4ade80", fontWeight: 600 }}>
-            {Math.round(activeBucket.p)}g protein (
-            {totalP > 0 ? Math.round((activeBucket.p / totalP) * 100) : 0}% of total)
-          </span>{" "}
-          · {activeBucket.kcal.toLocaleString()} kcal (
-          {Math.round((activeBucket.kcal / totalKcal) * 100)}% of kcal)
-        </div>
-      )}
+      {/* Always mounted with fixed height so hovering NEVER shifts page content */}
+      <div className="fl-sankey-readout">
+        {activeBucket ? (
+          <>
+            <strong>{activeBucket.name}</strong> ·{" "}
+            <span style={{ color: "#4ade80", fontWeight: 600 }}>
+              {Math.round(activeBucket.p)}g{unitSuffix} protein (
+              {avgP > 0 ? Math.round((activeBucket.p / avgP) * 100) : 0}%)
+            </span>{" "}
+            · {activeBucket.kcal.toLocaleString()} kcal{unitSuffix} (
+            {Math.round((activeBucket.kcal / avgKcal) * 100)}%)
+          </>
+        ) : (
+          <>
+            <strong>{isAvg ? `Daily avg (${dayCount}d)` : "Day total"}</strong> ·{" "}
+            <span style={{ color: "#4ade80", fontWeight: 600 }}>
+              {avgP}g{unitSuffix} protein ({proteinPct}%)
+            </span>{" "}
+            · {avgKcal.toLocaleString()} kcal{unitSuffix}
+          </>
+        )}
+      </div>
     </section>
   );
 }

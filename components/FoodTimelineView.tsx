@@ -84,8 +84,8 @@ export function FoodTimelineView({
   }, [visibleDates, byDate]);
 
   const sankeyScope = selectedIso
-    ? `${fmtLong(selectedIso)} · flow from meals into protein & remaining kcal`
-    : `${sankeyLogs.length} logged day${sankeyLogs.length === 1 ? "" : "s"} combined · tap any day above to inspect solo`;
+    ? `${fmtLong(selectedIso)} · single-day flow from meals into protein & remaining kcal`
+    : `Daily average across ${sankeyLogs.length} logged day${sankeyLogs.length === 1 ? "" : "s"} · tap a day above to inspect solo`;
 
   const maxBarKcal = Math.max(
     DAILY_TARGETS.calories_cap * 1.2,
