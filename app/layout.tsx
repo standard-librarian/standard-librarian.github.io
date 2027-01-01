@@ -8,7 +8,6 @@ import { site } from "@/lib/site";
 import { CommandPalette } from "@/components/CommandPalette";
 import ElectricSelection from "@/components/ElectricSelection";
 import { IframeUrlBridge } from "@/components/IframeUrlBridge";
-import { MobileBottomNav } from "@/components/MobileBottomNav";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -22,7 +21,6 @@ export const viewport: Viewport = {
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
-  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
@@ -63,7 +61,6 @@ export default function RootLayout({
           <CommandPalette />
           <main>{children}</main>
           <SiteFooter />
-          <MobileBottomNav />
         </div>
         <IframeUrlBridge />
         <ElectricSelection />

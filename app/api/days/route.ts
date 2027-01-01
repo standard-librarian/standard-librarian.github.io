@@ -3,13 +3,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { ensureDailyFoodSchema, getDb } from "@/lib/db";
 import {
+  dateToPath,
   getCurrentWeekEndingSaturday,
   getWeekEndingSaturday,
   isValidIsoDate,
   loadAllDailyFoods,
   loadDailyFood,
-  todayCairoISO,
 } from "@/lib/daily-food";
+import { persistDailyFoodIngest } from "@/lib/food-ingest-server";
 
 export const dynamic = "force-dynamic";
 
@@ -37,24 +38,38 @@ function isAuthorized(req: NextRequest): boolean {
 }
 
 export async function GET(req: NextRequest) {
+  const authCheck = req.nextUrl.searchParams.get("auth");
+  if (authCheck === "1" || authCheck === "true") {
+    return NextResponse.json(
+      { ok: true, authenticated: isAuthorized(req) },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
   const dateParam = (req.nextUrl.searchParams.get("date") || "").trim();
   const weekParam = (req.nextUrl.searchParams.get("week") || "").trim();
   const endParam = (req.nextUrl.searchParams.get("end") || "").trim();
+  const fresh = req.nextUrl.searchParams.get("fresh") === "1";
 
-  const headers = {
-    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
-    "Access-Control-Allow-Origin": "*",
-  };
+  const headers: Record<string, string> = fresh
+    ? { "Cache-Control": "no-store" }
+    : {
+        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+        "Access-Control-Allow-Origin": "*",
+      };
 
   if (dateParam) {
     if (!isValidIsoDate(dateParam)) {
-      return NextResponse.json({ ok: false, error: "Invalid date format; expected YYYY-MM-DD." }, { status: 400 });
+      return NextResponse.json(
+        { ok: false, error: "Invalid date format; expected YYYY-MM-DD." },
+        { status: 400 }
+      );
     }
-    const day = await loadDailyFood(dateParam);
+    const day = await loadDailyFood(dateParam, { fresh });
     return NextResponse.json({ ok: true, date: dateParam, day }, { headers });
   }
 
-  const allDays = await loadAllDailyFoods();
+  const allDays = await loadAllDailyFoods({ fresh });
 
   if (weekParam === "this" || weekParam === "current") {
     const wk = getCurrentWeekEndingSaturday(endParam || undefined);
@@ -85,179 +100,40 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({ ok: true, count: allDays.length, days: allDays }, { headers });
 }
 
-interface IncomingItem {
-  id?: string;
-  time?: string;
-  title?: string;
-  calories?: number;
-  protein_g?: number;
-  carbs_g?: number | null;
-  fat_g?: number | null;
-  sodium_mg?: number | null;
-  potassium_mg?: number | null;
-  image_url?: string;
-  note?: string;
-}
-
 export async function POST(req: NextRequest) {
   if (!isAuthorized(req)) {
     return NextResponse.json(
-      { ok: false, error: "Unauthorized. Provide Authorization: Bearer <WEIGHT_API_KEY or ADMIN_PASSWORD>." },
+      {
+        ok: false,
+        error: "Unauthorized. Sign in as owner or provide Authorization: Bearer <ADMIN_PASSWORD or WEIGHT_API_KEY>.",
+      },
       { status: 401 }
     );
   }
-  if (!process.env.TURSO_DATABASE_URL) {
-    return NextResponse.json(
-      { ok: false, error: "TURSO_DATABASE_URL is not configured." },
-      { status: 503 }
-    );
-  }
 
-  let body: Record<string, unknown>;
+  let body: unknown;
   try {
-    body = (await req.json()) as Record<string, unknown>;
+    body = await req.json();
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid JSON body." }, { status: 400 });
   }
 
-  const date =
-    typeof body.date === "string" && body.date.trim()
-      ? body.date.trim()
-      : todayCairoISO();
-  if (!isValidIsoDate(date)) {
-    return NextResponse.json({ ok: false, error: "Invalid date; expected YYYY-MM-DD." }, { status: 400 });
+  const result = await persistDailyFoodIngest(body, { defaultMode: "append" });
+  if (!result.ok) {
+    return NextResponse.json({ ok: false, error: result.error }, { status: result.status });
   }
 
-  await ensureDailyFoodSchema();
-  const db = getDb();
-  const now = new Date().toISOString();
-
-  // If items array is passed, replace items for that date
-  if (Array.isArray(body.items)) {
-    await db.execute({ sql: "DELETE FROM daily_food_items WHERE date = ?", args: [date] });
-    const list = body.items as IncomingItem[];
-    for (let i = 0; i < list.length; i++) {
-      const it = list[i];
-      const title = String(it.title || "").trim();
-      if (!title) continue;
-      const itemId = (it.id && String(it.id).trim()) || `${date}-${Date.now()}-${i}`;
-      await db.execute({
-        sql: `INSERT INTO daily_food_items
-          (id, date, time, title, calories, protein_g, carbs_g, fat_g, sodium_mg, potassium_mg, image_url, note, sort_order, updated_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        args: [
-          itemId,
-          date,
-          String(it.time || "").trim().slice(0, 16),
-          title.slice(0, 240),
-          Math.round(Number(it.calories || 0)),
-          Number(it.protein_g || 0),
-          it.carbs_g === undefined || it.carbs_g === null ? null : Number(it.carbs_g),
-          it.fat_g === undefined || it.fat_g === null ? null : Number(it.fat_g),
-          it.sodium_mg === undefined || it.sodium_mg === null ? null : Math.round(Number(it.sodium_mg)),
-          it.potassium_mg === undefined || it.potassium_mg === null ? null : Math.round(Number(it.potassium_mg)),
-          String(it.image_url || "/days/images/clean-cut-plate.jpg").trim().slice(0, 500),
-          String(it.note || "").trim().slice(0, 240),
-          i,
-          now,
-        ],
-      });
-    }
-  } else if (body.item && typeof body.item === "object") {
-    // Append or upsert a single meal item
-    const it = body.item as IncomingItem;
-    const title = String(it.title || "").trim();
-    if (!title) {
-      return NextResponse.json({ ok: false, error: "item.title is required." }, { status: 400 });
-    }
-    const itemId = (it.id && String(it.id).trim()) || `${date}-${Date.now()}`;
-    await db.execute({
-      sql: `INSERT INTO daily_food_items
-        (id, date, time, title, calories, protein_g, carbs_g, fat_g, sodium_mg, potassium_mg, image_url, note, sort_order, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 99, ?)
-        ON CONFLICT(id) DO UPDATE SET
-          time = excluded.time,
-          title = excluded.title,
-          calories = excluded.calories,
-          protein_g = excluded.protein_g,
-          carbs_g = excluded.carbs_g,
-          fat_g = excluded.fat_g,
-          sodium_mg = excluded.sodium_mg,
-          potassium_mg = excluded.potassium_mg,
-          image_url = excluded.image_url,
-          note = excluded.note,
-          updated_at = excluded.updated_at`,
-      args: [
-        itemId,
-        date,
-        String(it.time || "").trim().slice(0, 16),
-        title.slice(0, 240),
-        Math.round(Number(it.calories || 0)),
-        Number(it.protein_g || 0),
-        it.carbs_g === undefined || it.carbs_g === null ? null : Number(it.carbs_g),
-        it.fat_g === undefined || it.fat_g === null ? null : Number(it.fat_g),
-        it.sodium_mg === undefined || it.sodium_mg === null ? null : Math.round(Number(it.sodium_mg)),
-        it.potassium_mg === undefined || it.potassium_mg === null ? null : Math.round(Number(it.potassium_mg)),
-        String(it.image_url || "/days/images/clean-cut-plate.jpg").trim().slice(0, 500),
-        String(it.note || "").trim().slice(0, 240),
-        now,
-      ],
-    });
-  }
-
-  // Upsert day-level summary row if any day fields provided (or create shell row from items)
-  const existing = await loadDailyFood(date, { fresh: true });
-  const totalCalories =
-    body.total_calories !== undefined && body.total_calories !== null
-      ? Math.round(Number(body.total_calories))
-      : existing
-        ? existing.items.reduce((acc, x) => acc + x.calories, 0) || existing.total_calories
-        : 0;
-  const totalProtein =
-    body.total_protein !== undefined && body.total_protein !== null
-      ? Math.round(Number(body.total_protein))
-      : existing
-        ? Math.round(existing.items.reduce((acc, x) => acc + x.protein_g, 0)) || existing.total_protein
-        : 0;
-  const waterLiters =
-    body.water_liters !== undefined && body.water_liters !== null
-      ? Number(body.water_liters)
-      : existing?.water_liters ?? 0;
-  const walkMinutes =
-    body.walk_minutes !== undefined && body.walk_minutes !== null
-      ? Math.round(Number(body.walk_minutes))
-      : existing?.walk_minutes ?? 0;
-  const status =
-    typeof body.status === "string" && body.status.trim()
-      ? body.status.trim().slice(0, 32)
-      : existing?.status ?? "in_progress";
-  const notes =
-    typeof body.notes === "string"
-      ? body.notes.trim().slice(0, 600)
-      : existing?.notes ?? "";
-
-  await db.execute({
-    sql: `INSERT INTO daily_food_logs (date, total_calories, total_protein, water_liters, walk_minutes, status, notes, updated_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-          ON CONFLICT(date) DO UPDATE SET
-            total_calories = excluded.total_calories,
-            total_protein = excluded.total_protein,
-            water_liters = excluded.water_liters,
-            walk_minutes = excluded.walk_minutes,
-            status = excluded.status,
-            notes = excluded.notes,
-            updated_at = excluded.updated_at`,
-    args: [date, totalCalories, totalProtein, waterLiters, walkMinutes, status, notes, now],
-  });
-
-  const saved = await loadDailyFood(date, { fresh: true });
-  revalidateTag("daily-food");
-  revalidatePath("/foods");
-  revalidatePath("/foods/latest");
-  revalidatePath("/days");
-  revalidatePath("/this-week");
-  revalidatePath("/last-week");
-  return NextResponse.json({ ok: true, date, day: saved }, { status: 201 });
+  return NextResponse.json(
+    {
+      ok: true,
+      date: result.date,
+      mode: result.mode,
+      addedCount: result.addedCount,
+      warnings: result.warnings,
+      day: result.day,
+    },
+    { status: 201 }
+  );
 }
 
 export async function DELETE(req: NextRequest) {
@@ -279,16 +155,22 @@ export async function DELETE(req: NextRequest) {
   if (itemId) {
     await db.execute({ sql: "DELETE FROM daily_food_items WHERE date = ? AND id = ?", args: [date, itemId] });
     revalidateTag("daily-food");
+    revalidatePath(dateToPath(date));
     revalidatePath("/foods");
     revalidatePath("/foods/latest");
     revalidatePath("/days");
+    revalidatePath("/this-week");
+    revalidatePath("/last-week");
     return NextResponse.json({ ok: true, date, deletedItemId: itemId });
   }
   await db.execute({ sql: "DELETE FROM daily_food_items WHERE date = ?", args: [date] });
   await db.execute({ sql: "DELETE FROM daily_food_logs WHERE date = ?", args: [date] });
   revalidateTag("daily-food");
+  revalidatePath(dateToPath(date));
   revalidatePath("/foods");
   revalidatePath("/foods/latest");
   revalidatePath("/days");
+  revalidatePath("/this-week");
+  revalidatePath("/last-week");
   return NextResponse.json({ ok: true, deletedDate: date });
 }

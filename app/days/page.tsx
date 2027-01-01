@@ -40,7 +40,8 @@ export default async function DaysIndexPage() {
 
         <div className="fl-nav-group">
           <DateJumpInput currentDate={days[0]?.date ?? today} />
-          <Link className="fl-btn active" href="/foods/latest">Latest 7d</Link>
+          <Link className="fl-btn active" href="/days/ingest">Log / Gemini</Link>
+          <Link className="fl-btn" href="/foods/latest">Latest 7d</Link>
           <Link className="fl-btn" href="/this-week">This week</Link>
           <Link className="fl-btn" href="/last-week">Last week</Link>
           <Link className="fl-btn" href="/foods">Foods</Link>
