@@ -5,17 +5,11 @@ import type { WeightProgressPoint, WeightProgressSummary } from "@/lib/weights";
 import { CopyLinkButton } from "@/components/FoodLogClient";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const DAY_MS = 86_400_000;
 const SYNTH_SCALE = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99];
 
 function parseISO(s: string): number {
   const [y, m, d] = s.split("-").map(Number);
   return Date.UTC(y, m - 1, d);
-}
-
-function toISO(ms: number): string {
-  const d = new Date(ms);
-  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
 }
 
 function fmtDate(s: string): string {
@@ -36,13 +30,6 @@ function fmtDelta(v: number): string {
 function fmtRate(v: number): string {
   if (Math.abs(v) < 0.005) return "0.00 kg/wk";
   return `${v > 0 ? "+" : "−"}${Math.abs(v).toFixed(2)} kg/wk`;
-}
-
-function avgDieterAtWeek(wk: number): number {
-  if (wk <= 0) return 0;
-  const loss = -10.2 * (1 - Math.exp(-wk / 10.5));
-  const regain = wk > 20 ? 0.115 * (wk - 20) : 0;
-  return Math.round(Math.min(0, loss + regain) * 100) / 100;
 }
 
 function getAudioContext(ref: React.MutableRefObject<AudioContext | null>): AudioContext | null {
@@ -117,75 +104,22 @@ function playSynthNote(
   }
 }
 
-interface ForecastPoint {
-  date: string;
-  ms: number;
-  mid: number;
-  p10: number;
-  p90: number;
-}
-
-/**
- * Strictly shift-invariant 6-month pace projection (Δ kg from Day 0 only).
- */
-function buildRelativeForecast(points: WeightProgressPoint[], anchorIdx: number): ForecastPoint[] {
-  const anchor = points[anchorIdx];
-  const anchorMs = parseISO(anchor.date);
-
-  const rates: number[] = [];
-  for (let i = 1; i <= anchorIdx; i++) {
-    const gapDays = (parseISO(points[i].date) - parseISO(points[i - 1].date)) / DAY_MS;
-    if (gapDays > 0 && gapDays <= 14) {
-      rates.push(points[i].step_kg / (gapDays / 7));
-    }
-  }
-
-  let sigmaWk = 0.85;
-  if (rates.length >= 3) {
-    const mean = rates.reduce((a, b) => a + b, 0) / rates.length;
-    const variance = rates.reduce((a, b) => a + (b - mean) ** 2, 0) / rates.length;
-    sigmaWk = Math.max(0.5, Math.min(1.25, Math.sqrt(variance)));
-  }
-
-  const elapsedWks = Math.max(1, anchor.wk);
-  const empiricalRate = anchor.delta_kg / elapsedWks;
-  const weeklyLoss = Math.max(0.45, Math.min(0.88, Math.abs(empiricalRate) * 0.9));
-
-  const out: ForecastPoint[] = [];
-  for (let wkStep = 0; wkStep <= 24; wkStep += 2) {
-    const ms = anchorMs + wkStep * 7 * DAY_MS;
-    const decay = wkStep === 0 ? 0 : (1 - Math.exp(-wkStep / 42)) * 42;
-    const mid = Math.round((anchor.delta_kg - weeklyLoss * decay) * 10) / 10;
-    const band = 1.28 * sigmaWk * Math.sqrt(wkStep) * 0.7;
-    out.push({
-      date: toISO(ms),
-      ms,
-      mid,
-      p10: Math.round((mid - band) * 10) / 10,
-      p90: Math.round((mid + band) * 10) / 10,
-    });
-  }
-  return out;
-}
-
 export function WeightProgressClient({ summary }: { summary: WeightProgressSummary }) {
   const { points } = summary;
   const lastIdx = Math.max(0, points.length - 1);
 
-  const [range, setRange] = useState<"all" | "6m" | "3m">("all");
   const [activeIdx, setActiveIdx] = useState<number>(lastIdx);
   const [ticksOn, setTicksOn] = useState(true);
   const [playing, setPlaying] = useState(false);
-  const [showForecast, setShowForecast] = useState(true);
-  const [showBench, setShowBench] = useState(true);
   const [showAllRows, setShowAllRows] = useState(false);
 
   const audioRef = useRef<AudioContext | null>(null);
   const timerRef = useRef<number | null>(null);
-  const svgRef = useRef<SVGSVGElement | null>(null);
 
   const isReplay = activeIdx !== lastIdx && !playing;
   const current = points[activeIdx] ?? points[lastIdx];
+  const first = points[0];
+  const mid = points[Math.floor(points.length / 2)];
   const latest = points[lastIdx];
   const maxBarAbs = Math.max(42, ...points.map((p) => Math.abs(p.delta_kg)));
 
@@ -200,7 +134,6 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
   function startPlayback() {
     stopPlayback();
     if (points.length === 0) return;
-    setRange("all");
     setPlaying(true);
     let i = 0;
     setActiveIdx(0);
@@ -237,140 +170,18 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
     const targets = [-10, -20, -30, -40, -50];
     return targets.map((t) => {
       const hit = points.find((p) => p.delta_kg <= t);
-      return { target: t, reached: Boolean(hit), date: hit?.date ?? null };
+      return {
+        target: t,
+        reached: Boolean(hit),
+        date: hit?.date ?? null,
+        index: hit?.index ?? null,
+      };
     });
   }, [points]);
-
-  // Visible slice for chart range zoom
-  const visiblePoints = useMemo(() => {
-    if (range === "all" || points.length === 0) return points;
-    const latestMs = parseISO(points[lastIdx].date);
-    const cutoff = latestMs - (range === "6m" ? 182 : 92) * DAY_MS;
-    const sliced = points.filter((p) => parseISO(p.date) >= cutoff);
-    return sliced.length >= 2 ? sliced : points;
-  }, [points, range, lastIdx]);
-
-  const forecast = useMemo(
-    () => (points.length > 0 ? buildRelativeForecast(points, activeIdx) : []),
-    [points, activeIdx]
-  );
-
-  // SVG chart dimensions
-  const W = 960;
-  const H = 310;
-  const padL = 50;
-  const padR = 18;
-  const padT = 18;
-  const padB = 32;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-
-  const startAllMs = points.length > 0 ? parseISO(points[0].date) : Date.now();
-  const minMs = visiblePoints.length > 0 ? parseISO(visiblePoints[0].date) - 3 * DAY_MS : startAllMs;
-  const endActualMs = points.length > 0 ? parseISO(points[lastIdx].date) : startAllMs + DAY_MS;
-  const includeForecastInX = showForecast && !playing && (range === "all" || isReplay);
-  const endFcMs = includeForecastInX && forecast.length > 0 ? forecast[forecast.length - 1].ms : endActualMs;
-  const maxMs = Math.max(endActualMs, endFcMs) + 5 * DAY_MS;
-
-  const yValues = [
-    ...visiblePoints.map((p) => p.delta_kg),
-    ...(range === "all" ? [0] : []),
-    ...(includeForecastInX ? forecast.flatMap((f) => [f.p10, f.p90]) : []),
-  ];
-  const minY = Math.floor(((yValues.length ? Math.min(...yValues) : -50) - 3) / 5) * 5;
-  const maxY = Math.ceil(((yValues.length ? Math.max(...yValues) : 0) + 2) / 5) * 5;
-
-  const xOf = (ms: number) => padL + ((ms - minMs) / Math.max(1, maxMs - minMs)) * plotW;
-  const yOf = (delta: number) => padT + ((maxY - delta) / Math.max(1, maxY - minY)) * plotH;
-
-  const yStep = maxY - minY <= 25 ? 5 : 10;
-  const yTicks: number[] = [];
-  for (let v = Math.floor(maxY / yStep) * yStep; v >= minY; v -= yStep) yTicks.push(v);
-
-  const xTicks: { ms: number; label: string }[] = [];
-  {
-    const d0 = new Date(minMs);
-    let cur = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth(), 1);
-    const stepMonths = range === "3m" ? 1 : 2;
-    while (cur <= maxMs) {
-      if (cur >= minMs) {
-        const dt = new Date(cur);
-        const label =
-          dt.getUTCMonth() === 0
-            ? `${MONTHS[0]} '${String(dt.getUTCFullYear()).slice(2)}`
-            : MONTHS[dt.getUTCMonth()];
-        xTicks.push({ ms: cur, label });
-      }
-      const dt = new Date(cur);
-      cur = Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + stepMonths, 1);
-    }
-  }
-
-  const actualLinePath = visiblePoints
-    .map((p, i) => `${i === 0 ? "M" : "L"}${xOf(parseISO(p.date)).toFixed(1)},${yOf(p.delta_kg).toFixed(1)}`)
-    .join(" ");
-
-  const activeLinePoints = visiblePoints.filter((p) => p.index <= activeIdx);
-  const activeLinePath = activeLinePoints
-    .map((p, i) => `${i === 0 ? "M" : "L"}${xOf(parseISO(p.date)).toFixed(1)},${yOf(p.delta_kg).toFixed(1)}`)
-    .join(" ");
-
-  const activeAreaPath =
-    activeLinePoints.length > 1
-      ? `${activeLinePath} L${xOf(parseISO(activeLinePoints[activeLinePoints.length - 1].date)).toFixed(1)},${(H - padB).toFixed(1)} L${xOf(parseISO(activeLinePoints[0].date)).toFixed(1)},${(H - padB).toFixed(1)} Z`
-      : "";
-
-  const benchPath = (() => {
-    if (!showBench || visiblePoints.length < 2) return "";
-    const firstWk = Math.max(0, visiblePoints[0].wk);
-    const lastWk = visiblePoints[visiblePoints.length - 1].wk;
-    const segs: string[] = [];
-    for (let w = firstWk; w <= lastWk + 0.01; w += 1) {
-      const clampedW = Math.min(w, lastWk);
-      const ms = startAllMs + clampedW * 7 * DAY_MS;
-      segs.push(
-        `${segs.length === 0 ? "M" : "L"}${xOf(ms).toFixed(1)},${yOf(avgDieterAtWeek(clampedW)).toFixed(1)}`
-      );
-    }
-    return segs.join(" ");
-  })();
-
-  const visibleForecast = includeForecastInX
-    ? forecast.filter((f) => f.ms >= minMs && f.ms <= maxMs)
-    : [];
-  const fcMidPath = visibleForecast
-    .map((f, i) => `${i === 0 ? "M" : "L"}${xOf(f.ms).toFixed(1)},${yOf(f.mid).toFixed(1)}`)
-    .join(" ");
-  const fcBandPath =
-    visibleForecast.length > 1
-      ? [
-          ...visibleForecast.map((f, i) => `${i === 0 ? "M" : "L"}${xOf(f.ms).toFixed(1)},${yOf(f.p10).toFixed(1)}`),
-          ...[...visibleForecast].reverse().map((f) => `L${xOf(f.ms).toFixed(1)},${yOf(f.p90).toFixed(1)}`),
-          "Z",
-        ].join(" ")
-      : "";
-
-  function findNearestVisible(clientX: number): number | null {
-    const svg = svgRef.current;
-    if (!svg || visiblePoints.length === 0) return null;
-    const rect = svg.getBoundingClientRect();
-    const svgX = ((clientX - rect.left) / Math.max(1, rect.width)) * W;
-    let best = visiblePoints[0].index;
-    let bestDist = Infinity;
-    for (const p of visiblePoints) {
-      const d = Math.abs(xOf(parseISO(p.date)) - svgX);
-      if (d < bestDist) {
-        bestDist = d;
-        best = p.index;
-      }
-    }
-    return best;
-  }
 
   const maxStepMag = Math.max(2, ...points.map((p) => Math.abs(p.step_kg)));
   const reversedPoints = useMemo(() => [...points].reverse(), [points]);
   const shownRows = showAllRows ? reversedPoints : reversedPoints.slice(0, 8);
-  const currentInVisible = visiblePoints.some((p) => p.index === current?.index);
 
   return (
     <div className="fl-page">
@@ -391,24 +202,6 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
         </div>
 
         <div className="fl-nav-group">
-          <div className="fl-seg" role="group" aria-label="Time range">
-            {(
-              [
-                ["all", "All"],
-                ["6m", "6M"],
-                ["3m", "3M"],
-              ] as const
-            ).map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                className={`fl-seg-btn ${range === id ? "active" : ""}`}
-                onClick={() => setRange(id)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
           <CopyLinkButton path="/weight" label="Share" />
         </div>
       </section>
@@ -531,7 +324,7 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
                         : isPast
                           ? playing
                             ? "#4ade80"
-                            : "rgba(74, 222, 128, 0.42)"
+                            : "rgba(74, 222, 128, 0.44)"
                           : "rgba(255, 255, 255, 0.12)",
                     }}
                   />
@@ -563,6 +356,14 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
               );
             })}
           </div>
+
+          {first && latest && (
+            <div className="wv-axis">
+              <span>{fmtShortDate(first.date)}</span>
+              {mid && <span>{fmtShortDate(mid.date)}</span>}
+              <span>{fmtShortDate(latest.date)}</span>
+            </div>
+          )}
         </div>
 
         <div className="wv-foot">
@@ -573,177 +374,27 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
         </div>
       </section>
 
-      {/* Relative 10-kg Milestone Track */}
+      {/* Relative 10-kg Milestone Track (tap any reached milestone to jump) */}
       <section className="fl-milestones" aria-label="10 kg relative progress milestones">
-        {milestones.map((m) => (
-          <div key={m.target} className={`fl-ms-node ${m.reached ? "reached" : "next"}`}>
-            <span className="fl-ms-val">
-              −{Math.abs(m.target)} kg {m.reached ? "✓" : ""}
-            </span>
-            <span className="fl-ms-sub">
-              {m.reached && m.date ? fmtShortDate(m.date) : "Next milestone"}
-            </span>
-          </div>
-        ))}
-      </section>
-
-      {/* Synced Full-Width Progress Curve */}
-      <section className="fl-chart-shell">
-        <svg
-          ref={svgRef}
-          className="fl-chart-svg"
-          viewBox={`0 0 ${W} ${H}`}
-          role="img"
-          aria-label="Relative weight change chart in kg from Day 0"
-          onPointerMove={(e) => {
-            if (e.buttons !== 1 && e.pointerType === "touch") return;
-            const idx = findNearestVisible(e.clientX);
-            if (idx !== null) scrubToIndex(idx, false);
-          }}
-          onClick={(e) => {
-            const idx = findNearestVisible(e.clientX);
-            if (idx !== null) scrubToIndex(idx, true);
-          }}
-        >
-          <defs>
-            <linearGradient id="mdhtWeightFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#4ade80" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#4ade80" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-
-          {yTicks.map((v) => {
-            const y = yOf(v);
-            return (
-              <g key={v}>
-                <line
-                  x1={padL}
-                  y1={y}
-                  x2={W - padR}
-                  y2={y}
-                  stroke={v === 0 ? "rgba(255,255,255,0.18)" : "rgba(255,255,255,0.06)"}
-                  strokeDasharray={v === 0 ? undefined : "2 6"}
-                />
-                <text
-                  x={padL - 10}
-                  y={y + 4}
-                  textAnchor="end"
-                  fill="#737373"
-                  fontSize="11"
-                  fontFamily="var(--font-sans), sans-serif"
-                >
-                  {v === 0 ? "0" : `−${Math.abs(v)}`}
-                </text>
-              </g>
-            );
-          })}
-
-          {xTicks.map((t) => (
-            <text
-              key={t.ms}
-              x={xOf(t.ms)}
-              y={H - 8}
-              textAnchor="middle"
-              fill="#737373"
-              fontSize="11"
-              fontFamily="var(--font-sans), sans-serif"
-            >
-              {t.label}
-            </text>
-          ))}
-
-          {activeAreaPath && <path d={activeAreaPath} fill="url(#mdhtWeightFill)" />}
-          {fcBandPath && <path d={fcBandPath} fill="rgba(74, 222, 128, 0.08)" />}
-          {fcMidPath && (
-            <path
-              d={fcMidPath}
-              fill="none"
-              stroke="#4ade80"
-              strokeWidth="1.6"
-              strokeDasharray="4 5"
-              opacity="0.85"
-            />
-          )}
-          {benchPath && (
-            <path
-              d={benchPath}
-              fill="none"
-              stroke="rgba(255,255,255,0.24)"
-              strokeWidth="1.35"
-              strokeDasharray="3 5"
-            />
-          )}
-
-          {/* Full muted curve + highlighted active curve up to needle */}
-          {actualLinePath && (
-            <path
-              d={actualLinePath}
-              fill="none"
-              stroke="rgba(255,255,255,0.22)"
-              strokeWidth="1.8"
-              strokeLinejoin="round"
-            />
-          )}
-          {activeLinePath && (
-            <path
-              d={activeLinePath}
-              fill="none"
-              stroke="#f5f5f5"
-              strokeWidth="2.3"
-              strokeLinejoin="round"
-              strokeLinecap="round"
-            />
-          )}
-
-          {current && currentInVisible && (
-            <g>
-              <line
-                x1={xOf(parseISO(current.date))}
-                y1={padT}
-                x2={xOf(parseISO(current.date))}
-                y2={H - padB}
-                stroke="rgba(255, 85, 0, 0.45)"
-                strokeDasharray="2 4"
-              />
-              <circle
-                cx={xOf(parseISO(current.date))}
-                cy={yOf(current.delta_kg)}
-                r="8"
-                fill="rgba(255, 85, 0, 0.22)"
-              />
-              <circle
-                cx={xOf(parseISO(current.date))}
-                cy={yOf(current.delta_kg)}
-                r="4.5"
-                fill="#ff5500"
-                stroke="#000000"
-                strokeWidth="1.8"
-              />
-            </g>
-          )}
-        </svg>
-
-        <div className="fl-chart-foot">
-          <div className="fl-legend-toggles">
+        {milestones.map((m) => {
+          const isSelected = m.index !== null && m.index === activeIdx;
+          return (
             <button
+              key={m.target}
               type="button"
-              className={`fl-legend-btn ${!showForecast ? "off" : ""}`}
-              onClick={() => setShowForecast((v) => !v)}
+              disabled={!m.reached || m.index === null}
+              onClick={() => m.index !== null && scrubToIndex(m.index, true)}
+              className={`fl-ms-node ${m.reached ? "reached" : "next"} ${isSelected ? "selected" : ""}`}
             >
-              <span className="fl-swatch" style={{ background: "#4ade80" }} />
-              6-mo pace
+              <span className="fl-ms-val">
+                −{Math.abs(m.target)} kg {m.reached ? "✓" : ""}
+              </span>
+              <span className="fl-ms-sub">
+                {m.reached && m.date ? fmtShortDate(m.date) : "Next milestone"}
+              </span>
             </button>
-            <button
-              type="button"
-              className={`fl-legend-btn ${!showBench ? "off" : ""}`}
-              onClick={() => setShowBench((v) => !v)}
-            >
-              <span className="fl-swatch" style={{ background: "rgba(255,255,255,0.4)" }} />
-              Avg dieter
-            </button>
-          </div>
-          <span>Δ kg from Day 0</span>
-        </div>
+          );
+        })}
       </section>
 
       {/* Compact Check-in History */}

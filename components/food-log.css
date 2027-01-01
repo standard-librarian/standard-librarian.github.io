@@ -567,7 +567,7 @@
   touch-action: none;
 }
 .wv-bars {
-  height: 54px;
+  height: 76px;
   display: flex;
   align-items: flex-end;
   gap: 3px;
@@ -591,6 +591,15 @@
   justify-content: space-between;
   padding-top: 4px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.wv-axis {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .wv-tick-col {
   flex: 1;
@@ -693,9 +702,23 @@
   border-radius: 8px;
   border: 1px solid var(--line);
   background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
   display: flex;
   flex-direction: column;
   gap: 3px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.fl-ms-node:disabled {
+  cursor: default;
+}
+.fl-ms-node.reached:hover {
+  border-color: rgba(74, 222, 128, 0.55);
+}
+.fl-ms-node.selected {
+  border-color: #ff5500;
 }
 .fl-ms-node.reached {
   border-color: var(--fl-good-line);
