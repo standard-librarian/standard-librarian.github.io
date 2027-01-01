@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>mdht.me — 20 Genuinely Creative Concepts (Anti-Slop Lab)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#050507;--surf:#0b0b0f;--surf2:#13131a;--ink:#f4f4f6;--muted:#888894;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.17);--g:#4ade80;--gold:#e4c078;--r:#ef4444;--b:#60a5fa;--sans:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--ar:"Amiri",serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);max-width:100%;overflow-x:clip}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums slashed-zero}
+.g{color:var(--g)}.gold{color:var(--gold)}.m{color:var(--muted)}.r{color:var(--r)}
+.wrap{width:min(1340px,94%);margin:0 auto;padding:28px 0 110px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.hd h1{margin:0;font-size:clamp(1.6rem,3.2vw,2.5rem);letter-spacing:-.04em;line-height:1.05}
+.hd p{margin:6px 0 0;color:var(--muted);font-size:.9rem;max-width:68ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);transition:border-color .15s}
+.card.picked{border-color:var(--g);box-shadow:0 0 0 1px rgba(74,222,128,.35)}
+.card.hidden{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.badge{font:600 .66rem var(--mono);padding:2px 8px;border-radius:999px;background:rgba(228,192,120,.12);color:var(--gold);border:1px solid rgba(228,192,120,.35)}
+.cat{font:500 .68rem var(--mono);color:var(--muted)}
+.acts{display:flex;gap:5px}
+.pk,.kl{border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:8px;padding:4px 10px;font:600 .74rem var(--sans);cursor:pointer}
+.card.picked .pk{background:var(--g);color:#000;border-color:var(--g)}
+.kl:hover{color:#f87171;border-color:rgba(248,113,113,.45)}
+.card h2{margin:0;font-size:1.05rem;font-weight:700;letter-spacing:-.02em}
+.card p{margin:0;font-size:.8rem;color:var(--muted);line-height:1.45}
+.stage{margin-top:6px;background:#040406;border:1px solid var(--line);border-radius:12px;min-height:210px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:12px}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:.74rem}
+.btn{border:1px solid var(--line2);background:var(--surf2);color:var(--ink);border-radius:7px;padding:5px 10px;font:500 .72rem var(--mono);cursor:pointer}
+.btn:hover{border-color:rgba(255,255,255,.38)}.btn.on{background:#fff;color:#000;border-color:#fff}
+.dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:rgba(12,12,16,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 48px rgba(0,0,0,.8);max-width:94vw;flex-wrap:wrap}
+.dock-btn{border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:8px;padding:7px 12px;font:600 .8rem var(--sans);cursor:pointer}
+.dock-btn.pri{background:#fff;color:#000;border-color:#fff}
+.toast{position:fixed;top:16px;right:16px;z-index:90;background:#111;border:1px solid var(--g);color:var(--g);padding:9px 14px;border-radius:10px;font:600 .8rem var(--mono);display:none}
+/* Specific Interactive Toys */
+canvas.toy{width:100%;height:190px;display:block;border-radius:8px}
+.astro-svg{width:100%;height:192px;display:block;cursor:pointer}
+.porph{display:flex;flex-direction:column;gap:8px;font-size:11px}
+.pf-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.pf-n{border:1px solid var(--line2);background:var(--surf);color:var(--muted);padding:5px 10px;border-radius:8px;cursor:pointer;font-size:10.5px;transition:.15s}
+.pf-n.on{border-color:var(--gold);color:var(--gold);background:rgba(228,192,120,.1)}
+.pf-proof{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#08080c;font-size:10.5px;line-height:1.45;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.patch-wrap{position:relative;height:184px;display:grid;grid-template-columns:84px 1fr 84px;align-items:center}
+.patch-col{display:flex;flex-direction:column;gap:10px;z-index:2}
+.jack{display:flex;align-items:center;gap:6px;font:600 9px var(--mono);color:var(--muted);cursor:pointer;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--surf)}
+.jack i{width:10px;height:10px;border-radius:99px;border:2px solid #555;background:#000;display:inline-block}
+.jack.on{border-color:var(--g);color:var(--g)}.jack.on i{border-color:var(--g);background:var(--g)}
+.patch-mid{text-align:center;z-index:2;pointer-events:none}
+.patch-oled{display:inline-block;padding:6px 10px;border-radius:7px;background:rgba(4,4,6,.92);border:1px solid rgba(74,222,128,.35);font:600 10px var(--mono);color:var(--g)}
+.patch-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.sun-stage{position:relative;height:164px;display:grid;place-items:center;border-radius:8px;background:radial-gradient(circle at var(--sx,50%) var(--sy,15%),rgba(228,192,120,.22),#050508 65%);border:1px solid var(--line)}
+.sun-word{font-size:52px;font-weight:700;letter-spacing:-.05em;color:#f4f4f6;text-shadow:var(--shx,8px) var(--shy,10px) 0 rgba(0,0,0,.9),var(--shx2,16px) var(--shy2,20px) 18px rgba(0,0,0,.75);transition:text-shadow .06s linear}
+.babel{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px 0}
+.hex{aspect-ratio:1.05;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0% 50%);background:var(--surf2);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:.18s;font-size:9px;text-align:center;padding:4px}
+.hex:hover,.hex.on{background:rgba(228,192,120,.22);color:var(--gold);transform:scale(1.06)}
+.hex-read{font-size:10px;color:var(--muted);text-align:center;margin-top:4px}
+.hex-dump{font:500 9.5px var(--mono);display:grid;gap:4px}
+.hd-row{display:grid;grid-template-columns:46px 1fr 78px;gap:8px;padding:4px 6px;border-radius:5px;cursor:pointer;transition:.12s}
+.hd-row:hover,.hd-row.on{background:rgba(74,222,128,.1)}.hd-row span:first-child{color:#555}.hd-row span:last-child{color:var(--g);text-align:right}
+.hd-dec{margin-top:6px;padding:7px 9px;border-radius:7px;background:var(--surf);border:1px solid var(--line);font-size:10px;color:#d4d4d8}
+.marg-wrap{border:1px solid var(--line);border-radius:8px;padding:10px;background:#08080c;display:flex;flex-direction:column;gap:8px}
+.marg-main{font-size:12px;line-height:1.55;color:#e4e4ec}
+.marg-hl{border-bottom:1px dashed var(--gold);color:var(--gold);cursor:pointer;padding:0 2px}
+.marg-box{border-left:2px solid var(--gold);padding:6px 10px;background:rgba(228,192,120,.06);font-size:10.5px;color:#d8cbb0;border-radius:0 6px 6px 0}
+.tkt-slot{height:8px;border-radius:99px;background:#000;border:1px solid var(--line2);margin-bottom:4px}
+.tkt-paper{background:#f4f1ea;color:#111;border-radius:2px 2px 6px 6px;padding:10px 12px;font:500 10px var(--mono);display:flex;flex-direction:column;gap:3px;max-height:0;overflow:hidden;opacity:0;transition:max-height .55s cubic-bezier(.16,1,.3,1),opacity .25s}
+.tkt-paper.out{max-height:160px;opacity:1}
+.flap-board{display:flex;flex-direction:column;gap:6px}
+.flap-row{display:flex;gap:3px;justify-content:center;cursor:pointer}
+.flap{width:22px;height:30px;background:#121218;border:1px solid rgba(255,255,255,.14);border-radius:4px;display:grid;place-items:center;font:700 14px var(--mono);position:relative;overflow:hidden;box-shadow:inset 0 -1px 0 rgba(0,0,0,.8)}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.7)}
+.flap.g{color:var(--g)}
+.xray-box{position:relative;height:184px;border-radius:9px;overflow:hidden;cursor:none;border:1px solid var(--line2);background:#07070a}
+.xray-surf,.xray-deep{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;justify-content:center}
+.xray-surf{background:#08080c}
+.xray-deep{background:#031209;color:#4ade80;font:500 9.5px var(--mono);clip-path:circle(64px at var(--xx,50%) var(--xy,50%));pointer-events:none;border:1px solid rgba(74,222,128,.4)}
+.xray-ring{position:absolute;width:128px;height:128px;border-radius:999px;border:1.5px solid rgba(74,222,128,.7);left:calc(var(--xx,50%) - 64px);top:calc(var(--xy,50%) - 64px);pointer-events:none;box-shadow:0 0 24px rgba(74,222,128,.2)}
+.seq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seq-pad{padding:10px 6px;border-radius:8px;border:1px solid var(--line2);background:var(--surf);text-align:center;cursor:pointer;transition:.12s}
+.seq-pad.lit{border-color:var(--g);background:rgba(74,222,128,.18);transform:scale(1.03)}
+.tunnel-stage{height:164px;perspective:420px;position:relative;overflow:hidden;display:grid;place-items:center}
+.t-frame{position:absolute;width:210px;padding:12px;border-radius:10px;border:1px solid var(--line2);background:rgba(12,12,18,.92);text-align:center;transition:transform .28s cubic-bezier(.16,1,.3,1),opacity .28s}
+.mag-tray{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.mag-tile{padding:5px 10px;border-radius:6px;border:1px solid var(--line2);background:linear-gradient(180deg,#1a1a22,#0f0f15);font:600 10px var(--mono);cursor:pointer;box-shadow:0 2px 0 #000}
+.mag-tile.on{border-color:var(--g);color:var(--g);background:rgba(74,222,128,.12)}
+.mag-plate{padding:10px;border-radius:8px;border:1px dashed var(--line2);background:#07070a;font:500 10.5px var(--mono);display:flex;justify-content:space-between;align-items:center}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd">
+    <div>
+      <div class="mono gold" style="font-size:.74rem;letter-spacing:.14em;margin-bottom:6px">ROUND 2 · ANTI-SLOP CREATIVE LAB</div>
+      <h1>20 Genuinely Original Concepts for mdht.me</h1>
+      <p>Zero SaaS templates. Every single one is an interactive, working prototype rooted in Medhat's real identity: Cairo, Go &amp; distributed systems, classical Arabic logic (إيساغوجي), standard-librarian, and −37.2 kg.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="dock-btn" href="/awwwards-100.html">Round 1 (100)</a>
+      <a class="dock-btn" href="/">← mdht.me</a>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- W01: Astrolabe Navigation Dial -->
+    <article class="card" id="item-W01" data-id="W01">
+      <div class="top"><div class="meta"><span class="badge">W01</span><span class="cat">NAVIGATION · CAIRO HERITAGE</span></div><div class="acts"><button class="pk" onclick="togglePick('W01')">★ Pick</button><button class="kl" onclick="killItem('W01')">×</button></div></div>
+      <h2>Brass Astrolabe Navigation Compass</h2>
+      <p>Medieval Islamic brass astrolabe dial — click any star node to rotate the alidade needle to Posts, Weight, Foods, OSS, About, or Hire.</p>
+      <div class="stage">
+        <svg viewBox="0 0 320 190" class="astro-svg" id="astro-svg">
+          <circle cx="160" cy="95" r="78" fill="none" stroke="rgba(228,192,120,.35)" stroke-width="1.2"/>
+          <circle cx="160" cy="95" r="56" fill="none" stroke="rgba(228,192,120,.2)" stroke-dasharray="3 4"/>
+          <circle cx="160" cy="95" r="32" fill="none" stroke="rgba(255,255,255,.12)"/>
+          <g id="astro-needle" style="transform-origin:160px 95px;transition:transform .45s cubic-bezier(.16,1,.3,1)">
+            <line x1="160" y1="95" x2="160" y2="22" stroke="#e4c078" stroke-width="2"/>
+            <polygon points="160,16 156,26 164,26" fill="#e4c078"/>
+          </g>
+          <circle cx="160" cy="95" r="5" fill="#e4c078"/>
+          <g class="mono" font-size="9" fill="#c8c8d2">
+            <text x="160" y="12" text-anchor="middle" onclick="rotAstro(0,'POSTS · 14 NOTES')" style="cursor:pointer;fill:#f4f4f6">POSTS</text>
+            <text x="242" y="56" text-anchor="start" onclick="rotAstro(60,'WEIGHT · −37.2 KG')" style="cursor:pointer;fill:#4ade80">WEIGHT</text>
+            <text x="242" y="140" text-anchor="start" onclick="rotAstro(120,'FOODS · 7D LOG')" style="cursor:pointer">FOODS</text>
+            <text x="160" y="186" text-anchor="middle" onclick="rotAstro(180,'OSS · GO &amp; MCP')" style="cursor:pointer">OSS</text>
+            <text x="78" y="140" text-anchor="end" onclick="rotAstro(240,'ABOUT · CAIRO')" style="cursor:pointer">ABOUT</text>
+            <text x="78" y="56" text-anchor="end" onclick="rotAstro(300,'HIRE · AVAILABLE')" style="cursor:pointer;fill:#e4c078">HIRE</text>
+          </g>
+        </svg>
+        <div class="mono gold" id="astro-out" style="text-align:center;font-size:10px">ALIDADE → POSTS · 14 NOTES</div>
+      </div>
+    </article>
+
+    <!-- W02: Porphyry's Tree (Isagoge) -->
+    <article class="card" id="item-W02" data-id="W02">
+      <div class="top"><div class="meta"><span class="badge">W02</span><span class="cat">REPLACES TERMINAL · إيساغوجي</span></div><div class="acts"><button class="pk" onclick="togglePick('W02')">★ Pick</button><button class="kl" onclick="killItem('W02')">×</button></div></div>
+      <h2>Porphyry's Tree Syllogism Hero (شجرة فرفوريوس)</h2>
+      <p>Interactive classical logic Genus → Differentia → Species tree replacing the fake terminal. Click branches to unfold Medhat's proof.</p>
+      <div class="stage">
+        <div class="porph">
+          <div class="pf-row"><span class="pf-n on">GENUS · Substance (جوهر)</span></div>
+          <div class="pf-row">
+            <button class="pf-n on" onclick="porphPick(this,'Engineer','المهندس','Deterministic Go FSM + 48-tool MCP · 0 hallucinations')">+ Deterministic (مهندس)</button>
+            <button class="pf-n" onclick="porphPick(this,'Librarian','أمين المكتبة','Category Theory · Isagoge · Books · Interactive Notes')">+ Scholarly (باحث)</button>
+            <button class="pf-n" onclick="porphPick(this,'Disciplined','المنضبط','−37.2 kg in 48 weeks · 3.2× clinical benchmark')">+ Embodied (إنسان)</button>
+          </div>
+          <div class="pf-proof">
+            <div><div class="mono gold" style="font-size:9px">SPECIES · النوع</div><b id="pf-en">Engineer</b><div class="m" id="pf-desc" style="font-size:10px;margin-top:2px">Deterministic Go FSM + 48-tool MCP · 0 hallucinations</div></div>
+            <div dir="rtl" id="pf-ar" style="font-family:var(--ar);font-size:22px;color:var(--gold)">المهندس</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- W03: Modular Eurorack Patch-Bay -->
+    <article class="card" id="item-W03" data-id="W03">
+      <div class="top"><div class="meta"><span class="badge">W03</span><span class="cat">REPLACES TERMINAL · HARDWARE SYNTH</span></div><div class="acts"><button class="pk" onclick="togglePick('W03')">★ Pick</button><button class="kl" onclick="killItem('W03')">×</button></div></div>
+      <h2>Eurorack Modular Patch-Bay Hero</h2>
+      <p>Click any Input jack + Output jack to physically plug a sagging Bézier cable and patch live telemetry + Web Audio synth pings.</p>
+      <div class="stage">
+        <div class="patch-wrap" id="patch-wrap">
+          <svg class="patch-svg" viewBox="0 0 320 184" id="patch-svg"><path id="patch-cable" d="M78,34 C150,120 190,120 242,34" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/></svg>
+          <div class="patch-col">
+            <div class="jack on" data-y="34" onclick="patchIn(this,'GO')"><i></i>GO</div>
+            <div class="jack" data-y="92" onclick="patchIn(this,'MCP')"><i></i>MCP</div>
+            <div class="jack" data-y="150" onclick="patchIn(this,'WT')"><i></i>WEIGHT</div>
+          </div>
+          <div class="patch-mid"><div class="patch-oled" id="patch-out">GO → BENCH · 1ms TTFB</div></div>
+          <div class="patch-col">
+            <div class="jack on" data-y="34" onclick="patchOut(this,'BENCH')">BENCH<i></i></div>
+            <div class="jack" data-y="92" onclick="patchOut(this,'JSON')">JSON<i></i></div>
+            <div class="jack" data-y="150" onclick="patchOut(this,'HIRE')">HIRE<i></i></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- W04: Live Raft Consensus Election -->
+    <article class="card" id="item-W04" data-id="W04">
+      <div class="top"><div class="meta"><span class="badge">W04</span><span class="cat">REPLACES TERMINAL · DISTRIBUTED SYSTEMS</span></div><div class="acts"><button class="pk" onclick="togglePick('W04')">★ Pick</button><button class="kl" onclick="killItem('W04')">×</button></div></div>
+      <h2>Live Raft Consensus Cluster (Click to Kill Leader!)</h2>
+      <p>5 real distributed nodes running heartbeats. Click the green Leader node to crash it and watch a live leader re-election unfold.</p>
+      <div class="stage">
+        <canvas id="raft-cv" class="toy" width="340" height="190" style="cursor:pointer"></canvas>
+        <div class="mono m" id="raft-st" style="font-size:9.5px;text-align:center;margin-top:4px">TERM 1 · LEADER: CAI · click green node to crash</div>
+      </div>
+    </article>
+
+    <!-- W05: Gravity-Loss 37kg Physics Sandbox -->
+    <article class="card" id="item-W05" data-id="W05">
+      <div class="top"><div class="meta"><span class="badge">W05</span><span class="cat">WEIGHT · PHYSICAL METAPHOR</span></div><div class="acts"><button class="pk" onclick="togglePick('W05')">★ Pick</button><button class="kl" onclick="killItem('W05')">×</button></div></div>
+      <h2>37.2 kg Shed-Mass Physics Chamber</h2>
+      <p>Feel −37.2 kg physically without ever showing absolute weight: scrub Week 0 → 48 and watch 37 brass 1-kg weights drop and pile up.</p>
+      <div class="stage">
+        <canvas id="grav-cv" class="toy" width="340" height="156"></canvas>
+        <div class="ctl"><span class="mono m">WK 0</span><input type="range" min="0" max="48" value="48" id="grav-sl" style="flex:1;accent-color:#e4c078" /><span class="mono gold" id="grav-lb">−37.2 kg shed</span></div>
+      </div>
+    </article>
+
+    <!-- W06: Real-Time Cairo Sun Shadow Engine -->
+    <article class="card" id="item-W06" data-id="W06">
+      <div class="top"><div class="meta"><span class="badge">W06</span><span class="cat">HERO · CAIRO 30.04°N</span></div><div class="acts"><button class="pk" onclick="togglePick('W06')">★ Pick</button><button class="kl" onclick="killItem('W06')">×</button></div></div>
+      <h2>Real-Time Cairo Sun Shadow Engine</h2>
+      <p>Scrub Cairo solar time (06:00 → 20:00) and watch real directional architectural shadows sweep across monumental typography.</p>
+      <div class="stage">
+        <div class="sun-stage" id="sun-stage"><div class="sun-word">MDHT</div></div>
+        <div class="ctl"><span class="mono m">CAIRO SUN</span><input type="range" min="6" max="20" step="0.2" value="16.5" id="sun-sl" style="flex:1;accent-color:#e4c078" /><span class="mono gold" id="sun-lb">16:30 EET</span></div>
+      </div>
+    </article>
+
+    <!-- W07: Borges' Hexagonal Library of Babel -->
+    <article class="card" id="item-W07" data-id="W07">
+      <div class="top"><div class="meta"><span class="badge">W07</span><span class="cat">NAVIGATION · STANDARD-LIBRARIAN</span></div><div class="acts"><button class="pk" onclick="togglePick('W07')">★ Pick</button><button class="kl" onclick="killItem('W07')">×</button></div></div>
+      <h2>Borges' Hexagonal Library of Babel Map</h2>
+      <p>A literal Borgesian hexagonal gallery map for standard-librarian. Click any hexagon chamber to inspect its shelf.</p>
+      <div class="stage">
+        <div class="babel">
+          <div class="hex on" onclick="hexPick(this,'Gallery 01 · Writing — 14 deep technical essays')"><b>01</b><span>POSTS</span></div>
+          <div class="hex" onclick="hexPick(this,'Gallery 02 · Weight — 48-week −37.2 kg Vernier log')"><b>02</b><span>WEIGHT</span></div>
+          <div class="hex" onclick="hexPick(this,'Gallery 03 · Foods — Daily macro flow &amp; pantry')"><b>03</b><span>FOODS</span></div>
+          <div class="hex" onclick="hexPick(this,'Gallery 04 · OSS — Go, SFTPGo, RabbitMQ, MCP')"><b>04</b><span>OSS</span></div>
+          <div class="hex" onclick="hexPick(this,'Gallery 05 · Logic — إيساغوجي &amp; Category Theory')"><b>05</b><span>LOGIC</span></div>
+          <div class="hex" onclick="hexPick(this,'Gallery 06 · Books — Annotated reading vault')"><b>06</b><span>BOOKS</span></div>
+          <div class="hex" onclick="hexPick(this,'Gallery 07 · MCP — 7 live JSON-RPC tools')"><b>07</b><span>MCP</span></div>
+          <div class="hex" onclick="hexPick(this,'Gallery 08 · Hire — Fixed-scope Go/AI sprints')"><b>08</b><span>HIRE</span></div>
+        </div>
+        <div class="hex-read mono gold" id="hex-out">Gallery 01 · Writing — 14 deep technical essays</div>
+      </div>
+    </article>
+
+    <!-- W08: Generative Mashrabiya Cursor Lattice -->
+    <article class="card" id="item-W08" data-id="W08">
+      <div class="top"><div class="meta"><span class="badge">W08</span><span class="cat">BACKGROUND · GEOMETRIC ART</span></div><div class="acts"><button class="pk" onclick="togglePick('W08')">★ Pick</button><button class="kl" onclick="killItem('W08')">×</button></div></div>
+      <h2>Generative Mashrabiya Star-Lattice Field</h2>
+      <p>Move your cursor across the canvas: Cairene 8-fold Islamic geometric rosettes rotate and catch obsidian brass light at 120fps.</p>
+      <div class="stage"><canvas id="mash-cv" class="toy" width="340" height="190"></canvas></div>
+    </article>
+
+    <!-- W09: Brass Apothecary Balance Scale -->
+    <article class="card" id="item-W09" data-id="W09">
+      <div class="top"><div class="meta"><span class="badge">W09</span><span class="cat">WEIGHT · AVG DIETER COMPARISON</span></div><div class="acts"><button class="pk" onclick="togglePick('W09')">★ Pick</button><button class="kl" onclick="killItem('W09')">×</button></div></div>
+      <h2>Brass Balance Scale (You vs Avg Dieter)</h2>
+      <p>Physical spring-damped balance beam comparing −37.2 kg vs −11.5 kg clinical average. Tap buttons to test Weeks 12, 24, and 48.</p>
+      <div class="stage">
+        <svg viewBox="0 0 320 154" style="width:100%;height:150px">
+          <line x1="160" y1="38" x2="160" y2="142" stroke="#555" stroke-width="2.5"/>
+          <rect x="128" y="138" width="64" height="6" rx="3" fill="#444"/>
+          <g id="scale-beam" style="transform-origin:160px 44px;transition:transform .6s cubic-bezier(.34,1.56,.64,1);transform:rotate(-16deg)">
+            <line x1="56" y1="44" x2="264" y2="44" stroke="#e4c078" stroke-width="2.5"/>
+            <line x1="66" y1="44" x2="66" y2="96" stroke="#888" stroke-width="1"/>
+            <path d="M40,96 Q66,112 92,96 Z" fill="rgba(74,222,128,.22)" stroke="#4ade80"/>
+            <text id="sc-l" x="66" y="90" text-anchor="middle" fill="#4ade80" font-size="10" font-family="monospace">−37.2</text>
+            <line x1="254" y1="44" x2="254" y2="96" stroke="#888" stroke-width="1"/>
+            <path d="M228,96 Q254,112 280,96 Z" fill="rgba(255,255,255,.08)" stroke="#888"/>
+            <text id="sc-r" x="254" y="90" text-anchor="middle" fill="#aaa" font-size="10" font-family="monospace">−11.5</text>
+          </g>
+          <circle cx="160" cy="44" r="5" fill="#e4c078"/>
+        </svg>
+        <div class="ctl" style="justify-content:center">
+          <button class="btn" onclick="setScale(-7,'−12.4','−8.2')">Wk 12</button>
+          <button class="btn" onclick="setScale(-13,'−26.8','−12.1')">Wk 24</button>
+          <button class="btn on" onclick="setScale(-17,'−37.2','−11.5')">Wk 48 (3.2×)</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- W10: Topographic Descent Contour Map -->
+    <article class="card" id="item-W10" data-id="W10">
+      <div class="top"><div class="meta"><span class="badge">W10</span><span class="cat">WEIGHT · CARTOGRAPHY</span></div><div class="acts"><button class="pk" onclick="togglePick('W10')">★ Pick</button><button class="kl" onclick="killItem('W10')">×</button></div></div>
+      <h2>Swiss Topographic Elevation Descent Map</h2>
+      <p>Your 48-week weight descent rendered as nested cartographic canyon contours from 0m rim down to −41.3m basin.</p>
+      <div class="stage">
+        <svg viewBox="0 0 320 185" style="width:100%;height:184px">
+          <ellipse cx="165" cy="95" rx="142" ry="76" fill="none" stroke="rgba(255,255,255,.12)"/>
+          <ellipse cx="170" cy="97" rx="116" ry="62" fill="none" stroke="rgba(74,222,128,.22)"/>
+          <ellipse cx="176" cy="99" rx="88" ry="47" fill="none" stroke="rgba(74,222,128,.38)"/>
+          <ellipse cx="184" cy="102" rx="60" ry="32" fill="none" stroke="rgba(74,222,128,.6)"/>
+          <ellipse cx="192" cy="104" rx="32" ry="17" fill="rgba(74,222,128,.12)" stroke="#4ade80" stroke-width="1.5"/>
+          <path d="M36,78 Q92,84 134,94 T192,104" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="36" cy="78" r="3.5" fill="#fff"/><text x="42" y="72" fill="#888" font-size="8.5" font-family="monospace">DAY 0 (0.0)</text>
+          <circle cx="192" cy="104" r="4.5" fill="#ef4444"/><text x="192" y="132" text-anchor="middle" fill="#4ade80" font-size="9" font-family="monospace">BASIN −41.3 · NOW −37.2</text>
+        </svg>
+      </div>
+    </article>
+
+    <!-- W11: Live Memory Hex-Dump Biography -->
+    <article class="card" id="item-W11" data-id="W11">
+      <div class="top"><div class="meta"><span class="badge">W11</span><span class="cat">REPLACES TERMINAL · LOW-LEVEL CRAFT</span></div><div class="acts"><button class="pk" onclick="togglePick('W11')">★ Pick</button><button class="kl" onclick="killItem('W11')">×</button></div></div>
+      <h2>Interactive Memory Hex-Dump Bio</h2>
+      <p>Hover or click any memory address row to decode Medhat's real identity directly from raw hex bytes instead of a cheesy shell.</p>
+      <div class="stage">
+        <div class="hex-dump">
+          <div class="hd-row on" onmouseover="hexDec(this,'Medhat Mohammed — Senior Go &amp; AI Systems Engineer (Cairo, GMT+2)')"><span>0x0000</span><span>4d 44 48 54 20 47 4f 20</span><span>MDHT.GO.</span></div>
+          <div class="hd-row" onmouseover="hexDec(this,'Live Streamable HTTP MCP Server · 7 tools · 1ms local SW TTFB')"><span>0x0010</span><span>4d 43 50 20 31 6d 73 20</span><span>MCP.1ms.</span></div>
+          <div class="hd-row" onmouseover="hexDec(this,'Open Source: sftpgo-manager, shapeshifter, rabbitmq-super-stream')"><span>0x0020</span><span>53 46 54 50 47 4f 20 4f</span><span>SFTPGO.O</span></div>
+          <div class="hd-row" onmouseover="hexDec(this,'Relative Progress: −37.2 kg across 48 weeks (0 absolute kg leaked)')"><span>0x0030</span><span>2d 33 37 2e 32 6b 67 20</span><span>-37.2kg.</span></div>
+        </div>
+        <div class="hd-dec mono" id="hd-dec">Medhat Mohammed — Senior Go &amp; AI Systems Engineer (Cairo, GMT+2)</div>
+      </div>
+    </article>
+
+    <!-- W12: Kinetic ASCII Fluid Typography Canvas -->
+    <article class="card" id="item-W12" data-id="W12">
+      <div class="top"><div class="meta"><span class="badge">W12</span><span class="cat">HERO · GENERATIVE CANVAS</span></div><div class="acts"><button class="pk" onclick="togglePick('W12')">★ Pick</button><button class="kl" onclick="killItem('W12')">×</button></div></div>
+      <h2>Kinetic ASCII Fluid Wave Field</h2>
+      <p>Move your cursor through live monochrome ASCII characters (· : + * #) rippling around MDHT at 60–120fps (<2 KB JS).</p>
+      <div class="stage"><canvas id="ascii-cv" class="toy" width="340" height="190"></canvas></div>
+    </article>
+
+    <!-- W13: Classical Arabic Hashiyah Marginalia -->
+    <article class="card" id="item-W13" data-id="W13">
+      <div class="top"><div class="meta"><span class="badge">W13</span><span class="cat">POSTS · حاشية SCHOLARSHIP</span></div><div class="acts"><button class="pk" onclick="togglePick('W13')">★ Pick</button><button class="kl" onclick="killItem('W13')">×</button></div></div>
+      <h2>Nested Hashiyah (حاشية) Commentary Reader</h2>
+      <p>Inspired by classical Islamic manuscripts (matn → sharh → hashiyah): click underlined terms to unfold nested technical commentary.</p>
+      <div class="stage">
+        <div class="marg-wrap">
+          <div class="marg-main">Production agents fail when <span class="marg-hl" onclick="setMarg('SHARH (Layer 1): An unbounded LLM retries invalid IDs 4–6× per request, burning tokens and mutating stale state.')">free-text loops</span> touch <span class="marg-hl" onclick="setMarg('HASHIYAH (Layer 2): Always wrap writes in an idempotent Go FSM + explicit DB taxonomy lookup before COMMIT.')">write APIs</span> directly.</div>
+          <div class="marg-box" id="marg-box">SHARH (Layer 1): An unbounded LLM retries invalid IDs 4–6× per request, burning tokens and mutating stale state.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- W14: Physical Thermal Lab-Ticket Printer -->
+    <article class="card" id="item-W14" data-id="W14">
+      <div class="top"><div class="meta"><span class="badge">W14</span><span class="cat">FOODS &amp; HIRE · TACTILE DELIGHT</span></div><div class="acts"><button class="pk" onclick="togglePick('W14')">★ Pick</button><button class="kl" onclick="killItem('W14')">×</button></div></div>
+      <h2>Mechanical Thermal Ticket Printer</h2>
+      <p>Click Print to physically extrude a crisp paper nutrition receipt or fixed-scope sprint ticket out of the dark slot.</p>
+      <div class="stage">
+        <div class="tkt-slot"></div>
+        <div class="tkt-paper out" id="tkt-paper">
+          <div style="display:flex;justify-content:space-between;font-weight:700"><span>MDHT.ME LAB</span><span>#2027-01</span></div>
+          <div>──────────────────────────</div>
+          <div style="display:flex;justify-content:space-between"><span>7D AVG KCAL</span><span>1,640</span></div>
+          <div style="display:flex;justify-content:space-between"><span>PROTEIN AVG</span><span>154g (36%)</span></div>
+          <div style="display:flex;justify-content:space-between"><span>WEIGHT Δ</span><span>−37.2 kg</span></div>
+          <div>──────────────────────────</div>
+          <div style="text-align:center">VERIFIED · CAIRO EET</div>
+        </div>
+        <div class="ctl" style="justify-content:center"><button class="btn" onclick="const p=document.getElementById('tkt-paper');p.classList.remove('out');setTimeout(()=>p.classList.add('out'),160)">Re-Print Ticket ⎙</button></div>
+      </div>
+    </article>
+
+    <!-- W15: Solari Split-Flap Departure Board -->
+    <article class="card" id="item-W15" data-id="W15">
+      <div class="top"><div class="meta"><span class="badge">W15</span><span class="cat">HERO · MECHANICAL MOTION</span></div><div class="acts"><button class="pk" onclick="togglePick('W15')">★ Pick</button><button class="kl" onclick="killItem('W15')">×</button></div></div>
+      <h2>Solari Split-Flap Departure Board</h2>
+      <p>Airport-style mechanical flap board. Click Cycle to flip every letter through the alphabet into live status messages.</p>
+      <div class="stage">
+        <div class="flap-board" id="flap-board" onclick="cycleFlap()"></div>
+        <div class="ctl" style="justify-content:center"><button class="btn" onclick="cycleFlap()">Flip Board ↻</button></div>
+      </div>
+    </article>
+
+    <!-- W16: Interactive X-Ray Blueprint Cursor Lens -->
+    <article class="card" id="item-W16" data-id="W16">
+      <div class="top"><div class="meta"><span class="badge">W16</span><span class="cat">HERO · SIGNATURE AWWWARDS</span></div><div class="acts"><button class="pk" onclick="togglePick('W16')">★ Pick</button><button class="kl" onclick="killItem('W16')">×</button></div></div>
+      <h2>X-Ray Engineering Blueprint Lens</h2>
+      <p>Move your cursor over the hero card: outside the lens is calm editorial prose; inside the circle you X-ray the raw Go struct &amp; 1ms trace.</p>
+      <div class="stage" style="padding:0">
+        <div class="xray-box" id="xray-box" onmousemove="moveXray(event)">
+          <div class="xray-surf">
+            <div class="mono m" style="font-size:9px">SURFACE LAYER · EDITORIAL</div>
+            <div style="font-size:24px;font-weight:700;letter-spacing:-.03em;margin:4px 0">Medhat Mohammed</div>
+            <div class="m" style="font-size:11px">Move cursor here to X-ray the architecture →</div>
+          </div>
+          <div class="xray-deep">
+            <div>type Engineer struct {</div>
+            <div>&nbsp;&nbsp;Stack  []string // Go, MCP, Astro 5</div>
+            <div>&nbsp;&nbsp;TTFB   time.Duration // 1ms (SW v6)</div>
+            <div>&nbsp;&nbsp;Delta  float64 // -37.2 kg (48w)</div>
+            <div>&nbsp;&nbsp;Status string  // "AVAILABLE"</div>
+            <div>}</div>
+          </div>
+          <div class="xray-ring"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- W17: Edible Macro Audio Sequencer -->
+    <article class="card" id="item-W17" data-id="W17">
+      <div class="top"><div class="meta"><span class="badge">W17</span><span class="cat">FOODS · WEB AUDIO SONIFICATION</span></div><div class="acts"><button class="pk" onclick="togglePick('W17')">★ Pick</button><button class="kl" onclick="killItem('W17')">×</button></div></div>
+      <h2>Play Today's Nutrition Macro Sequencer</h2>
+      <p>Turns each meal into a tactile synth pad (Protein = crisp harmonic, Carbs = warm tone). Press Play to hear today's macro balance.</p>
+      <div class="stage">
+        <div class="seq-grid" id="seq-grid">
+          <div class="seq-pad" onclick="pingMeal(0,330)"><div class="mono m" style="font-size:8px">05:20</div><b>Tea</b><div class="mono g" style="font-size:9px">3g P</div></div>
+          <div class="seq-pad" onclick="pingMeal(1,440)"><div class="mono m" style="font-size:8px">11:45</div><b>Eggs+Ful</b><div class="mono g" style="font-size:9px">30g P</div></div>
+          <div class="seq-pad" onclick="pingMeal(2,554)"><div class="mono m" style="font-size:8px">15:30</div><b>Chicken</b><div class="mono g" style="font-size:9px">52g P</div></div>
+          <div class="seq-pad" onclick="pingMeal(3,659)"><div class="mono m" style="font-size:8px">19:30</div><b>Yogurt</b><div class="mono g" style="font-size:9px">38g P</div></div>
+        </div>
+        <div class="ctl" style="justify-content:center"><button class="btn on" onclick="playDaySeq()">▶ Play Today's Macros</button></div>
+      </div>
+    </article>
+
+    <!-- W18: CSS 3D Chronological Tunnel -->
+    <article class="card" id="item-W18" data-id="W18">
+      <div class="top"><div class="meta"><span class="badge">W18</span><span class="cat">DAYS ARCHIVE · PURE CSS 3D</span></div><div class="acts"><button class="pk" onclick="togglePick('W18')">★ Pick</button><button class="kl" onclick="killItem('W18')">×</button></div></div>
+      <h2>1-Point Perspective Time Tunnel</h2>
+      <p>Scrub backwards through your daily food archive in pure hardware-accelerated CSS 3D perspective (0 KB WebGL).</p>
+      <div class="stage">
+        <div class="tunnel-stage" id="tunnel-stage"></div>
+        <div class="ctl"><span class="mono m">TIME</span><input type="range" min="0" max="4" value="0" id="tun-sl" style="flex:1;accent-color:#4ade80" /><span class="mono g" id="tun-lb">JAN 01</span></div>
+      </div>
+    </article>
+
+    <!-- W19: Magnetic Metal Stack Composer (/hire) -->
+    <article class="card" id="item-W19" data-id="W19">
+      <div class="top"><div class="meta"><span class="badge">W19</span><span class="cat">HIRE · INTERACTIVE COMPOSER</span></div><div class="acts"><button class="pk" onclick="togglePick('W19')">★ Pick</button><button class="kl" onclick="killItem('W19')">×</button></div></div>
+      <h2>Magnetic Metal Stack Composer</h2>
+      <p>Replace boring dropdowns on /hire: snap tactile metal tiles onto the build plate to assemble a live quote &amp; timeline.</p>
+      <div class="stage">
+        <div class="mag-tray" id="mag-tray">
+          <button class="mag-tile on" data-p="2500" onclick="magTog(this)">GO API</button>
+          <button class="mag-tile on" data-p="2000" onclick="magTog(this)">CUSTOM MCP</button>
+          <button class="mag-tile" data-p="1800" onclick="magTog(this)">SFTPGO</button>
+          <button class="mag-tile" data-p="950" onclick="magTog(this)">3-DAY AUDIT</button>
+          <button class="mag-tile" data-p="1400" onclick="magTog(this)">KEYCLOAK SSO</button>
+        </div>
+        <div class="mag-plate"><span class="m" id="mag-list">GO API + CUSTOM MCP</span><b class="g" id="mag-price">~$4,500 · 2w</b></div>
+      </div>
+    </article>
+
+    <!-- W20: Living Ink Seismograph -->
+    <article class="card" id="item-W20" data-id="W20">
+      <div class="top"><div class="meta"><span class="badge">W20</span><span class="cat">FOOTER / TELEMETRY · LIVING SITE</span></div><div class="acts"><button class="pk" onclick="togglePick('W20')">★ Pick</button><button class="kl" onclick="killItem('W20')">×</button></div></div>
+      <h2>Living Interaction Seismograph Needle</h2>
+      <p>A precision ink-on-drum seismograph that physically spikes on every click, keypress, or API ping across mdht.me. Click to pulse it!</p>
+      <div class="stage">
+        <canvas id="seis-cv" class="toy" width="340" height="156" style="cursor:pointer" onclick="spikeSeis(1)"></canvas>
+        <div class="ctl" style="justify-content:space-between"><span class="mono m">LIVE PULSE MONITOR</span><button class="btn" onclick="spikeSeis(1.4)">Trigger Spike ⚡</button></div>
+      </div>
+    </article>
+  </main>
+</div>
+
+<div class="dock">
+  <span class="mono" id="pick-count" style="font-size:.8rem">0 picked · 0 hidden</span>
+  <button class="dock-btn pri" id="btn-copy">Copy My Wild Picks</button>
+  <button class="dock-btn" id="btn-reset">Reset Hidden</button>
+</div>
+<div class="toast" id="toast">Copied ✓</div>
+
+<script>
+const PK="mdht_wild20_picks", KL="mdht_wild20_kills";
+let picks=new Set(JSON.parse(localStorage.getItem(PK)||"[]"));
+let kills=new Set(JSON.parse(localStorage.getItem(KL)||"[]"));
+function save(){localStorage.setItem(PK,JSON.stringify([...picks]));localStorage.setItem(KL,JSON.stringify([...kills]));}
+function sync(){
+  document.querySelectorAll(".card").forEach(c=>{
+    const id=c.dataset.id, p=picks.has(id), k=kills.has(id);
+    c.classList.toggle("picked",p);c.classList.toggle("hidden",k);
+    const b=c.querySelector(".pk");if(b)b.textContent=p?"★ Picked":"★ Pick";
+  });
+  document.getElementById("pick-count").textContent=picks.size+" picked · "+kills.size+" hidden";
+}
+function togglePick(id){picks.has(id)?picks.delete(id):picks.add(id);save();sync();spikeSeis(.7);}
+function killItem(id){kills.add(id);picks.delete(id);save();sync();}
+document.getElementById("btn-reset").onclick=()=>{kills.clear();save();sync();};
+document.getElementById("btn-copy").onclick=async()=>{
+  const lines=[...picks].sort().map(id=>{const c=document.getElementById("item-"+id);return id+" — "+c.querySelector("h2").textContent;});
+  const text=lines.length?("Wild Picks ("+lines.length+"):\n"+lines.join("\n")):"Pick at least 1 concept first.";
+  try{await navigator.clipboard.writeText(text);}catch{const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
+  const t=document.getElementById("toast");t.textContent=lines.length?"Copied "+lines.length+" wild picks ✓":"Pick at least 1 card";t.style.display="block";setTimeout(()=>t.style.display="none",2000);
+};
+// Web Audio tiny synth helper
+let actx=null;
+function beep(freq=440,dur=0.07,type="triangle"){
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.08,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+dur);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+dur);}catch{}
+}
+// W01 Astrolabe
+function rotAstro(deg,lbl){document.getElementById("astro-needle").style.transform="rotate("+deg+"deg)";document.getElementById("astro-out").textContent="ALIDADE → "+lbl;beep(320+deg,.06);}
+// W02 Porphyry
+function porphPick(btn,en,ar,desc){[...btn.parentElement.children].forEach(b=>b.classList.remove("on"));btn.classList.add("on");document.getElementById("pf-en").textContent=en;document.getElementById("pf-ar").textContent=ar;document.getElementById("pf-desc").textContent=desc;beep(420,.05);}
+// W03 Patch-Bay
+let pIn={k:"GO",y:34}, pOut={k:"BENCH",y:34};
+const pMap={"GO-BENCH":"GO → BENCH · 1ms TTFB","GO-JSON":"GO → JSON · clean hexagonal API","GO-HIRE":"GO → HIRE · $3.5k–$6k/mo","MCP-BENCH":"MCP → BENCH · 7 JSON-RPC tools","MCP-JSON":"MCP → JSON · OAuth 2.0 PKCE","MCP-HIRE":"MCP → HIRE · 2-week sprint","WT-BENCH":"WEIGHT → BENCH · −37.2 kg (3.2×)","WT-JSON":"WEIGHT → JSON · shift-invariant Δ","WT-HIRE":"WEIGHT → HIRE · zero-bloat UX"};
+function drawPatch(){const midY=Math.max(pIn.y,pOut.y)+48;document.getElementById("patch-cable").setAttribute("d","M78,"+pIn.y+" C145,"+midY+" 185,"+midY+" 242,"+pOut.y);document.getElementById("patch-out").textContent=pMap[pIn.k+"-"+pOut.k]||"PATCHED";beep(280+(pIn.y+pOut.y),.07,"sine");}
+function patchIn(el,k){[...el.parentElement.children].forEach(x=>x.classList.remove("on"));el.classList.add("on");pIn={k,y:+el.dataset.y};drawPatch();}
+function patchOut(el,k){[...el.parentElement.children].forEach(x=>x.classList.remove("on"));el.classList.add("on");pOut={k,y:+el.dataset.y};drawPatch();}
+// W04 Raft Cluster
+(function(){
+  const cv=document.getElementById("raft-cv"),ctx=cv.getContext("2d");
+  const nodes=[{id:"CAI",x:170,y:42,alive:true},{id:"FRA",x:272,y:86,alive:true},{id:"IAD",x:234,y:156,alive:true},{id:"SIN",x:106,y:156,alive:true},{id:"TYO",x:68,y:86,alive:true}];
+  let leader=0,term=1,t=0;
+  cv.onclick=(e)=>{
+    const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*(340/r.width),y=(e.clientY-r.top)*(190/r.height);
+    nodes.forEach((n,i)=>{if(Math.hypot(n.x-x,n.y-y)<24){
+      if(i===leader){n.alive=false;term++;const alive=nodes.map((m,j)=>m.alive?j:-1).filter(j=>j>=0);if(!alive.length){nodes.forEach(m=>m.alive=true);leader=0;}else leader=alive[Math.floor(Math.random()*alive.length)];document.getElementById("raft-st").textContent="TERM "+term+" · NEW LEADER: "+nodes[leader].id+" (killed "+n.id+")";beep(190,.12,"sawtooth");}
+      else{n.alive=!n.alive;beep(520,.05);}
+    }});
+  };
+  function frame(){
+    t+=0.025;ctx.clearRect(0,0,340,190);
+    const L=nodes[leader];
+    nodes.forEach((n,i)=>{if(i===leader||!n.alive)return;ctx.strokeStyle="rgba(255,255,255,.1)";ctx.beginPath();ctx.moveTo(L.x,L.y);ctx.lineTo(n.x,n.y);ctx.stroke();const p=(t%1);const px=L.x+(n.x-L.x)*p,py=L.y+(n.y-L.y)*p;ctx.fillStyle="#4ade80";ctx.beginPath();ctx.arc(px,py,2.5,0,6.28);ctx.fill();});
+    nodes.forEach((n,i)=>{ctx.beginPath();ctx.arc(n.x,n.y,17,0,6.28);ctx.fillStyle=!n.alive?"#1a0b0b":i===leader?"rgba(74,222,128,.2)":"#121218";ctx.fill();ctx.strokeStyle=!n.alive?"#ef4444":i===leader?"#4ade80":"#444";ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=!n.alive?"#f87171":i===leader?"#4ade80":"#d4d4d8";ctx.font="600 9px monospace";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(n.alive?n.id:"DEAD",n.x,n.y);});
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+// W05 37kg Gravity Chamber
+(function(){
+  const cv=document.getElementById("grav-cv"),ctx=cv.getContext("2d"),sl=document.getElementById("grav-sl"),lb=document.getElementById("grav-lb");
+  let balls=[];
+  function syncBalls(){
+    const wk=+sl.value, kg=Math.round((wk/48)*37.2*10)/10, target=Math.floor(kg);
+    lb.textContent="−"+kg.toFixed(1)+" kg shed";
+    while(balls.length<target)balls.push({x:40+Math.random()*260,y:12+Math.random()*20,vx:(Math.random()-.5)*2,vy:0});
+    if(balls.length>target)balls.length=target;
+  }
+  sl.oninput=syncBalls;syncBalls();
+  function step(){
+    ctx.clearRect(0,0,340,156);
+    for(let i=0;i<balls.length;i++){
+      const b=balls[i];b.vy+=0.32;b.x+=b.vx;b.y+=b.vy;
+      if(b.y>144){b.y=144;b.vy*=-0.35;b.vx*=0.86;}
+      if(b.x<12){b.x=12;b.vx*=-.6;}if(b.x>328){b.x=328;b.vx*=-.6;}
+      for(let j=i+1;j<balls.length;j++){const c=balls[j],dx=c.x-b.x,dy=c.y-b.y,d=Math.hypot(dx,dy);if(d<18&&d>0.01){const o=(18-d)/2,nx=dx/d,ny=dy/d;b.x-=nx*o;b.y-=ny*o;c.x+=nx*o;c.y+=ny*o;}}
+      ctx.beginPath();ctx.arc(b.x,b.y,8.5,0,6.28);ctx.fillStyle="rgba(228,192,120,.22)";ctx.fill();ctx.strokeStyle="#e4c078";ctx.lineWidth=1.2;ctx.stroke();ctx.fillStyle="#e4c078";ctx.font="600 7px monospace";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("1k",b.x,b.y);
+    }
+    requestAnimationFrame(step);
+  }
+  step();
+})();
+// W06 Cairo Sun Shadow
+(function(){
+  const sl=document.getElementById("sun-sl"),st=document.getElementById("sun-stage"),lb=document.getElementById("sun-lb");
+  function upd(){
+    const h=+sl.value, hh=String(Math.floor(h)).padStart(2,"0"), mm=String(Math.round((h%1)*60)).padStart(2,"0");
+    lb.textContent=hh+":"+mm+" EET";
+    const norm=(h-13)/7;
+    st.style.setProperty("--sx",(50+norm*42)+"%");st.style.setProperty("--sy",(12+Math.abs(norm)*38)+"%");
+    st.style.setProperty("--shx",(-norm*16).toFixed(1)+"px");st.style.setProperty("--shy",(6+Math.abs(norm)*10).toFixed(1)+"px");
+    st.style.setProperty("--shx2",(-norm*28).toFixed(1)+"px");st.style.setProperty("--shy2",(14+Math.abs(norm)*16).toFixed(1)+"px");
+  }
+  sl.oninput=upd;upd();
+})();
+// W07 Babel
+function hexPick(el,txt){document.querySelectorAll(".hex").forEach(h=>h.classList.remove("on"));el.classList.add("on");document.getElementById("hex-out").textContent=txt;beep(380,.05);}
+// W08 Mashrabiya Lattice
+(function(){
+  const cv=document.getElementById("mash-cv"),ctx=cv.getContext("2d");
+  let mx=170,my=95;
+  cv.onmousemove=(e)=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)*(340/r.width);my=(e.clientY-r.top)*(190/r.height);};
+  function draw(){
+    ctx.clearRect(0,0,340,190);
+    for(let y=24;y<190;y+=42){for(let x=28;x<340;x+=42){
+      const d=Math.hypot(x-mx,y-my), inf=Math.max(0,1-d/130);
+      ctx.save();ctx.translate(x,y);ctx.rotate(inf*0.78);
+      ctx.strokeStyle="rgba(228,192,120,"+(0.12+inf*0.65).toFixed(2)+")";ctx.lineWidth=1;
+      for(let k=0;k<2;k++){ctx.rotate(Math.PI/4);ctx.strokeRect(-11-inf*3,-11-inf*3,22+inf*6,22+inf*6);}
+      ctx.restore();
+    }}
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+// W09 Balance Scale
+function setScale(deg,l,r){document.getElementById("scale-beam").style.transform="rotate("+deg+"deg)";document.getElementById("sc-l").textContent=l;document.getElementById("sc-r").textContent=r;beep(260-deg*6,.08);}
+// W11 Hex Dump
+function hexDec(row,txt){document.querySelectorAll(".hd-row").forEach(r=>r.classList.remove("on"));row.classList.add("on");document.getElementById("hd-dec").textContent=txt;}
+// W12 ASCII Fluid Wave
+(function(){
+  const cv=document.getElementById("ascii-cv"),ctx=cv.getContext("2d"),chars=" ·:+*#@",cols=34,rows=13;
+  let mx=170,my=95,t=0;
+  cv.onmousemove=(e)=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)*(340/r.width);my=(e.clientY-r.top)*(190/r.height);};
+  function frame(){
+    t+=0.06;ctx.clearRect(0,0,340,190);ctx.font="600 11px monospace";ctx.textAlign="center";
+    for(let r=0;r<rows;r++){for(let c=0;c<cols;c++){
+      const x=10+c*10,y=16+r*14,d=Math.hypot(x-mx,y-my);
+      const v=Math.sin(c*.35+t)+Math.cos(r*.45-t)+Math.exp(-d/55)*2.4;
+      const idx=Math.max(0,Math.min(chars.length-1,Math.floor((v+2.2)/5.5*chars.length)));
+      ctx.fillStyle=idx>4?"#4ade80":idx>2?"#a1a1aa":"#333";
+      ctx.fillText(chars[idx],x,y);
+    }}
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+// W13 Marginalia
+function setMarg(txt){document.getElementById("marg-box").textContent=txt;beep(460,.04);}
+// W15 Split-Flap Board
+const FLAPS=[["MDHT.ME    ","GO BACKENDS","−37.2 KG   "],["CAIRO GMT+2","7 MCP TOOLS","TTFB 001 MS"],["ISAGOGE    ","SWISS CRAFT","OPEN 2 HIRE"]];
+let flapIdx=0;
+function renderFlap(lines){
+  const bd=document.getElementById("flap-board");bd.innerHTML="";
+  lines.forEach((ln,ri)=>{
+    const row=document.createElement("div");row.className="flap-row";
+    [...ln].forEach((ch)=>{const d=document.createElement("span");d.className="flap"+(ri===2?" g":"");d.textContent=ch;row.appendChild(d);});
+    bd.appendChild(row);
+  });
+}
+function cycleFlap(){flapIdx=(flapIdx+1)%FLAPS.length;renderFlap(FLAPS[flapIdx]);beep(220,.04,"square");setTimeout(()=>beep(300,.04,"square"),60);}
+renderFlap(FLAPS[0]);
+// W16 X-Ray Lens
+function moveXray(e){const b=document.getElementById("xray-box"),r=b.getBoundingClientRect();b.style.setProperty("--xx",(e.clientX-r.left)+"px");b.style.setProperty("--xy",(e.clientY-r.top)+"px");}
+// W17 Macro Sequencer
+function pingMeal(i,freq){const pads=document.querySelectorAll(".seq-pad");pads[i].classList.add("lit");beep(freq,.14,"triangle");setTimeout(()=>pads[i].classList.remove("lit"),240);}
+function playDaySeq(){[330,440,554,659].forEach((f,i)=>setTimeout(()=>pingMeal(i,f),i*220));}
+// W18 3D Tunnel
+const TDAYS=[{d:"JAN 01",k:"1,640 kcal · 154g P"},{d:"DEC 31",k:"1,590 kcal · 160g P"},{d:"DEC 30",k:"1,680 kcal · 148g P"},{d:"DEC 29",k:"1,610 kcal · 152g P"},{d:"DEC 28",k:"1,655 kcal · 157g P"}];
+function drawTunnel(){
+  const idx=+document.getElementById("tun-sl").value, st=document.getElementById("tunnel-stage");
+  document.getElementById("tun-lb").textContent=TDAYS[idx].d;st.innerHTML="";
+  TDAYS.forEach((it,i)=>{const diff=i-idx;if(diff<0)return;const d=document.createElement("div");d.className="t-frame";d.style.transform="translateZ("+(-diff*95)+"px) translateY("+(diff*-14)+"px) scale("+(1-diff*0.14)+")";d.style.opacity=String(Math.max(0.15,1-diff*0.26));d.style.zIndex=String(10-diff);d.innerHTML='<div class="mono g" style="font-size:10px">'+it.d+'</div><div style="font-weight:700;font-size:13px;margin-top:3px">'+it.k+'</div>';st.appendChild(d);});
+}
+document.getElementById("tun-sl").oninput=drawTunnel;drawTunnel();
+// W19 Magnetic Composer
+function magTog(btn){btn.classList.toggle("on");const on=[...document.querySelectorAll("#mag-tray .mag-tile.on")];const sum=on.reduce((a,b)=>a+(+b.dataset.p),0);document.getElementById("mag-list").textContent=on.length?on.map(b=>b.textContent).join(" + "):"Pick tiles above";document.getElementById("mag-price").textContent=sum?"~$"+sum.toLocaleString()+" · "+(sum>3500?"2w":"1w"):"$0";beep(480,.05);}
+// W20 Seismograph
+let seisAmp=0;
+function spikeSeis(v){seisAmp=Math.min(2.2,seisAmp+v);beep(540,.03,"sine");}
+(function(){
+  const cv=document.getElementById("seis-cv"),ctx=cv.getContext("2d"),pts=Array(110).fill(0);
+  function frame(){
+    seisAmp*=0.91;const val=(Math.random()-.5)*4+(Math.random()-.5)*52*seisAmp;
+    pts.push(val);if(pts.length>110)pts.shift();
+    ctx.clearRect(0,0,340,156);
+    ctx.strokeStyle="rgba(255,255,255,.07)";ctx.beginPath();ctx.moveTo(0,78);ctx.lineTo(340,78);ctx.stroke();
+    ctx.strokeStyle="#4ade80";ctx.lineWidth=1.6;ctx.beginPath();
+    pts.forEach((v,i)=>{const x=i*(340/109),y=78+v;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
+    ctx.fillStyle="#ef4444";ctx.beginPath();ctx.arc(336,78+pts[pts.length-1],3.5,0,6.28);ctx.fill();
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+sync();
+</script>
+</body>
+</html>
