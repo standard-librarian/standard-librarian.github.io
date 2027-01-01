@@ -8,7 +8,7 @@
  *   - mdht-api-v3    : public read-only JSON APIs -> SWR (~2ms + ETag/304)
  */
 
-const VERSION = "v9";
+const VERSION = "v10";
 const STATIC_CACHE = `mdht-static-${VERSION}`;
 const HTML_CACHE = `mdht-html-${VERSION}`;
 const API_CACHE = `mdht-api-${VERSION}`;
@@ -48,6 +48,7 @@ function isBypassPath(url) {
     p.startsWith("/api/mcp") ||
     p.startsWith("/api/inquiries") ||
     p.startsWith("/api/cron") ||
+    p.startsWith("/awwwards-") ||
     p === "/sw.js"
   ) {
     return true;
