@@ -219,7 +219,7 @@ main {
 }
 
 .btn:hover {
-    transform: translateY(-2px);
+    border-color: var(--line-strong);
 }
 
 .btn.primary:hover {
@@ -257,7 +257,6 @@ main {
 }
 
 .card:hover {
-    transform: translateY(-4px);
     border-color: var(--line-strong);
 }
 
@@ -933,7 +932,6 @@ main {
 }
 
 .story-tab:hover {
-    transform: translateY(-1px);
     border-color: rgba(255, 255, 255, 0.18);
     color: var(--ink);
 }
@@ -1226,7 +1224,7 @@ main {
 
 .story-panel-btn:hover,
 .story-build-card:hover {
-    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.2);
 }
 
 .story-panel-btn small,
@@ -2912,7 +2910,6 @@ main {
 
 .oss-repo:hover {
     border-color: var(--line-strong);
-    transform: translateY(-2px);
 }
 
 .oss-repo-name {

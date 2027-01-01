@@ -272,12 +272,11 @@
   cursor: pointer;
   font-family: inherit;
   color: inherit;
-  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+  transition: border-color 0.15s, background 0.15s;
 }
 .fl-rhythm-day:hover {
   border-color: var(--line-strong);
   background: var(--surface-2);
-  transform: translateY(-1px);
 }
 .fl-rhythm-day.selected {
   border-color: var(--ink);
@@ -663,9 +662,9 @@
 }
 .fl-sankey-readout {
   margin-top: 10px;
-  padding-top: 10px;
+  padding: 10px 0 2px;
   border-top: 1px solid var(--line);
-  height: 32px;
+  min-height: 36px;
   line-height: 22px;
   white-space: nowrap;
   overflow: hidden;
@@ -1244,14 +1243,13 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.18s, transform 0.18s;
+  transition: border-color 0.18s;
   text-decoration: none;
   color: inherit;
 }
 .fl-card:hover,
 .fl-day-card:hover {
   border-color: var(--line-strong);
-  transform: translateY(-2px);
 }
 .fl-card.in-plate { border-color: var(--ink); }
 .fl-day-card.empty { opacity: 0.55; }

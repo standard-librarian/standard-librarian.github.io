@@ -66,7 +66,6 @@ function classifyMeal(item: DailyMealItem): "bf" | "ln" | "sn" | "dn" {
 /**
  * Builds a closed, smoothly tapered cubic Bézier Sankey ribbon polygon whose
  * left edge spans [y0Top, y0Bot] at x0 and right edge spans [y1Top, y1Bot] at x1.
- * Guarantees the ribbon stays strictly flush within both initiating and target bars.
  */
 function buildTaperedRibbonPath(
   x0: number,
@@ -151,34 +150,38 @@ export function MealSankeyRibbon({
   const unitSuffix = isAvg ? "/day" : "";
 
   const W = 560;
-  const H = 212;
+  const H = 228;
   const xLeft = 144;
   const leftBarW = 9;
   const xRight = 398;
   const rightBarW = 10;
-  const padTop = 14;
-  const padBottom = 14;
+  const padTop = 16;
+  const padBottom = 20;
   const gap = 8;
   const availH = H - padTop - padBottom - gap * Math.max(0, buckets.length - 1);
 
-  const rawLeftHeights = buckets.map((b) => Math.max(20, (b.kcal / avgKcal) * availH));
+  const rawLeftHeights = buckets.map((b) => Math.max(22, (b.kcal / avgKcal) * availH));
   const rawLeftSum = rawLeftHeights.reduce((a, h) => a + h, 0);
   const leftHeights = rawLeftHeights.map((h) => (h / rawLeftSum) * availH);
 
   const rightGap = 14;
   const rightTotalH = H - padTop - padBottom - rightGap;
-  const rightProtH = Math.max(38, Math.min(rightTotalH - 42, (proteinKcal / avgKcal) * rightTotalH + 18));
-  const rightOtherH = Math.max(38, rightTotalH - rightProtH);
+  const rightProtH = Math.max(40, Math.min(rightTotalH - 44, (proteinKcal / avgKcal) * rightTotalH + 16));
+  const rightOtherH = Math.max(40, rightTotalH - rightProtH);
   const rightProtTop = padTop;
   const rightOtherTop = rightProtTop + rightProtH + rightGap;
 
+  // Normalize right slices against their exact unrounded sums so bottom slices never overflow the right bar
+  const exactProtSum = buckets.reduce((a, b) => a + Math.max(0, b.p), 0);
+  const bucketOtherVals = buckets.map((b) => Math.max(0, b.kcal - Math.min(b.kcal, b.p * 4)));
+  const exactOtherSum = bucketOtherVals.reduce((a, v) => a + v, 0);
+
   const rawProtSlices = buckets.map((b) =>
-    b.p > 0 && avgP > 0 ? (b.p / avgP) * rightProtH : 0
+    b.p > 0 && exactProtSum > 0 ? (b.p / exactProtSum) * rightProtH : 0
   );
-  const rawOtherSlices = buckets.map((b) => {
-    const bOther = Math.max(0, b.kcal - Math.min(b.kcal, b.p * 4));
-    return bOther > 0 && otherKcal > 0 ? (bOther / otherKcal) * rightOtherH : 0;
-  });
+  const rawOtherSlices = bucketOtherVals.map((v) =>
+    v > 0 && exactOtherSum > 0 ? (v / exactOtherSum) * rightOtherH : 0
+  );
 
   let yL = padTop;
   let yRP = rightProtTop;
@@ -211,7 +214,7 @@ export function MealSankeyRibbon({
               Show all
             </button>
           ) : (
-            <span className="fl-sankey-hint">Hover or tap a meal</span>
+            <span className="fl-sankey-hint">Hover or tap a meal label</span>
           )}
         </div>
       </div>
@@ -226,7 +229,7 @@ export function MealSankeyRibbon({
         {buckets.map((b, idx) => {
           const hL = leftHeights[idx];
           const bProtKcal = Math.min(b.kcal, b.p * 4);
-          const bOtherKcal = Math.max(0, b.kcal - bProtKcal);
+          const bOtherKcal = bucketOtherVals[idx];
 
           const hP = rawProtSlices[idx];
           const hO = rawOtherSlices[idx];
@@ -266,28 +269,15 @@ export function MealSankeyRibbon({
           const rightInsetO = Math.min(1.5, hO * 0.12);
 
           const dimmed = focus !== null && focus !== b.id;
+          const isFocused = focus === b.id;
 
           return (
             <g
               key={b.id}
               opacity={dimmed ? 0.14 : 1}
-              style={{ cursor: "pointer", transition: "opacity 0.18s ease" }}
-              onMouseEnter={() => setHovered(b.id)}
-              onClick={() => setPinned((prev) => (prev === b.id ? null : b.id))}
+              style={{ transition: "opacity 0.16s ease" }}
             >
-              <rect x={xLeft} y={srcY} width={leftBarW} height={hL} rx="3" fill={b.color} />
-              <text
-                x={xLeft - 12}
-                y={srcY + hL / 2 + 4}
-                textAnchor="end"
-                fill="#e5e5e5"
-                fontSize="12.5"
-                fontWeight={focus === b.id ? 650 : 500}
-                fontFamily="var(--font-sans), sans-serif"
-              >
-                {b.name}
-              </text>
-
+              {/* Overlapping ribbons ignore pointer events so crossing curves never cause hover flicker */}
               {hasProt && (
                 <path
                   d={buildTaperedRibbonPath(
@@ -300,6 +290,7 @@ export function MealSankeyRibbon({
                   )}
                   fill="#4ade80"
                   opacity="0.52"
+                  style={{ pointerEvents: "none" }}
                 />
               )}
 
@@ -315,8 +306,44 @@ export function MealSankeyRibbon({
                   )}
                   fill={b.color}
                   opacity="0.28"
+                  style={{ pointerEvents: "none" }}
                 />
               )}
+
+              <rect
+                x={xLeft}
+                y={srcY}
+                width={leftBarW}
+                height={hL}
+                rx="3"
+                fill={b.color}
+                style={{ pointerEvents: "none" }}
+              />
+              <text
+                x={xLeft - 12}
+                y={srcY + hL / 2}
+                dominantBaseline="central"
+                textAnchor="end"
+                fill={isFocused ? "#ffffff" : "#d4d4d8"}
+                fontSize="12.5"
+                fontWeight={500}
+                fontFamily="var(--font-sans), sans-serif"
+                style={{ pointerEvents: "none" }}
+              >
+                {b.name}
+              </text>
+
+              {/* Dedicated non-overlapping hit zone covering the meal label + bar */}
+              <rect
+                x={0}
+                y={srcY - gap / 2}
+                width={xLeft + leftBarW + 10}
+                height={hL + gap}
+                fill="transparent"
+                style={{ cursor: "pointer" }}
+                onMouseEnter={() => setHovered(b.id)}
+                onClick={() => setPinned((prev) => (prev === b.id ? null : b.id))}
+              />
             </g>
           );
         })}
@@ -366,7 +393,7 @@ export function MealSankeyRibbon({
         </text>
       </svg>
 
-      {/* Always mounted with fixed height so hovering NEVER shifts page content */}
+      {/* Always mounted with fixed single-line layout so hovering NEVER shifts page content */}
       <div className="fl-sankey-readout">
         {activeBucket ? (
           <>
