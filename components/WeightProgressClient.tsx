@@ -2,12 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { avgDieterDeltaAtWeek } from "@/lib/avg-dieter";
 import type { WeightProgressPoint, WeightProgressSummary } from "@/lib/weights";
 import { CopyLinkButton } from "@/components/FoodLogClient";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const DAY_MS = 86_400_000;
 const SYNTH_SCALE = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99];
 
 function parseISO(s: string): number {
@@ -118,7 +116,6 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
 
   const audioRef = useRef<AudioContext | null>(null);
   const timerRef = useRef<number | null>(null);
-  const diagramRef = useRef<SVGSVGElement | null>(null);
 
   const isReplay = activeIdx !== lastIdx && !playing;
   const current = points[activeIdx] ?? points[lastIdx];
@@ -183,114 +180,9 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
     });
   }, [points]);
 
-  // Peak (lowest relative delta) point
-  const peakPoint = useMemo(() => {
-    if (points.length === 0) return null;
-    return points.reduce((best, p) => (p.delta_kg < best.delta_kg ? p : best), points[0]);
-  }, [points]);
-
-  // Redesigned minimal architectural trajectory geometry
-  const W = 920;
-  const H = 248;
-  const padL = 18;
-  const padR = 52;
-  const padT = 22;
-  const padB = 30;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-
-  const startMs = points.length > 0 ? parseISO(points[0].date) : Date.now();
-  const endMs = points.length > 0 ? parseISO(points[lastIdx].date) : startMs + DAY_MS;
-  const spanMs = Math.max(DAY_MS, endMs - startMs);
-
-  const lowestYVal = points.length > 0 ? Math.min(...points.map((p) => p.delta_kg)) : -45;
-  const minY = Math.floor((lowestYVal - 5) / 10) * 10;
-  const maxY = 2;
-
-  const xOf = (ms: number) => padL + ((ms - startMs) / spanMs) * plotW;
-  const yOf = (delta: number) => padT + ((maxY - delta) / Math.max(1, maxY - minY)) * plotH;
-
-  const yRails: number[] = [];
-  for (let v = 0; v >= minY; v -= 10) yRails.push(v);
-
-  const xMonthTicks: { ms: number; label: string }[] = [];
-  {
-    const d0 = new Date(startMs);
-    let cur = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth(), 1);
-    while (cur <= endMs) {
-      if (cur >= startMs + 5 * DAY_MS) {
-        const dt = new Date(cur);
-        const label =
-          dt.getUTCMonth() === 0
-            ? `${MONTHS[0]} '${String(dt.getUTCFullYear()).slice(2)}`
-            : MONTHS[dt.getUTCMonth()];
-        xMonthTicks.push({ ms: cur, label });
-      }
-      const dt = new Date(cur);
-      cur = Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 2, 1);
-    }
-  }
-
-  const fullPath = points
-    .map((p, i) => `${i === 0 ? "M" : "L"}${xOf(parseISO(p.date)).toFixed(1)},${yOf(p.delta_kg).toFixed(1)}`)
-    .join(" ");
-
-  const activeSlice = points.slice(0, activeIdx + 1);
-  const activePath = activeSlice
-    .map((p, i) => `${i === 0 ? "M" : "L"}${xOf(parseISO(p.date)).toFixed(1)},${yOf(p.delta_kg).toFixed(1)}`)
-    .join(" ");
-
-  const activeArea =
-    activeSlice.length > 1
-      ? `${activePath} L${xOf(parseISO(activeSlice[activeSlice.length - 1].date)).toFixed(1)},${(H - padB).toFixed(1)} L${xOf(parseISO(activeSlice[0].date)).toFixed(1)},${(H - padB).toFixed(1)} Z`
-      : "";
-
-  const benchPoints = useMemo(() => {
-    if (points.length < 2) return [] as { x: number; y: number }[];
-    const lastWk = points[lastIdx].wk;
-    const out: { x: number; y: number }[] = [];
-    for (let w = 0; w <= lastWk + 0.01; w += 1) {
-      const clampedW = Math.min(w, lastWk);
-      const ms = startMs + clampedW * 7 * DAY_MS;
-      out.push({
-        x: padL + ((ms - startMs) / spanMs) * plotW,
-        y: padT + ((maxY - avgDieterDeltaAtWeek(clampedW)) / Math.max(1, maxY - minY)) * plotH,
-      });
-    }
-    return out;
-  }, [points, lastIdx, startMs, spanMs, plotW, padL, padT, maxY, minY, plotH]);
-
-  const benchPath = benchPoints
-    .map((pt, i) => `${i === 0 ? "M" : "L"}${pt.x.toFixed(1)},${pt.y.toFixed(1)}`)
-    .join(" ");
-  const benchEnd = benchPoints[benchPoints.length - 1] ?? null;
-
-  function findNearestPoint(clientX: number): number | null {
-    const svg = diagramRef.current;
-    if (!svg || points.length === 0) return null;
-    const rect = svg.getBoundingClientRect();
-    const svgX = ((clientX - rect.left) / Math.max(1, rect.width)) * W;
-    let best = 0;
-    let bestDist = Infinity;
-    for (let i = 0; i < points.length; i++) {
-      const d = Math.abs(xOf(parseISO(points[i].date)) - svgX);
-      if (d < bestDist) {
-        bestDist = d;
-        best = i;
-      }
-    }
-    return best;
-  }
-
   const maxStepMag = Math.max(2, ...points.map((p) => Math.abs(p.step_kg)));
   const reversedPoints = useMemo(() => [...points].reverse(), [points]);
   const shownRows = showAllRows ? reversedPoints : reversedPoints.slice(0, 8);
-
-  const curX = current ? xOf(parseISO(current.date)) : padL;
-  const curY = current ? yOf(current.delta_kg) : padT;
-  const tagW = 66;
-  const tagX = Math.max(padL + 4, Math.min(W - padR - tagW - 4, curX - tagW / 2));
-  const tagY = curY > padT + 30 ? curY - 26 : curY + 14;
 
   return (
     <div className="fl-page">
@@ -344,7 +236,7 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
         </Link>
       </section>
 
-      {/* UNIFIED COMPONENT: Vernier Scrubber + Web Audio 'Play 48 Weeks' Synth */}
+      {/* UNIFIED CENTERPIECE: Vernier Scrubber + Web Audio 'Play 48 Weeks' Synth */}
       <section className="wv-instrument" aria-label="Interactive Vernier Scrubber and Year Audio Playback">
         <div className="wv-top">
           <div>
@@ -400,7 +292,7 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
           </div>
         </div>
 
-        {/* Interactive combined Bar Silhouette + OP-1 Vernier Tick Track */}
+        {/* Interactive combined Bar Silhouette + Precision Vernier Tick Track */}
         <div
           className="wv-deck"
           onPointerDown={(e) => {
@@ -418,7 +310,7 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
         >
           <div className="wv-bars">
             {points.map((p, i) => {
-              const barH = Math.max(10, Math.round((Math.abs(p.delta_kg) / maxBarAbs) * 100));
+              const barH = Math.max(8, Math.round((Math.abs(p.delta_kg) / maxBarAbs) * 100));
               const isCur = i === activeIdx;
               const isPast = i < activeIdx;
               return (
@@ -450,7 +342,7 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
                   <div
                     className="wv-tick"
                     style={{
-                      height: isCur ? 34 : major ? 22 : 12,
+                      height: isCur ? 44 : major ? 28 : 14,
                       width: isCur ? 3 : 1.5,
                       background: isCur
                         ? "#ef4444"
@@ -478,215 +370,6 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
           <span>
             {latest ? `Latest: ${fmtShortDate(latest.date)} (${fmtDelta(latest.delta_kg)})` : ""}
           </span>
-        </div>
-      </section>
-
-      {/* REDESIGNED MINIMAL EDITORIAL TRAJECTORY DIAGRAM (synced with Vernier, zero layout shift) */}
-      <section className="wt-diagram" aria-label="Weight progress trajectory diagram">
-        <div className="wt-head">
-          <span className="wt-eyebrow">Trajectory · Δ kg from Day 0</span>
-          <span className="wt-telemetry">
-            {current
-              ? `Wk ${current.wk.toFixed(0)} · ${fmtShortDate(current.date)} · ${fmtDelta(current.delta_kg)}`
-              : ""}
-          </span>
-        </div>
-
-        <div className="wt-screen">
-          <svg
-            ref={diagramRef}
-            className="wt-svg"
-            viewBox={`0 0 ${W} ${H}`}
-            role="img"
-            aria-label="Relative weight trajectory from Day 0 compared to average dieter"
-            onPointerDown={(e) => {
-              e.currentTarget.setPointerCapture(e.pointerId);
-              const idx = findNearestPoint(e.clientX);
-              if (idx !== null) scrubToIndex(idx, true);
-            }}
-            onPointerMove={(e) => {
-              if (e.buttons !== 1 && e.pointerType === "mouse") return;
-              const idx = findNearestPoint(e.clientX);
-              if (idx !== null) scrubToIndex(idx, true);
-            }}
-          >
-            <defs>
-              <linearGradient id="wtSubtleWash" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#4ade80" stopOpacity="0.11" />
-                <stop offset="100%" stopColor="#4ade80" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-
-            {/* Clean horizontal 10-kg milestone rails */}
-            {yRails.map((v) => {
-              const y = yOf(v);
-              return (
-                <g key={v}>
-                  <line
-                    x1={padL}
-                    y1={y}
-                    x2={W - padR}
-                    y2={y}
-                    stroke={v === 0 ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.06)"}
-                    strokeDasharray={v === 0 ? undefined : "2 5"}
-                  />
-                  <text
-                    x={W - padR + 10}
-                    y={y + 3.5}
-                    textAnchor="start"
-                    fill="#666666"
-                    fontSize="10.5"
-                    fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                  >
-                    {v === 0 ? "0" : `−${Math.abs(v)}`}
-                  </text>
-                </g>
-              );
-            })}
-
-            {/* Quiet month markers */}
-            {xMonthTicks.map((t) => (
-              <text
-                key={t.ms}
-                x={xOf(t.ms)}
-                y={H - 8}
-                textAnchor="middle"
-                fill="#595959"
-                fontSize="10.5"
-                fontFamily="var(--font-sans), sans-serif"
-              >
-                {t.label}
-              </text>
-            ))}
-
-            {/* Subtle area wash under active trace */}
-            {activeArea && <path d={activeArea} fill="url(#wtSubtleWash)" />}
-
-            {/* Quiet Avg Dieter benchmark with inline label */}
-            {benchPath && (
-              <path
-                d={benchPath}
-                fill="none"
-                stroke="rgba(255,255,255,0.22)"
-                strokeWidth="1.2"
-                strokeDasharray="2 4"
-              />
-            )}
-            {benchEnd && (
-              <text
-                x={benchEnd.x - 4}
-                y={benchEnd.y - 7}
-                textAnchor="end"
-                fill="#737373"
-                fontSize="10"
-                fontFamily="var(--font-sans), sans-serif"
-              >
-                Avg dieter ({fmtDelta(summary.avg_dieter_end_delta_kg)})
-              </text>
-            )}
-
-            {/* Full faint curve + crisp highlighted curve up to Vernier needle */}
-            {fullPath && (
-              <path
-                d={fullPath}
-                fill="none"
-                stroke="rgba(255,255,255,0.18)"
-                strokeWidth="1.6"
-                strokeLinejoin="round"
-              />
-            )}
-            {activePath && (
-              <path
-                d={activePath}
-                fill="none"
-                stroke="#f5f5f5"
-                strokeWidth="2.2"
-                strokeLinejoin="round"
-                strokeLinecap="round"
-              />
-            )}
-
-            {/* Quiet emerald ticks at reached 10-kg milestones */}
-            {milestones.map((m) => {
-              if (!m.reached || m.index === null) return null;
-              const mp = points[m.index];
-              if (!mp) return null;
-              const mx = xOf(parseISO(mp.date));
-              const my = yOf(mp.delta_kg);
-              return (
-                <circle
-                  key={m.target}
-                  cx={mx}
-                  cy={my}
-                  r="3"
-                  fill="#050505"
-                  stroke="#4ade80"
-                  strokeWidth="1.5"
-                />
-              );
-            })}
-
-            {/* Peak callout dot */}
-            {peakPoint && (
-              <g>
-                <circle
-                  cx={xOf(parseISO(peakPoint.date))}
-                  cy={yOf(peakPoint.delta_kg)}
-                  r="3.2"
-                  fill="#4ade80"
-                />
-                <text
-                  x={xOf(parseISO(peakPoint.date))}
-                  y={Math.min(H - padB - 6, yOf(peakPoint.delta_kg) + 15)}
-                  textAnchor="middle"
-                  fill="#4ade80"
-                  fontSize="10"
-                  fontWeight="600"
-                  fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                >
-                  Peak {fmtDelta(peakPoint.delta_kg)}
-                </text>
-              </g>
-            )}
-
-            {/* Active red needle & inline readout badge */}
-            {current && (
-              <g>
-                <line
-                  x1={curX}
-                  y1={padT}
-                  x2={curX}
-                  y2={H - padB}
-                  stroke="rgba(239, 68, 68, 0.5)"
-                  strokeWidth="1"
-                  strokeDasharray="2 3"
-                />
-                <circle cx={curX} cy={curY} r="7" fill="rgba(239, 68, 68, 0.2)" />
-                <circle cx={curX} cy={curY} r="4" fill="#ef4444" stroke="#050505" strokeWidth="1.6" />
-                <rect
-                  x={tagX}
-                  y={tagY}
-                  width={tagW}
-                  height="18"
-                  rx="4"
-                  fill="#111111"
-                  stroke="rgba(239, 68, 68, 0.55)"
-                  strokeWidth="1"
-                />
-                <text
-                  x={tagX + tagW / 2}
-                  y={tagY + 12.5}
-                  textAnchor="middle"
-                  fill="#ffffff"
-                  fontSize="10"
-                  fontWeight="600"
-                  fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                >
-                  {fmtDelta(current.delta_kg)}
-                </text>
-              </g>
-            )}
-          </svg>
         </div>
       </section>
 

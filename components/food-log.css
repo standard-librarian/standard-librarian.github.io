@@ -515,7 +515,7 @@
   background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: 12px;
-  padding: 18px 20px 14px;
+  padding: 22px 24px 18px;
   margin-bottom: 24px;
 }
 .wv-top {
@@ -562,17 +562,17 @@
   background: #050505;
   border: 1px solid var(--line-strong);
   border-radius: 10px;
-  padding: 12px 12px 8px;
+  padding: 18px 16px 12px;
   cursor: ew-resize;
   user-select: none;
   touch-action: none;
 }
 .wv-bars {
-  height: 76px;
+  height: 156px;
   display: flex;
   align-items: flex-end;
   gap: 3px;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 .wv-bar-col {
   flex: 1;
@@ -586,11 +586,11 @@
   transition: background 0.08s ease;
 }
 .wv-ticks {
-  height: 36px;
+  height: 48px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  padding-top: 4px;
+  padding-top: 6px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 .wv-axis {
@@ -1493,7 +1493,7 @@
     padding: 10px 8px 6px;
   }
   .wv-bars {
-    height: 46px;
+    height: 110px;
     gap: 2px;
   }
   .wv-actions {
