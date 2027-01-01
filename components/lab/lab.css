@@ -1,0 +1,167 @@
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.lab-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.16s;
+}
+.lab-card.picked {
+  border-color: var(--fl-good);
+  box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.25);
+}
+
+.lab-card-head {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lab-card-num {
+  font-size: 0.68rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.lab-card-title {
+  font-size: 1rem;
+  font-weight: 650;
+  margin: 2px 0 0;
+  letter-spacing: -0.015em;
+}
+.lab-card-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 4px 0 0;
+  line-height: 1.4;
+}
+
+.lab-3d-stage {
+  width: 100%;
+  height: 270px;
+  background: #060606;
+  cursor: grab;
+  overflow: hidden;
+}
+.lab-3d-stage:active {
+  cursor: grabbing;
+}
+
+.lab-demo-bar {
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+/* Vernier ruler */
+.lab-vernier {
+  height: 54px;
+  background: #060606;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+}
+.lab-vernier-tick-wrap {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 100%;
+}
+.lab-vernier-tick {
+  border-radius: 999px;
+  transition: height 0.1s ease, background 0.1s ease;
+}
+
+/* Dynamic Island */
+.lab-island {
+  background: #000000;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  transition:
+    width 0.36s cubic-bezier(0.22, 1.25, 0.36, 1),
+    border-radius 0.32s ease,
+    padding 0.3s ease;
+  overflow: hidden;
+}
+
+/* Thermal receipt */
+.lab-receipt {
+  background: #f3f0e8;
+  color: #141414;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  padding: 16px 18px;
+  border-radius: 4px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+.lab-receipt-hr {
+  border-top: 1px dashed rgba(0, 0, 0, 0.32);
+  margin: 8px 0;
+}
+.lab-receipt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+}
+.lab-barcode {
+  margin-top: 12px;
+  height: 26px;
+  background: repeating-linear-gradient(
+    90deg,
+    #111 0px,
+    #111 2px,
+    transparent 2px,
+    transparent 4px,
+    #111 4px,
+    #111 5px,
+    transparent 5px,
+    transparent 8px,
+    #111 8px,
+    #111 11px,
+    transparent 11px,
+    transparent 13px
+  );
+  opacity: 0.85;
+}
+
+/* OG Card preview */
+.lab-og-card {
+  background: radial-gradient(circle at 85% 15%, rgba(74, 222, 128, 0.14), #050505 55%);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 20px 22px;
+  aspect-ratio: 1200 / 630;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (max-width: 860px) {
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+}
