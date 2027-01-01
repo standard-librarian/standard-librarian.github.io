@@ -53,9 +53,10 @@ const featuredSystems = [
           <a
             href="/hire"
             class="tag"
-            style="display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px; border-color: rgba(34, 197, 94, 0.45); color: #4ade80; background: rgba(34, 197, 94, 0.08);"
+            style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; border: 1px solid rgba(34, 197, 94, 0.35); color: #86efac; background: rgba(34, 197, 94, 0.07); font-family: var(--font-mono); font-size: 0.76rem;"
           >
-            ● Available for Go &amp; AI/MCP Sprints →
+            <span class="live-dot" aria-hidden="true"></span>
+            Available for Go &amp; AI/MCP Sprints →
           </a>
           <h1 class="hero-title">Mdht</h1>
           <p class="hero-lead">
@@ -84,12 +85,18 @@ const featuredSystems = [
           <a href="/posts" style="font-size: 0.86rem; color: var(--muted);">All posts →</a>
         </div>
         <div class="post-list">
-          {posts.map((post) => (
+          {posts.map((post, idx) => (
             <div class="post-list-item">
               <a class="post-list-item-link" href={`/posts/${post.slug}`}>
                 <div class="post-list-item-header">
-                  <span class="post-list-title">{post.title}</span>
-                  <span class="post-list-date">
+                  <span class="post-list-title-wrap">
+                    <span class="post-list-idx">{String(idx + 1).padStart(2, "0")}</span>
+                    <span class="post-list-title">
+                      {post.title}
+                      <span class="post-list-arrow" aria-hidden="true">↗</span>
+                    </span>
+                  </span>
+                  <span class="post-list-date" style="font-family: var(--font-mono);">
                     {new Date(post.date).toLocaleDateString("en-US", {
                       month: "short",
                       day: "numeric",
@@ -119,11 +126,12 @@ const featuredSystems = [
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
+              class="spotlight-card"
               style="display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; transition: border-color 0.15s ease;"
             >
               <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
                 <span style="font-weight: 600;">{item.name} ↗</span>
-                <span style="font-size: 0.74rem; color: var(--muted);">{item.tag}</span>
+                <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--muted);">{item.tag}</span>
               </div>
               <p style="margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.55;">
                 {item.desc}

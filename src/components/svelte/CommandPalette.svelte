@@ -87,6 +87,14 @@
         else openPalette();
         return;
       }
+      if (!open && e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const tag = (e.target as HTMLElement | null)?.tagName;
+        if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT" && !(e.target as HTMLElement | null)?.isContentEditable) {
+          e.preventDefault();
+          openPalette();
+          return;
+        }
+      }
       if (!open) return;
       if (e.key === "Escape") {
         open = false;
@@ -152,6 +160,10 @@
             </button>
           {/each}
         {/if}
+      </div>
+      <div class="cmdk-footer" aria-hidden="true">
+        <span>↑↓ navigate · ↵ open</span>
+        <span>/ or ⌘K toggle · esc close</span>
       </div>
     </div>
   </div>

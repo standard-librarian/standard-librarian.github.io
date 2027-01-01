@@ -133,7 +133,7 @@ const proofLinks = [
           <h2 class="section-title">How We Can Work Together</h2>
           <div style="display: grid; gap: 20px;">
             {offers.map((offer) => (
-              <div style="background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 24px 26px;">
+              <div class="spotlight-card" style="background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 24px 26px;">
                 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px;">
                   <h3 style="margin: 0; font-size: 1.18rem; font-weight: 600;">{offer.name}</h3>
                   <span class="tag" style="color: var(--ink);">{offer.price}</span>
@@ -160,6 +160,7 @@ const proofLinks = [
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                class="spotlight-card"
                 style="display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px;"
               >
                 <div style="font-weight: 600; margin-bottom: 6px;">{item.name} ↗</div>

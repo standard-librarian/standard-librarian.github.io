@@ -51,12 +51,18 @@ const posts = activeTag ? allPosts.filter((p) => p.tags.includes(activeTag)) : a
                 </a>
               </div>
             )}
-            {posts.map((post) => (
+            {posts.map((post, idx) => (
               <div class="post-list-item">
                 <a class="post-list-item-link" href={`/posts/${post.slug}`}>
                   <div class="post-list-item-header">
-                    <span class="post-list-title">{post.title}</span>
-                    <span class="post-list-date">
+                    <span class="post-list-title-wrap">
+                      <span class="post-list-idx">{String(idx + 1).padStart(2, "0")}</span>
+                      <span class="post-list-title">
+                        {post.title}
+                        <span class="post-list-arrow" aria-hidden="true">↗</span>
+                      </span>
+                    </span>
+                    <span class="post-list-date" style="font-family: var(--font-mono);">
                       {new Date(post.date).toLocaleDateString("en-US", {
                         month: "short",
                         day: "numeric",
