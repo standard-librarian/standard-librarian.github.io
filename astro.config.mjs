@@ -22,7 +22,19 @@ export default defineConfig({
     resolve: {
       alias: {
         "@": new URL("./", import.meta.url).pathname,
+        "@libsql/isomorphic-ws": new URL(
+          "./node_modules/@libsql/isomorphic-ws/web.mjs",
+          import.meta.url
+        ).pathname,
       },
+    },
+    ssr: {
+      noExternal: [
+        "@libsql/client",
+        "@libsql/hrana-client",
+        "@libsql/isomorphic-ws",
+        "@libsql/core",
+      ],
     },
   },
 });

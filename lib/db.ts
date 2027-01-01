@@ -1,8 +1,12 @@
-import { createClient as createWebClient, type Client } from "@libsql/client/web";
+import { createClient as createHttpClient, type Client } from "@libsql/client/http";
 
 type ClientFactory = (config: { url: string; authToken?: string }) => Client;
 
-let _clientFactory: ClientFactory = createWebClient;
+let _clientFactory: ClientFactory = (config) =>
+  createHttpClient({
+    ...config,
+    url: config.url.replace(/^libsql:\/\//i, "https://"),
+  });
 let _db: Client | undefined;
 let _schemaReady: Promise<void> | undefined;
 
