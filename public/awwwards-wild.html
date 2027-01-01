@@ -26,8 +26,8 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)
 .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .badge{font:600 .66rem var(--mono);padding:2px 8px;border-radius:999px;background:rgba(228,192,120,.12);color:var(--gold);border:1px solid rgba(228,192,120,.35)}
 .cat{font:500 .68rem var(--mono);color:var(--muted)}
-.acts{display:flex;gap:5px}
-.pk,.kl{border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:8px;padding:4px 10px;font:600 .74rem var(--sans);cursor:pointer}
+.acts{display:flex;gap:5px;flex-shrink:0}
+.pk,.kl{border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:8px;padding:4px 10px;font:600 .74rem var(--sans);cursor:pointer;white-space:nowrap;flex-shrink:0}
 .card.picked .pk{background:var(--g);color:#000;border-color:var(--g)}
 .kl:hover{color:#f87171;border-color:rgba(248,113,113,.45)}
 .card h2{margin:0;font-size:1.05rem;font-weight:700;letter-spacing:-.02em}
@@ -554,7 +554,7 @@ function hexPick(el,txt){document.querySelectorAll(".hex").forEach(h=>h.classLis
     for(let y=24;y<190;y+=42){for(let x=28;x<340;x+=42){
       const d=Math.hypot(x-mx,y-my), inf=Math.max(0,1-d/130);
       ctx.save();ctx.translate(x,y);ctx.rotate(inf*0.78);
-      ctx.strokeStyle="rgba(228,192,120,"+(0.12+inf*0.65).toFixed(2)+")";ctx.lineWidth=1;
+      ctx.strokeStyle="rgba(228,192,120,"+(0.24+inf*0.62).toFixed(2)+")";ctx.lineWidth=1;
       for(let k=0;k<2;k++){ctx.rotate(Math.PI/4);ctx.strokeRect(-11-inf*3,-11-inf*3,22+inf*6,22+inf*6);}
       ctx.restore();
     }}
