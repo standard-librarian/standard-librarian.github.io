@@ -36,7 +36,7 @@ const rendered = await renderMarkdownToHtml(contentWithoutHero);
           </div>
         )}
         <div set:html={rendered.html} />
-        {rendered.hasMermaid && <MermaidHydrator client:visible />}
+        {rendered.hasMermaid && <MermaidHydrator client:idle />}
       </div>
     </div>
   </section>

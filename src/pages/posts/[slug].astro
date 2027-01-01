@@ -40,7 +40,7 @@ const olderPost =
   noIndex={post.isUnlisted}
 >
   <section class="post-shell">
-    <div class="container">
+    <div class="container" style="max-width: 780px;">
       <header class="post-header reveal">
         <p class="post-meta">
           {new Date(post.date).toLocaleDateString("en-US", {
@@ -78,7 +78,7 @@ const olderPost =
         client:visible
       />
 
-      {rendered.hasMermaid && <MermaidHydrator client:visible />}
+      {rendered.hasMermaid && <MermaidHydrator client:idle />}
 
       {(newerPost || olderPost) && (
         <nav

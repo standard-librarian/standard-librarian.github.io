@@ -679,7 +679,9 @@
   <header class="fl-head">
     <div class="fl-title-row">
       <h1 class="fl-title">Log Food</h1>
-      <span class="fl-tag gray">{sourceLabel}</span>
+      {#if sourceLabel && sourceLabel !== "Manual entry or paste JSON / open a Gemini link" && sourceLabel !== "Ready for payload"}
+        <span class="fl-tag gray">{sourceLabel}</span>
+      {/if}
     </div>
     <p class="fl-sub">
       Review, tweak, and confirm meals from Gemini links (<code>#data=&lt;base64url&gt;</code>) before anything is written.
@@ -970,7 +972,7 @@
         <label class="ing-mini">
           <span>Status</span>
           <select class="ing-input" bind:value={status}>
-            <option value="">Keep current ({existingDay?.status || "in_progress"})</option>
+            <option value="">Keep ({existingDay?.status || "active"})</option>
             {#each ALLOWED_DAY_STATUSES as st (st)}
               <option value={st}>{st}</option>
             {/each}

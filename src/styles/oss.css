@@ -250,6 +250,17 @@
         align-items: flex-start;
         gap: 6px;
     }
+
+    .oss-filter-row {
+        gap: 4px;
+    }
+
+    .oss-filter-btn {
+        padding: 4px 7px;
+        font-size: 0.68rem;
+        letter-spacing: 0.05em;
+        gap: 4px;
+    }
 }
 
 /* ─── End OSS ─────────────────────────────────────────────────────────────── */

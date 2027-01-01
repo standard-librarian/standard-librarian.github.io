@@ -88,6 +88,7 @@
 
   let mcpOutput = $state("");
   let mcpLoading = $state(false);
+  let activeMcpDemo = $state<string | null>(null);
   let copiedCmd = $state(false);
 
   let track = $state("ai-mcp");
@@ -99,7 +100,8 @@
   let submitting = $state(false);
   let submitResult = $state<{ ok: boolean; message: string } | null>(null);
 
-  async function runMcpDemo(method: string, params: Record<string, unknown>) {
+  async function runMcpDemo(method: string, params: Record<string, unknown>, label: string) {
+    activeMcpDemo = label;
     mcpLoading = true;
     try {
       const res = await fetch("/api/mcp", {
@@ -352,32 +354,32 @@
         <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px">
           <button
             type="button"
-            class="btn ghost"
+            class={`btn ${activeMcpDemo === "tools/list" ? "primary" : "ghost"}`}
             style="padding: 6px 12px; font-size: 0.82rem"
             disabled={mcpLoading}
-            onclick={() => runMcpDemo("tools/list", {})}
+            onclick={() => runMcpDemo("tools/list", {}, "tools/list")}
           >
             POST tools/list
           </button>
           <button
             type="button"
-            class="btn ghost"
+            class={`btn ${activeMcpDemo === "oss" ? "primary" : "ghost"}`}
             style="padding: 6px 12px; font-size: 0.82rem"
             disabled={mcpLoading}
-            onclick={() => runMcpDemo("tools/call", { name: "get_oss_projects", arguments: {} })}
+            onclick={() => runMcpDemo("tools/call", { name: "get_oss_projects", arguments: {} }, "oss")}
           >
             Call get_oss_projects
           </button>
           <button
             type="button"
-            class="btn ghost"
+            class={`btn ${activeMcpDemo === "sprint" ? "primary" : "ghost"}`}
             style="padding: 6px 12px; font-size: 0.82rem"
             disabled={mcpLoading}
             onclick={() =>
               runMcpDemo("tools/call", {
                 name: "estimate_consulting_sprint",
                 arguments: { track: "sftp-aws-migration", monthly_transfer_gb: 8000, endpoints: 2 },
-              })
+              }, "sprint")
             }
           >
             Call estimate_consulting_sprint
@@ -419,7 +421,7 @@
     />
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
-      <label style="display: grid; gap: 6px; font-size: 0.84rem; color: var(--muted); min-width: 0">
+      <label style="display: grid; gap: 6px; font-size: 0.84rem; color: #b4b4bc; min-width: 0">
         Track
         <select
           bind:value={track}
@@ -433,7 +435,7 @@
         </select>
       </label>
 
-      <label style="display: grid; gap: 6px; font-size: 0.84rem; color: var(--muted); min-width: 0">
+      <label style="display: grid; gap: 6px; font-size: 0.84rem; color: #b4b4bc; min-width: 0">
         Timeline
         <select
           bind:value={timeline}
@@ -448,7 +450,7 @@
     </div>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
-      <label style="display: grid; gap: 6px; font-size: 0.84rem; color: var(--muted); min-width: 0">
+      <label style="display: grid; gap: 6px; font-size: 0.84rem; color: #b4b4bc; min-width: 0">
         Your name / company *
         <input
           required
@@ -459,7 +461,7 @@
         />
       </label>
 
-      <label style="display: grid; gap: 6px; font-size: 0.84rem; color: var(--muted); min-width: 0">
+      <label style="display: grid; gap: 6px; font-size: 0.84rem; color: #b4b4bc; min-width: 0">
         Email or WhatsApp *
         <input
           required
@@ -471,7 +473,7 @@
       </label>
     </div>
 
-    <label style="display: grid; gap: 6px; font-size: 0.84rem; color: var(--muted)">
+    <label style="display: grid; gap: 6px; font-size: 0.84rem; color: #b4b4bc">
       What are you building or fixing? *
       <textarea
         required
