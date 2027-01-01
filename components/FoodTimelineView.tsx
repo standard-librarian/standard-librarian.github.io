@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { DAILY_TARGETS, type DailyFoodLog } from "@/lib/daily-food-baseline";
+import { MealSankeyRibbon } from "@/components/MealSankeyRibbon";
 
 const DOW_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -75,6 +76,16 @@ export function FoodTimelineView({
     if (selectedIso) return [selectedIso];
     return [...dates].reverse();
   }, [dates, selectedIso]);
+
+  const sankeyLogs = useMemo(() => {
+    return visibleDates
+      .map((iso) => byDate.get(iso))
+      .filter((x): x is DailyFoodLog => Boolean(x && x.items.length > 0));
+  }, [visibleDates, byDate]);
+
+  const sankeyScope = selectedIso
+    ? `${fmtLong(selectedIso)} · flow from meals into protein & remaining kcal`
+    : `${sankeyLogs.length} logged day${sankeyLogs.length === 1 ? "" : "s"} combined · tap any day above to inspect solo`;
 
   const maxBarKcal = Math.max(
     DAILY_TARGETS.calories_cap * 1.2,
@@ -193,6 +204,9 @@ export function FoodTimelineView({
           })}
         </div>
       </section>
+
+      {/* Live Meals -> Macros Sankey Ribbon (adapts to focused day or full window) */}
+      <MealSankeyRibbon logs={sankeyLogs} scopeLabel={sankeyScope} />
 
       {/* Single-column editorial timeline */}
       <section className="fl-timeline">

@@ -9,8 +9,12 @@ export function SiteFooter() {
           <p className="footer-copy">Backend and platform engineering notes.</p>
         </div>
         <div className="footer-links">
-          <a href={site.socials.github}>GitHub</a>
-          <a href={site.socials.linkedin}>LinkedIn</a>
+          <a href={site.socials.github} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
         </div>
       </div>
     </footer>

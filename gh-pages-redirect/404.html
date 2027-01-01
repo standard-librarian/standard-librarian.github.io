@@ -2,23 +2,59 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Mdht</title>
     <link rel="preconnect" href="https://mdht.vercel.app" crossorigin />
     <link rel="dns-prefetch" href="https://mdht.vercel.app" />
     <link rel="icon" href="https://mdht.vercel.app/favicon.ico" />
+    <link rel="apple-touch-icon" href="https://mdht.vercel.app/apple-icon.png" />
     <style>
-      * { margin: 0; padding: 0; }
-      html, body, iframe { width: 100%; height: 100%; border: none; display: block; background: #000; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        background: #000000;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #f {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+        background: #000000;
+        opacity: 0;
+        transition: opacity 0.14s ease-out;
+      }
+      #f.ready {
+        opacity: 1;
+      }
     </style>
   </head>
   <body>
-    <iframe id="f" title="mdht" allow="clipboard-write; clipboard-read"></iframe>
+    <iframe
+      id="f"
+      title="mdht"
+      allow="clipboard-write; clipboard-read; web-share; autoplay"
+    ></iframe>
     <script>
       (function () {
         var ORIGIN = "https://mdht.vercel.app";
         var frame = document.getElementById("f");
         var initialPath = window.location.pathname + window.location.search + window.location.hash;
+
+        frame.addEventListener("load", function () {
+          frame.classList.add("ready");
+          try { frame.contentWindow.focus(); } catch (_) {}
+        });
         frame.src = ORIGIN + initialPath;
 
         var lastPath = initialPath;
@@ -27,6 +63,17 @@
           if (e.data.type === "mdht:copy" && typeof e.data.text === "string") {
             if (navigator.clipboard && navigator.clipboard.writeText) {
               navigator.clipboard.writeText(e.data.text).catch(function () {});
+            }
+            return;
+          }
+          if (e.data.type === "mdht:share" && typeof e.data.url === "string") {
+            if (navigator.share) {
+              navigator.share({
+                title: typeof e.data.title === "string" ? e.data.title : document.title,
+                url: e.data.url
+              }).catch(function () {});
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(e.data.url).catch(function () {});
             }
             return;
           }

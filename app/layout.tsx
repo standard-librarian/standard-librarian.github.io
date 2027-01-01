@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import { CommandPalette } from "@/components/CommandPalette";
 import ElectricSelection from "@/components/ElectricSelection";
 import { IframeUrlBridge } from "@/components/IframeUrlBridge";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -15,6 +16,14 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-sans",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#000000",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -54,6 +63,7 @@ export default function RootLayout({
           <CommandPalette />
           <main>{children}</main>
           <SiteFooter />
+          <MobileBottomNav />
         </div>
         <IframeUrlBridge />
         <ElectricSelection />
