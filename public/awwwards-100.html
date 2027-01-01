@@ -1,0 +1,2281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>mdht.me — 100 Awwwards UI/UX Refinements Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#050507;--surf:#0c0c10;--surf2:#14141a;--ink:#f4f4f6;--muted:#888894;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--g:#4ade80;--b:#60a5fa;--p:#c084fc;--o:#fb923c;--y:#fbbf24;--sans:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);max-width:100%;overflow-x:clip}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums slashed-zero}
+.g{color:var(--g)}.m{color:var(--muted)}
+.wrap{width:min(1380px,94%);margin:0 auto;padding:28px 0 110px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.hd h1{margin:0;font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.035em;line-height:1.08}
+.hd p{margin:6px 0 0;color:var(--muted);font-size:.92rem;max-width:66ch}
+.bar{position:sticky;top:0;z-index:40;background:rgba(5,5,7,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:22px}
+.bar-in{width:min(1380px,94%);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--line2);background:transparent;color:var(--muted);padding:6px 11px;border-radius:999px;font:500 .76rem var(--mono);cursor:pointer;transition:.15s}
+.tab:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+.tab.on{background:var(--ink);color:#000;border-color:var(--ink);font-weight:600}
+.srch{background:var(--surf);border:1px solid var(--line2);color:var(--ink);padding:7px 12px;border-radius:8px;font:400 .82rem var(--sans);min-width:210px;outline:none}
+.srch:focus{border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:border-color .15s}
+.card:hover{border-color:var(--line2)}
+.card.picked{border-color:var(--g);box-shadow:inset 0 1px 0 rgba(74,222,128,.25),0 0 0 1px rgba(74,222,128,.25)}
+.card.hidden{display:none}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tier{font:600 .65rem var(--mono);padding:2px 7px;border-radius:999px;letter-spacing:.08em}
+.t-huge{background:rgba(74,222,128,.12);color:#4ade80;border:1px solid rgba(74,222,128,.35)}
+.t-big{background:rgba(96,165,250,.12);color:#60a5fa;border:1px solid rgba(96,165,250,.35)}
+.t-med{background:rgba(192,132,252,.12);color:#c084fc;border:1px solid rgba(192,132,252,.35)}
+.t-small{background:rgba(251,146,60,.12);color:#fb923c;border:1px solid rgba(251,146,60,.35)}
+.t-nitpick{background:rgba(255,255,255,.07);color:#d4d4d8;border:1px solid rgba(255,255,255,.2)}
+.cid{font-size:.72rem;color:var(--muted)}.ccat{font-size:.68rem;color:var(--muted);opacity:.8}
+.card-acts{display:flex;gap:5px}
+.act-pick,.act-kill{border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:7px;font:500 .72rem var(--sans);padding:4px 9px;cursor:pointer}
+.act-pick:hover{color:var(--ink);border-color:rgba(255,255,255,.35)}
+.card.picked .act-pick{background:var(--g);color:#000;border-color:var(--g);font-weight:700}
+.act-kill{padding:4px 8px}.act-kill:hover{color:#f87171;border-color:rgba(248,113,113,.45)}
+.card-title{margin:0;font-size:1rem;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.card-desc{margin:0;font-size:.8rem;color:var(--muted);line-height:1.45;min-height:2.2em}
+.stage{margin-top:auto;background:#060608;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:132px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;position:relative}
+.p-center{display:flex;align-items:center;justify-content:center;width:100%}
+.p-svg{width:100%;height:auto;display:block}
+/* Component Mockup Styles */
+.p-trace{display:flex;flex-direction:column;gap:6px}.p-trace-hd{display:flex;justify-content:space-between;font-size:9.5px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+.p-trace-row{display:grid;grid-template-columns:82px 1fr 34px;gap:6px;align-items:center;font-size:9px;padding:2px 4px;border-radius:4px;cursor:pointer}.p-trace-row.act{background:rgba(255,255,255,.06)}
+.p-bar-tr{position:relative;height:7px;background:rgba(255,255,255,.05);border-radius:99px}.p-bar-tr i{position:absolute;top:0;bottom:0;border-radius:99px}
+.p-monolith{display:flex;flex-direction:column;gap:6px}.p-mono-top,.p-mono-bot{display:flex;justify-content:space-between;font-size:9px;color:var(--muted)}.p-mono-word{font-size:44px;font-weight:700;letter-spacing:-.06em;line-height:.9;text-align:center;padding:4px 0;background:linear-gradient(180deg,#fff,#777);-webkit-background-clip:text;color:transparent}
+.p-blueprint{position:relative;padding:10px 12px;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:14px 14px;border:1px dashed rgba(255,255,255,.12);border-radius:6px}
+.bp-c{position:absolute;font:400 10px var(--mono);color:rgba(255,255,255,.35);line-height:1}.bp-c.tl{top:2px;left:4px}.bp-c.tr{top:2px;right:4px}.bp-c.bl{bottom:2px;left:4px}.bp-c.br{bottom:2px;right:4px}
+.bp-ruler{display:flex;justify-content:space-between;margin-top:8px;padding-top:4px;border-top:1px solid var(--line)}.bp-ruler i{width:1px;height:5px;background:rgba(255,255,255,.25)}
+.p-dock-stage{display:flex;justify-content:center;padding:12px 0}.p-dock{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(20,20,26,.95);border:1px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.6);flex-wrap:wrap;justify-content:center}
+.dk-btn{border:0;background:transparent;color:var(--muted);font:500 10px var(--sans);padding:5px 8px;border-radius:999px;cursor:pointer}.dk-btn.on{background:var(--ink);color:#000;font-weight:600}.dk-hire{color:var(--g)}.dk-k{font-size:9px;padding:3px 6px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);margin-left:2px}
+.p-overlay-nav{display:flex;flex-direction:column;gap:6px}.ov-top{display:flex;justify-content:space-between;font-size:10px;padding-bottom:6px;border-bottom:1px solid var(--line)}.ov-row{display:grid;grid-template-columns:22px 1fr auto;gap:8px;font-size:11px;padding:4px 6px;border-radius:6px}.ov-row.on{background:rgba(74,222,128,.08)}
+.p-rail-demo{display:grid;grid-template-columns:98px 1fr;gap:10px;min-height:102px}.p-rail{border-right:1px solid var(--line);padding-right:8px;display:flex;flex-direction:column;gap:3px}.rl-i{display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted);padding:3px 5px;border-radius:5px}.rl-i.on{background:rgba(255,255,255,.08);color:var(--ink)}.rl-i kbd{font:400 8px var(--mono);opacity:.65}
+.p-split-id{display:grid;grid-template-columns:86px 1fr;gap:10px}.sid-l{border-right:1px solid var(--line);padding-right:8px;display:flex;flex-direction:column;gap:3px}.sid-av{width:24px;height:24px;border-radius:7px;background:#1d1d24;display:grid;place-items:center;font-weight:700;font-size:11px;border:1px solid var(--line2)}.sid-r{display:flex;flex-direction:column;gap:5px}.sid-card{padding:6px 8px;background:var(--surf);border:1px solid var(--line);border-radius:6px;font-size:10px;display:flex;gap:6px}
+.p-te-deck{display:flex;flex-direction:column;gap:8px}.te-oled{background:#020303;border:1px solid rgba(74,222,128,.25);border-radius:6px;padding:8px 10px}.te-val{font-size:12px;font-weight:600;margin-top:2px}.te-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.te-k{border:1px solid var(--line2);background:#16161c;color:var(--muted);border-radius:5px;padding:6px 2px;font:600 8.5px var(--mono);cursor:pointer;box-shadow:0 2px 0 #000}.te-k.on{background:var(--ink);color:#000}.te-red{border-color:rgba(239,68,68,.5);color:#f87171}
+.p-broad{display:flex;flex-direction:column;gap:8px}.br-mast{display:flex;justify-content:space-between;font-size:9px;font-weight:700;letter-spacing:.12em;padding-bottom:5px;border-bottom:2px solid var(--line2)}.br-cols{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}.br-side{border-left:1px solid var(--line);padding-left:8px}
+.p-fsm{display:flex;flex-direction:column;gap:8px}.fsm-nodes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.fsm-n{border:1px solid var(--line2);background:var(--surf);color:var(--muted);border-radius:6px;padding:6px 2px;font:600 8px var(--mono);cursor:pointer}.fsm-n.on{border-color:var(--g);color:var(--g);background:rgba(74,222,128,.08)}.fsm-out{font-size:10px;padding:8px;border-radius:6px;background:var(--surf);border:1px solid var(--line);color:#d4d4d8}
+.p-bands{display:flex;flex-direction:column}.bnd{display:flex;justify-content:space-between;padding:5px 8px;border-bottom:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.04em;transition:.12s}.bnd:hover,.bnd.on{background:#fff;color:#000}
+.p-dual{display:flex;flex-direction:column;gap:10px;align-items:center}.dual-sw{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line2);background:var(--surf)}.dual-sw button{border:0;background:transparent;color:var(--muted);padding:4px 12px;border-radius:999px;font:600 9.5px var(--mono);cursor:pointer}.dual-sw button.on{background:#fff;color:#000}.dual-body{font-size:11.5px;text-align:center;color:#d4d4d8;padding:4px 8px}
+.p-film{display:flex;flex-direction:column;gap:8px}.fm-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fm-card{padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--surf);display:flex;flex-direction:column;gap:3px;font-size:11px}.fm-card.on{border-color:var(--g)}.fm-rail{height:3px;background:rgba(255,255,255,.08);border-radius:99px}.fm-rail i{display:block;height:100%;background:#fff;border-radius:99px}
+.p-edge{display:flex;flex-direction:column;gap:6px}.ed-row{display:grid;grid-template-columns:76px 1fr 32px;gap:8px;align-items:center;font-size:9px}.ed-bar{height:6px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}.ed-bar i{display:block;height:100%;border-radius:99px}
+.p-spot-home{display:flex;flex-direction:column;gap:8px}.sh-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;border:1px solid var(--line2);background:var(--surf);font-size:11px;color:var(--muted)}.sh-bar kbd{margin-left:auto;border:1px solid var(--line2);padding:1px 5px;border-radius:4px;font-size:9px}.sh-chips{display:flex;gap:5px;flex-wrap:wrap}.sh-chips span{font-size:9.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surf);color:#c4c4cc}
+.p-toc{display:grid;grid-template-columns:1fr 1.1fr;gap:10px;align-items:center}.toc-r{font:600 10.5px var(--mono);padding:4px 6px;border-bottom:1px solid var(--line);color:var(--muted)}.toc-r.on{color:var(--ink);border-color:var(--g)}.toc-p{padding:10px;border-radius:8px;border:1px solid var(--line2);background:var(--surf)}
+.p-catalog{display:flex;flex-direction:column;gap:4px}.cat-tab{display:flex;gap:10px;padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surf);font-size:10px}.cat-tab.on{border-color:var(--g);background:rgba(74,222,128,.07)}
+.p-bento{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2);border-radius:8px;overflow:hidden}.bn-c{padding:8px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:10.5px}.bn-w{grid-column:1/-1}
+.p-ledger{display:flex;flex-direction:column;gap:4px}.lg-r{display:grid;grid-template-columns:22px 1fr auto;gap:8px;font-size:11px;padding:5px 6px;border-bottom:1px solid var(--line)}.lg-r.on{background:rgba(255,255,255,.04)}.lg-pop{font-size:9.5px;color:#b4b4be;background:var(--surf2);border:1px solid var(--line2);border-radius:6px;padding:6px 8px}
+.ht-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}.ht-grid i{aspect-ratio:1;border-radius:2px}.h0{background:#141418}.h1{background:#123821}.h2{background:#1b5e35}.h3{background:#2ea057}.h4{background:#4ade80}
+.p-spec{border:1px solid var(--line2);border-radius:8px;padding:10px;background:var(--surf)}.sp-h{display:flex;justify-content:space-between;font-size:12px;padding-bottom:7px;border-bottom:1px solid var(--line);margin-bottom:7px}.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:10px}.sp-grid span{display:block;font-size:8px}
+.p-comp{display:flex;align-items:flex-end;gap:16px;justify-content:center}.cp-col{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px}.cp-bar{width:34px;border-radius:4px 4px 1px 1px}.cp-sav{display:flex;flex-direction:column;gap:2px;font-size:11px;padding-left:10px;border-left:1px solid var(--line)}
+.p-tufte{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;align-items:start}.tf-main{font-size:11px;line-height:1.4}.tf-main p{margin:4px 0 0;color:#b4b4be}.tf-note{font-size:9px;color:var(--muted);border-left:1px solid var(--line2);padding-left:8px;line-height:1.4}
+.p-toc-rail{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:center}.tr-l{display:flex;flex-direction:column;gap:10px}.tr-l i{display:block;height:2px;background:#333;border-radius:9px}.tr-l i.w1{width:10px}.tr-l i.w2{width:20px;background:var(--g)}.tr-r{display:flex;flex-direction:column;gap:4px;font-size:10px}
+.p-plaques{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.pq{padding:10px 4px;border-radius:7px;text-align:center;border:1px solid var(--line);display:flex;flex-direction:column;gap:2px}.pq.ok{border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.08)}.pq.ok b{color:var(--g);font-size:13px}.pq.next{border-style:dashed;background:repeating-linear-gradient(-45deg,transparent,transparent 4px,rgba(255,255,255,.03) 4px,rgba(255,255,255,.03) 8px)}.pq span{font-size:8px}
+.p-macro-bar{display:flex;flex-direction:column;gap:7px}.mb-top,.mb-leg{display:flex;justify-content:space-between;font-size:9.5px}.mb-track{display:flex;height:12px;border-radius:4px;overflow:hidden;gap:2px}
+.p-biling{padding:4px}
+.p-career{display:flex;flex-direction:column;gap:6px}.cr-f{display:flex;gap:4px}.cr-f button{border:1px solid var(--line2);background:transparent;color:var(--muted);padding:2px 8px;border-radius:999px;font:500 9px var(--mono);cursor:pointer}.cr-f button.on{background:#fff;color:#000}.cr-item{display:grid;grid-template-columns:8px 1fr auto;gap:8px;align-items:center;font-size:10.5px}.cr-dot{width:7px;height:7px;border-radius:99px;background:#555}.cr-dot.g{background:var(--g)}
+.p-quote{border-left:2px solid var(--g);padding-left:12px}.qt-mark{font-size:20px;line-height:1}
+.p-mega-foot{display:flex;flex-direction:column;gap:6px}.mf-cols{display:flex;justify-content:space-between;font-size:8.5px}.mf-word{font-size:38px;font-weight:700;letter-spacing:-.05em;line-height:.88;color:rgba(255,255,255,.16);text-align:center}
+.p-receipt{background:#0b0b0e;border:1px dashed var(--line2);border-radius:6px;padding:9px;display:flex;flex-direction:column;gap:5px;font-size:10px}.rc-h,.rc-r,.rc-tot{display:flex;justify-content:space-between}.rc-tot{border-top:1px dashed var(--line2);padding-top:5px;font-weight:600}
+.p-mcp-split{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;font-size:9.5px}.ms-l,.ms-r{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:8px}.ms-r{color:#a6e3a1;line-height:1.45}
+.p-read-pill-stage{display:flex;justify-content:center}.rp-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(20,20,26,.95);border:1px solid var(--line2);font-size:10.5px}
+.p-ba{display:grid;grid-template-columns:1fr 22px 1fr;align-items:center;gap:4px;font-size:10px}.ba-l,.ba-r{padding:10px 8px;border-radius:7px;background:var(--surf);border:1px solid var(--line)}.ba-r{border-color:rgba(74,222,128,.35)}.ba-div{display:grid;place-items:center;color:var(--muted);font-weight:700}
+.p-pantry-bar{background:rgba(20,20,26,.95);border:1px solid var(--line2);border-radius:9px;padding:9px 11px;display:flex;flex-direction:column;gap:7px}.pb-chips{display:flex;gap:5px}.pb-chips span{font-size:9.5px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.07)}.pb-foot{display:flex;justify-content:space-between;align-items:center;font-size:10.5px}.pb-clr{padding:2px 8px;border-radius:5px;background:rgba(255,255,255,.12);font-size:9.5px}
+.p-spines{display:flex;gap:5px;align-items:stretch}.sp-bk{width:26px;min-height:84px;border-radius:4px;border:1px solid var(--line2);background:var(--surf);display:grid;place-items:center;font:600 8px var(--mono);color:var(--muted);writing-mode:vertical-rl;transform:rotate(180deg)}.sp-bk.on{border-color:var(--g);color:var(--g);background:rgba(74,222,128,.08)}.sp-note{flex:1;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--surf)}
+.p-404{text-align:center}
+.p-seg{display:inline-flex;padding:3px;border-radius:9px;border:1px solid var(--line2);background:var(--surf)}.p-seg button{border:0;background:transparent;color:var(--muted);padding:6px 14px;border-radius:6px;font:500 11px var(--sans);cursor:pointer;transition:.15s}.p-seg button.on{background:#fff;color:#000;font-weight:600}
+.p-crumb{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--surf);font-size:10.5px}.p-crumb i{font-style:normal;opacity:.4}
+.p-smart-nav{display:flex;flex-direction:column;gap:8px}.sn-bar{display:flex;justify-content:space-between;padding:7px 10px;border-radius:7px;background:rgba(255,255,255,.06);border:1px solid var(--line2);font-size:10px}.sn-body{text-align:center;font-size:10px;padding:12px;border:1px dashed var(--line);border-radius:7px}
+.p-swap-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#000;border:0;border-radius:8px;padding:9px 16px;font:600 11.5px var(--sans);cursor:pointer}.sw-ar{display:inline-flex;overflow:hidden;width:14px;height:14px;position:relative}.sw-ar i{font-style:normal;position:absolute;transition:transform .2s cubic-bezier(.16,1,.3,1)}.sw-ar i:last-child{transform:translateX(-16px)}.p-swap-btn:hover .sw-ar i:first-child{transform:translateX(16px)}.p-swap-btn:hover .sw-ar i:last-child{transform:translateX(0)}
+.p-chord{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:8px;border:1px solid var(--line2);background:var(--surf);font-size:10px}.p-chord kbd{padding:1px 5px;border-radius:4px;border:1px solid var(--g);color:var(--g)}.p-chord i{font-style:normal;margin-right:4px}
+.p-kv{display:inline-flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden;font-size:9.5px}.p-kv i{font-style:normal;background:rgba(255,255,255,.06);color:var(--muted);padding:3px 6px}.p-kv b{padding:3px 7px}
+.p-ex-search{display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;border:1px solid var(--line2);background:var(--surf);width:100%}.p-ex-search input{flex:1;background:transparent;border:0;color:var(--ink);font:400 11px var(--sans);outline:none;min-width:0}.p-ex-search kbd{border:1px solid var(--line2);border-radius:4px;padding:1px 5px;font-size:9px;color:var(--muted)}
+.p-toast{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:rgba(18,18,24,.95);border:1px solid rgba(74,222,128,.35);font-size:11px;box-shadow:0 12px 28px rgba(0,0,0,.6)}.ts-ok{width:20px;height:20px;border-radius:99px;background:rgba(74,222,128,.16);color:var(--g);display:grid;place-items:center;font-weight:700}
+.p-chip{border:1px solid var(--line2);background:transparent;color:var(--muted);padding:4px 10px;border-radius:999px;font:500 10.5px var(--sans);cursor:pointer}.p-chip.on{background:#fff;color:#000;border-color:#fff}.p-chip sup{font-size:8px;margin-left:3px;opacity:.7}
+.p-te-range{width:100%;accent-color:#4ade80;cursor:ew-resize}
+.p-code{border:1px solid var(--line);border-radius:7px;overflow:hidden;font-size:9.5px}.cd-h{display:flex;justify-content:space-between;padding:4px 8px;background:var(--surf);border-bottom:1px solid var(--line)}.p-code pre{margin:0;padding:7px 8px;line-height:1.5;color:#d4d4d8;overflow-x:auto}.ln{color:#555;margin-right:6px}.ln.hl{color:var(--g)}
+.p-spark-pill{display:inline-flex;align-items:center;gap:10px;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--surf);font-size:11px}.sp-bars{display:inline-flex;align-items:flex-end;gap:2px;height:16px}.sp-bars i{width:3px;background:#444;border-radius:2px}
+.p-acc details{border-bottom:1px solid var(--line);padding:5px 0;font-size:10.5px}.p-acc summary{display:flex;justify-content:space-between;cursor:pointer;list-style:none;font-weight:600}.p-acc summary i{font-style:normal;color:var(--muted)}.p-acc p{margin:4px 0 0;color:var(--muted);font-size:9.5px;line-height:1.4}
+.p-3con{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.p-3con div{padding:9px 6px;border-radius:7px;border:1px solid var(--line);background:var(--surf);text-align:center;display:flex;flex-direction:column;gap:2px;font-size:10.5px}.p-3con div.on{border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.07)}
+.p-lbox{border:1px solid var(--line2);border-radius:8px;overflow:hidden}.lb-img{height:64px;background:linear-gradient(135deg,#121218,#1d1d26);display:grid;place-items:center;font-size:9.5px}.lb-cap{display:flex;justify-content:space-between;padding:7px 9px;background:var(--surf);font-size:10px}
+.p-sh{border:1px solid var(--line2);background:var(--surf);color:var(--ink);border-radius:7px;padding:5px 10px;font:500 10px var(--sans);cursor:pointer}.p-sh:hover{border-color:rgba(255,255,255,.35)}
+.p-api-sw{display:flex;flex-direction:column;gap:6px}.as-t{display:flex;gap:4px}.as-t button{border:1px solid var(--line);background:transparent;color:var(--muted);padding:3px 8px;border-radius:5px;font:500 9px var(--mono);cursor:pointer}.as-t button.on{background:#fff;color:#000}.as-c{font-size:9.5px;padding:8px;border-radius:6px;background:var(--surf);border:1px solid var(--line);color:#a6e3a1;overflow-x:auto}
+.p-sheet{background:var(--surf);border:1px solid var(--line2);border-radius:12px 12px 4px 4px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}.sh-hdl{width:30px;height:3px;border-radius:99px;background:#444;margin:0 auto 4px}.sh-opt{padding:5px 8px;border-radius:6px;font-size:10px;color:var(--muted)}.sh-opt.on{background:rgba(74,222,128,.12);color:var(--g);font-weight:600}
+.p-sync{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);background:var(--surf);font-size:9.5px}.dot-g,.dot-y{width:6px;height:6px;border-radius:99px;display:inline-block}.dot-g{background:var(--g)}.dot-y{background:var(--y)}
+.p-odo{font-size:20px;font-weight:700;transition:transform .14s,opacity .14s}.p-odo.roll{transform:translateY(-8px);opacity:.2}
+.p-xhair{position:relative;border:1px solid var(--line);padding:26px 12px;text-align:center;font-size:10px}.p-xhair span{position:absolute;color:rgba(255,255,255,.35);font:400 11px var(--mono)}.p-xhair span:nth-child(1){top:-7px;left:-4px}.p-xhair span:nth-child(2){top:-7px;right:-4px}.p-xhair span:nth-child(3){bottom:-7px;left:-4px}.p-xhair span:nth-child(4){bottom:-7px;right:-4px}
+.p-grain{height:84px;border-radius:8px;display:grid;place-items:center;font-size:10px;background:radial-gradient(circle at 30% 20%,rgba(74,222,128,.12),#08080c);background-size:cover;border:1px solid var(--line)}
+.p-sweep{color:var(--ink);text-decoration:none;font-size:12px;position:relative;padding-bottom:2px}.p-sweep::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--g);transform:scaleX(0);transform-origin:right;transition:transform .25s ease}.p-sweep:hover::after{transform:scaleX(1);transform-origin:left}
+.p-roll{display:inline-flex;flex-direction:column;height:16px;overflow:hidden;font:600 11px var(--mono);cursor:pointer;color:var(--muted)}.p-roll span{line-height:16px;transition:transform .2s cubic-bezier(.16,1,.3,1)}.p-roll span:last-child{color:#fff}.p-roll:hover span{transform:translateY(-16px)}
+.p-h-morph{display:flex;flex-direction:column;gap:6px;font-size:9.5px}.hm-a{padding:7px 10px;border:1px dashed var(--line);border-radius:6px}.hm-b{padding:7px 10px;border:1px solid var(--line2);border-radius:6px;background:rgba(20,20,26,.85);backdrop-filter:blur(8px)}
+.p-rim{padding:16px 14px;border-radius:9px;background:var(--surf);border:1px solid var(--line);position:relative}.p-rim::after{content:"";position:absolute;top:0;left:18%;right:18%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)}
+.p-tabnum{display:flex;flex-direction:column;gap:4px;font-size:11px}.p-tabnum div{display:flex;justify-content:space-between;padding:3px 6px;border-bottom:1px solid var(--line)}
+.p-stagger{display:flex;flex-direction:column;gap:7px}.p-stagger i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,#1d1d24,#2e2e3a)}
+.p-mag{width:34px;height:34px;border-radius:9px;border:1px solid var(--line2);background:var(--surf);color:var(--ink);cursor:pointer;transition:transform .15s,border-color .15s}.p-mag:hover{transform:scale(1.08);border-color:var(--g)}
+.p-chap{display:flex;align-items:center;gap:8px;width:100%;font-size:9px}.p-chap i{flex:1;height:1px;background:var(--line2)}
+.p-focus-ring{padding:7px 14px;border-radius:8px;border:1px solid var(--line2);background:var(--surf);color:var(--ink);font:500 11px var(--sans);box-shadow:0 0 0 2px #050507,0 0 0 4px #4ade80}
+.p-ext{color:var(--ink);text-decoration:none;font-size:11.5px}.p-ext i{font-style:normal;display:inline-block;transition:transform .16s;color:var(--g)}.p-ext:hover i{transform:translate(2px,-2px)}
+.p-bq{margin:0;padding:6px 0 6px 12px;border-left:2px solid var(--g);font-size:11.5px;color:#d4d4d8;font-style:italic;line-height:1.45}
+.p-meta-strip{display:flex;align-items:center;gap:7px;font-size:9.5px}.p-meta-strip i{font-style:normal;font-size:7px;opacity:.5}
+.p-skel{display:flex;flex-direction:column;gap:7px}.p-skel i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,#121218 25%,#1f1f2a 50%,#121218 75%);background-size:200% 100%;animation:sk 1.6s infinite}@keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.p-chk-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:8px;border:1px solid var(--line2);background:var(--surf);color:var(--ink);font:500 11px var(--sans);cursor:pointer}.p-chk-btn.done{border-color:var(--g);color:var(--g)}
+.p-halo{width:28px;height:28px;border-radius:99px;background:radial-gradient(circle,rgba(239,68,68,.45),transparent 70%);display:grid;place-items:center}.hl-core{width:8px;height:8px;border-radius:99px;background:#ef4444}
+.p-dimlist{display:flex;flex-direction:column;font-size:11px}.p-dimlist div{padding:5px 6px;border-bottom:1px solid var(--line);transition:opacity .15s;cursor:pointer}.p-dimlist:hover div{opacity:.4}.p-dimlist div:hover{opacity:1;color:var(--g)}
+.p-empty{text-align:center;padding:10px;border:1px dashed var(--line2);border-radius:8px;font-size:10.5px;color:var(--muted)}
+.p-sw-dot{width:18px;height:18px;border-radius:99px;cursor:pointer;border:2px solid rgba(255,255,255,.25)}
+.p-pill-opt{font-size:10px;padding:2px 7px;border-radius:999px;border:1px solid rgba(74,222,128,.35);background:rgba(74,222,128,.1);transform:translateY(-1px)}
+.p-np-cmp{display:flex;flex-direction:column;gap:5px;font-size:10.5px}
+.p-conc-out{padding:6px;border-radius:14px;border:1px solid var(--g);background:rgba(74,222,128,.06)}.p-conc-in{padding:10px 14px;border-radius:8px;border:1px solid var(--line2);background:var(--surf);font-size:10px}
+.p-bal b{display:block;font-size:13px;text-wrap:balance;line-height:1.25}.p-bal p{margin:5px 0 0;font-size:10px;color:var(--muted);text-wrap:pretty}
+.p-hairlines{display:flex;flex-direction:column;gap:10px;font-size:9.5px}.p-hairlines i{display:block;height:1px;background:rgba(255,255,255,.12)}
+.p-scrl{display:flex;flex-direction:column;gap:8px;font-size:10px}.sc-bar{height:6px;border-radius:99px;background:#0f0f14;padding:1px}.sc-bar i{display:block;width:44%;height:100%;border-radius:99px;background:rgba(255,255,255,.24)}
+.p-anc{display:flex;flex-direction:column;gap:4px;font-size:10.5px}.anc-h{padding:5px 8px;background:rgba(255,255,255,.06);border-radius:5px;font-size:9px}.anc-g{font-size:9px;padding-left:6px}
+.p-hig{width:44px;height:44px;border:1px dashed rgba(74,222,128,.5);border-radius:10px;display:grid;place-items:center}.p-hig span{width:26px;height:26px;border-radius:6px;background:var(--surf2);border:1px solid var(--line2);display:grid;place-items:center;font-weight:700}
+.p-track{display:flex;flex-direction:column;gap:3px}
+.p-cutout{text-align:center}.ct-stage{height:58px;border-radius:7px;background:#ededf0;color:#111;display:grid;place-items:center;font:700 10px var(--mono)}
+.p-rhythm{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.p-rhythm span{height:22px;display:grid;place-items:center;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35);border-radius:4px;font-size:9px;color:var(--g)}
+.p-sel{display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--surf);font-size:10.5px}
+.p-print{background:#fafafa;color:#111;border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:4px}.pr-l{height:4px;background:#ddd;border-radius:9px;width:90%}.pr-l.s{width:60%}
+.p-cur{padding:6px 10px;border-radius:6px;border:1px solid var(--line2);background:var(--surf);font-size:9.5px}
+.p-flash{padding:8px 12px;border-radius:8px;border:1px solid var(--line2);background:var(--surf);color:var(--ink);font-size:10px;cursor:pointer;transition:border-color .15s,box-shadow .15s}.p-flash.lit{border-color:var(--g);box-shadow:0 0 0 3px rgba(74,222,128,.2)}
+/* Bottom Sticky Pick Dock */
+.dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:rgba(14,14,18,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 48px rgba(0,0,0,.75);max-width:94vw;flex-wrap:wrap}
+.dock-btn{border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:8px;padding:7px 12px;font:600 .8rem var(--sans);cursor:pointer}
+.dock-btn.pri{background:#fff;color:#000;border-color:#fff}
+.toast{position:fixed;top:16px;right:16px;z-index:90;background:#111;border:1px solid var(--g);color:var(--g);padding:9px 14px;border-radius:10px;font:600 .8rem var(--mono);display:none}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.srch{width:100%}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="bar-in">
+    <div class="tabs" id="tier-tabs">
+      <button class="tab on" data-f="ALL">ALL (100)</button>
+      <button class="tab" data-f="HUGE">HUGE (20)</button>
+      <button class="tab" data-f="BIG">BIG (20)</button>
+      <button class="tab" data-f="MED">MED (20)</button>
+      <button class="tab" data-f="SMALL">SMALL (20)</button>
+      <button class="tab" data-f="NITPICK">NITPICK (20)</button>
+      <button class="tab" data-f="PICKED" id="tab-picked">★ PICKED (0)</button>
+    </div>
+    <input class="srch" id="srch" type="search" placeholder="Filter 100 ideas (terminal, nav, weight…)" />
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hd">
+    <div>
+      <h1>mdht.me — 100 Awwwards UI/UX Concepts</h1>
+      <p>Every card is a live, interactive HTML/CSS/SVG preview organized across 5 impact tiers (HUGE · BIG · MED · SMALL · NITPICK). Star what you want shipped, kill what you hate, and click <strong>Copy My Picks</strong>.</p>
+    </div>
+    <a class="dock-btn" href="/">← Back to mdht.me</a>
+  </header>
+
+  <main class="grid" id="grid">
+    
+  <article class="card" id="item-001" data-id="001" data-tier="HUGE" data-search="001 huge replaces terminal live go request-trace waterfall replaces fake $ whoami terminal with an interactive opentelemetry span waterfall of mdht.me/api/mcp.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#001</span>
+        <span class="ccat mono">Replaces Terminal</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('001')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('001')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Live Go Request-Trace Waterfall</h2>
+    <p class="card-desc">Replaces fake $ whoami terminal with an interactive OpenTelemetry span waterfall of mdht.me/api/mcp.</p>
+    <div class="stage"><div class="p-trace">
+      <div class="p-trace-hd"><span class="mono g">GET /api/mcp</span><span class="mono m">200 OK · 1.4ms total</span></div>
+      <div class="p-trace-row" onclick="this.classList.toggle('act')"><span class="mono">edge.sw.v6</span><div class="p-bar-tr"><i style="left:0%;width:14%;background:#4ade80"></i></div><span class="mono m">0.2ms</span></div>
+      <div class="p-trace-row act" onclick="this.classList.toggle('act')"><span class="mono">go.fsm.route</span><div class="p-bar-tr"><i style="left:14%;width:42%;background:#60a5fa"></i></div><span class="mono m">0.6ms</span></div>
+      <div class="p-trace-row" onclick="this.classList.toggle('act')"><span class="mono">turso.http</span><div class="p-bar-tr"><i style="left:56%;width:32%;background:#c084fc"></i></div><span class="mono m">0.4ms</span></div>
+      <div class="p-trace-row" onclick="this.classList.toggle('act')"><span class="mono">svelte.hydrate</span><div class="p-bar-tr"><i style="left:88%;width:12%;background:#f4f4f6"></i></div><span class="mono m">0.2ms</span></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-002" data-id="002" data-tier="HUGE" data-search="002 huge hero monumental swiss monolith hero full-width kinetic display wordmark with live cairo coordinate hairlines and zero clutter.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#002</span>
+        <span class="ccat mono">Hero</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('002')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('002')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Monumental Swiss Monolith Hero</h2>
+    <p class="card-desc">Full-width kinetic display wordmark with live Cairo coordinate hairlines and zero clutter.</p>
+    <div class="stage"><div class="p-monolith">
+      <div class="p-mono-top mono m"><span>30.0444° N · 31.2357° E</span><span>CAIRO / GMT+2</span></div>
+      <div class="p-mono-word">MDHT</div>
+      <div class="p-mono-bot"><span>Backend &amp; AI Systems · Go · MCP</span><span class="g mono">● AVAILABLE</span></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-003" data-id="003" data-tier="HUGE" data-search="003 huge hero architectural blueprint sheet technical drafting grid with corner registration crosshairs (+), ruler ticks, and scale metadata.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#003</span>
+        <span class="ccat mono">Hero</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('003')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('003')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Architectural Blueprint Sheet</h2>
+    <p class="card-desc">Technical drafting grid with corner registration crosshairs (+), ruler ticks, and scale metadata.</p>
+    <div class="stage"><div class="p-blueprint">
+      <span class="bp-c tl">+</span><span class="bp-c tr">+</span><span class="bp-c bl">+</span><span class="bp-c br">+</span>
+      <div class="mono m" style="font-size:9px;letter-spacing:.14em">SHEET 01 / REV 2.0 · SCALE 1:1</div>
+      <div style="font-size:20px;font-weight:700;letter-spacing:-.03em;margin:8px 0 4px">Deterministic Systems</div>
+      <div style="font-size:11px;color:#82828c">Go microservices · MCP servers · Zero-bloat web</div>
+      <div class="bp-ruler"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-004" data-id="004" data-tier="HUGE" data-search="004 huge navigation floating dynamic pill dock nav detached frosted-glass capsule navbar with smooth sliding active pill (rauno / macos craft).">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#004</span>
+        <span class="ccat mono">Navigation</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('004')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('004')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Floating Dynamic Pill Dock Nav</h2>
+    <p class="card-desc">Detached frosted-glass capsule navbar with smooth sliding active pill (Rauno / macOS craft).</p>
+    <div class="stage"><div class="p-dock-stage">
+      <div class="p-dock" role="tablist">
+        <button class="dk-btn on" onclick="pickSib(this)">Home</button>
+        <button class="dk-btn" onclick="pickSib(this)">Posts</button>
+        <button class="dk-btn" onclick="pickSib(this)">Foods</button>
+        <button class="dk-btn" onclick="pickSib(this)">Weight</button>
+        <button class="dk-btn" onclick="pickSib(this)">OSS</button>
+        <button class="dk-btn dk-hire" onclick="pickSib(this)">● Hire</button>
+        <span class="dk-k mono">⌘K</span>
+      </div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-005" data-id="005" data-tier="HUGE" data-search="005 huge navigation minimal bar + full-screen swiss index ultra-calm 2-item top bar (mdht + index 07) opening a full-bleed numbered editorial directory.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#005</span>
+        <span class="ccat mono">Navigation</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('005')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('005')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Minimal Bar + Full-Screen Swiss Index</h2>
+    <p class="card-desc">Ultra-calm 2-item top bar (MDHT + INDEX 07) opening a full-bleed numbered editorial directory.</p>
+    <div class="stage"><div class="p-overlay-nav">
+      <div class="ov-top"><strong>MDHT</strong><span class="mono m">INDEX · 07 ✕</span></div>
+      <div class="ov-list">
+        <div class="ov-row"><span class="mono m">01</span><b>Writing</b><span class="mono m">14 notes ↗</span></div>
+        <div class="ov-row on"><span class="mono g">02</span><b>Weight Progress</b><span class="mono g">−37.2 kg ↗</span></div>
+        <div class="ov-row"><span class="mono m">03</span><b>Foods &amp; Pantry</b><span class="mono m">7d avg ↗</span></div>
+        <div class="ov-row"><span class="mono m">04</span><b>Hire / Sprints</b><span class="mono m">Available ↗</span></div>
+      </div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-006" data-id="006" data-tier="HUGE" data-search="006 huge navigation linear-style left architectural rail collapsible vertical ide sidebar with vim-chord keycaps (g p, g f, g w) and persistent status.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#006</span>
+        <span class="ccat mono">Navigation</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('006')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('006')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Linear-Style Left Architectural Rail</h2>
+    <p class="card-desc">Collapsible vertical IDE sidebar with vim-chord keycaps (G P, G F, G W) and persistent status.</p>
+    <div class="stage"><div class="p-rail-demo">
+      <aside class="p-rail">
+        <div class="mono" style="font-size:10px;font-weight:700;margin-bottom:8px">MDHT</div>
+        <div class="rl-i on"><span>Home</span><kbd>G H</kbd></div>
+        <div class="rl-i"><span>Posts</span><kbd>G P</kbd></div>
+        <div class="rl-i"><span>Weight</span><kbd>G W</kbd></div>
+        <div class="rl-i"><span>Foods</span><kbd>G F</kbd></div>
+        <div class="rl-i g"><span>● Hire</span><kbd>G C</kbd></div>
+      </aside>
+      <div class="p-rail-main">
+        <div class="mono m" style="font-size:9px">WORKSPACE / OVERVIEW</div>
+        <div style="font-size:15px;font-weight:600;margin:4px 0">Backend &amp; AI Systems</div>
+        <div style="font-size:10px;color:#82828c;line-height:1.5">Persistent left rail keeps every metric and essay 1 click or chord away.</div>
+      </div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-007" data-id="007" data-tier="HUGE" data-search="007 huge layout split sticky identity / scrolling stream left 38% pinned identity & live metrics; right 62% continuous editorial feed.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#007</span>
+        <span class="ccat mono">Layout</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('007')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('007')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Split Sticky Identity / Scrolling Stream</h2>
+    <p class="card-desc">Left 38% pinned identity & live metrics; right 62% continuous editorial feed.</p>
+    <div class="stage"><div class="p-split-id">
+      <div class="sid-l">
+        <div class="sid-av">M</div>
+        <div style="font-weight:700;font-size:13px">Medhat</div>
+        <div class="mono m" style="font-size:9px">Go · MCP · Cairo</div>
+        <div class="mono g" style="font-size:9px;margin-top:auto">−37.2 kg · 48w</div>
+      </div>
+      <div class="sid-r">
+        <div class="sid-card"><span class="mono m">01</span> Working with Claude Code</div>
+        <div class="sid-card"><span class="mono m">02</span> sftpgo-manager · Go</div>
+        <div class="sid-card"><span class="mono m">03</span> Daily Nutrition · 1,680 kcal</div>
+      </div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-008" data-id="008" data-tier="HUGE" data-search="008 huge replaces terminal live systems topology packet graph interactive clickable service topology firing live animated packets across go, mcp, and turso.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#008</span>
+        <span class="ccat mono">Replaces Terminal</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('008')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('008')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Live Systems Topology Packet Graph</h2>
+    <p class="card-desc">Interactive clickable service topology firing live animated packets across Go, MCP, and Turso.</p>
+    <div class="stage"><div class="p-topo">
+      <svg viewBox="0 0 300 115" class="p-svg">
+        <line x1="46" y1="58" x2="120" y2="28" stroke="#333" stroke-width="1.2"/>
+        <line x1="46" y1="58" x2="120" y2="88" stroke="#333" stroke-width="1.2"/>
+        <line x1="176" y1="28" x2="242" y2="58" stroke="#4ade80" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <line x1="176" y1="88" x2="242" y2="58" stroke="#60a5fa" stroke-width="1.2"/>
+        <circle r="3" fill="#4ade80"><animateMotion dur="2s" repeatCount="indefinite" path="M46,58 L120,28 L176,28 L242,58"/></circle>
+        <rect x="8" y="44" width="46" height="28" rx="6" fill="#121216" stroke="#333"/><text x="31" y="61" text-anchor="middle" fill="#f4f4f6" font-size="8.5" font-family="monospace">EDGE</text>
+        <rect x="118" y="14" width="60" height="28" rx="6" fill="#121216" stroke="#4ade80"/><text x="148" y="31" text-anchor="middle" fill="#4ade80" font-size="8.5" font-family="monospace">MCP/GO</text>
+        <rect x="118" y="74" width="60" height="28" rx="6" fill="#121216" stroke="#60a5fa"/><text x="148" y="91" text-anchor="middle" fill="#60a5fa" font-size="8.5" font-family="monospace">SFTPGO</text>
+        <rect x="236" y="44" width="54" height="28" rx="6" fill="#121216" stroke="#555"/><text x="263" y="61" text-anchor="middle" fill="#f4f4f6" font-size="8.5" font-family="monospace">TURSO</text>
+      </svg>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-009" data-id="009" data-tier="HUGE" data-search="009 huge replaces terminal teenage engineering field-recorder deck hardware matte-black oled instrument panel replacing the terminal with tactile mode switches.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#009</span>
+        <span class="ccat mono">Replaces Terminal</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('009')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('009')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Teenage Engineering Field-Recorder Deck</h2>
+    <p class="card-desc">Hardware matte-black OLED instrument panel replacing the terminal with tactile mode switches.</p>
+    <div class="stage"><div class="p-te-deck">
+      <div class="te-oled">
+        <div class="mono m" style="font-size:8px">CH.01 · TELEMETRY OLED</div>
+        <div class="te-val mono g">−37.2 KG · 1MS TTFB</div>
+      </div>
+      <div class="te-keys">
+        <button class="te-k on" onclick="teSwitch(this,'−37.2 KG · 1MS TTFB')">METRIC</button>
+        <button class="te-k" onclick="teSwitch(this,'GO 1.24 · MCP · TURSO')">STACK</button>
+        <button class="te-k" onclick="teSwitch(this,'7 TOOLS · JSON-RPC 2.0')">MCP</button>
+        <button class="te-k te-red" onclick="teSwitch(this,'AVAILABLE · CAIRO GMT+2')">HIRE</button>
+      </div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-010" data-id="010" data-tier="HUGE" data-search="010 huge layout editorial broadsheet newspaper front monocle / nyt dark broadsheet grid with hairline column rules and edition dateline.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#010</span>
+        <span class="ccat mono">Layout</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('010')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('010')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Editorial Broadsheet Newspaper Front</h2>
+    <p class="card-desc">Monocle / NYT dark broadsheet grid with hairline column rules and edition dateline.</p>
+    <div class="stage"><div class="p-broad">
+      <div class="br-mast"><span>THE MDHT DISPATCH</span><span class="mono m">VOL. II · CAIRO</span></div>
+      <div class="br-cols">
+        <div><div style="font-weight:700;font-size:13px;line-height:1.15">Deterministic Agents Beat Prompt Loops</div><div style="font-size:9.5px;color:#82828c;margin-top:4px">10-state Go machines in prod.</div></div>
+        <div class="br-side"><div class="mono m" style="font-size:8px">LEDGER</div><div class="mono g" style="font-size:12px;font-weight:700">−37.2 kg</div><div class="mono m" style="font-size:8.5px">3.2× avg dieter</div></div>
+      </div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-011" data-id="011" data-tier="HUGE" data-search="011 huge replaces terminal interactive go fsm hero stepper clickable 4-state deterministic state machine proving engineering rigor right above the fold.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#011</span>
+        <span class="ccat mono">Replaces Terminal</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('011')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('011')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Interactive Go FSM Hero Stepper</h2>
+    <p class="card-desc">Clickable 4-state deterministic state machine proving engineering rigor right above the fold.</p>
+    <div class="stage"><div class="p-fsm">
+      <div class="fsm-nodes">
+        <button class="fsm-n on" onclick="fsmPick(this,'Parse strict Go struct · 0 guessed IDs')">01 INTENT</button>
+        <button class="fsm-n" onclick="fsmPick(this,'MCP lookup_taxonomy -> category_id: 412')">02 GROUND</button>
+        <button class="fsm-n" onclick="fsmPick(this,'Verify required constraints before write')">03 GUARD</button>
+        <button class="fsm-n" onclick="fsmPick(this,'201 Created · idempotent audit trace')">04 COMMIT</button>
+      </div>
+      <div class="fsm-out mono">Parse strict Go struct · 0 guessed IDs</div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-012" data-id="012" data-tier="HUGE" data-search="012 huge hero brutalist swiss typographic bands high-contrast stacked horizontal bands that invert cleanly white-on-black on hover.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#012</span>
+        <span class="ccat mono">Hero</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('012')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('012')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Brutalist Swiss Typographic Bands</h2>
+    <p class="card-desc">High-contrast stacked horizontal bands that invert cleanly white-on-black on hover.</p>
+    <div class="stage"><div class="p-bands">
+      <div class="bnd"><span>GO BACKENDS</span><span class="mono">01</span></div>
+      <div class="bnd on"><span>AI &amp; MCP SYSTEMS</span><span class="mono">02</span></div>
+      <div class="bnd"><span>WEIGHT · −37.2 KG</span><span class="mono">03</span></div>
+      <div class="bnd"><span>AVAILABLE TO HIRE</span><span class="mono">04 ↗</span></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-013" data-id="013" data-tier="HUGE" data-search="013 huge hero dual-persona switcher (engineer / human) single tactile hero pill reframing the site between backend/mcp and weight/foods/books.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#013</span>
+        <span class="ccat mono">Hero</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('013')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('013')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Dual-Persona Switcher (Engineer / Human)</h2>
+    <p class="card-desc">Single tactile hero pill reframing the site between Backend/MCP and Weight/Foods/Books.</p>
+    <div class="stage"><div class="p-dual">
+      <div class="dual-sw"><button class="on" onclick="dualSw(this,'Go Microservices, Custom MCP Servers &amp; Cloud Infra')">ENGINEER</button><button onclick="dualSw(this,'−37.2 kg Log, Daily Nutrition, Classical Logic &amp; Books')">HUMAN</button></div>
+      <div class="dual-body">Go Microservices, Custom MCP Servers &amp; Cloud Infra</div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-014" data-id="014" data-tier="HUGE" data-search="014 huge replaces terminal minimalist domain constellation radar geometric monochrome orbital radar plotting go, ai/mcp, math/logic, and health.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#014</span>
+        <span class="ccat mono">Replaces Terminal</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('014')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('014')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Minimalist Domain Constellation Radar</h2>
+    <p class="card-desc">Geometric monochrome orbital radar plotting Go, AI/MCP, Math/Logic, and Health.</p>
+    <div class="stage"><div class="p-radar">
+      <svg viewBox="0 0 260 112" class="p-svg">
+        <circle cx="130" cy="56" r="44" fill="none" stroke="rgba(255,255,255,.09)"/>
+        <circle cx="130" cy="56" r="24" fill="none" stroke="rgba(255,255,255,.12)" stroke-dasharray="2 3"/>
+        <line x1="70" y1="56" x2="190" y2="56" stroke="rgba(255,255,255,.07)"/>
+        <line x1="130" y1="8" x2="130" y2="104" stroke="rgba(255,255,255,.07)"/>
+        <circle cx="130" cy="56" r="4" fill="#fff"/>
+        <circle cx="164" cy="34" r="4" fill="#4ade80"/><text x="173" y="37" fill="#4ade80" font-size="8.5" font-family="monospace">GO / MCP</text>
+        <circle cx="96" cy="32" r="3.5" fill="#60a5fa"/><text x="48" y="35" fill="#93c5fd" font-size="8.5" font-family="monospace">LOGIC</text>
+        <circle cx="158" cy="82" r="3.5" fill="#c084fc"/><text x="166" y="85" fill="#d8b4fe" font-size="8.5" font-family="monospace">BOOKS</text>
+        <circle cx="92" cy="78" r="3.5" fill="#fb923c"/><text x="36" y="81" fill="#fdba74" font-size="8.5" font-family="monospace">METRICS</text>
+      </svg>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-015" data-id="015" data-tier="HUGE" data-search="015 huge showcase cinema horizontal filmstrip showcase snap-scroll project frames with cinema frame counter (01 / 04) and hairline scrub rail.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#015</span>
+        <span class="ccat mono">Showcase</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('015')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('015')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Cinema Horizontal Filmstrip Showcase</h2>
+    <p class="card-desc">Snap-scroll project frames with cinema frame counter (01 / 04) and hairline scrub rail.</p>
+    <div class="stage"><div class="p-film">
+      <div class="fm-row">
+        <div class="fm-card on"><span class="mono m">01/04</span><b>sftpgo-manager</b><span class="mono g">$0.30/GB saved</span></div>
+        <div class="fm-card"><span class="mono m">02/04</span><b>shapeshifter</b><span class="mono m">Go contracts</span></div>
+      </div>
+      <div class="fm-rail"><i style="width:36%"></i></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-016" data-id="016" data-tier="HUGE" data-search="016 huge replaces terminal live global edge latency proof widget replaces fake terminal with real edge-node telemetry proving astro 5 + sw sub-10ms speed.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#016</span>
+        <span class="ccat mono">Replaces Terminal</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('016')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('016')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Live Global Edge Latency Proof Widget</h2>
+    <p class="card-desc">Replaces fake terminal with real edge-node telemetry proving Astro 5 + SW sub-10ms speed.</p>
+    <div class="stage"><div class="p-edge">
+      <div class="ed-row"><span class="mono">LOCAL SW v6</span><div class="ed-bar"><i style="width:8%;background:#4ade80"></i></div><span class="mono g">1ms</span></div>
+      <div class="ed-row"><span class="mono">FRA · EDGE</span><div class="ed-bar"><i style="width:24%;background:#60a5fa"></i></div><span class="mono">14ms</span></div>
+      <div class="ed-row"><span class="mono">CAI · USER</span><div class="ed-bar"><i style="width:38%;background:#f4f4f6"></i></div><span class="mono">22ms</span></div>
+      <div class="ed-row"><span class="mono">IAD · TURSO</span><div class="ed-bar"><i style="width:62%;background:#82828c"></i></div><span class="mono m">48ms</span></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-017" data-id="017" data-tier="HUGE" data-search="017 huge hero command-first spotlight home (arc / raycast) hero anchored around a centerpiece live command bar with clickable action chips.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#017</span>
+        <span class="ccat mono">Hero</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('017')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('017')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Command-First Spotlight Home (Arc / Raycast)</h2>
+    <p class="card-desc">Hero anchored around a centerpiece live command bar with clickable action chips.</p>
+    <div class="stage"><div class="p-spot-home">
+      <div class="sh-bar"><span class="mono g">⌘</span><span>Ask Medhat, run MCP tool, or jump…</span><kbd class="mono">/</kbd></div>
+      <div class="sh-chips"><span>Read notes</span><span>Weight −37.2kg</span><span>Estimate Sprint</span><span>MCP JSON</span></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-018" data-id="018" data-tier="HUGE" data-search="018 huge hero magazine toc with floating hover preview numbered full-page index where hovering any section swaps a floating architectural card.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#018</span>
+        <span class="ccat mono">Hero</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('018')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('018')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Magazine TOC with Floating Hover Preview</h2>
+    <p class="card-desc">Numbered full-page index where hovering any section swaps a floating architectural card.</p>
+    <div class="stage"><div class="p-toc">
+      <div class="toc-l">
+        <div class="toc-r on">01 WRITING</div>
+        <div class="toc-r">02 WEIGHT</div>
+        <div class="toc-r">03 FOODS</div>
+        <div class="toc-r">04 HIRE</div>
+      </div>
+      <div class="toc-p"><div class="mono m" style="font-size:8px">PREVIEW</div><div style="font-weight:700;font-size:12px;margin-top:4px">14 Technical Notes</div><div style="font-size:9px;color:#82828c;margin-top:3px">Go, MCP, Distributed Systems</div></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-019" data-id="019" data-tier="HUGE" data-search="019 huge identity standard-librarian archival card catalog dewey-decimal digital library drawer matching medhat's standard-librarian handle.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#019</span>
+        <span class="ccat mono">Identity</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('019')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('019')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Standard-Librarian Archival Card Catalog</h2>
+    <p class="card-desc">Dewey-decimal digital library drawer matching Medhat's standard-librarian handle.</p>
+    <div class="stage"><div class="p-catalog">
+      <div class="cat-tab"><span class="mono">004.6</span><span>Go &amp; Distributed Systems</span></div>
+      <div class="cat-tab on"><span class="mono g">006.3</span><span>Deterministic AI &amp; MCP</span></div>
+      <div class="cat-tab"><span class="mono">160.1</span><span>Classical Logic · إيساغوجي</span></div>
+      <div class="cat-tab"><span class="mono">613.2</span><span>Nutrition &amp; −37.2 kg Log</span></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-020" data-id="020" data-tier="HUGE" data-search="020 huge layout gapless 1px swiss studio bento grid zero-gap 1px-ruled studio matrix fusing identity, weight spark, protein ring, and hire cta.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-huge">HUGE</span>
+        <span class="cid mono">#020</span>
+        <span class="ccat mono">Layout</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('020')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('020')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Gapless 1px Swiss Studio Bento Grid</h2>
+    <p class="card-desc">Zero-gap 1px-ruled studio matrix fusing Identity, Weight spark, Protein ring, and Hire CTA.</p>
+    <div class="stage"><div class="p-bento">
+      <div class="bn-c bn-w"><b>MDHT</b><span class="mono m">Go · AI/MCP</span></div>
+      <div class="bn-c"><span class="mono g">−37.2 kg</span><span class="mono m">48 wks</span></div>
+      <div class="bn-c"><span class="mono">156g P</span><span class="mono m">7d avg</span></div>
+      <div class="bn-c bn-w" style="background:rgba(74,222,128,.08)"><span class="mono g">● HIRE FOR 2-WK SPRINT →</span></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-021" data-id="021" data-tier="BIG" data-search="021 big writing hover-abstract writing ledger clean 1-line post ledger that reveals a crisp floating summary & reading-time card on hover.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#021</span>
+        <span class="ccat mono">Writing</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('021')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('021')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Hover-Abstract Writing Ledger</h2>
+    <p class="card-desc">Clean 1-line post ledger that reveals a crisp floating summary & reading-time card on hover.</p>
+    <div class="stage"><div class="p-ledger">
+      <div class="lg-r"><span class="mono m">01</span><b>Working with Claude Code</b><span class="mono m">6m</span></div>
+      <div class="lg-r on"><span class="mono g">02</span><b>Rate Limiting Visualized</b><span class="mono g">8m ↗</span></div>
+      <div class="lg-pop">Token bucket vs sliding window interactive breakdown · Go impl.</div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-022" data-id="022" data-tier="BIG" data-search="022 big oss monochrome-to-emerald pr cadence strip minimal 24-week github activity heatmap replacing static text counters on /oss.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#022</span>
+        <span class="ccat mono">OSS</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('022')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('022')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Monochrome-to-Emerald PR Cadence Strip</h2>
+    <p class="card-desc">Minimal 24-week GitHub activity heatmap replacing static text counters on /oss.</p>
+    <div class="stage"><div class="p-heat">
+      <div class="mono m" style="font-size:9px;margin-bottom:6px">OSS CADENCE · 24 WEEKS</div>
+      <div class="ht-grid"><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h1"></i><i class="h4"></i><i class="h2"></i><i class="h0"></i><i class="h3"></i><i class="h2"></i><i class="h4"></i><i class="h1"></i><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h1"></i><i class="h4"></i><i class="h2"></i><i class="h0"></i><i class="h3"></i><i class="h2"></i><i class="h4"></i><i class="h1"></i><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h1"></i><i class="h4"></i><i class="h2"></i><i class="h0"></i><i class="h3"></i><i class="h2"></i><i class="h4"></i><i class="h1"></i><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h1"></i><i class="h4"></i><i class="h2"></i><i class="h0"></i><i class="h3"></i><i class="h2"></i><i class="h4"></i><i class="h1"></i></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-023" data-id="023" data-tier="BIG" data-search="023 big oss hardware datasheet spec cards engineering spec-sheet oss cards with crisp tabular key/value specs and corner notches.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#023</span>
+        <span class="ccat mono">OSS</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('023')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('023')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Hardware Datasheet Spec Cards</h2>
+    <p class="card-desc">Engineering spec-sheet OSS cards with crisp tabular key/value specs and corner notches.</p>
+    <div class="stage"><div class="p-spec">
+      <div class="sp-h"><b>sftpgo-manager</b><span class="mono g">GO 1.24</span></div>
+      <div class="sp-grid">
+        <div><span class="mono m">IMPACT</span><b>−$0.30/GB</b></div>
+        <div><span class="mono m">TARGET</span><b>AWS SFTP</b></div>
+        <div><span class="mono m">LICENSE</span><b>MIT</b></div>
+      </div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-024" data-id="024" data-tier="BIG" data-search="024 big hire visual aws vs sftpgo cost bar comparator animated visual bar comparison shrinking aws transfer cost down to sftpgo live.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#024</span>
+        <span class="ccat mono">Hire</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('024')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('024')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Visual AWS vs SFTPGo Cost Bar Comparator</h2>
+    <p class="card-desc">Animated visual bar comparison shrinking AWS Transfer cost down to SFTPGo live.</p>
+    <div class="stage"><div class="p-comp">
+      <div class="cp-col"><div class="cp-bar" style="height:72px;background:#ef4444"></div><span class="mono" style="color:#f87171">$1,088</span><span class="mono m">AWS</span></div>
+      <div class="cp-col"><div class="cp-bar" style="height:10px;background:#4ade80"></div><span class="mono g">$48</span><span class="mono m">SFTPGo</span></div>
+      <div class="cp-sav"><span class="mono m">SAVINGS</span><b class="g">$12,480/yr</b><span class="mono m">Payback ~6d</span></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-025" data-id="025" data-tier="BIG" data-search="025 big posts tufte margin sidenotes article layout 66ch primary reading column with whisper-quiet footnotes floating in the right margin.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#025</span>
+        <span class="ccat mono">Posts</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('025')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('025')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Tufte Margin Sidenotes Article Layout</h2>
+    <p class="card-desc">66ch primary reading column with whisper-quiet footnotes floating in the right margin.</p>
+    <div class="stage"><div class="p-tufte">
+      <div class="tf-main"><b>State Machines Over Prompts</b><p>Every tool call returns authoritative DB IDs instead of free-text guesses<sup>1</sup>.</p></div>
+      <div class="tf-note"><span class="mono g">1.</span> Measured 0% invalid ID writes across 40k listings.</div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-026" data-id="026" data-tier="BIG" data-search="026 big posts minimal left-margin tick toc rail razor-thin horizontal dash ticks that expand into chapter titles when hovered.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#026</span>
+        <span class="ccat mono">Posts</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('026')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('026')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Minimal Left-Margin Tick TOC Rail</h2>
+    <p class="card-desc">Razor-thin horizontal dash ticks that expand into chapter titles when hovered.</p>
+    <div class="stage"><div class="p-toc-rail">
+      <div class="tr-l"><i class="w1"></i><i class="w2 on"></i><i class="w1"></i><i class="w1"></i></div>
+      <div class="tr-r"><div class="mono m">01 Context</div><div class="mono g">02 FSM Architecture</div><div class="mono m">03 Benchmarks</div><div class="mono m">04 Tradeoffs</div></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-027" data-id="027" data-tier="BIG" data-search="027 big weight engraved swiss weight milestone plaques monumental −10 / −20 / −30 / −40 plaques with hatched −50 next-milestone lock.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#027</span>
+        <span class="ccat mono">Weight</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('027')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('027')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Engraved Swiss Weight Milestone Plaques</h2>
+    <p class="card-desc">Monumental −10 / −20 / −30 / −40 plaques with hatched −50 next-milestone lock.</p>
+    <div class="stage"><div class="p-plaques">
+      <div class="pq ok"><b>−10</b><span class="mono m">MAR</span></div>
+      <div class="pq ok"><b>−20</b><span class="mono m">MAY</span></div>
+      <div class="pq ok"><b>−30</b><span class="mono m">JUL</span></div>
+      <div class="pq ok"><b>−40</b><span class="mono m">OCT</span></div>
+      <div class="pq next"><b>−50</b><span class="mono m">NEXT</span></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-028" data-id="028" data-tier="BIG" data-search="028 big foods architectural macro proportion bar single razor-sharp 100% stacked bar showing protein / carbs / fat share with ruler ticks.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#028</span>
+        <span class="ccat mono">Foods</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('028')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('028')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Architectural Macro Proportion Bar</h2>
+    <p class="card-desc">Single razor-sharp 100% stacked bar showing Protein / Carbs / Fat share with ruler ticks.</p>
+    <div class="stage"><div class="p-macro-bar">
+      <div class="mb-top"><span class="mono g">36% PROTEIN</span><span class="mono m">1,640 KCAL AVG</span></div>
+      <div class="mb-track"><i style="width:36%;background:#4ade80"></i><i style="width:42%;background:#60a5fa"></i><i style="width:22%;background:#fb923c"></i></div>
+      <div class="mb-leg mono m"><span>154g P</span><span>172g C</span><span>40g F</span></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-029" data-id="029" data-tier="BIG" data-search="029 big editorial bilingual ltr + classical arabic pair card refined typographic lockup pairing space grotesk english with poised arabic rtl.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#029</span>
+        <span class="ccat mono">Editorial</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('029')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('029')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Bilingual LTR + Classical Arabic Pair Card</h2>
+    <p class="card-desc">Refined typographic lockup pairing Space Grotesk English with poised Arabic RTL.</p>
+    <div class="stage"><div class="p-biling">
+      <div class="mono m" style="font-size:8.5px">CLASSICAL LOGIC · NOTE 04</div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px">
+        <b style="font-size:13px">Isagoge &amp; Tahdhib</b>
+        <span dir="rtl" style="font-size:14px;color:#4ade80;font-weight:600">إيساغوجي والتهذيب</span>
+      </div>
+      <div style="font-size:10px;color:#82828c;margin-top:6px">Compositional definitions mapped onto algebraic types.</div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-030" data-id="030" data-tier="BIG" data-search="030 big resume interactive filterable career spine filter resume roles live by stack pill (go · ai · infra) with duration proportion bars.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#030</span>
+        <span class="ccat mono">Resume</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('030')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('030')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Interactive Filterable Career Spine</h2>
+    <p class="card-desc">Filter resume roles live by stack pill (Go · AI · Infra) with duration proportion bars.</p>
+    <div class="stage"><div class="p-career">
+      <div class="cr-f"><button class="on" onclick="pickSib(this)">All</button><button onclick="pickSib(this)">Go</button><button onclick="pickSib(this)">AI/MCP</button></div>
+      <div class="cr-item"><span class="cr-dot g"></span><div><b>4Sale International</b><div class="mono m">Senior Backend · Go · AI Agent</div></div><span class="mono m">2y</span></div>
+      <div class="cr-item"><span class="cr-dot"></span><div><b>Opream</b><div class="mono m">Backend · Spring / Go</div></div><span class="mono m">1.5y</span></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-031" data-id="031" data-tier="BIG" data-search="031 big hire editorial pull-quote proof band monumental hairline-framed engineering outcome statement instead of crowded bullet lists.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#031</span>
+        <span class="ccat mono">Hire</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('031')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('031')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Editorial Pull-Quote Proof Band</h2>
+    <p class="card-desc">Monumental hairline-framed engineering outcome statement instead of crowded bullet lists.</p>
+    <div class="stage"><div class="p-quote">
+      <div class="qt-mark mono g">“</div>
+      <div style="font-size:13px;font-weight:500;line-height:1.4">Eliminated AWS Transfer Family ($0.30/GB) and shipped a 48-tool MCP server in 2 weeks.</div>
+      <div class="mono m" style="font-size:9px;margin-top:8px">PRODUCTION PROOF · 4SALE &amp; SFTPGO-MANAGER</div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-032" data-id="032" data-tier="BIG" data-search="032 big footer monumental full-bleed swiss footer awwwards-signature oversized bottom wordmark with 4-col hairline grid and back-to-top trigger.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#032</span>
+        <span class="ccat mono">Footer</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('032')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('032')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Monumental Full-Bleed Swiss Footer</h2>
+    <p class="card-desc">Awwwards-signature oversized bottom wordmark with 4-col hairline grid and Back-to-Top trigger.</p>
+    <div class="stage"><div class="p-mega-foot">
+      <div class="mf-cols mono m"><span>POSTS · FOODS · WEIGHT</span><span>CAI 19:52 EET</span><span>TOP ↑</span></div>
+      <div class="mf-word">MDHT.ME</div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-033" data-id="033" data-tier="BIG" data-search="033 big days slide-over nutrition receipt drawer clicking any day card slides out a crisp thermal-style macro receipt without losing scroll.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#033</span>
+        <span class="ccat mono">Days</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('033')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('033')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Slide-Over Nutrition Receipt Drawer</h2>
+    <p class="card-desc">Clicking any day card slides out a crisp thermal-style macro receipt without losing scroll.</p>
+    <div class="stage"><div class="p-receipt">
+      <div class="rc-h mono"><span>DEC 26 · RECEIPT</span><span class="g">ON TRACK</span></div>
+      <div class="rc-r"><span>Chicken + Rice</span><span class="mono">560 · 52g</span></div>
+      <div class="rc-r"><span>Eggs + Ful Toast</span><span class="mono">590 · 30g</span></div>
+      <div class="rc-tot mono"><span>TOTAL</span><span class="g">1,640 kcal · 154g P</span></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-034" data-id="034" data-tier="BIG" data-search="034 big hire split json-rpc live mcp inspector clean 2-pane request/response mcp workbench with real ms timing and syntax color.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#034</span>
+        <span class="ccat mono">Hire</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('034')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('034')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Split JSON-RPC Live MCP Inspector</h2>
+    <p class="card-desc">Clean 2-pane request/response MCP workbench with real ms timing and syntax color.</p>
+    <div class="stage"><div class="p-mcp-split">
+      <div class="ms-l mono"><div class="m">POST /api/mcp</div><div style="color:#93c5fd">tools/list</div><div class="g" style="margin-top:6px">200 · 18ms</div></div>
+      <div class="ms-r mono">{ "tools": [ "get_profile", "estimate_sprint", ...7 ] }</div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-035" data-id="035" data-tier="BIG" data-search="035 big posts floating reading-progress & top pill bottom-right frosted capsule displaying live % read and morphing to ↑ top at page bottom.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#035</span>
+        <span class="ccat mono">Posts</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('035')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('035')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Floating Reading-Progress & Top Pill</h2>
+    <p class="card-desc">Bottom-right frosted capsule displaying live % read and morphing to ↑ TOP at page bottom.</p>
+    <div class="stage"><div class="p-read-pill-stage">
+      <div class="rp-pill"><svg width="16" height="16" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="#222" stroke-width="2"/><circle cx="10" cy="10" r="8" fill="none" stroke="#4ade80" stroke-width="2" stroke-dasharray="34 50" transform="rotate(-90 10 10)"/></svg><span class="mono">68% · 2 MIN LEFT</span></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-036" data-id="036" data-tier="BIG" data-search="036 big hire before / after architecture split slider draggable comparison curtain showing raw llm / aws vs deterministic go / sftpgo.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#036</span>
+        <span class="ccat mono">Hire</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('036')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('036')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Before / After Architecture Split Slider</h2>
+    <p class="card-desc">Draggable comparison curtain showing Raw LLM / AWS vs Deterministic Go / SFTPGo.</p>
+    <div class="stage"><div class="p-ba">
+      <div class="ba-l"><span class="mono" style="color:#f87171">BEFORE</span><div>Raw LLM loop · $1.1k/mo AWS</div></div>
+      <div class="ba-div"><span>↔</span></div>
+      <div class="ba-r"><span class="mono g">AFTER</span><div>Go FSM · $48/mo SFTPGo</div></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-037" data-id="037" data-tier="BIG" data-search="037 big foods frosted floating pantry compose bar compact bottom glass dock with live calorie cap progress bar and removable item chips.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#037</span>
+        <span class="ccat mono">Foods</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('037')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('037')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Frosted Floating Pantry Compose Bar</h2>
+    <p class="card-desc">Compact bottom glass dock with live calorie cap progress bar and removable item chips.</p>
+    <div class="stage"><div class="p-pantry-bar">
+      <div class="pb-chips"><span>Greek Yogurt ×2</span><span>Espresso ×1</span></div>
+      <div class="pb-foot"><span class="mono g">310 kcal · 34g P</span><span class="pb-clr">Clear</span></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-038" data-id="038" data-tier="BIG" data-search="038 big weight aviation-instrument velocity arc minimal semicircle rate-of-loss dial comparing current pace vs clinical benchmark (no abs kg).">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#038</span>
+        <span class="ccat mono">Weight</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('038')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('038')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Aviation-Instrument Velocity Arc</h2>
+    <p class="card-desc">Minimal semicircle rate-of-loss dial comparing current pace vs clinical benchmark (no abs kg).</p>
+    <div class="stage"><div class="p-arc">
+      <svg viewBox="0 0 180 94" class="p-svg">
+        <path d="M20,82 A70,70 0 0,1 160,82" fill="none" stroke="#1f1f24" stroke-width="8" stroke-linecap="round"/>
+        <path d="M20,82 A70,70 0 0,1 136,29" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round"/>
+        <text x="90" y="64" text-anchor="middle" fill="#f4f4f6" font-size="16" font-weight="700" font-family="monospace">−0.8 kg/wk</text>
+        <text x="90" y="80" text-anchor="middle" fill="#82828c" font-size="8.5" font-family="monospace">3.2× CLINICAL PACE</text>
+      </svg>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-039" data-id="039" data-tier="BIG" data-search="039 big about / books tactile vertical library spines clickable vertical book spines that tilt open on hover to show medhat's crisp 1-line takeaway.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#039</span>
+        <span class="ccat mono">About / Books</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('039')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('039')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Tactile Vertical Library Spines</h2>
+    <p class="card-desc">Clickable vertical book spines that tilt open on hover to show Medhat's crisp 1-line takeaway.</p>
+    <div class="stage"><div class="p-spines">
+      <div class="sp-bk"><span>DDIA</span></div>
+      <div class="sp-bk on"><span>APOSD</span></div>
+      <div class="sp-bk"><span>ISAGOGE</span></div>
+      <div class="sp-bk"><span>CAT. THEORY</span></div>
+      <div class="sp-note"><b style="font-size:11px">APOSD</b><div style="font-size:9.5px;color:#82828c;margin-top:3px">Deep modules hide complexity behind tiny interfaces.</div></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-040" data-id="040" data-tier="BIG" data-search="040 big system coordinate-lost 404 radar page clever architectural 404 with nearest-route recovery links and monospace error code.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-big">BIG</span>
+        <span class="cid mono">#040</span>
+        <span class="ccat mono">System</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('040')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('040')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Coordinate-Lost 404 Radar Page</h2>
+    <p class="card-desc">Clever architectural 404 with nearest-route recovery links and monospace error code.</p>
+    <div class="stage"><div class="p-404">
+      <div class="mono" style="font-size:28px;font-weight:700;letter-spacing:-.04em">404</div>
+      <div class="mono m" style="font-size:9px">ERR_ROUTE_UNMAPPED · TRY NEAREST:</div>
+      <div class="sh-chips" style="margin-top:8px"><span>/posts</span><span>/weight</span><span>/foods</span><span>/hire</span></div>
+    </div></div>
+  </article>
+
+
+  <article class="card" id="item-041" data-id="041" data-tier="MED" data-search="041 med controls spring sliding-pill segmented control smooth gliding white indicator pill behind log | pantry | table tabs.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#041</span>
+        <span class="ccat mono">Controls</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('041')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('041')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Spring Sliding-Pill Segmented Control</h2>
+    <p class="card-desc">Smooth gliding white indicator pill behind Log | Pantry | Table tabs.</p>
+    <div class="stage"><div class="p-center"><div class="p-seg"><button class="on" onclick="pickSib(this)">Log</button><button onclick="pickSib(this)">Pantry</button><button onclick="pickSib(this)">Table</button></div></div></div>
+  </article>
+
+
+  <article class="card" id="item-042" data-id="042" data-tier="MED" data-search="042 med navigation interactive sibling breadcrumb pill glass breadcrumb pill where tapping any segment lets you jump straight to sibling routes.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#042</span>
+        <span class="ccat mono">Navigation</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('042')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('042')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Interactive Sibling Breadcrumb Pill</h2>
+    <p class="card-desc">Glass breadcrumb pill where tapping any segment lets you jump straight to sibling routes.</p>
+    <div class="stage"><div class="p-center"><div class="p-crumb mono"><span>mdht.me</span><i>/</i><span>weight</span><i>/</i><b class="g">avg-dieter ▾</b></div></div></div>
+  </article>
+
+
+  <article class="card" id="item-043" data-id="043" data-tier="MED" data-search="043 med navigation scroll-aware smart-hide navbar header tucks away cleanly while reading down and reappears instantly on any upward scroll.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#043</span>
+        <span class="ccat mono">Navigation</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('043')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('043')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Scroll-Aware Smart-Hide Navbar</h2>
+    <p class="card-desc">Header tucks away cleanly while reading down and reappears instantly on any upward scroll.</p>
+    <div class="stage"><div class="p-smart-nav"><div class="sn-bar"><b>MDHT</b><span class="mono m">↑ SHOW ON SCROLL UP</span></div><div class="sn-body mono m">Full unobstructed reading canvas ↓</div></div></div>
+  </article>
+
+
+  <article class="card" id="item-044" data-id="044" data-tier="MED" data-search="044 med cta dual-layer arrow-swap primary button hover sends → out right while a fresh → glides seamlessly in from left.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#044</span>
+        <span class="ccat mono">CTA</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('044')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('044')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Dual-Layer Arrow-Swap Primary Button</h2>
+    <p class="card-desc">Hover sends → out right while a fresh → glides seamlessly in from left.</p>
+    <div class="stage"><div class="p-center"><button class="p-swap-btn"><span>Start a 2-Week Sprint</span><span class="sw-ar"><i>→</i><i>→</i></span></button></div></div>
+  </article>
+
+
+  <article class="card" id="item-045" data-id="045" data-tier="MED" data-search="045 med navigation linear vim-chord shortcut toast pressing g pops a whisper-quiet chord cheat-sheet (p posts · w weight · f foods · h hire).">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#045</span>
+        <span class="ccat mono">Navigation</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('045')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('045')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Linear Vim-Chord Shortcut Toast</h2>
+    <p class="card-desc">Pressing G pops a whisper-quiet chord cheat-sheet (P Posts · W Weight · F Foods · H Hire).</p>
+    <div class="stage"><div class="p-center"><div class="p-chord mono"><kbd>G</kbd><span>→</span><b>P</b><i class="m">Posts</i><b>W</b><i class="m">Weight</i><b>F</b><i class="m">Foods</i><b>H</b><i class="m">Hire</i></div></div></div>
+  </article>
+
+
+  <article class="card" id="item-046" data-id="046" data-tier="MED" data-search="046 med metadata swiss timetable key|value spec badges two-tone hardware label chips separating key and tabular value cleanly.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#046</span>
+        <span class="ccat mono">Metadata</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('046')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('046')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Swiss Timetable Key|Value Spec Badges</h2>
+    <p class="card-desc">Two-tone hardware label chips separating key and tabular value cleanly.</p>
+    <div class="stage"><div class="p-center" style="gap:6px;flex-wrap:wrap"><span class="p-kv mono"><i>TTFB</i><b>1ms</b></span><span class="p-kv mono"><i>DELTA</i><b class="g">−37.2kg</b></span><span class="p-kv mono"><i>ENGINE</i><b>ASTRO 5</b></span></div></div>
+  </article>
+
+
+  <article class="card" id="item-047" data-id="047" data-tier="MED" data-search="047 med navigation inline expanding search morph pill compact search pill that smoothly expands in-place before triggering global fuzzy search.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#047</span>
+        <span class="ccat mono">Navigation</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('047')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('047')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Inline Expanding Search Morph Pill</h2>
+    <p class="card-desc">Compact Search pill that smoothly expands in-place before triggering global fuzzy search.</p>
+    <div class="stage"><div class="p-center"><div class="p-ex-search"><span class="m">⌕</span><input placeholder="Search notes, weight, foods…" /><kbd class="mono">/</kbd></div></div></div>
+  </article>
+
+
+  <article class="card" id="item-048" data-id="048" data-tier="MED" data-search="048 med feedback sonner-style translucent stacked toast frosted obsidian confirmation toast with crisp emerald checkmark badge.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#048</span>
+        <span class="ccat mono">Feedback</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('048')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('048')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Sonner-Style Translucent Stacked Toast</h2>
+    <p class="card-desc">Frosted obsidian confirmation toast with crisp emerald checkmark badge.</p>
+    <div class="stage"><div class="p-center"><div class="p-toast"><span class="ts-ok">✓</span><div><b>Saved 2 meals to 2027-01-01</b><div class="mono m" style="font-size:9px">SW cache invalidated · 1,420 kcal</div></div></div></div></div>
+  </article>
+
+
+  <article class="card" id="item-049" data-id="049" data-tier="MED" data-search="049 med filters filter chips with superscript counts clean inverted active tag chips with tabular superscript post counts.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#049</span>
+        <span class="ccat mono">Filters</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('049')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('049')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Filter Chips with Superscript Counts</h2>
+    <p class="card-desc">Clean inverted active tag chips with tabular superscript post counts.</p>
+    <div class="stage"><div class="p-center" style="gap:6px;flex-wrap:wrap"><button class="p-chip on" onclick="pickSib(this)">All<sup>14</sup></button><button class="p-chip" onclick="pickSib(this)">#go<sup>5</sup></button><button class="p-chip" onclick="pickSib(this)">#ai<sup>4</sup></button><button class="p-chip" onclick="pickSib(this)">#logic<sup>3</sup></button></div></div>
+  </article>
+
+
+  <article class="card" id="item-050" data-id="050" data-tier="MED" data-search="050 med controls teenage engineering precision slider hairline track with sharp vertical rectangular thumb and live monospace value badge.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#050</span>
+        <span class="ccat mono">Controls</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('050')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('050')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Teenage Engineering Precision Slider</h2>
+    <p class="card-desc">Hairline track with sharp vertical rectangular thumb and live monospace value badge.</p>
+    <div class="stage"><div class="p-slider-box"><div class="mono" style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:8px"><span class="m">TRANSFER VOLUME</span><b class="g" id="slv">8,500 GB</b></div><input type="range" min="500" max="25000" step="500" value="8500" class="p-te-range" oninput="this.previousElementSibling.lastElementChild.textContent=Number(this.value).toLocaleString()+' GB'"/></div></div>
+  </article>
+
+
+  <article class="card" id="item-051" data-id="051" data-tier="MED" data-search="051 med code editorial code block with line highlight language pill, line numbers, soft green diff highlight, and instant copy morph.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#051</span>
+        <span class="ccat mono">Code</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('051')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('051')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Editorial Code Block with Line Highlight</h2>
+    <p class="card-desc">Language pill, line numbers, soft green diff highlight, and instant copy morph.</p>
+    <div class="stage"><div class="p-code"><div class="cd-h mono"><span class="m">router.go</span><span class="g">Copy</span></div><pre class="mono"><span class="ln">1</span> func (s *FSM) Commit(ctx Context) {
+<span class="ln hl">2</span> + if err := s.Verify(ctx); err != nil {
+<span class="ln">3</span>     return ErrConstraintFailed }</pre></div></div>
+  </article>
+
+
+  <article class="card" id="item-052" data-id="052" data-tier="MED" data-search="052 med metrics inline micro-spark metric pill tiny inline trend pill combining live number + 7-bar sparkline.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#052</span>
+        <span class="ccat mono">Metrics</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('052')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('052')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Inline Micro-Spark Metric Pill</h2>
+    <p class="card-desc">Tiny inline trend pill combining live number + 7-bar sparkline.</p>
+    <div class="stage"><div class="p-center"><div class="p-spark-pill"><span class="mono g">−37.2 kg</span><span class="sp-bars"><i style="height:4px"></i><i style="height:7px"></i><i style="height:9px"></i><i style="height:12px"></i><i style="height:14px"></i><i style="height:11px"></i><i style="height:16px;background:#4ade80"></i></span></div></div></div>
+  </article>
+
+
+  <article class="card" id="item-053" data-id="053" data-tier="MED" data-search="053 med disclosure hairline spec accordion rows smooth expand/collapse faq & technical detail rows with rotating + → × toggle.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#053</span>
+        <span class="ccat mono">Disclosure</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('053')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('053')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Hairline Spec Accordion Rows</h2>
+    <p class="card-desc">Smooth expand/collapse FAQ & technical detail rows with rotating + → × toggle.</p>
+    <div class="stage"><div class="p-acc"><details open><summary><span>How fast is a 2-week MCP sprint?</span><i>+</i></summary><p>Production OAuth 2.0 PKCE MCP server shipped &amp; tested in 10 business days.</p></details><details><summary><span>Timezone overlap from Cairo?</span><i>+</i></summary><p>Full EU/GCC overlap + 5h US East daily sync window.</p></details></div></div>
+  </article>
+
+
+  <article class="card" id="item-054" data-id="054" data-tier="MED" data-search="054 med hire 3-channel direct contact tile bar high-trust contact strip showing response sla and live cairo status.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#054</span>
+        <span class="ccat mono">Hire</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('054')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('054')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">3-Channel Direct Contact Tile Bar</h2>
+    <p class="card-desc">High-trust contact strip showing response SLA and live Cairo status.</p>
+    <div class="stage"><div class="p-3con"><div><b>Email</b><span class="mono m">&lt;12h</span></div><div class="on"><b class="g">WhatsApp</b><span class="mono g">Direct</span></div><div><b>MCP</b><span class="mono m">Instant</span></div></div></div>
+  </article>
+
+
+  <article class="card" id="item-055" data-id="055" data-tier="MED" data-search="055 med media obsidian photo lightbox + macro strip tap any meal photo to zoom cleanly with an architectural macro caption bar below.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#055</span>
+        <span class="ccat mono">Media</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('055')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('055')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Obsidian Photo Lightbox + Macro Strip</h2>
+    <p class="card-desc">Tap any meal photo to zoom cleanly with an architectural macro caption bar below.</p>
+    <div class="stage"><div class="p-lbox"><div class="lb-img mono m">MEAL PHOTO · 16:10</div><div class="lb-cap"><span>Grilled Chicken + Rice</span><span class="mono g">560 kcal · 52g P</span></div></div></div>
+  </article>
+
+
+  <article class="card" id="item-056" data-id="056" data-tier="MED" data-search="056 med social minimalist share & copy pill strip zero-brand-clutter monochrome share bar with inline copied ✓ morph.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#056</span>
+        <span class="ccat mono">Social</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('056')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('056')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Minimalist Share & Copy Pill Strip</h2>
+    <p class="card-desc">Zero-brand-clutter monochrome share bar with inline Copied ✓ morph.</p>
+    <div class="stage"><div class="p-center" style="gap:6px"><button class="p-sh" onclick="this.textContent='Copied ✓';setTimeout(()=>this.textContent='Copy link',1200)">Copy link</button><button class="p-sh">Post on X</button><button class="p-sh">LinkedIn</button></div></div>
+  </article>
+
+
+  <article class="card" id="item-057" data-id="057" data-tier="MED" data-search="057 med replaces terminal multi-client api snippet switcher clean tabbed request builder (curl | fetch | go) replacing fake terminal chrome.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#057</span>
+        <span class="ccat mono">Replaces Terminal</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('057')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('057')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Multi-Client API Snippet Switcher</h2>
+    <p class="card-desc">Clean tabbed request builder (cURL | Fetch | Go) replacing fake terminal chrome.</p>
+    <div class="stage"><div class="p-api-sw"><div class="as-t"><button class="on" onclick="apiSw(this,'curl -s https://mdht.me/api/weights')">cURL</button><button onclick="apiSw(this,'await fetch(&quot;https://mdht.me/api/weights&quot;)')">Fetch</button><button onclick="apiSw(this,'http.Get(&quot;https://mdht.me/api/weights&quot;)')">Go</button></div><code class="mono as-c">curl -s https://mdht.me/api/weights</code></div></div>
+  </article>
+
+
+  <article class="card" id="item-058" data-id="058" data-tier="MED" data-search="058 med mobile native-feel mobile bottom sheet picker slide-up frosted filter drawer with top drag handle replacing cramped mobile selects.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#058</span>
+        <span class="ccat mono">Mobile</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('058')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('058')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Native-Feel Mobile Bottom Sheet Picker</h2>
+    <p class="card-desc">Slide-up frosted filter drawer with top drag handle replacing cramped mobile selects.</p>
+    <div class="stage"><div class="p-sheet"><div class="sh-hdl"></div><div class="mono m" style="font-size:9px;margin-bottom:6px">JUMP TO VIEW</div><div class="sh-opt on">Latest 7 Days (Default)</div><div class="sh-opt">Full 8-Day Log</div><div class="sh-opt">Pantry Builder</div></div></div>
+  </article>
+
+
+  <article class="card" id="item-059" data-id="059" data-tier="MED" data-search="059 med telemetry live local-first sync & offline badge minimal footer telemetry pill switching seamlessly between synced (sw v6) and offline ready.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#059</span>
+        <span class="ccat mono">Telemetry</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('059')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('059')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Live Local-First Sync & Offline Badge</h2>
+    <p class="card-desc">Minimal footer telemetry pill switching seamlessly between SYNCED (SW v6) and OFFLINE READY.</p>
+    <div class="stage"><div class="p-center" style="gap:8px"><span class="p-sync mono"><i class="dot-g"></i>SYNCED · SW v6</span><span class="p-sync off mono"><i class="dot-y"></i>OFFLINE READY</span></div></div>
+  </article>
+
+
+  <article class="card" id="item-060" data-id="060" data-tier="MED" data-search="060 med motion odometer rolling numeric display smooth vertical rolling numerals when scrubbing weight weeks or switching food ranges.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-med">MED</span>
+        <span class="cid mono">#060</span>
+        <span class="ccat mono">Motion</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('060')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('060')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Odometer Rolling Numeric Display</h2>
+    <p class="card-desc">Smooth vertical rolling numerals when scrubbing weight weeks or switching food ranges.</p>
+    <div class="stage"><div class="p-center" style="gap:12px"><div class="p-odo mono g" id="odo">−37.2 kg</div><button class="p-sh" onclick="const el=this.previousElementSibling;el.classList.add('roll');setTimeout(()=>{el.textContent=el.textContent.includes('37.2')?'−41.3 kg':'−37.2 kg';el.classList.remove('roll')},140)">Scrub ↻</button></div></div>
+  </article>
+
+
+  <article class="card" id="item-061" data-id="061" data-tier="SMALL" data-search="061 small craft hairline architectural corner crosshairs ultra-subtle + registration marks framing key diagram and hero containers.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#061</span>
+        <span class="ccat mono">Craft</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('061')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('061')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Hairline Architectural Corner Crosshairs</h2>
+    <p class="card-desc">Ultra-subtle + registration marks framing key diagram and hero containers.</p>
+    <div class="stage"><div class="p-xhair"><span>+</span><span>+</span><span>+</span><span>+</span><div class="mono m">FRAMED MODULE</div></div></div>
+  </article>
+
+
+  <article class="card" id="item-062" data-id="062" data-tier="SMALL" data-search="062 small atmosphere 2% micro film-grain obsidian texture eliminates flat digital gradient banding with subtle tactile analog warmth.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#062</span>
+        <span class="ccat mono">Atmosphere</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('062')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('062')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">2% Micro Film-Grain Obsidian Texture</h2>
+    <p class="card-desc">Eliminates flat digital gradient banding with subtle tactile analog warmth.</p>
+    <div class="stage"><div class="p-grain"><span class="mono m">OBSIDIAN + 2% GRAIN</span></div></div>
+  </article>
+
+
+  <article class="card" id="item-063" data-id="063" data-tier="SMALL" data-search="063 small links directional sweep underline links 1px underline sweeps left→right on hover and retracts cleanly right→left on leave.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#063</span>
+        <span class="ccat mono">Links</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('063')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('063')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Directional Sweep Underline Links</h2>
+    <p class="card-desc">1px underline sweeps left→right on hover and retracts cleanly right→left on leave.</p>
+    <div class="stage"><div class="p-center"><a class="p-sweep" href="javascript:void(0)">Hover for directional sweep underline →</a></div></div>
+  </article>
+
+
+  <article class="card" id="item-064" data-id="064" data-tier="SMALL" data-search="064 small typography vertical slot-roll nav labels nav text rolls cleanly up on hover revealing a crisp white clone underneath (0px shift).">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#064</span>
+        <span class="ccat mono">Typography</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('064')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('064')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Vertical Slot-Roll Nav Labels</h2>
+    <p class="card-desc">Nav text rolls cleanly up on hover revealing a crisp white clone underneath (0px shift).</p>
+    <div class="stage"><div class="p-center" style="gap:18px"><span class="p-roll"><span>POSTS</span><span>POSTS</span></span><span class="p-roll"><span>WEIGHT</span><span>WEIGHT</span></span><span class="p-roll"><span>HIRE</span><span>HIRE</span></span></div></div>
+  </article>
+
+
+  <article class="card" id="item-065" data-id="065" data-tier="SMALL" data-search="065 small header zero-border top → frosted scroll morph navbar starts borderless & seamless at y=0, crystallizing into frosted glass on scroll.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#065</span>
+        <span class="ccat mono">Header</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('065')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('065')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Zero-Border Top → Frosted Scroll Morph</h2>
+    <p class="card-desc">Navbar starts borderless & seamless at y=0, crystallizing into frosted glass on scroll.</p>
+    <div class="stage"><div class="p-h-morph"><div class="hm-a mono m">y = 0 · seamless transparent</div><div class="hm-b mono">y &gt; 20 · frosted blur + hairline</div></div></div>
+  </article>
+
+
+  <article class="card" id="item-066" data-id="066" data-tier="SMALL" data-search="066 small surface specular top-edge metallic shimmer centered 1px radial white highlight along the top border of featured cards.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#066</span>
+        <span class="ccat mono">Surface</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('066')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('066')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Specular Top-Edge Metallic Shimmer</h2>
+    <p class="card-desc">Centered 1px radial white highlight along the top border of featured cards.</p>
+    <div class="stage"><div class="p-rim"><div class="mono m" style="font-size:9px">SPECULAR RIM</div><b style="font-size:13px">Elevated Card Surface</b></div></div>
+  </article>
+
+
+  <article class="card" id="item-067" data-id="067" data-tier="SMALL" data-search="067 small typography strict tabular-nums alignment monospace-aligned digits across all tables, clocks, and counters so numbers never dance.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#067</span>
+        <span class="ccat mono">Typography</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('067')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('067')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Strict Tabular-Nums Alignment</h2>
+    <p class="card-desc">Monospace-aligned digits across all tables, clocks, and counters so numbers never dance.</p>
+    <div class="stage"><div class="p-tabnum mono"><div><span>WK 47</span><span class="g">−35.4 kg</span></div><div><span>WK 48</span><span class="g">−37.2 kg</span></div><div><span>PEAK</span><span class="g">−41.3 kg</span></div></div></div>
+  </article>
+
+
+  <article class="card" id="item-068" data-id="068" data-tier="SMALL" data-search="068 small motion 35ms staggered micro-settle cadence fast 0.85→1 opacity settle across list items for lively rhythm with 0ms lcp penalty.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#068</span>
+        <span class="ccat mono">Motion</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('068')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('068')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">35ms Staggered Micro-Settle Cadence</h2>
+    <p class="card-desc">Fast 0.85→1 opacity settle across list items for lively rhythm with 0ms LCP penalty.</p>
+    <div class="stage"><div class="p-stagger"><i style="width:92%"></i><i style="width:76%"></i><i style="width:84%"></i></div></div>
+  </article>
+
+
+  <article class="card" id="item-069" data-id="069" data-tier="SMALL" data-search="069 small motion magnetic micro-pull icon buttons subtle 2px spring-feel hover scale & ring on compact utility icons.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#069</span>
+        <span class="ccat mono">Motion</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('069')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('069')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Magnetic Micro-Pull Icon Buttons</h2>
+    <p class="card-desc">Subtle 2px spring-feel hover scale & ring on compact utility icons.</p>
+    <div class="stage"><div class="p-center" style="gap:10px"><button class="p-mag">⌘</button><button class="p-mag">↗</button><button class="p-mag">↑</button></div></div>
+  </article>
+
+
+  <article class="card" id="item-070" data-id="070" data-tier="SMALL" data-search="070 small editorial chapter divider hairline rules swiss chapter rules separating sections cleanly: ─── 02 · selected systems ───.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#070</span>
+        <span class="ccat mono">Editorial</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('070')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('070')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Chapter Divider Hairline Rules</h2>
+    <p class="card-desc">Swiss chapter rules separating sections cleanly: ─── 02 · SELECTED SYSTEMS ───.</p>
+    <div class="stage"><div class="p-center"><div class="p-chap mono m"><i></i><span>02 · SELECTED SYSTEMS</span><i></i></div></div></div>
+  </article>
+
+
+  <article class="card" id="item-071" data-id="071" data-tier="SMALL" data-search="071 small a11y double-halo emerald keyboard focus ring precision keyboard focus halo (2px obsidian gap + 2px emerald ring) for tab/⌘k users.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#071</span>
+        <span class="ccat mono">A11y</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('071')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('071')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Double-Halo Emerald Keyboard Focus Ring</h2>
+    <p class="card-desc">Precision keyboard focus halo (2px obsidian gap + 2px emerald ring) for Tab/⌘K users.</p>
+    <div class="stage"><div class="p-center"><button class="p-focus-ring">Focused Button</button></div></div>
+  </article>
+
+
+  <article class="card" id="item-072" data-id="072" data-tier="SMALL" data-search="072 small links diagonal nudge on external links external links append ↗ that nudges (+2px, −2px) cleanly on hover.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#072</span>
+        <span class="ccat mono">Links</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('072')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('072')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Diagonal Nudge on External Links</h2>
+    <p class="card-desc">External links append ↗ that nudges (+2px, −2px) cleanly on hover.</p>
+    <div class="stage"><div class="p-center"><a class="p-ext" href="javascript:void(0)">github.com/standard-librarian <i>↗</i></a></div></div>
+  </article>
+
+
+  <article class="card" id="item-073" data-id="073" data-tier="SMALL" data-search="073 small posts gradient left-rail editorial blockquote article quotes accented with an emerald-to-transparent 2px vertical hairline.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#073</span>
+        <span class="ccat mono">Posts</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('073')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('073')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Gradient Left-Rail Editorial Blockquote</h2>
+    <p class="card-desc">Article quotes accented with an emerald-to-transparent 2px vertical hairline.</p>
+    <div class="stage"><blockquote class="p-bq">Simplicity is hiding real complexity behind an interface that feels inevitable.</blockquote></div>
+  </article>
+
+
+  <article class="card" id="item-074" data-id="074" data-tier="SMALL" data-search="074 small posts geometric dot article metadata strip crisp monospace header telemetry: jan 01 · 1,420 words · 6 min read.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#074</span>
+        <span class="ccat mono">Posts</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('074')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('074')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Geometric Dot Article Metadata Strip</h2>
+    <p class="card-desc">Crisp monospace header telemetry: JAN 01 · 1,420 WORDS · 6 MIN READ.</p>
+    <div class="stage"><div class="p-center"><div class="p-meta-strip mono m"><span>JAN 01, 2027</span><i>◆</i><span>1,420 WORDS</span><i>◆</i><span class="g">6 MIN</span></div></div></div>
+  </article>
+
+
+  <article class="card" id="item-075" data-id="075" data-tier="SMALL" data-search="075 small loading obsidian sheen skeleton loader replaces raw 'checking existing entries...' text with a calm animated shimmer bar.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#075</span>
+        <span class="ccat mono">Loading</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('075')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('075')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Obsidian Sheen Skeleton Loader</h2>
+    <p class="card-desc">Replaces raw 'Checking existing entries...' text with a calm animated shimmer bar.</p>
+    <div class="stage"><div class="p-skel"><i style="width:65%"></i><i style="width:100%"></i><i style="width:45%"></i></div></div>
+  </article>
+
+
+  <article class="card" id="item-076" data-id="076" data-tier="SMALL" data-search="076 small feedback svg stroke-draw checkmark morph smooth 180ms stroke draw checkmark on copy/save interactions.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#076</span>
+        <span class="ccat mono">Feedback</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('076')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('076')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">SVG Stroke-Draw Checkmark Morph</h2>
+    <p class="card-desc">Smooth 180ms stroke draw checkmark on copy/save interactions.</p>
+    <div class="stage"><div class="p-center"><button class="p-chk-btn" onclick="this.classList.toggle('done')"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Click to test ✓</span></button></div></div>
+  </article>
+
+
+  <article class="card" id="item-077" data-id="077" data-tier="SMALL" data-search="077 small charts soft radial halo on active data node subtle 10px ambient glow behind the active vernier scrubber / svg chart point.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#077</span>
+        <span class="ccat mono">Charts</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('077')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('077')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Soft Radial Halo on Active Data Node</h2>
+    <p class="card-desc">Subtle 10px ambient glow behind the active Vernier scrubber / SVG chart point.</p>
+    <div class="stage"><div class="p-center"><div class="p-halo"><span class="hl-core"></span></div><span class="mono m" style="margin-left:12px">WK 48 · ACTIVE NODE</span></div></div>
+  </article>
+
+
+  <article class="card" id="item-078" data-id="078" data-tier="SMALL" data-search="078 small lists sibling-dim spotlight list hovering one row softly dims siblings to 0.45 opacity so the active row snaps forward.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#078</span>
+        <span class="ccat mono">Lists</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('078')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('078')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Sibling-Dim Spotlight List</h2>
+    <p class="card-desc">Hovering one row softly dims siblings to 0.45 opacity so the active row snaps forward.</p>
+    <div class="stage"><div class="p-dimlist"><div>01 · sftpgo-manager</div><div>02 · shapeshifter</div><div>03 · rabbitmq-super-stream</div></div></div>
+  </article>
+
+
+  <article class="card" id="item-079" data-id="079" data-tier="SMALL" data-search="079 small states calm architectural empty state refined dashed hairline box with geometric icon and single clear cta for empty dates.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#079</span>
+        <span class="ccat mono">States</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('079')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('079')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Calm Architectural Empty State</h2>
+    <p class="card-desc">Refined dashed hairline box with geometric icon and single clear CTA for empty dates.</p>
+    <div class="stage"><div class="p-empty"><span class="mono m">◇</span><div>No meals logged for Dec 26</div><button class="p-sh" style="margin-top:6px">Log via Gemini →</button></div></div>
+  </article>
+
+
+  <article class="card" id="item-080" data-id="080" data-tier="SMALL" data-search="080 small theme subtle accent palette switcher 3-dot footer accent switcher (emerald · cobalt · amber) updating css vars in 0ms.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-small">SMALL</span>
+        <span class="cid mono">#080</span>
+        <span class="ccat mono">Theme</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('080')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('080')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Subtle Accent Palette Switcher</h2>
+    <p class="card-desc">3-dot footer accent switcher (Emerald · Cobalt · Amber) updating CSS vars in 0ms.</p>
+    <div class="stage"><div class="p-center" style="gap:10px"><span class="p-sw-dot" style="background:#4ade80" onclick="this.parentElement.nextElementSibling.style.color='#4ade80'"></span><span class="p-sw-dot" style="background:#60a5fa" onclick="this.parentElement.nextElementSibling.style.color='#60a5fa'"></span><span class="p-sw-dot" style="background:#fbbf24" onclick="this.parentElement.nextElementSibling.style.color='#fbbf24'"></span></div><div class="mono" style="text-align:center;font-size:10px;margin-top:6px;color:#4ade80">LIVE ACCENT PREVIEW</div></div>
+  </article>
+
+
+  <article class="card" id="item-081" data-id="081" data-tier="NITPICK" data-search="081 nitpick optical cap-height optical badge alignment −1px baseline alignment so pills sit optically centered next to space grotesk headings.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#081</span>
+        <span class="ccat mono">Optical</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('081')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('081')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Cap-Height Optical Badge Alignment</h2>
+    <p class="card-desc">−1px baseline alignment so pills sit optically centered next to Space Grotesk headings.</p>
+    <div class="stage"><div class="p-center" style="gap:8px"><b style="font-size:18px;letter-spacing:-.02em">Weight</b><span class="p-pill-opt mono g">3.2×</span></div></div>
+  </article>
+
+
+  <article class="card" id="item-082" data-id="082" data-tier="NITPICK" data-search="082 nitpick typography true minus (−), en-dash (–) & multiply (×) replaces ascii hyphens (-37.2, 12-19, 3.2x) with proper typographic glyphs everywhere.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#082</span>
+        <span class="ccat mono">Typography</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('082')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('082')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">True Minus (−), En-Dash (–) & Multiply (×)</h2>
+    <p class="card-desc">Replaces ASCII hyphens (-37.2, 12-19, 3.2x) with proper typographic glyphs everywhere.</p>
+    <div class="stage"><div class="p-np-cmp mono"><div><span class="m">BAD:</span> -37.2 kg | 12-19 | 3.2x</div><div><span class="g">GOOD:</span> −37.2 kg · Dec 12–19 · 3.2×</div></div></div>
+  </article>
+
+
+  <article class="card" id="item-083" data-id="083" data-tier="NITPICK" data-search="083 nitpick geometry concentric border-radius nesting enforces r_outer = r_inner + padding (14px outer, 6px pad, 8px inner) for zero corner pinch.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#083</span>
+        <span class="ccat mono">Geometry</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('083')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('083')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Concentric Border-Radius Nesting</h2>
+    <p class="card-desc">Enforces R_outer = R_inner + padding (14px outer, 6px pad, 8px inner) for zero corner pinch.</p>
+    <div class="stage"><div class="p-center"><div class="p-conc-out"><div class="p-conc-in mono m">14px → 6px pad → 8px</div></div></div></div>
+  </article>
+
+
+  <article class="card" id="item-084" data-id="084" data-tier="NITPICK" data-search="084 nitpick typography balanced headings & zero-orphan wrap applies text-wrap: balance on titles and pretty on body copy so no orphan words dangle.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#084</span>
+        <span class="ccat mono">Typography</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('084')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('084')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Balanced Headings & Zero-Orphan Wrap</h2>
+    <p class="card-desc">Applies text-wrap: balance on titles and pretty on body copy so no orphan words dangle.</p>
+    <div class="stage"><div class="p-bal"><b>Production Go Backends, AI Agents &amp; MCP Systems</b><p>Clean multi-line balance with zero awkward single-word orphans.</p></div></div>
+  </article>
+
+
+  <article class="card" id="item-085" data-id="085" data-tier="NITPICK" data-search="085 nitpick retina subpixel hairline crispness (3× super retina) refined rgba(255,255,255,0.09) dividers calibrated for iphone 13 pro max oled density.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#085</span>
+        <span class="ccat mono">Retina</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('085')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('085')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Subpixel Hairline Crispness (3× Super Retina)</h2>
+    <p class="card-desc">Refined rgba(255,255,255,0.09) dividers calibrated for iPhone 13 Pro Max OLED density.</p>
+    <div class="stage"><div class="p-hairlines"><span class="mono m">1px solid rgba(255,255,255,0.09)</span><i></i><i></i></div></div>
+  </article>
+
+
+  <article class="card" id="item-086" data-id="086" data-tier="NITPICK" data-search="086 nitpick chrome 6px minimal dark custom scrollbar replaces default thick os scrollbars on code/tables with a 6px translucent thumb.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#086</span>
+        <span class="ccat mono">Chrome</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('086')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('086')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">6px Minimal Dark Custom Scrollbar</h2>
+    <p class="card-desc">Replaces default thick OS scrollbars on code/tables with a 6px translucent thumb.</p>
+    <div class="stage"><div class="p-scrl"><div class="mono m">Scrollable code / table track</div><div class="sc-bar"><i></i></div></div></div>
+  </article>
+
+
+  <article class="card" id="item-087" data-id="087" data-tier="NITPICK" data-search="087 nitpick perf zero-cls font fallback metric matching tunes size-adjust & ascent-override on fallback font so space grotesk swaps with 0.000 cls.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#087</span>
+        <span class="ccat mono">Perf</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('087')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('087')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Zero-CLS Font Fallback Metric Matching</h2>
+    <p class="card-desc">Tunes size-adjust & ascent-override on fallback font so Space Grotesk swaps with 0.000 CLS.</p>
+    <div class="stage"><div class="p-np-cmp mono"><div><span class="m">CLS SHIFT:</span> 0.000</div><div><span class="g">SWAP:</span> Instant &amp; metric-locked</div></div></div>
+  </article>
+
+
+  <article class="card" id="item-088" data-id="088" data-tier="NITPICK" data-search="088 nitpick navigation scroll-margin-top: 88px heading anchors clicking #section anchors never buries the title behind the sticky frosted navbar.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#088</span>
+        <span class="ccat mono">Navigation</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('088')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('088')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">scroll-margin-top: 88px Heading Anchors</h2>
+    <p class="card-desc">Clicking #section anchors never buries the title behind the sticky frosted navbar.</p>
+    <div class="stage"><div class="p-anc"><div class="anc-h mono m">STICKY HEADER (61px)</div><div class="anc-g mono g">↕ 27px breathing buffer</div><b># Architecture Notes</b></div></div>
+  </article>
+
+
+  <article class="card" id="item-089" data-id="089" data-tier="NITPICK" data-search="089 nitpick mobile hig 44×44px apple hig mobile touch targets visual 28px pills keep invisible 44px touch padding on mobile for effortless thumb taps.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#089</span>
+        <span class="ccat mono">Mobile HIG</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('089')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('089')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">44×44px Apple HIG Mobile Touch Targets</h2>
+    <p class="card-desc">Visual 28px pills keep invisible 44px touch padding on mobile for effortless thumb taps.</p>
+    <div class="stage"><div class="p-center"><div class="p-hig"><span>+</span></div><span class="mono m" style="margin-left:10px">44×44px HIT BOX</span></div></div>
+  </article>
+
+
+  <article class="card" id="item-090" data-id="090" data-tier="NITPICK" data-search="090 nitpick typography strict display / body / eyebrow tracking display −0.035em · body 0 · uppercase 11px eyebrow +0.14em for swiss hierarchy.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#090</span>
+        <span class="ccat mono">Typography</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('090')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('090')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Strict Display / Body / Eyebrow Tracking</h2>
+    <p class="card-desc">Display −0.035em · Body 0 · Uppercase 11px eyebrow +0.14em for Swiss hierarchy.</p>
+    <div class="stage"><div class="p-track"><span class="mono m" style="font-size:9px;letter-spacing:.14em">EYEBROW +0.14EM</span><b style="font-size:18px;letter-spacing:-.035em">Display −0.035em</b><span style="font-size:11px;color:#82828c">Body copy 0em</span></div></div>
+  </article>
+
+
+  <article class="card" id="item-091" data-id="091" data-tier="NITPICK" data-search="091 nitpick foods pantry framed neutral cutout stage for pantry items soft inset #ededf0 stage inside dark cards tames harsh white-background product cutouts.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#091</span>
+        <span class="ccat mono">Foods Pantry</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('091')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('091')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Framed Neutral Cutout Stage for Pantry Items</h2>
+    <p class="card-desc">Soft inset #ededf0 stage inside dark cards tames harsh white-background product cutouts.</p>
+    <div class="stage"><div class="p-cutout"><div class="ct-stage"><span>PRODUCT</span></div><div class="mono m" style="font-size:9px;margin-top:6px">Inset soft-grey frame · zero harsh glare</div></div></div>
+  </article>
+
+
+  <article class="card" id="item-092" data-id="092" data-tier="NITPICK" data-search="092 nitpick grid strict 4pt / 8pt vertical rhythm scale snaps all margins & paddings to 8 / 16 / 24 / 32 / 48px for mathematical visual calm.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#092</span>
+        <span class="ccat mono">Grid</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('092')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('092')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Strict 4pt / 8pt Vertical Rhythm Scale</h2>
+    <p class="card-desc">Snaps all margins & paddings to 8 / 16 / 24 / 32 / 48px for mathematical visual calm.</p>
+    <div class="stage"><div class="p-rhythm mono"><span style="width:16px">8</span><span style="width:32px">16</span><span style="width:48px">24</span><span style="width:64px">32</span><span style="width:96px">48</span></div></div>
+  </article>
+
+
+  <article class="card" id="item-093" data-id="093" data-tier="NITPICK" data-search="093 nitpick copy unified date format grammar sitewide standardizes dec 26, 2026 / fri, jan 1 across /posts, /foods, /days, /weight, and /oss.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#093</span>
+        <span class="ccat mono">Copy</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('093')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('093')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Unified Date Format Grammar Sitewide</h2>
+    <p class="card-desc">Standardizes Dec 26, 2026 / Fri, Jan 1 across /posts, /foods, /days, /weight, and /oss.</p>
+    <div class="stage"><div class="p-np-cmp mono"><div><span>POSTS:</span> Jan 01, 2027</div><div><span>FOODS:</span> Fri, Jan 01</div><div><span>WEIGHT:</span> Dec 26, 2026</div></div></div>
+  </article>
+
+
+  <article class="card" id="item-094" data-id="094" data-tier="NITPICK" data-search="094 nitpick forms unified custom svg chevron on <select> replaces mismatched os native dropdown arrows with a sharp monochrome 12px chevron.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#094</span>
+        <span class="ccat mono">Forms</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('094')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('094')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Unified Custom SVG Chevron on <select></h2>
+    <p class="card-desc">Replaces mismatched OS native dropdown arrows with a sharp monochrome 12px chevron.</p>
+    <div class="stage"><div class="p-center"><div class="p-sel"><span>Production AI Agents &amp; MCP</span><span>⌄</span></div></div></div>
+  </article>
+
+
+  <article class="card" id="item-095" data-id="095" data-tier="NITPICK" data-search="095 nitpick resume print / pdf editorial sheet polish crisp black-on-white typography, zero orphan page breaks, and clean canonical url footer.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#095</span>
+        <span class="ccat mono">Resume</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('095')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('095')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Print / PDF Editorial Sheet Polish</h2>
+    <p class="card-desc">Crisp black-on-white typography, zero orphan page breaks, and clean canonical URL footer.</p>
+    <div class="stage"><div class="p-print"><div style="font-weight:700;font-size:12px">Medhat Mohammed</div><div style="font-size:8.5px;color:#444">mdht.me/resume · Cairo · Go / AI</div><div class="pr-l"></div><div class="pr-l s"></div></div></div>
+  </article>
+
+
+  <article class="card" id="item-096" data-id="096" data-tier="NITPICK" data-search="096 nitpick a11y zero-jank prefers-reduced-motion parity respects os reduced-motion across view transitions, pulses, and micro-settles.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#096</span>
+        <span class="ccat mono">A11y</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('096')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('096')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Zero-Jank prefers-reduced-motion Parity</h2>
+    <p class="card-desc">Respects OS reduced-motion across View Transitions, pulses, and micro-settles.</p>
+    <div class="stage"><div class="p-np-cmp mono"><div><span class="g">REDUCED MOTION:</span> 0.001ms</div><div><span class="m">FALLBACK:</span> Instant crisp swaps</div></div></div>
+  </article>
+
+
+  <article class="card" id="item-097" data-id="097" data-tier="NITPICK" data-search="097 nitpick contrast wcag aa 5.2:1 muted ink calibration lifts overly dim #666 labels to #8a8a94 on #050507 obsidian so forms & captions stay crisp.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#097</span>
+        <span class="ccat mono">Contrast</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('097')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('097')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">WCAG AA 5.2:1 Muted Ink Calibration</h2>
+    <p class="card-desc">Lifts overly dim #666 labels to #8a8a94 on #050507 obsidian so forms & captions stay crisp.</p>
+    <div class="stage"><div class="p-np-cmp"><div style="color:#555">Old muted (#555) — dim on OLED</div><div style="color:#94949f">New muted (#94949f) — crisp 6.1:1 AA</div></div></div>
+  </article>
+
+
+  <article class="card" id="item-098" data-id="098" data-tier="NITPICK" data-search="098 nitpick cursors semantic interaction cursors uses cursor: copy on cli blocks, ew-resize on scrubbers, and zoom-in on meal photos.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#098</span>
+        <span class="ccat mono">Cursors</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('098')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('098')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Semantic Interaction Cursors</h2>
+    <p class="card-desc">Uses cursor: copy on CLI blocks, ew-resize on scrubbers, and zoom-in on meal photos.</p>
+    <div class="stage"><div class="p-center" style="gap:6px"><span class="p-cur mono" style="cursor:copy">copy</span><span class="p-cur mono" style="cursor:ew-resize">ew-resize</span><span class="p-cur mono" style="cursor:zoom-in">zoom-in</span></div></div>
+  </article>
+
+
+  <article class="card" id="item-099" data-id="099" data-tier="NITPICK" data-search="099 nitpick typography slashed-zero monospace distinction enables slashed-zero on keys, hex etags, and timestamps so 0 and o never confuse.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#099</span>
+        <span class="ccat mono">Typography</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('099')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('099')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Slashed-Zero Monospace Distinction</h2>
+    <p class="card-desc">Enables slashed-zero on keys, hex ETags, and timestamps so 0 and O never confuse.</p>
+    <div class="stage"><div class="p-center"><span class="mono" style="font-size:16px;font-variant-numeric:slashed-zero;letter-spacing:.08em">W/"0O1l-3650b6"</span></div></div>
+  </article>
+
+
+  <article class="card" id="item-100" data-id="100" data-tier="NITPICK" data-search="100 nitpick polish polite aria-live & flash confirmation subtle hairline green border flash + screen-reader status announcement on save/copy.">
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="tier t-nitpick">NITPICK</span>
+        <span class="cid mono">#100</span>
+        <span class="ccat mono">Polish</span>
+      </div>
+      <div class="card-acts">
+        <button type="button" class="act-pick" onclick="togglePick('100')" aria-pressed="false">★ Pick</button>
+        <button type="button" class="act-kill" onclick="killItem('100')" title="Hide forever">×</button>
+      </div>
+    </div>
+    <h2 class="card-title">Polite aria-live & Flash Confirmation</h2>
+    <p class="card-desc">Subtle hairline green border flash + screen-reader status announcement on save/copy.</p>
+    <div class="stage"><div class="p-center"><button class="p-flash mono" onclick="this.classList.add('lit');setTimeout(()=>this.classList.remove('lit'),420)">Tap to trigger confirmation flash ✓</button></div></div>
+  </article>
+
+  </main>
+</div>
+
+<div class="dock">
+  <span class="mono" id="pick-count" style="font-size:.8rem">0 picked · 0 hidden</span>
+  <button class="dock-btn pri" id="btn-copy">Copy My Picks</button>
+  <button class="dock-btn" id="btn-reset">Reset Hidden</button>
+</div>
+<div class="toast" id="toast">Copied picks ✓</div>
+
+<script>
+const PK_KEY="mdht_awwwards100_picks", KL_KEY="mdht_awwwards100_kills";
+let picks=new Set(JSON.parse(localStorage.getItem(PK_KEY)||"[]"));
+let kills=new Set(JSON.parse(localStorage.getItem(KL_KEY)||"[]"));
+let activeFilter="ALL", q="";
+
+function save(){localStorage.setItem(PK_KEY,JSON.stringify([...picks]));localStorage.setItem(KL_KEY,JSON.stringify([...kills]));}
+function sync(){
+  document.querySelectorAll(".card").forEach(c=>{
+    const id=c.dataset.id, tier=c.dataset.tier, s=c.dataset.search;
+    const isP=picks.has(id), isK=kills.has(id);
+    c.classList.toggle("picked",isP);
+    const btn=c.querySelector(".act-pick");
+    if(btn){btn.textContent=isP?"★ Picked":"★ Pick";btn.setAttribute("aria-pressed",String(isP));}
+    let show=!isK;
+    if(show && activeFilter==="PICKED") show=isP;
+    else if(show && activeFilter!=="ALL") show=(tier===activeFilter);
+    if(show && q) show=s.includes(q);
+    c.classList.toggle("hidden",!show);
+  });
+  document.getElementById("pick-count").textContent=picks.size+" picked · "+kills.size+" hidden";
+  document.getElementById("tab-picked").textContent="★ PICKED ("+picks.size+")";
+}
+function togglePick(id){picks.has(id)?picks.delete(id):picks.add(id);save();sync();}
+function killItem(id){kills.add(id);picks.delete(id);save();sync();}
+function pickSib(btn){[...btn.parentElement.children].forEach(b=>b.classList.remove("on"));btn.classList.add("on");}
+function teSwitch(btn,txt){pickSib(btn);btn.closest(".p-te-deck").querySelector(".te-val").textContent=txt;}
+function fsmPick(btn,txt){pickSib(btn);btn.closest(".p-fsm").querySelector(".fsm-out").textContent=txt;}
+function dualSw(btn,txt){pickSib(btn);btn.closest(".p-dual").querySelector(".dual-body").textContent=txt;}
+function apiSw(btn,txt){pickSib(btn);btn.closest(".p-api-sw").querySelector(".as-c").textContent=txt;}
+
+document.querySelectorAll("#tier-tabs .tab").forEach(t=>t.addEventListener("click",()=>{
+  document.querySelectorAll("#tier-tabs .tab").forEach(x=>x.classList.remove("on"));
+  t.classList.add("on");activeFilter=t.dataset.f;sync();
+}));
+document.getElementById("srch").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();sync();});
+document.getElementById("btn-reset").addEventListener("click",()=>{kills.clear();save();sync();});
+document.getElementById("btn-copy").addEventListener("click",async()=>{
+  const lines=[...picks].sort().map(id=>{
+    const c=document.getElementById("item-"+id);
+    return "#"+id+" ["+c.dataset.tier+"] "+c.querySelector(".card-title").textContent;
+  });
+  const text=lines.length?("Picked for mdht.me ("+lines.length+"):\n"+lines.join("\n")):"No items picked yet — click ★ Pick on cards first.";
+  try{await navigator.clipboard.writeText(text);}catch{const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
+  const toast=document.getElementById("toast");toast.textContent=lines.length?"Copied "+lines.length+" picks ✓":"Pick at least 1 card first";toast.style.display="block";setTimeout(()=>toast.style.display="none",2000);
+});
+sync();
+</script>
+</body>
+</html>
