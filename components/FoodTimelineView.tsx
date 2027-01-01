@@ -6,6 +6,21 @@ import { DAILY_TARGETS, type DailyFoodLog } from "@/lib/daily-food-baseline";
 import { MealSankeyRibbon } from "@/components/MealSankeyRibbon";
 import { DOW_SHORT, dateToPath, formatShortDate, parseIsoUtc } from "@/lib/core/date";
 
+function mealTimeSortKey(time: string, fallbackIndex: number): number {
+  const t = time.trim().toLowerCase();
+  const hhmm = t.match(/(\d{1,2}):(\d{2})/);
+  if (hhmm) return Number(hhmm[1]) * 60 + Number(hhmm[2]);
+  if (t.includes("dawn") || t.includes("فجر")) return 300;
+  if (t.includes("morning") || t.includes("صبح")) return 540;
+  if (t.includes("breakfast") || t.includes("فطار")) return 630;
+  if (t.includes("noon")) return 720;
+  if (t.includes("lunch") || t.includes("غداء")) return 870;
+  if (t.includes("afternoon") || t.includes("cafe")) return 1020;
+  if (t.includes("dinner") || t.includes("عشاء")) return 1170;
+  if (t.includes("evening")) return 1230;
+  return 1400 + fallbackIndex;
+}
+
 function statusInfo(status?: string): { label: string; dot: string; tag: string } {
   if (status === "on_track") return { label: "Complete", dot: "green", tag: "green" };
   if (status === "maintenance") return { label: "Maintenance", dot: "yellow", tag: "yellow" };
@@ -96,7 +111,7 @@ export function FoodTimelineView({
 
         <div className="fl-stat-cell">
           <span className="fl-stat-label">
-            {stats.completeCount > 0 ? "Protein Avg" : "Logged Protein"}
+            {stats.completeCount > 0 ? "Complete Days Protein" : "Logged Protein Avg"}
           </span>
           <span className="fl-stat-val" style={{ color: "var(--fl-good)" }}>
             {stats.avgProtein ? `${stats.avgProtein}g` : "—"}
@@ -164,7 +179,10 @@ export function FoodTimelineView({
                 <span className="fl-rhythm-num">{dt.getUTCDate()}</span>
 
                 <div className="fl-rhythm-bars">
-                  <span className="fl-rhythm-target-line" />
+                  <span
+                    className="fl-rhythm-target-line"
+                    style={{ bottom: `${Math.min(94, Math.round((DAILY_TARGETS.calories_cap / maxBarKcal) * 100))}%` }}
+                  />
                   <span
                     className={`fl-rhythm-col kcal ${over ? "over" : ""} ${isPartial ? "partial" : ""}`}
                     style={{ height: kcalH ? `${kcalH}%` : "3px" }}
@@ -252,12 +270,15 @@ export function FoodTimelineView({
               <div>
                 {log && log.items.length > 0 ? (
                   <div className="fl-tl-meals">
-                    {log.items.map((item) => (
+                    {[...log.items]
+                      .map((item, idx) => ({ item, idx }))
+                      .sort((a, b) => mealTimeSortKey(a.item.time, a.idx) - mealTimeSortKey(b.item.time, b.idx))
+                      .map(({ item }) => (
                       <div key={item.id} className="fl-tl-meal">
                         <span className="fl-tl-slot">{item.time || "Meal"}</span>
                         <div>
-                          <div className="fl-tl-item-title">{item.title}</div>
-                          {item.note && <div className="fl-tl-item-note">{item.note}</div>}
+                          <div className="fl-tl-item-title" dir="auto">{item.title}</div>
+                          {item.note && <div className="fl-tl-item-note" dir="auto">{item.note}</div>}
                         </div>
                         <div className="fl-tl-nums">
                           <div className="fl-tl-nums-main">

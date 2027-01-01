@@ -545,12 +545,15 @@ export function HireInteractiveProof() {
           />
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12 }}>
-            <label style={{ display: "grid", gap: 6, fontSize: "0.84rem", color: "var(--muted)" }}>
+            <label style={{ display: "grid", gap: 6, fontSize: "0.84rem", color: "var(--muted)", minWidth: 0 }}>
               Track
               <select
                 value={track}
                 onChange={(e) => setTrack(e.target.value)}
                 style={{
+                  width: "100%",
+                  maxWidth: "100%",
+                  minWidth: 0,
                   background: "var(--surface-2)",
                   color: "var(--ink)",
                   border: "1px solid var(--line-strong)",
@@ -568,12 +571,15 @@ export function HireInteractiveProof() {
               </select>
             </label>
 
-            <label style={{ display: "grid", gap: 6, fontSize: "0.84rem", color: "var(--muted)" }}>
+            <label style={{ display: "grid", gap: 6, fontSize: "0.84rem", color: "var(--muted)", minWidth: 0 }}>
               Timeline
               <select
                 value={timeline}
                 onChange={(e) => setTimeline(e.target.value)}
                 style={{
+                  width: "100%",
+                  maxWidth: "100%",
+                  minWidth: 0,
                   background: "var(--surface-2)",
                   color: "var(--ink)",
                   border: "1px solid var(--line-strong)",

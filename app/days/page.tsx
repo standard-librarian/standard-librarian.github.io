@@ -97,7 +97,7 @@ export default async function DaysIndexPage() {
                 {day.items.length > 0 && (
                   <ul className="fl-meal-preview">
                     {day.items.slice(0, 3).map((it) => (
-                      <li key={it.id}>
+                      <li key={it.id} dir="auto">
                         {it.time ? `${it.time} · ` : ""}
                         {it.title}
                       </li>

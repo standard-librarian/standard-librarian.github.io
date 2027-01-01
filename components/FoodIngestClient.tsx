@@ -716,7 +716,7 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
         <div className="fl-nav-group">
           <button
             type="button"
-            className="fl-btn active"
+            className="fl-btn"
             onClick={handlePasteClipboard}
           >
             Paste from Clipboard
@@ -949,7 +949,7 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
               {existingDay.items.map((it) => (
                 <li key={it.id} className={mode === "replace" ? "is-replaced" : undefined}>
                   <span className="ing-ex-time">{it.time || "—"}</span>
-                  <span className="ing-ex-title">{it.title}</span>
+                  <span className="ing-ex-title" dir="auto">{it.title}</span>
                   <span className="ing-ex-macros">
                     {it.calories} kcal · {it.protein_g}g P
                   </span>

@@ -21,17 +21,21 @@ export function McpQuickCopy() {
         marginTop: 20,
         display: "inline-flex",
         alignItems: "center",
+        justifyContent: "space-between",
         gap: 10,
         flexWrap: "wrap",
-        padding: "7px 12px",
+        maxWidth: "100%",
+        padding: "8px 12px",
         borderRadius: 10,
         background: "var(--surface)",
         border: "1px solid var(--line-strong)",
         fontSize: "0.8rem",
       }}
     >
-      <span style={{ color: "#4ade80", fontWeight: 600 }}>MCP</span>
-      <code style={{ color: "var(--muted)", fontFamily: "monospace" }}>https://mdht.me/api/mcp</code>
+      <span style={{ display: "inline-flex", alignItems: "center", gap: 8, minWidth: 0 }}>
+        <span style={{ color: "#4ade80", fontWeight: 600 }}>MCP</span>
+        <code style={{ color: "var(--muted)", fontFamily: "monospace", wordBreak: "break-all" }}>https://mdht.me/api/mcp</code>
+      </span>
       <button
         type="button"
         onClick={onCopy}
@@ -40,10 +44,11 @@ export function McpQuickCopy() {
           color: "var(--ink)",
           border: "1px solid var(--line-strong)",
           borderRadius: 6,
-          padding: "3px 8px",
+          padding: "4px 10px",
           fontSize: "0.75rem",
           cursor: "pointer",
           fontFamily: "inherit",
+          whiteSpace: "nowrap",
         }}
       >
         {copied ? "Copied CLI ✓" : "Copy Claude cmd"}

@@ -195,9 +195,9 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
             </button>
             <button
               type="button"
-              className="fl-btn subtle"
+              className="fl-btn"
               disabled={!isReplay}
-              style={{ opacity: isReplay ? 1 : 0.35 }}
+              style={{ opacity: isReplay ? 1 : 0.42, cursor: isReplay ? "pointer" : "default" }}
               onClick={() => scrubToIndex(lastIdx, false)}
             >
               Latest

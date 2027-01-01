@@ -19,9 +19,15 @@ export function InteractiveTerminal({
   greeting,
   autoplay = false,
 }: InteractiveTerminalProps) {
-  const [history, setHistory] = useState<HistoryEntry[]>(
-    greeting ? [{ input: "", output: greeting }] : []
-  );
+  const initialEntries = Object.entries(commands);
+  const [history, setHistory] = useState<HistoryEntry[]>(() => {
+    if (greeting) return [{ input: "", output: greeting }];
+    if (autoplay && initialEntries.length > 0) {
+      const [firstInput, firstOutput] = initialEntries[0];
+      return [{ input: firstInput, output: firstOutput }];
+    }
+    return [];
+  });
   const [draft, setDraft] = useState("");
   const [inputHistory, setInputHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
@@ -47,7 +53,7 @@ export function InteractiveTerminal({
     const entries = Object.entries(commands);
     if (entries.length === 0) return;
 
-    let cmdIdx = 0;
+    let cmdIdx = entries.length > 1 ? 1 : 0;
     let charIdx = 0;
     let timer: ReturnType<typeof setTimeout>;
 

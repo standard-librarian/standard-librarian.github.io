@@ -59,6 +59,21 @@ export function MermaidDiagram({ chart }: { chart: string }) {
     };
   }, [chart]);
 
-  if (!svg) return <div className="mermaid-placeholder" />;
+  if (!svg) {
+    return (
+      <div
+        className="mermaid-placeholder"
+        style={{
+          display: "grid",
+          placeItems: "center",
+          color: "var(--muted)",
+          fontSize: "0.78rem",
+          letterSpacing: "0.04em",
+        }}
+      >
+        Rendering diagram…
+      </div>
+    );
+  }
   return <div className="mermaid-wrap" dangerouslySetInnerHTML={{ __html: svg }} />;
 }

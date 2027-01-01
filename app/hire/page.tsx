@@ -90,7 +90,7 @@ export default function HirePage() {
         <div className="reveal">
           {/* Header */}
           <div style={{ marginBottom: 48 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
+            <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
               <span
                 className="tag"
                 style={{

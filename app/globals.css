@@ -899,17 +899,46 @@ main {
     }
 
     .nav-shell {
-        flex-wrap: wrap;
-        gap: 12px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            "logo search"
+            "nav nav";
+        align-items: center;
+        gap: 8px 12px;
+        padding: 12px 0;
+    }
+
+    .logo {
+        grid-area: logo;
+    }
+
+    .search-trigger {
+        grid-area: search;
+        justify-self: end;
+        padding: 6px 10px;
+    }
+
+    .search-keys {
+        display: none;
     }
 
     .nav-links {
-        gap: 16px;
-        flex-wrap: wrap;
+        grid-area: nav;
+        gap: 14px;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 2px 0;
+    }
+
+    .nav-links::-webkit-scrollbar {
+        display: none;
     }
 
     .hero {
-        padding-top: 52px;
+        padding-top: 36px;
     }
 
     .footer-grid {

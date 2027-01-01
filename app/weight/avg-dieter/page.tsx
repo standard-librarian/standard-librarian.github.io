@@ -273,10 +273,13 @@ export default async function AvgDieterPage() {
             <circle cx={xOf(avgPeakWk)} cy={yOf(avgPeak)} r="3" fill="#a3a3a3" />
             <text
               x={xOf(avgPeakWk)}
-              y={yOf(avgPeak) + 15}
+              y={yOf(avgPeak) + 18}
               textAnchor="middle"
               fill="#a3a3a3"
-              fontSize="9.8"
+              fontSize="10.5"
+              stroke="#050505"
+              strokeWidth="4"
+              paintOrder="stroke"
               fontFamily="var(--font-sans), sans-serif"
             >
               Avg peak ({fmtDelta(avgPeak)} · Wk {Math.round(avgPeakWk)})
@@ -318,12 +321,15 @@ export default async function AvgDieterPage() {
                   strokeWidth="1.5"
                 />
                 <text
-                  x={xOf(points[points.length - 1].wk) - 8}
-                  y={yOf(points[points.length - 1].delta_kg) - 10}
+                  x={xOf(points[points.length - 1].wk) - 10}
+                  y={Math.min(H - padB - 6, yOf(points[points.length - 1].delta_kg) + 18)}
                   textAnchor="end"
                   fill="#4ade80"
-                  fontSize="10.5"
+                  fontSize="11"
                   fontWeight="600"
+                  stroke="#050505"
+                  strokeWidth="4"
+                  paintOrder="stroke"
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                 >
                   This log ({fmtDelta(summary.total_delta_kg)})
