@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HireInteractiveProof } from "@/components/HireInteractiveProof";
 
 export const metadata: Metadata = {
   title: "Hire Me — Backend & AI Systems Consulting",
@@ -115,11 +116,14 @@ export default function HirePage() {
             </p>
 
             <div className="hero-cta" style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+              <a className="btn primary" href="#scope">
+                Send 20-Sec Brief
+              </a>
               <a
-                className="btn primary"
+                className="btn ghost"
                 href="mailto:mdht.muhd@gmail.com?subject=Consulting%20%2F%20Project%20Inquiry"
               >
-                Email: mdht.muhd@gmail.com
+                mdht.muhd@gmail.com
               </a>
               <a
                 className="btn ghost"
@@ -134,6 +138,9 @@ export default function HirePage() {
               </Link>
             </div>
           </div>
+
+          {/* Interactive Proof Workbench + Instant Scope Brief */}
+          <HireInteractiveProof />
 
           {/* Productized Offers */}
           <div style={{ marginBottom: 56 }}>

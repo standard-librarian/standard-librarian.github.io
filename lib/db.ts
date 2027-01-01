@@ -204,6 +204,27 @@ export async function ensureDailyFoodSchema(): Promise<void> {
   return _dailyFoodReady;
 }
 
+let _inquiriesReady: Promise<void> | undefined;
+
+export async function ensureInquiriesSchema(): Promise<void> {
+  if (!_inquiriesReady) {
+    _inquiriesReady = getDb().execute(`
+      CREATE TABLE IF NOT EXISTS inquiries (
+        id         TEXT PRIMARY KEY,
+        name       TEXT NOT NULL,
+        contact    TEXT NOT NULL,
+        track      TEXT NOT NULL DEFAULT 'general',
+        timeline   TEXT NOT NULL DEFAULT '',
+        budget     TEXT NOT NULL DEFAULT '',
+        details    TEXT NOT NULL,
+        source     TEXT NOT NULL DEFAULT 'web',
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      )
+    `).then(() => undefined);
+  }
+  return _inquiriesReady;
+}
+
 // Proxy so callers can write `db.execute(...)` without calling getDb() explicitly
 export const db = new Proxy({} as Client, {
   get(_target, prop: string | symbol) {

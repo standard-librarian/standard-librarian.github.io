@@ -1,6 +1,7 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
-import { isAdmin } from "@/lib/auth";
+import { isAuthorizedApiRequest } from "@/lib/auth";
+import { todayCairoISO } from "@/lib/daily-food";
 import { ensureWeightsSchema, getDb } from "@/lib/db";
 import { buildPublicWeightProgress, loadMergedWeights } from "@/lib/weights";
 
@@ -8,55 +9,9 @@ export const dynamic = "force-dynamic";
 
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
-function safeEqual(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) {
-    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  }
-  return diff === 0;
-}
-
-function isAuthorized(req: NextRequest): boolean {
-  if (isAdmin(req)) return true;
-  const auth = req.headers.get("authorization") || "";
-  const token = auth.startsWith("Bearer ")
-    ? auth.slice(7).trim()
-    : (req.headers.get("x-api-key") || "").trim();
-  if (!token) return false;
-
-  const candidates = [process.env.WEIGHT_API_KEY, process.env.ADMIN_PASSWORD].filter(
-    (v): v is string => typeof v === "string" && v.length > 0
-  );
-  return candidates.some((secret) => safeEqual(token, secret));
-}
-
-function todayCairoISO(): string {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Africa/Cairo",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(new Date());
-  const y = parts.find((p) => p.type === "year")?.value ?? "2027";
-  const m = parts.find((p) => p.type === "month")?.value ?? "01";
-  const d = parts.find((p) => p.type === "day")?.value ?? "01";
-  return `${y}-${m}-${d}`;
-}
-
 export async function GET(req: NextRequest) {
-  const entries = await loadMergedWeights({ fresh: true });
-  const progress = buildPublicWeightProgress(entries);
-  revalidateTag("weights");
-  revalidatePath("/weight");
-  const headers = {
-    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
-    "Access-Control-Allow-Origin": "*",
-  };
-
-  // Absolute weights are only returned to authenticated requests with ?full=1
   const wantsFull = req.nextUrl.searchParams.get("full") === "1";
-  if (wantsFull && isAuthorized(req)) {
+  if (wantsFull && (await isAuthorizedApiRequest(req))) {
     const freshEntries = await loadMergedWeights({ fresh: true });
     const freshProgress = buildPublicWeightProgress(freshEntries);
     const latest = freshEntries[freshEntries.length - 1] ?? null;
@@ -80,18 +35,25 @@ export async function GET(req: NextRequest) {
     );
   }
 
+  const entries = await loadMergedWeights();
+  const progress = buildPublicWeightProgress(entries);
   return NextResponse.json(
     {
       ok: true,
       mode: "progress_only",
       ...progress,
     },
-    { headers }
+    {
+      headers: {
+        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+        "Access-Control-Allow-Origin": "*",
+      },
+    }
   );
 }
 
 export async function POST(req: NextRequest) {
-  if (!isAuthorized(req)) {
+  if (!(await isAuthorizedApiRequest(req))) {
     return NextResponse.json(
       { ok: false, error: "Unauthorized. Provide Authorization: Bearer <WEIGHT_API_KEY or ADMIN_PASSWORD>." },
       { status: 401 }
@@ -168,7 +130,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  if (!isAuthorized(req)) {
+  if (!(await isAuthorizedApiRequest(req))) {
     return NextResponse.json({ ok: false, error: "Unauthorized." }, { status: 401 });
   }
   if (!process.env.TURSO_DATABASE_URL) {

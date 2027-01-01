@@ -1,6 +1,11 @@
+import dynamic from "next/dynamic";
 import { getWidgetById } from "@/lib/widget-queries";
-import { DynamicComponentClient } from "@/components/DynamicComponentClient";
 import type { WidgetDef } from "@/types/widget";
+
+const DynamicComponentClient = dynamic(
+  () => import("@/components/DynamicComponentClient").then((m) => m.DynamicComponentClient),
+  { ssr: false }
+);
 
 export async function DynamicComponent({ id }: { id: string }) {
   const comp = await getWidgetById(id);

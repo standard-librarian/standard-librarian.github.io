@@ -1,17 +1,19 @@
 import { setCacheEntry } from "@/lib/db";
 import { fetchGitHubCache } from "@/lib/github";
+import { isAdmin, safeEqual } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
 export async function GET(request: NextRequest) {
-  const auth = request.headers.get("authorization");
+  const auth = request.headers.get("authorization") || "";
   const secret = process.env.CRON_SECRET;
 
-  const isVercelCron = request.headers.get("x-vercel-cron") === "1";
-  const isAuthorized = !secret || isVercelCron || auth === `Bearer ${secret}`;
+  const bearer = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
+  const hasValidSecret = Boolean(secret && bearer && safeEqual(bearer, secret));
+  const hasAdmin = await isAdmin(request);
 
-  if (!isAuthorized) {
+  if (!hasValidSecret && !hasAdmin) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

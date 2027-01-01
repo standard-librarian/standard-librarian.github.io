@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getAllPosts } from "@/lib/posts";
 import { db, ensureSchema } from "@/lib/db";
+import { listRecentInquiries } from "@/lib/inquiries";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +12,10 @@ async function deletePost(slug: string) {
 }
 
 export default async function AdminPage() {
-  const posts = await getAllPosts({ includeUnlisted: true });
+  const [posts, inquiries] = await Promise.all([
+    getAllPosts({ includeUnlisted: true }),
+    listRecentInquiries(20),
+  ]);
 
   return (
     <section className="section">
@@ -60,6 +64,41 @@ export default async function AdminPage() {
             ))}
           </tbody>
         </table>
+
+        <div style={{ marginTop: 48 }}>
+          <h2 className="section-title">Recent Inquiries ({inquiries.length})</h2>
+          {inquiries.length === 0 ? (
+            <p style={{ color: "var(--muted)", fontSize: "0.92rem" }}>
+              No project inquiries yet. Submissions from <code>/hire</code> and <code>/api/mcp</code> appear here.
+            </p>
+          ) : (
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>From</th>
+                  <th>Track</th>
+                  <th>Source</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                {inquiries.map((inq) => (
+                  <tr key={inq.id}>
+                    <td>{inq.created_at.slice(0, 10)}</td>
+                    <td>
+                      <div>{inq.name}</div>
+                      <div style={{ fontSize: "0.8rem", color: "var(--muted)" }}>{inq.contact}</div>
+                    </td>
+                    <td>{inq.track}</td>
+                    <td>{inq.source}</td>
+                    <td style={{ maxWidth: 420 }}>{inq.details}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
       </div>
     </section>
   );

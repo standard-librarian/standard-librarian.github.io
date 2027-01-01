@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getResume } from "@/lib/resume";
+import { PrintResumeButton } from "@/components/PrintResumeButton";
 
 export const metadata: Metadata = {
   title: "Resume",
@@ -16,7 +18,15 @@ export default function ResumePage() {
 
           {/* Header */}
           <div className="resume-header">
-            <h1 className="resume-name">Medhat Mohammed</h1>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
+              <h1 className="resume-name" style={{ margin: 0 }}>Medhat Mohammed</h1>
+              <div className="no-print" style={{ display: "flex", gap: 8 }}>
+                <PrintResumeButton />
+                <Link className="btn primary" href="/hire" style={{ padding: "6px 14px", fontSize: "0.84rem" }}>
+                  Hire Me
+                </Link>
+              </div>
+            </div>
             <div className="resume-contact">
               <span>Cairo, Egypt</span>
               <a href="mailto:mdht.muhd@gmail.com">mdht.muhd@gmail.com</a>

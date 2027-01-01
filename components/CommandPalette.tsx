@@ -12,6 +12,10 @@ type CommandPaletteProps = {
 const MAX_RESULTS = 8;
 
 const STATIC_PAGES: SearchItem[] = [
+  { id: "page:hire", title: "Hire Me — Consulting", summary: "Go backends, AI agents, custom MCP servers & SFTPGo.", type: "page", url: "/hire" },
+  { id: "page:resume", title: "Resume", summary: "Experience, projects, and print-ready PDF view.", type: "page", url: "/resume" },
+  { id: "page:oss", title: "Open Source (OSS)", summary: "Featured GitHub repos and PR activity.", type: "page", url: "/oss" },
+  { id: "page:mcp", title: "MCP Server (/api/mcp)", summary: "Live Streamable HTTP MCP endpoint for agents.", type: "page", url: "/api/mcp" },
   { id: "page:posts", title: "All posts", summary: "Browse every blog post.", type: "page", url: "/posts" },
   { id: "page:foods", title: "Foods", summary: "Latest 7 days of food logs and pantry macros.", type: "page", url: "/foods" },
   { id: "page:foods-latest", title: "Latest 7 days (Food log)", summary: "Shareable rolling 7-day nutrition log.", type: "page", url: "/foods/latest" },
@@ -146,7 +150,13 @@ export function CommandPalette({ items: initialItems }: CommandPaletteProps) {
 
   return (
     <div className="cmdk-overlay" onClick={() => setOpen(false)}>
-      <div className="cmdk" onClick={(event) => event.stopPropagation()}>
+      <div
+        className="cmdk"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search posts and pages"
+        onClick={(event) => event.stopPropagation()}
+      >
         <input
           className="cmdk-input"
           autoFocus

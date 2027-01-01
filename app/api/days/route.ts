@@ -1,6 +1,6 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
-import { isAdmin } from "@/lib/auth";
+import { isAuthorizedApiRequest } from "@/lib/auth";
 import { ensureDailyFoodSchema, getDb } from "@/lib/db";
 import {
   dateToPath,
@@ -14,34 +14,11 @@ import { persistDailyFoodIngest } from "@/lib/food-ingest-server";
 
 export const dynamic = "force-dynamic";
 
-function safeEqual(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) {
-    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  }
-  return diff === 0;
-}
-
-function isAuthorized(req: NextRequest): boolean {
-  if (isAdmin(req)) return true;
-  const auth = req.headers.get("authorization") || "";
-  const token = auth.startsWith("Bearer ")
-    ? auth.slice(7).trim()
-    : (req.headers.get("x-api-key") || "").trim();
-  if (!token) return false;
-
-  const candidates = [process.env.WEIGHT_API_KEY, process.env.ADMIN_PASSWORD].filter(
-    (v): v is string => typeof v === "string" && v.length > 0
-  );
-  return candidates.some((secret) => safeEqual(token, secret));
-}
-
 export async function GET(req: NextRequest) {
   const authCheck = req.nextUrl.searchParams.get("auth");
   if (authCheck === "1" || authCheck === "true") {
     return NextResponse.json(
-      { ok: true, authenticated: isAuthorized(req) },
+      { ok: true, authenticated: await isAuthorizedApiRequest(req) },
       { headers: { "Cache-Control": "no-store" } }
     );
   }
@@ -101,7 +78,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  if (!isAuthorized(req)) {
+  if (!(await isAuthorizedApiRequest(req))) {
     return NextResponse.json(
       {
         ok: false,
@@ -137,7 +114,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  if (!isAuthorized(req)) {
+  if (!(await isAuthorizedApiRequest(req))) {
     return NextResponse.json({ ok: false, error: "Unauthorized." }, { status: 401 });
   }
   if (!process.env.TURSO_DATABASE_URL) {

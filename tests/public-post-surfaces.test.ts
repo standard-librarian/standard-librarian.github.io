@@ -10,6 +10,7 @@ import { GET as listPosts, POST as createPost } from "@/app/api/posts/route";
 import { GET as getPostRoute, PUT as updatePostRoute } from "@/app/api/posts/[slug]/route";
 import { buildPostMetadata } from "@/lib/post-metadata";
 import { getPostBySlug } from "@/lib/posts";
+import { createAdminSessionToken } from "@/lib/auth";
 
 const cleanupSlugs = new Set<string>();
 const adminPassword = "test-admin-password";
@@ -159,13 +160,14 @@ describe("post routes", () => {
   it("creates an unlisted post through POST payloads", async () => {
     const slug = uniqueSlug("brief-7k2m");
     cleanupSlugs.add(slug);
+    const sessionToken = await createAdminSessionToken(adminPassword);
 
     const response = await createPost(
       new NextRequest("http://localhost/api/posts", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          cookie: `admin-session=${adminPassword}`,
+          cookie: `admin-session=${sessionToken}`,
         },
         body: JSON.stringify({
           slug,
@@ -193,13 +195,14 @@ describe("post routes", () => {
 
     const updatedSlug = uniqueSlug("edit-target");
     cleanupSlugs.add(updatedSlug);
+    const sessionToken = await createAdminSessionToken(adminPassword);
 
     const response = await updatePostRoute(
       new NextRequest(`http://localhost/api/posts/${original.slug}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
-          cookie: `admin-session=${adminPassword}`,
+          cookie: `admin-session=${sessionToken}`,
         },
         body: JSON.stringify({
           slug: updatedSlug,

@@ -3315,3 +3315,54 @@ main {
         display: none;
     }
 }
+
+/* ─── Keyboard focus & Print / PDF Resume ─────────────────────────────────── */
+
+:focus-visible {
+    outline: 2px solid #fde047;
+    outline-offset: 2px;
+}
+
+@media print {
+    :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-2: #f8fafc;
+        --ink: #0f172a;
+        --muted: #475569;
+        --line: #cbd5e1;
+        --line-strong: #94a3b8;
+    }
+
+    body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt;
+        line-height: 1.45;
+    }
+
+    .site-header,
+    .site-footer,
+    .no-print,
+    canvas {
+        display: none !important;
+    }
+
+    .section {
+        padding: 0 !important;
+    }
+
+    .container {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .resume-entry {
+        break-inside: avoid;
+    }
+
+    .tag {
+        border-color: #cbd5e1 !important;
+        color: #334155 !important;
+    }
+}

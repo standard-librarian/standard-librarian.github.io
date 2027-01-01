@@ -32,7 +32,13 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   className={active ? "is-active" : undefined}
+                  style={
+                    item.href === "/hire"
+                      ? { color: active ? "#4ade80" : "#86efac" }
+                      : undefined
+                  }
                 >
                   {item.label}
                 </Link>

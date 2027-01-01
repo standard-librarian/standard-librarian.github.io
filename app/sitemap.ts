@@ -1,38 +1,33 @@
 import type { MetadataRoute } from "next";
-import { getAllPosts } from "@/lib/posts";
+import { getPostSummaries } from "@/lib/posts";
 import { site } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await getAllPosts();
+  const posts = await getPostSummaries();
+  const now = new Date();
+
+  const staticRoutes = [
+    "",
+    "/posts",
+    "/hire",
+    "/oss",
+    "/resume",
+    "/about",
+    "/now",
+    "/weight",
+    "/foods",
+    "/foods/latest",
+    "/days",
+  ];
 
   return [
-    {
-      url: site.url,
-      lastModified: new Date()
-    },
-    {
-      url: `${site.url}/posts`,
-      lastModified: new Date()
-    },
-    {
-      url: `${site.url}/about`,
-      lastModified: new Date()
-    },
-    {
-      url: `${site.url}/now`,
-      lastModified: new Date()
-    },
-    {
-      url: `${site.url}/resume`,
-      lastModified: new Date()
-    },
-    {
-      url: `${site.url}/hire`,
-      lastModified: new Date()
-    },
+    ...staticRoutes.map((route) => ({
+      url: `${site.url}${route}`,
+      lastModified: now,
+    })),
     ...posts.map((post) => ({
       url: `${site.url}/posts/${post.slug}`,
-      lastModified: new Date(post.date)
-    }))
+      lastModified: new Date(post.date),
+    })),
   ];
 }

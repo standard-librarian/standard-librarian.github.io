@@ -23,6 +23,34 @@ export async function getSearchItems(): Promise<SearchItem[]> {
 
   const pages: SearchItem[] = [
     {
+      id: "page:hire",
+      title: "Hire Me — Consulting",
+      summary: "Production Go backends, AI agents, custom MCP servers, and SFTPGo migrations.",
+      type: "page",
+      url: "/hire",
+    },
+    {
+      id: "page:resume",
+      title: "Resume",
+      summary: "Experience, projects, education, and print-ready PDF view.",
+      type: "page",
+      url: "/resume",
+    },
+    {
+      id: "page:oss",
+      title: "Open Source (OSS)",
+      summary: "Featured repositories and GitHub pull request activity.",
+      type: "page",
+      url: "/oss",
+    },
+    {
+      id: "page:mcp",
+      title: "MCP Server (/api/mcp)",
+      summary: "Live public Streamable HTTP Model Context Protocol endpoint for Claude & Cursor.",
+      type: "page",
+      url: "/api/mcp",
+    },
+    {
       id: "page:posts",
       title: "All posts",
       summary: "Browse every blog post.",

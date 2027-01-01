@@ -26,6 +26,14 @@ export default async function PostsPage({
           <div className="posts-layout">
             <CollapsibleTopics tags={allTags} activeTag={activeTag} />
             <div className="post-list">
+              {posts.length === 0 && (
+                <div style={{ padding: "24px 0", color: "var(--muted)" }}>
+                  No posts tagged <strong>#{activeTag}</strong>.{" "}
+                  <Link href="/posts" style={{ color: "var(--ink)", textDecoration: "underline" }}>
+                    View all posts
+                  </Link>
+                </div>
+              )}
               {posts.map((post) => (
                 <div key={post.slug} className="post-list-item">
                   <Link className="post-list-item-link" href={`/posts/${post.slug}`}>
