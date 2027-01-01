@@ -518,8 +518,14 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
     }
   }
 
+  const resolvedGeminiPrompt = useMemo(() => {
+    const key = ownerKey.trim();
+    if (!key) return GEMINI_FOOD_INGEST_PROMPT;
+    return GEMINI_FOOD_INGEST_PROMPT.replaceAll("<YOUR_WEIGHT_API_KEY>", key);
+  }, [ownerKey]);
+
   async function handleCopyPrompt() {
-    const ok = await copyTextReliably(GEMINI_FOOD_INGEST_PROMPT);
+    const ok = await copyTextReliably(resolvedGeminiPrompt);
     if (ok) {
       setPromptCopied(true);
       setTimeout(() => setPromptCopied(false), 1800);
@@ -740,7 +746,7 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
               </a>
             </div>
           </div>
-          <pre className="ing-pre">{GEMINI_FOOD_INGEST_PROMPT}</pre>
+          <pre className="ing-pre">{resolvedGeminiPrompt}</pre>
         </section>
       )}
 
