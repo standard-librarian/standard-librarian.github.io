@@ -756,6 +756,82 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Round 5 ripple & tactile stepper */
+.r5-ripple-stage {
+  position: relative;
+  height: 112px;
+  border-radius: 10px;
+  background: #060606;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.r5-ripple-ring {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(74, 222, 128, 0.75);
+  animation: r5Ripple 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+@keyframes r5Ripple {
+  from {
+    transform: scale(0.8);
+    opacity: 0.95;
+  }
+  to {
+    transform: scale(8.5);
+    opacity: 0;
+  }
+}
+.r5-step-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: #0a0a0a;
+  color: var(--ink);
+  font-size: 1.3rem;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, background 0.15s, border-color 0.15s;
+}
+.r5-step-circle:hover {
+  background: var(--surface-2);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.r5-step-circle:active {
+  transform: scale(0.92);
+}
+
+/* Permanent remove button on lab cards */
+.lab-remove-btn {
+  height: 28px;
+  width: 28px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.lab-remove-btn:hover {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(248, 113, 113, 0.08);
+}
+
 @media (max-width: 860px) {
   .lab-grid {
     grid-template-columns: 1fr;
