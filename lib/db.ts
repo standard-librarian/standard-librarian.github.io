@@ -1,14 +1,22 @@
-import { createClient, type Client } from "@libsql/client";
+import { createClient as createWebClient, type Client } from "@libsql/client/web";
 
+type ClientFactory = (config: { url: string; authToken?: string }) => Client;
+
+let _clientFactory: ClientFactory = createWebClient;
 let _db: Client | undefined;
 let _schemaReady: Promise<void> | undefined;
+
+export function setDbClientFactory(factory: ClientFactory): void {
+  _clientFactory = factory;
+  _db = undefined;
+}
 
 export function getDb(): Client {
   if (!_db) {
     if (!process.env.TURSO_DATABASE_URL) {
       throw new Error("TURSO_DATABASE_URL is not configured. Set it in .env.local to use the database.");
     }
-    _db = createClient({
+    _db = _clientFactory({
       url: process.env.TURSO_DATABASE_URL,
       authToken: process.env.TURSO_AUTH_TOKEN,
     });
