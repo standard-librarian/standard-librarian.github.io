@@ -43,6 +43,34 @@ export async function getSearchItems(): Promise<SearchItem[]> {
       type: "page",
       url: "/now",
     },
+    {
+      id: "page:foods",
+      title: "Foods",
+      summary: "Latest 7 days of food logs and personal pantry database.",
+      type: "page",
+      url: "/foods",
+    },
+    {
+      id: "page:foods-latest",
+      title: "Latest 7 days (Food log)",
+      summary: "Shareable rolling 7-day nutrition log.",
+      type: "page",
+      url: "/foods/latest",
+    },
+    {
+      id: "page:days",
+      title: "Daily food archive",
+      summary: "Day-by-day food log archive.",
+      type: "page",
+      url: "/days",
+    },
+    {
+      id: "page:weight",
+      title: "Weight progress",
+      summary: "Relative weight-loss progress, pace, and trend replay.",
+      type: "page",
+      url: "/weight",
+    },
   ];
 
   return [...posts, ...pages];

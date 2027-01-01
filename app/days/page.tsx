@@ -18,8 +18,9 @@ export const metadata: Metadata = {
 };
 
 function statusBadge(status: string): { label: string; tone: string } {
-  if (status === "on_track") return { label: "On track", tone: "green" };
+  if (status === "on_track") return { label: "Complete", tone: "green" };
   if (status === "maintenance") return { label: "Maintenance", tone: "yellow" };
+  if (status === "partial") return { label: "Partial", tone: "orange" };
   if (status === "in_progress") return { label: "In progress", tone: "blue" };
   return { label: "Logged", tone: "gray" };
 }
@@ -39,7 +40,9 @@ export default async function DaysIndexPage() {
 
         <div className="fl-nav-group">
           <DateJumpInput currentDate={days[0]?.date ?? today} />
-          <Link className="fl-btn active" href="/last-week">Last week (Sat)</Link>
+          <Link className="fl-btn active" href="/foods/latest">Latest 7d</Link>
+          <Link className="fl-btn" href="/this-week">This week</Link>
+          <Link className="fl-btn" href="/last-week">Last week</Link>
           <Link className="fl-btn" href="/foods">Foods</Link>
           <Link className="fl-btn" href="/weight">Weight</Link>
         </div>

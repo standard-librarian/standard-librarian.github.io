@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { ensureWeightsSchema, getDb } from "@/lib/db";
-import { BASELINE_WEIGHTS, type WeightEntry } from "@/lib/weights-baseline";
+import { buildPublicWeightProgress, loadMergedWeights } from "@/lib/weights";
 
 export const dynamic = "force-dynamic";
 
@@ -37,64 +37,46 @@ function todayCairoISO(): string {
     month: "2-digit",
     day: "2-digit",
   }).formatToParts(new Date());
-  const y = parts.find((p) => p.type === "year")?.value ?? "2026";
+  const y = parts.find((p) => p.type === "year")?.value ?? "2027";
   const m = parts.find((p) => p.type === "month")?.value ?? "01";
   const d = parts.find((p) => p.type === "day")?.value ?? "01";
   return `${y}-${m}-${d}`;
 }
 
-async function loadMergedWeights(): Promise<WeightEntry[]> {
-  const byDate = new Map<string, WeightEntry>();
-  for (const row of BASELINE_WEIGHTS) {
-    byDate.set(row.date, { ...row });
-  }
-
-  if (process.env.TURSO_DATABASE_URL) {
-    try {
-      await ensureWeightsSchema();
-      const res = await getDb().execute(
-        "SELECT date, weight_kg, source, notes FROM weights ORDER BY date ASC"
-      );
-      for (const r of res.rows) {
-        const date = String(r.date);
-        const weight_kg = Math.round(Number(r.weight_kg) * 10) / 10;
-        if (ISO_DATE_RE.test(date) && Number.isFinite(weight_kg)) {
-          byDate.set(date, {
-            date,
-            weight_kg,
-            source: String(r.source || "curl"),
-            notes: String(r.notes || ""),
-          });
-        }
-      }
-    } catch (err) {
-      console.error("[api/weights] Turso read failed; serving baseline:", err);
-    }
-  }
-
-  return Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
-}
-
-export async function GET() {
+export async function GET(req: NextRequest) {
   const entries = await loadMergedWeights();
-  const latest = entries[entries.length - 1] ?? null;
-  const start = entries[0] ?? null;
+  const progress = buildPublicWeightProgress(entries);
+  const headers = {
+    "Cache-Control": "no-store, max-age=0",
+    "Access-Control-Allow-Origin": "*",
+  };
+
+  // Absolute weights are only returned to authenticated requests with ?full=1
+  const wantsFull = req.nextUrl.searchParams.get("full") === "1";
+  if (wantsFull && isAuthorized(req)) {
+    const latest = entries[entries.length - 1] ?? null;
+    const start = entries[0] ?? null;
+    return NextResponse.json(
+      {
+        ok: true,
+        count: entries.length,
+        start,
+        latest,
+        total_change_kg: progress.total_delta_kg,
+        entries,
+        progress,
+      },
+      { headers }
+    );
+  }
+
   return NextResponse.json(
     {
       ok: true,
-      count: entries.length,
-      start,
-      latest,
-      total_change_kg:
-        start && latest ? Math.round((latest.weight_kg - start.weight_kg) * 10) / 10 : 0,
-      entries,
+      mode: "progress_only",
+      ...progress,
     },
-    {
-      headers: {
-        "Cache-Control": "no-store, max-age=0",
-        "Access-Control-Allow-Origin": "*",
-      },
-    }
+    { headers }
   );
 }
 
@@ -159,14 +141,15 @@ export async function POST(req: NextRequest) {
   });
 
   const entries = await loadMergedWeights();
-  const latest = entries[entries.length - 1] ?? null;
+  const progress = buildPublicWeightProgress(entries);
 
   return NextResponse.json(
     {
       ok: true,
-      saved: { date, weight_kg: roundedKg, source, notes },
+      saved_date: date,
       total_entries: entries.length,
-      latest,
+      total_delta_kg: progress.total_delta_kg,
+      latest_step_kg: progress.latest_step_kg,
     },
     { status: 201 }
   );

@@ -39,6 +39,6 @@ export const BASELINE_WEIGHTS: WeightEntry[] = [
   { date: "2026-10-10", weight_kg: 128.8, source: "user_voice_verified", notes: "" },
   { date: "2026-11-09", weight_kg: 133.9, source: "user_voice_verified", notes: "" },
   { date: "2026-12-12", weight_kg: 139.7, source: "user_voice_verified", notes: "" },
-  { date: "2026-12-19", weight_kg: 134.7, source: "user_voice_verified", notes: "Diet check-in: -5.0 kg vs Dec 12 (139.7)" },
-  { date: "2026-12-26", weight_kg: 132.9, source: "home_scale", notes: "Check-in: -1.8 kg vs Dec 19 (134.7)" },
+  { date: "2026-12-19", weight_kg: 134.7, source: "user_voice_verified", notes: "Check-in: -5.0 kg vs Dec 12" },
+  { date: "2026-12-26", weight_kg: 132.9, source: "home_scale", notes: "Check-in: -1.8 kg vs Dec 19" },
 ];

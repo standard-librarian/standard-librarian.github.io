@@ -1,34 +1,34 @@
-/* Notion-inspired Daily Food Log & Weekly Review styles (scoped under .fl-page) */
+/* Native mdht.me styles for /foods, /foods/latest, /days, /this-week, /last-week, /YYYY/MM/DD, and /weight */
+/* Inherits --bg (#000000), --surface (#0c0c0c), --surface-2 (#161616), --ink (#f5f5f5), --muted (#737373), --line, --line-strong, --font-sans from globals.css */
 
 .fl-page {
-  --fl-bg: #191919;
-  --fl-surface: #202020;
-  --fl-card: #222222;
-  --fl-hover: #2a2a2a;
-  --fl-fg: rgba(255, 255, 255, 0.9);
-  --fl-fg-2: rgba(255, 255, 255, 0.62);
-  --fl-fg-3: rgba(255, 255, 255, 0.42);
-  --fl-line: rgba(255, 255, 255, 0.09);
-  --fl-line-2: rgba(255, 255, 255, 0.16);
-  --fl-accent: #529cca;
-  --fl-green-bg: #243b2c;
-  --fl-green-fg: #8fd1a6;
-  --fl-yellow-bg: #40341d;
-  --fl-yellow-fg: #eccb83;
-  --fl-orange-bg: #462c1c;
-  --fl-orange-fg: #f0b183;
-  --fl-blue-bg: #1f3444;
-  --fl-blue-fg: #8ac4ea;
-  --fl-purple-bg: #362742;
-  --fl-purple-fg: #cfa8eb;
-  --fl-gray-bg: #2f2f2f;
-  --fl-gray-fg: #c7c7c5;
+  --fl-good: #4ade80;
+  --fl-good-bg: rgba(74, 222, 128, 0.1);
+  --fl-good-line: rgba(74, 222, 128, 0.28);
+  --fl-warn: #fbbf24;
+  --fl-warn-bg: rgba(251, 191, 36, 0.1);
+  --fl-warn-line: rgba(251, 191, 36, 0.28);
+  --fl-orange: #fb923c;
+  --fl-orange-bg: rgba(251, 146, 60, 0.1);
+  --fl-orange-line: rgba(251, 146, 60, 0.28);
+  --fl-blue: #60a5fa;
+  --fl-blue-bg: rgba(96, 165, 250, 0.1);
+  --fl-blue-line: rgba(96, 165, 250, 0.28);
+  --fl-purple: #c084fc;
+  --fl-purple-bg: rgba(192, 132, 252, 0.1);
+  --fl-purple-line: rgba(192, 132, 252, 0.28);
+  --fl-gray-bg: rgba(255, 255, 255, 0.06);
+  --fl-gray-fg: #a3a3a3;
+  --fl-green-fg: var(--fl-good);
+  --fl-blue-fg: var(--fl-blue);
+  --fl-purple-fg: var(--fl-purple);
+  --fl-orange-fg: var(--fl-orange);
 
   width: min(1100px, 92%);
   margin: 0 auto;
-  padding: 28px 0 64px;
-  color: var(--fl-fg);
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  padding: 40px 0 72px;
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
 }
 
 .fl-topbar {
@@ -37,84 +37,102 @@
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  padding-bottom: 14px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid var(--fl-line);
+  padding-bottom: 16px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
 }
 
 .fl-crumbs {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  color: var(--fl-fg-2);
+  gap: 7px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
   flex-wrap: wrap;
 }
+.fl-crumbs a {
+  transition: color 0.15s;
+}
 .fl-crumbs a:hover {
-  color: var(--fl-fg);
-  text-decoration: underline;
+  color: var(--ink);
 }
 .fl-crumbs .sep {
-  color: var(--fl-fg-3);
+  opacity: 0.45;
 }
 .fl-crumbs .cur {
-  color: var(--fl-fg);
+  color: var(--ink);
   font-weight: 500;
 }
 
 .fl-nav-group {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   flex-wrap: wrap;
 }
 
 .fl-btn {
-  height: 30px;
-  padding: 0 10px;
-  border-radius: 5px;
-  border: 1px solid var(--fl-line-2);
-  background: var(--fl-surface);
-  color: var(--fl-fg-2);
-  font-size: 12.5px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.8rem;
   font-weight: 500;
+  font-family: inherit;
+  letter-spacing: 0.02em;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   cursor: pointer;
-  transition: background 0.12s, color 0.12s, border-color 0.12s;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
   text-decoration: none;
+  white-space: nowrap;
 }
 .fl-btn:hover {
-  background: var(--fl-hover);
-  color: var(--fl-fg);
-  border-color: rgba(255, 255, 255, 0.26);
+  background: var(--surface-2);
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 .fl-btn.active {
-  background: var(--fl-blue-bg);
-  color: var(--fl-blue-fg);
-  border-color: rgba(138, 196, 234, 0.35);
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.fl-btn.active:hover {
+  opacity: 0.9;
+  color: var(--bg);
 }
 
-.fl-date-input {
-  height: 30px;
-  padding: 0 8px;
-  border-radius: 5px;
-  border: 1px solid var(--fl-line-2);
-  background: var(--fl-surface);
-  color: var(--fl-fg);
-  font-size: 12.5px;
+.fl-date-input,
+.fl-input,
+.fl-select {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.8rem;
   font-family: inherit;
   color-scheme: dark;
 }
-.fl-date-input:focus {
+.fl-date-input:focus,
+.fl-input:focus,
+.fl-select:focus {
   outline: none;
-  border-color: var(--fl-accent);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.fl-input::placeholder {
+  color: var(--muted);
 }
 
 /* Header block */
 .fl-head {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 .fl-title-row {
   display: flex;
@@ -124,87 +142,222 @@
   flex-wrap: wrap;
 }
 .fl-title {
-  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
   font-weight: 700;
   letter-spacing: -0.025em;
-  line-height: 1.2;
+  line-height: 1.12;
   margin: 0;
 }
 .fl-sub {
-  margin: 6px 0 0;
-  font-size: 14px;
-  color: var(--fl-fg-2);
-  line-height: 1.5;
+  margin: 10px 0 0;
+  font-size: 0.96rem;
+  color: var(--muted);
+  line-height: 1.55;
+  max-width: 70ch;
 }
 
-/* Notion tags */
+/* Tags */
 .fl-tag {
   display: inline-flex;
   align-items: center;
-  font-size: 11.5px;
+  font-size: 0.72rem;
   font-weight: 500;
-  padding: 2px 8px;
-  border-radius: 4px;
-  line-height: 1.45;
+  letter-spacing: 0.03em;
+  padding: 2px 9px;
+  border-radius: 999px;
+  line-height: 1.55;
   white-space: nowrap;
+  border: 1px solid transparent;
 }
-.fl-tag.green { background: var(--fl-green-bg); color: var(--fl-green-fg); }
-.fl-tag.yellow { background: var(--fl-yellow-bg); color: var(--fl-yellow-fg); }
-.fl-tag.orange { background: var(--fl-orange-bg); color: var(--fl-orange-fg); }
-.fl-tag.blue { background: var(--fl-blue-bg); color: var(--fl-blue-fg); }
-.fl-tag.purple { background: var(--fl-purple-bg); color: var(--fl-purple-fg); }
-.fl-tag.gray { background: var(--fl-gray-bg); color: var(--fl-gray-fg); }
+.fl-tag.green {
+  background: var(--fl-good-bg);
+  color: var(--fl-good);
+  border-color: var(--fl-good-line);
+}
+.fl-tag.yellow {
+  background: var(--fl-warn-bg);
+  color: var(--fl-warn);
+  border-color: var(--fl-warn-line);
+}
+.fl-tag.orange {
+  background: var(--fl-orange-bg);
+  color: var(--fl-orange);
+  border-color: var(--fl-orange-line);
+}
+.fl-tag.blue {
+  background: var(--fl-blue-bg);
+  color: var(--fl-blue);
+  border-color: var(--fl-blue-line);
+}
+.fl-tag.purple {
+  background: var(--fl-purple-bg);
+  color: var(--fl-purple);
+  border-color: var(--fl-purple-line);
+}
+.fl-tag.gray {
+  background: var(--fl-gray-bg);
+  color: var(--fl-gray-fg);
+  border-color: var(--line);
+}
 
-/* Notion callout KPI strip */
+/* KPI callout strip */
 .fl-callout {
-  background: var(--fl-surface);
-  border: 1px solid var(--fl-line);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 14px 16px;
+  padding: 16px;
   margin-bottom: 24px;
+}
+.fl-callout-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.fl-callout-title {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.fl-callout-title strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 .fl-metrics {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
 }
+.fl-metrics.cols-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.fl-metrics.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.fl-metrics.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .fl-metric {
-  background: var(--fl-card);
-  border: 1px solid var(--fl-line);
+  background: var(--bg);
+  border: 1px solid var(--line);
   border-radius: 6px;
-  padding: 10px 12px;
+  padding: 12px 14px;
 }
 .fl-metric small {
   display: block;
-  font-size: 11px;
-  color: var(--fl-fg-3);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
   font-weight: 500;
 }
 .fl-metric strong {
   display: block;
-  font-size: 20px;
+  font-size: 1.35rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
-  margin-top: 2px;
+  margin-top: 4px;
+  line-height: 1.2;
 }
 .fl-metric .fl-m-sub {
   display: block;
-  font-size: 11px;
-  color: var(--fl-fg-3);
-  margin-top: 2px;
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-top: 4px;
   font-variant-numeric: tabular-nums;
 }
 .fl-note-bar {
   margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--fl-line);
-  font-size: 13px;
-  color: var(--fl-fg-2);
-  line-height: 1.5;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.55;
 }
 
-/* Meal gallery grid (Notion cards) */
+/* Tabs & filter bar */
+.fl-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.fl-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.fl-tab {
+  padding: 9px 14px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.fl-tab:hover {
+  color: var(--ink);
+}
+.fl-tab.active {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.fl-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  flex-wrap: wrap;
+}
+.fl-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.fl-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.fl-pill:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+.fl-pill.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  font-weight: 500;
+}
+.fl-pill .cnt {
+  opacity: 0.65;
+  font-size: 0.72rem;
+}
+
+/* Section head */
 .fl-section-head {
   display: flex;
   align-items: center;
@@ -213,35 +366,45 @@
   margin-bottom: 14px;
 }
 .fl-section-title {
-  font-size: 14px;
+  font-size: 0.82rem;
   font-weight: 600;
-  color: var(--fl-fg-2);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
   margin: 0;
 }
 
+/* Meal & pantry gallery grid */
 .fl-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 .fl-card {
-  background: var(--fl-card);
-  border: 1px solid var(--fl-line);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 8px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.15s, transform 0.15s;
+  transition: border-color 0.18s, transform 0.18s;
 }
 .fl-card:hover {
-  border-color: var(--fl-line-2);
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+.fl-card.in-plate {
+  border-color: var(--ink);
 }
 .fl-cover {
   position: relative;
   aspect-ratio: 3 / 2;
-  background: #141414;
+  background: #080808;
   overflow: hidden;
-  border-bottom: 1px solid var(--fl-line);
+  border-bottom: 1px solid var(--line);
+}
+.fl-cover.contain {
+  background: #ffffff;
 }
 .fl-cover img {
   width: 100%;
@@ -249,98 +412,114 @@
   object-fit: cover;
   display: block;
 }
+.fl-cover.contain img {
+  object-fit: contain;
+}
 .fl-time-chip {
   position: absolute;
   top: 8px;
   left: 8px;
   padding: 2px 8px;
-  border-radius: 4px;
-  background: rgba(20, 20, 20, 0.78);
-  backdrop-filter: blur(8px);
-  color: #ffffff;
-  font-size: 11.5px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f5f5f5;
+  font-size: 0.7rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 .fl-kcal-chip {
   position: absolute;
   bottom: 8px;
-  right: 8px;
+  left: 8px;
   padding: 2px 8px;
-  border-radius: 4px;
-  background: rgba(20, 20, 20, 0.8);
-  backdrop-filter: blur(8px);
-  color: #ffffff;
-  font-size: 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f5f5f5;
+  font-size: 0.72rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 .fl-card-body {
-  padding: 12px 14px 14px;
+  padding: 14px 16px 16px;
   display: flex;
   flex-direction: column;
   gap: 8px;
   flex: 1;
 }
+.fl-card-brand {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
 .fl-card-title {
-  font-size: 14.5px;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.35;
   margin: 0;
-  color: var(--fl-fg);
+  color: var(--ink);
+}
+.fl-card-ar {
+  font-size: 0.78rem;
+  color: var(--muted);
+  direction: rtl;
+  text-align: left;
 }
 .fl-card-note {
-  font-size: 12.5px;
-  color: var(--fl-fg-2);
+  font-size: 0.82rem;
+  color: var(--muted);
   margin: 0;
   line-height: 1.45;
 }
 .fl-props {
   margin-top: auto;
-  padding-top: 8px;
-  border-top: 1px solid var(--fl-line);
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  align-items: center;
 }
 
-/* Week (Sun -> Sat) grid */
+/* Week / 7-day breakdown cards */
 .fl-week-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 .fl-day-card {
-  background: var(--fl-card);
-  border: 1px solid var(--fl-line);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 8px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.15s, background 0.15s;
+  transition: border-color 0.18s, transform 0.18s;
+  text-decoration: none;
+  color: inherit;
 }
 .fl-day-card:hover {
-  border-color: rgba(255, 255, 255, 0.24);
-  background: var(--fl-hover);
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
 }
 .fl-day-card.empty {
-  opacity: 0.65;
+  opacity: 0.6;
 }
 .fl-thumb-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
   height: 112px;
-  background: #141414;
-  border-bottom: 1px solid var(--fl-line);
+  background: #080808;
+  border-bottom: 1px solid var(--line);
+  gap: 1px;
 }
 .fl-thumb-strip.single {
   grid-template-columns: 1fr;
 }
 .fl-thumb-strip.double {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr 1fr;
 }
 .fl-thumb-strip img {
   width: 100%;
@@ -350,94 +529,411 @@
 }
 .fl-thumb-placeholder {
   height: 112px;
-  background: var(--fl-surface);
-  border-bottom: 1px solid var(--fl-line);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--fl-fg-3);
-  font-size: 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--muted);
 }
 .fl-day-body {
-  padding: 12px 14px 14px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   flex: 1;
 }
 .fl-day-head {
   display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.fl-day-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.fl-day-name a:hover {
+  text-decoration: underline;
+}
+.fl-day-url {
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  margin-top: 2px;
+}
+
+/* Progress bars inside day cards */
+.fl-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.fl-bar-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 9px 11px;
+}
+.fl-bar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.fl-bar-top strong {
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+.fl-bar-range {
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.fl-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-top: 6px;
+}
+.fl-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink);
+}
+.fl-fill.good {
+  background: var(--fl-good);
+}
+.fl-fill.over {
+  background: var(--fl-orange);
+}
+
+/* Meal rows inside 7-day breakdown cards */
+.fl-meal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.fl-meal-row {
+  padding: 9px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.fl-meal-left {
+  min-width: 0;
+  flex: 1;
+}
+.fl-meal-slot {
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.fl-meal-title {
+  font-size: 0.85rem;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.fl-meal-note {
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.fl-meal-nums {
+  text-align: right;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fl-meal-kcal {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.fl-meal-prot {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--fl-good);
+}
+.fl-meal-range {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.fl-meal-preview {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.fl-meal-preview li {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Pantry table & stepper */
+.fl-table-wrap {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-x: auto;
+  background: var(--surface);
+}
+.fl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+.fl-table th,
+.fl-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.fl-table th {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  background: var(--bg);
+}
+.fl-table th.num,
+.fl-table td.num {
+  text-align: right;
+}
+.fl-table tr:last-child td {
+  border-bottom: 0;
+}
+.fl-table tr:hover td {
+  background: rgba(255, 255, 255, 0.025);
+}
+.fl-stepper {
+  display: inline-flex;
   align-items: center;
+  gap: 6px;
+}
+.fl-step-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.fl-step-btn:hover {
+  background: var(--surface-2);
+}
+.fl-step-qty {
+  min-width: 16px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.fl-prop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.8rem;
+}
+.fl-prop-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.fl-prop-key {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.fl-prop-val {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* Weight chart box & tooltip */
+.fl-chart-box {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 16px;
+  margin-bottom: 24px;
+}
+.fl-chart-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.fl-tooltip {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 248px;
+  background: rgba(10, 10, 10, 0.95);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.78rem;
+  pointer-events: none;
+  z-index: 10;
+}
+.fl-tt-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: flex;
   justify-content: space-between;
   gap: 8px;
 }
-.fl-day-name {
-  font-size: 15px;
-  font-weight: 650;
-}
-.fl-day-url {
-  font-size: 11.5px;
-  color: var(--fl-fg-3);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-.fl-meal-preview {
-  margin: 0;
-  padding-left: 16px;
-  font-size: 12.5px;
-  color: var(--fl-fg-2);
+.fl-tt-row {
   display: flex;
-  flex-direction: column;
-  gap: 3px;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
 }
-.fl-meal-preview li {
-  line-height: 1.35;
+.fl-tt-row span {
+  color: var(--muted);
+}
+.fl-replay-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.fl-replay-bar strong {
+  color: var(--ink);
 }
 
-/* Empty state */
+/* Modal */
+.fl-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(4px);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.fl-modal-card {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+}
+
+/* Empty state & toast */
 .fl-empty {
-  background: var(--fl-surface);
-  border: 1px dashed var(--fl-line-2);
+  border: 1px dashed var(--line-strong);
   border-radius: 8px;
-  padding: 28px 20px;
+  padding: 36px 20px;
   text-align: center;
+  background: var(--surface);
 }
 .fl-empty h2 {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 1.05rem;
   margin: 0 0 6px;
 }
 .fl-empty p {
-  font-size: 13.5px;
-  color: var(--fl-fg-2);
-  margin: 0 0 14px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin: 0 0 16px;
 }
 .fl-quick-links {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
   gap: 8px;
+  flex-wrap: wrap;
 }
-
 .fl-toast {
   position: fixed;
-  bottom: 22px;
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  background: #2f2f2f;
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 8px 14px;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 8px 16px;
   border-radius: 6px;
-  font-size: 13px;
-  z-index: 90;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  font-size: 0.82rem;
+  font-weight: 500;
+  z-index: 120;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
 }
 
-@media (max-width: 920px) {
-  .fl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fl-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 960px) {
+  .fl-metrics,
+  .fl-metrics.cols-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .fl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fl-week-grid {
+    grid-template-columns: 1fr;
+  }
 }
+
 @media (max-width: 640px) {
-  .fl-grid, .fl-week-grid { grid-template-columns: 1fr; }
-  .fl-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fl-page {
+    padding: 24px 0 56px;
+  }
+  .fl-metrics,
+  .fl-metrics.cols-6,
+  .fl-metrics.cols-4,
+  .fl-metrics.cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fl-grid {
+    grid-template-columns: 1fr;
+  }
+  .fl-bars {
+    grid-template-columns: 1fr;
+  }
+  .fl-tooltip {
+    position: static;
+    width: 100%;
+    margin-top: 12px;
+  }
 }

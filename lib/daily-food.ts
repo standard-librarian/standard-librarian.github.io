@@ -77,6 +77,51 @@ export function getWeekEndingSaturday(anchorIso?: string): {
   return { startIso, endIso, dates };
 }
 
+/**
+ * Returns the 7 ISO dates [Sun, Mon, Tue, Wed, Thu, Fri, Sat] for the week
+ * containing `anchorIso` (ending on the upcoming Saturday, or today if Saturday).
+ * Example: Fri 2027-01-01 -> Sat 2027-01-02, so range is 2026-12-27 .. 2027-01-02.
+ */
+export function getCurrentWeekEndingSaturday(anchorIso?: string): {
+  startIso: string;
+  endIso: string;
+  dates: string[];
+} {
+  const base = anchorIso && isValidIsoDate(anchorIso) ? anchorIso : todayCairoISO();
+  const [y, m, d] = base.split("-").map(Number);
+  const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); // 0=Sun .. 6=Sat
+  const daysUntilSat = 6 - dow; // Sun->6 .. Fri->1, Sat->0
+  const endIso = shiftIsoDate(base, daysUntilSat);
+  const startIso = shiftIsoDate(endIso, -6);
+  const dates: string[] = [];
+  for (let i = 0; i < 7; i++) {
+    dates.push(shiftIsoDate(startIso, i));
+  }
+  return { startIso, endIso, dates };
+}
+
+/**
+ * Returns a rolling N-day window ending on `anchorIso` (defaults to Cairo today).
+ * Example: n=7, anchor=2027-01-01 -> 2026-12-26 .. 2027-01-01 (7 dates).
+ */
+export function getLatestNDays(
+  n = 7,
+  anchorIso?: string
+): {
+  startIso: string;
+  endIso: string;
+  dates: string[];
+} {
+  const clamped = Math.max(1, Math.min(31, Math.round(n)));
+  const endIso = anchorIso && isValidIsoDate(anchorIso) ? anchorIso : todayCairoISO();
+  const startIso = shiftIsoDate(endIso, -(clamped - 1));
+  const dates: string[] = [];
+  for (let i = 0; i < clamped; i++) {
+    dates.push(shiftIsoDate(startIso, i));
+  }
+  return { startIso, endIso, dates };
+}
+
 export function formatLongDate(isoDate: string): string {
   const [y, m, d] = isoDate.split("-").map(Number);
   return new Intl.DateTimeFormat("en-US", {

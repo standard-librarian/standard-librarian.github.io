@@ -20,8 +20,9 @@ export const metadata: Metadata = {
 };
 
 function statusBadge(status: string): { label: string; tone: string } {
-  if (status === "on_track") return { label: "On track", tone: "green" };
+  if (status === "on_track") return { label: "Complete", tone: "green" };
   if (status === "maintenance") return { label: "Maintenance", tone: "yellow" };
+  if (status === "partial") return { label: "Partial", tone: "orange" };
   if (status === "in_progress") return { label: "In progress", tone: "blue" };
   return { label: "No log", tone: "gray" };
 }
@@ -45,17 +46,21 @@ export default async function LastWeekPage({
   }));
 
   const loggedDays = dayRows.map((r) => r.log).filter((x): x is NonNullable<typeof x> => x !== null && x.total_calories > 0);
-  const avgKcal = loggedDays.length
-    ? Math.round(loggedDays.reduce((a, d) => a + d.total_calories, 0) / loggedDays.length)
+  const completeDays = loggedDays.filter(
+    (d) => d.status === "on_track" || d.status === "maintenance"
+  );
+  const avgBasis = completeDays.length > 0 ? completeDays : loggedDays;
+  const avgKcal = avgBasis.length
+    ? Math.round(avgBasis.reduce((a, d) => a + d.total_calories, 0) / avgBasis.length)
     : 0;
-  const avgProtein = loggedDays.length
-    ? Math.round(loggedDays.reduce((a, d) => a + d.total_protein, 0) / loggedDays.length)
+  const avgProtein = avgBasis.length
+    ? Math.round(avgBasis.reduce((a, d) => a + d.total_protein, 0) / avgBasis.length)
     : 0;
   const totalWalk = loggedDays.reduce((a, d) => a + d.walk_minutes, 0);
   const avgWater = loggedDays.length
     ? (loggedDays.reduce((a, d) => a + d.water_liters, 0) / loggedDays.length).toFixed(1)
     : "0.0";
-  const onTrackCount = loggedDays.filter((d) => d.total_calories <= DAILY_TARGETS.calories_cap + 100).length;
+  const onTrackCount = completeDays.filter((d) => d.total_calories <= DAILY_TARGETS.calories_cap + 100).length;
 
   // Find latest week that actually has logged data if this week is empty
   const latestLoggedDate = allDays[0]?.date;
@@ -78,7 +83,8 @@ export default async function LastWeekPage({
 
         <div className="fl-nav-group">
           <Link className="fl-btn" href={`/last-week?end=${prevWeekEnd}`}>Prev week</Link>
-          <Link className="fl-btn" href="/last-week">Current</Link>
+          <Link className="fl-btn" href="/this-week">This week</Link>
+          <Link className="fl-btn active" href="/last-week">Last week</Link>
           <Link className="fl-btn" href={`/last-week?end=${nextWeekEnd}`}>Next week</Link>
           <DateJumpInput currentDate={week.endIso} />
           <Link className="fl-btn" href="/foods">Foods</Link>

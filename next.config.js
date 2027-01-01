@@ -8,6 +8,8 @@ const nextConfig = {
       { source: "/macros", destination: "/foods", permanent: false },
       { source: "/log", destination: "/days", permanent: false },
       { source: "/diary", destination: "/days", permanent: false },
+      { source: "/7d", destination: "/foods/latest", permanent: false },
+      { source: "/latest-foods", destination: "/foods/latest", permanent: false },
     ];
   },
 };

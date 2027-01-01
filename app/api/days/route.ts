@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { ensureDailyFoodSchema, getDb } from "@/lib/db";
 import {
+  getCurrentWeekEndingSaturday,
   getWeekEndingSaturday,
   isValidIsoDate,
   loadAllDailyFoods,
@@ -53,6 +54,19 @@ export async function GET(req: NextRequest) {
   }
 
   const allDays = await loadAllDailyFoods();
+
+  if (weekParam === "this" || weekParam === "current") {
+    const wk = getCurrentWeekEndingSaturday(endParam || undefined);
+    const byDate = new Map(allDays.map((d) => [d.date, d]));
+    const days = wk.dates.map((dt) => ({
+      date: dt,
+      log: byDate.get(dt) ?? null,
+    }));
+    return NextResponse.json(
+      { ok: true, start: wk.startIso, end: wk.endIso, days },
+      { headers }
+    );
+  }
 
   if (weekParam === "last" || endParam) {
     const wk = getWeekEndingSaturday(endParam || undefined);
