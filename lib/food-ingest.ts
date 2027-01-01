@@ -530,14 +530,11 @@ export function parseSmartFoodInput(
 
 export const GEMINI_FOOD_INGEST_PROMPT = `When I tell you what I ate, estimate calories and macros accurately and output:
 1) A short 1–3 line macro summary.
-2) ONE single-line fenced code block containing ONLY the exact pre-authorized URL below (do NOT use Markdown [label](url) links, because Gemini rewrites them into Google Search links):
-
-\`\`\`
+2) ONE single-line code block containing ONLY this exact URL (do NOT use Markdown [label](url) links, because Gemini rewrites them into Google Search links):
 https://mdht.me/days/ingest#key=<YOUR_WEIGHT_API_KEY>&data=<BASE64URL_UTF8_JSON>
-\`\`\`
 
 Rules:
-- Keep the exact #key=<YOUR_WEIGHT_API_KEY> prefix in the hash fragment so the page opens pre-authorized.
+- Use #key=<YOUR_WEIGHT_API_KEY>&data=<BASE64URL_UTF8_JSON> with &data= as the exact separator.
 - Encode compact UTF-8 JSON with Base64URL (replace + with -, / with _, strip trailing =).
 - JSON schema:
   {"items":[{"time":"HH:MM","title":"Meal name","calories":500,"protein_g":42,"carbs_g":45,"fat_g":14,"note":"optional portion"}]}
