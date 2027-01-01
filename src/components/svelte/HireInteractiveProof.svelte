@@ -409,7 +409,7 @@
     Skip back-and-forth scheduling. Drop your stack or bottleneck — I reply within 12 hours with concrete technical thoughts and a fixed quote.
   </p>
 
-  <form onsubmit={handleInquirySubmit} style="display: grid; gap: 14px">
+  <form onsubmit={handleInquirySubmit} style="position: relative; display: grid; gap: 14px">
     <input
       type="text"
       name="website"
@@ -417,7 +417,7 @@
       tabindex={-1}
       autocomplete="off"
       aria-hidden="true"
-      style="position: absolute; left: -9999px; width: 1px; height: 1px"
+      style="position: absolute; inset: 0; opacity: 0; pointer-events: none; width: 0; height: 0; margin: 0; padding: 0; border: 0; overflow: hidden"
     />
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">

@@ -21,6 +21,8 @@
 html {
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
+    max-width: 100%;
+    overflow-x: clip;
 }
 
 @media (min-width: 721px) {
@@ -44,6 +46,8 @@ body {
         -apple-system,
         sans-serif;
     line-height: 1.7;
+    max-width: 100%;
+    overflow-x: clip;
 }
 
 a {
@@ -53,17 +57,47 @@ a {
 
 main {
     flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
 }
 
 .page {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    max-width: 100%;
+    overflow-x: clip;
 }
 
 .container {
     width: min(1100px, 92%);
+    max-width: 100%;
     margin: 0 auto;
+}
+
+.mermaid-block {
+    margin: 24px 0;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.mermaid-block svg {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin: 0 auto;
+}
+
+.hero-split > *,
+.posts-layout > *,
+.split > * {
+    min-width: 0;
+}
+
+input[type="date"] {
+    min-width: 0;
+    max-width: 100%;
 }
 
 .site-header {
@@ -992,8 +1026,7 @@ main {
         justify-content: space-between;
         font-size: 0.67rem;
         letter-spacing: 0.02em;
-        overflow-x: auto;
-        scrollbar-width: none;
+        overflow-x: clip;
         padding: 2px 0;
     }
 

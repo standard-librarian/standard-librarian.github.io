@@ -24,10 +24,12 @@
   --fl-orange-fg: var(--fl-orange);
 
   width: min(920px, 92%);
+  max-width: 100%;
   margin: 0 auto;
   padding: 44px 0 88px;
   color: var(--ink);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
 }
 
 .fl-page.wide {
@@ -1406,7 +1408,9 @@
   .fl-rhythm-grid.cols-8 {
     grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 4px;
-    overflow-x: auto;
+  }
+  .fl-rhythm-grid > * {
+    min-width: 0;
   }
   .fl-rhythm-day {
     padding: 8px 3px 7px;
@@ -1454,18 +1458,13 @@
   }
   .fl-milestones {
     display: flex;
-    overflow-x: auto;
-    gap: 8px;
-    padding-bottom: 4px;
-    scrollbar-width: none;
-  }
-  .fl-milestones::-webkit-scrollbar {
-    display: none;
+    flex-wrap: wrap;
+    gap: 6px;
   }
   .fl-ms-node {
-    flex: 0 0 auto;
-    min-width: 112px;
-    padding: 10px 12px;
+    flex: 1 1 calc(33.33% - 6px);
+    min-width: 0;
+    padding: 10px 10px;
   }
   .fl-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
