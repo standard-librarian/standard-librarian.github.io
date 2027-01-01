@@ -1,6 +1,9 @@
 import { unstable_cache } from "next/cache";
 import { ensureWeightsSchema, getDb } from "@/lib/db";
 import { BASELINE_WEIGHTS, type WeightEntry } from "@/lib/weights-baseline";
+import { avgDieterDeltaAtWeek } from "@/lib/avg-dieter";
+
+export { avgDieterDeltaAtWeek };
 
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const DAY_MS = 86_400_000;
@@ -44,18 +47,6 @@ function round1(n: number): number {
 
 function round2(n: number): number {
   return Math.round(n * 100) / 100;
-}
-
-/**
- * Purely elapsed-time shift-invariant benchmark curve (average behavioral dieter delta from Day 0).
- * Does not depend on absolute weight in any way.
- */
-export function avgDieterDeltaAtWeek(wk: number): number {
-  if (wk <= 0) return 0;
-  // Classic behavioral weight-loss curve: peaks around -10.2 kg near week 24, then partially regains
-  const loss = -10.2 * (1 - Math.exp(-wk / 10.5));
-  const regain = wk > 20 ? 0.115 * (wk - 20) : 0;
-  return round2(Math.min(0, loss + regain));
 }
 
 async function loadMergedWeightsUncached(): Promise<WeightEntry[]> {

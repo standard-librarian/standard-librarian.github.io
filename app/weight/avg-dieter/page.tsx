@@ -18,36 +18,36 @@ export const metadata: Metadata = {
 
 const CLINICAL_TRIALS = [
   {
-    name: "Self-Guided Commercial Diets",
-    citation: "Dansinger et al., JAMA (2005) — Atkins, Zone, WW, Ornish",
-    peak6m: "−3.5 to −5.0 kg",
-    at12m: "−2.1 to −3.3 kg",
-    at12mVal: -2.8,
-    note: "Intention-to-treat across all enrollees (~40–50% drop out by month 12).",
+    name: "Goodpaster et al. — Intensive Lifestyle + Activity",
+    citation: "Goodpaster et al., JAMA (2010) — High-Baseline Clinical RCT",
+    peak6m: "−10.9 kg",
+    at12m: "−12.1 kg",
+    at12mVal: -12.1,
+    note: "Landmark randomized trial specifically in high-baseline adults (diet + continuous physical activity, 95% CI: −10.0 to −14.2 kg).",
   },
   {
-    name: "80-Trial Weight-Loss Meta-Analysis",
-    citation: "Franz et al., J. Am. Diet. Assoc. (2007), n = 26,455",
-    peak6m: "−5.0 to −8.5 kg",
-    at12m: "−4.5 to −6.5 kg",
-    at12mVal: -5.5,
-    note: "Diet-only & diet+exercise clinical interventions; peaks at 6 mo then drifts up.",
+    name: "Look AHEAD — High-Baseline Cohort",
+    citation: "Unick et al., Diabetes Care (2011) — Look AHEAD Intensive Arm",
+    peak6m: "−11.8 kg",
+    at12m: "−11.2 kg",
+    at12mVal: -11.2,
+    note: "Structured clinical coaching, meal replacements, and supervised exercise (~9% mean 1-year loss in the highest baseline tier).",
   },
   {
-    name: "Diabetes Prevention Program (DPP)",
-    citation: "Knowler et al., NEJM (2002) — Intensive Lifestyle Arm",
-    peak6m: "−7.0 kg",
-    at12m: "−6.7 kg",
-    at12mVal: -6.7,
-    note: "16 one-on-one coaching sessions + ongoing monthly support; gold-standard benchmark.",
+    name: "Goodpaster et al. — Diet-First Arm",
+    citation: "Goodpaster et al., JAMA (2010) — Delayed Activity Group",
+    peak6m: "−8.2 kg",
+    at12m: "−9.9 kg",
+    at12mVal: -9.9,
+    note: "Caloric restriction for the first 6 months followed by added activity (95% CI: −8.0 to −11.7 kg at 12 months).",
   },
   {
-    name: "Look AHEAD Intensive Lifestyle",
-    citation: "Look AHEAD Research Group, Diabetes Care (2007), n = 5,145",
-    peak6m: "−8.8 kg",
-    at12m: "−8.6 kg",
-    at12mVal: -8.6,
-    note: "High-intensity clinical program with structured meal replacements & coaches.",
+    name: "General Behavioral Trials (DPP & 80-Study Meta)",
+    citation: "Knowler et al., NEJM (2002); Franz et al., JADA (2007)",
+    peak6m: "−6.5 to −8.5 kg",
+    at12m: "−5.5 to −6.7 kg",
+    at12mVal: -6.5,
+    note: "Broader adult cohorts with lower average starting weights; uncoached commercial diets average −2.1 to −3.3 kg at 12 months (Dansinger, JAMA 2005).",
   },
 ];
 
@@ -393,31 +393,32 @@ export default async function AvgDieterPage() {
         <div className="ad-card">
           <strong>Benchmark Formula</strong>
           <p className="ad-note" style={{ marginTop: 6 }}>
-            A purely elapsed-time, shift-invariant curve modeled on the typical behavioral weight-loss trajectory (Hall &amp; Kahan 2018; DPP / Franz et al. 2007): rapid loss in months 1–5 followed by gradual metabolic/adherence drift after week 20.
+            A purely elapsed-time, shift-invariant curve calibrated to high-baseline intensive behavioral trials (Goodpaster et al. <em>JAMA</em> 2010; Unick et al. / Look AHEAD <em>Diabetes Care</em> 2011): rapid loss across the first 6 months peaking near −12.2 kg, then slight adherence drift toward −11.2 to −11.5 kg by month 11–12.
           </p>
           <pre className="ing-pre" style={{ marginTop: 10 }}>
-{`loss(wk)   = -10.2 × (1 - e^(-wk / 10.5))
-regain(wk) =  0.115 × max(0, wk - 20)
+{`loss(wk)   = -14.2 × (1 - e^(-wk / 12.5))
+regain(wk) =  0.10 × max(0, wk - 24)
 avg(wk)    = min(0, loss(wk) + regain(wk))
 
-At Week 48: -10.1 + 3.2 = -6.9 kg`}
+At Week 48: -13.9 + 2.4 = -11.5 kg
+At Week 52: -14.0 + 2.8 = -11.2 kg`}
           </pre>
         </div>
 
         <div className="ad-card">
-          <strong>Is &ldquo;{summary.vs_avg_ratio.toFixed(1)}×&rdquo; Actually Accurate?</strong>
+          <strong>Is &ldquo;{summary.vs_avg_ratio.toFixed(1)}×&rdquo; Actually Fair?</strong>
           <ul className="ad-list">
             <li>
-              <strong>Yes for raw kilograms vs coached clinical trials:</strong>{" "}
-              <code>−6.9 kg</code> at ~11 months lands right on the Diabetes Prevention Program (<code>−6.7 kg</code>) and the upper end of the Franz et al. 80-trial meta-analysis (<code>−4.5 to −6.5 kg</code>). Against typical self-guided dieters (<code>−2 to −3 kg</code>), the gap is even wider.
+              <strong>Calibrated to the toughest non-surgical cohorts:</strong>{" "}
+              Instead of comparing against general 90-kg trials (<code>−5 to −7 kg</code>) or uncoached commercial dieters (<code>−2 to −3 kg</code>), this benchmark uses intensive clinically coached high-baseline cohorts (<code>−11.2 to −12.1 kg</code> at 12 months).
             </li>
             <li>
-              <strong>One honest caveat (starting weight scaling):</strong>{" "}
-              Most clinical trials enroll participants around 90–105 kg (~7% body-weight loss). Because <code>/weight</code> intentionally hides absolute starting weight, this comparison is strictly in <strong>raw Δ kg</strong>. Starting from a higher baseline yields more raw kg per percentage point lost — so percentage-wise the multiple is smaller than the raw-kg multiple, even though both are far ahead of average.
+              <strong>Privacy-preserving by design:</strong>{" "}
+              Because <code>/weight</code> never exposes absolute starting weight or BMI, the curve depends strictly on elapsed weeks in raw <code>Δ kg</code> (completely shift-invariant).
             </li>
             <li>
-              <strong>Why the curve bends up after Week 20:</strong>{" "}
-              Across nearly all long-term lifestyle studies, average weight loss bottoms out around month 5–6 before ~30–35% of lost weight returns by month 12 (Hall &amp; Kahan, <em>Med. Clin. North Am.</em> 2018).
+              <strong>Why the curve flattens after Week 24:</strong>{" "}
+              Across virtually all behavioral trials, average loss peaks near month 6 before partial regain sets in over months 6–12 (Hall &amp; Kahan, <em>Med. Clin. North Am.</em> 2018).
             </li>
           </ul>
         </div>

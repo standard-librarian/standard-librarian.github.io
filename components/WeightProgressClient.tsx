@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { avgDieterDeltaAtWeek } from "@/lib/avg-dieter";
 import type { WeightProgressPoint, WeightProgressSummary } from "@/lib/weights";
 import { CopyLinkButton } from "@/components/FoodLogClient";
 
@@ -32,13 +33,6 @@ function fmtDelta(v: number): string {
 function fmtRate(v: number): string {
   if (Math.abs(v) < 0.005) return "0.00 kg/wk";
   return `${v > 0 ? "+" : "−"}${Math.abs(v).toFixed(2)} kg/wk`;
-}
-
-function avgDieterAtWeek(wk: number): number {
-  if (wk <= 0) return 0;
-  const loss = -10.2 * (1 - Math.exp(-wk / 10.5));
-  const regain = wk > 20 ? 0.115 * (wk - 20) : 0;
-  return Math.round(Math.min(0, loss + regain) * 100) / 100;
 }
 
 function getAudioContext(ref: React.MutableRefObject<AudioContext | null>): AudioContext | null {
@@ -260,7 +254,7 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
       const ms = startMs + clampedW * 7 * DAY_MS;
       out.push({
         x: padL + ((ms - startMs) / spanMs) * plotW,
-        y: padT + ((maxY - avgDieterAtWeek(clampedW)) / Math.max(1, maxY - minY)) * plotH,
+        y: padT + ((maxY - avgDieterDeltaAtWeek(clampedW)) / Math.max(1, maxY - minY)) * plotH,
       });
     }
     return out;
