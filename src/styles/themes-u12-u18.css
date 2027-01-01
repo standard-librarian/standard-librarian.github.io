@@ -409,21 +409,25 @@ html[data-theme="crimson"] .fl-fill.over {
 
 /* Keep dark-styled charts/instruments cleanly framed on light Swiss paper */
 html[data-theme="crimson"] .wv-instrument,
-html[data-theme="crimson"] .fl-sankey-shell,
-html[data-theme="crimson"] .code-block,
-html[data-theme="crimson"] .mdx-pre {
+html[data-theme="crimson"] .fl-sankey-shell {
+  --bg: #0d0d10;
+  --surface: #181820;
+  --surface-2: #22222c;
+  --ink: #f4f4f6;
+  --muted: #9a9aa6;
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --fl-good: #4ade80;
   background: #0d0d10;
   color: #f4f4f6;
   border-color: #0d0d0f;
 }
 
-html[data-theme="crimson"] .wv-instrument *,
-html[data-theme="crimson"] .fl-sankey-shell * {
-  --ink: #f4f4f6;
-  --muted: #9a9aa6;
-  --line: rgba(255, 255, 255, 0.1);
-  --line-strong: rgba(255, 255, 255, 0.22);
-  --fl-good: #4ade80;
+html[data-theme="crimson"] .code-block,
+html[data-theme="crimson"] .mdx-pre {
+  background: #0d0d10;
+  color: #f4f4f6;
+  border-color: #0d0d0f;
 }
 
 html[data-theme="crimson"] .emoji-picker {
@@ -813,21 +817,25 @@ html[data-theme="platinum"] .fl-fill.good {
 }
 
 html[data-theme="platinum"] .wv-instrument,
-html[data-theme="platinum"] .fl-sankey-shell,
-html[data-theme="platinum"] .code-block,
-html[data-theme="platinum"] .mdx-pre {
+html[data-theme="platinum"] .fl-sankey-shell {
+  --bg: #111116;
+  --surface: #1b1b24;
+  --surface-2: #252530;
+  --ink: #f4f4f6;
+  --muted: #9a9aa6;
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --fl-good: #4ade80;
   background: #111116;
   color: #f4f4f6;
   border: 2px solid #000000;
 }
 
-html[data-theme="platinum"] .wv-instrument *,
-html[data-theme="platinum"] .fl-sankey-shell * {
-  --ink: #f4f4f6;
-  --muted: #9a9aa6;
-  --line: rgba(255, 255, 255, 0.1);
-  --line-strong: rgba(255, 255, 255, 0.22);
-  --fl-good: #4ade80;
+html[data-theme="platinum"] .code-block,
+html[data-theme="platinum"] .mdx-pre {
+  background: #111116;
+  color: #f4f4f6;
+  border: 2px solid #000000;
 }
 
 html[data-theme="platinum"] .emoji-picker {
@@ -839,6 +847,16 @@ html[data-theme="platinum"] .emoji-picker {
   html[data-theme="platinum"] main {
     width: calc(100% - 14px);
     margin: 10px auto 18px;
+  }
+
+  html[data-theme="platinum"] .nav-links {
+    font-size: 0.68rem;
+    gap: 2px;
+    letter-spacing: 0;
+  }
+
+  html[data-theme="platinum"] .nav-links a {
+    padding: 2px 3px;
   }
 }
 
