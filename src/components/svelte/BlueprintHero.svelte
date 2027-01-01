@@ -351,7 +351,7 @@
               </div>
               <div>
                 <dt>Site Engine</dt>
-                <dd>Astro 5 + Svelte 5 + SW v8 (~1ms cache)</dd>
+                <dd>Astro 5 + Svelte 5 + SW v9 (~1ms cache)</dd>
               </div>
               {#if latestPostSlug && latestPostTitle}
                 <div>

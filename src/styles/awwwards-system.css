@@ -1257,7 +1257,9 @@
     box-shadow: 0 20px 48px rgba(0, 0, 0, 0.72);
   }
 
-  .toc-rail.is-open .toc-drawer {
+  .toc-rail.is-open .toc-drawer,
+  .toc-rail:hover .toc-drawer,
+  .toc-rail:focus-within .toc-drawer {
     opacity: 1;
     pointer-events: auto;
     transform: translateY(-50%) translateX(0);
