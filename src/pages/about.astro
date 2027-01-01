@@ -2,6 +2,7 @@
 import BaseLayout from "@/src/layouts/BaseLayout.astro";
 import MdhtPortrait from "@/src/components/svelte/MdhtPortrait.svelte";
 import MermaidHydrator from "@/src/components/svelte/MermaidHydrator.svelte";
+import LibrarySpines from "@/src/components/svelte/LibrarySpines.svelte";
 import { getPageBySlug } from "@/lib/pages";
 import { renderMarkdownToHtml } from "@/lib/markdown";
 
@@ -36,6 +37,12 @@ const rendered = await renderMarkdownToHtml(contentWithoutHero);
           </div>
         )}
         <div set:html={rendered.html} />
+        <div class="ch-divider">
+          <span class="ch-code"><em>02</em> // Bookshelf</span>
+          <span class="ch-rule" aria-hidden="true"></span>
+          <a class="ch-action" href="/now">/now →</a>
+        </div>
+        <LibrarySpines client:visible />
         {rendered.hasMermaid && <MermaidHydrator client:idle />}
       </div>
     </div>

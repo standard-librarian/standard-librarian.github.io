@@ -2,6 +2,7 @@
 import "@/src/styles/post-article.css";
 import BaseLayout from "@/src/layouts/BaseLayout.astro";
 import PostEnhancements from "@/src/components/svelte/PostEnhancements.svelte";
+import PostTickToc from "@/src/components/svelte/PostTickToc.svelte";
 import MermaidHydrator from "@/src/components/svelte/MermaidHydrator.svelte";
 import { getPostBySlug, getPostSummaries } from "@/lib/posts";
 import { renderMarkdownToHtml } from "@/lib/markdown";
@@ -39,6 +40,8 @@ const olderPost =
   description={post.summary}
   noIndex={post.isUnlisted}
 >
+  <PostTickToc client:idle />
+
   <section class="post-shell">
     <div class="container" style="max-width: 780px;">
       <header class="post-header reveal">

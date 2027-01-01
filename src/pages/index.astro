@@ -1,27 +1,35 @@
 ---
 import BaseLayout from "@/src/layouts/BaseLayout.astro";
-import InteractiveTerminal from "@/src/components/svelte/InteractiveTerminal.svelte";
-import McpQuickCopy from "@/src/components/svelte/McpQuickCopy.svelte";
+import BlueprintHero from "@/src/components/svelte/BlueprintHero.svelte";
+import AwsSftpCostComparator from "@/src/components/svelte/AwsSftpCostComparator.svelte";
+import EdgeLatencyProof from "@/src/components/svelte/EdgeLatencyProof.svelte";
+import LibrarySpines from "@/src/components/svelte/LibrarySpines.svelte";
 import { getPostSummaries } from "@/lib/posts";
+import { buildPublicWeightProgress, loadMergedWeights } from "@/lib/weights";
 
 Astro.response.headers.set("Cache-Control", "public, s-maxage=300, stale-while-revalidate=3600");
 
-const posts = (await getPostSummaries()).slice(0, 3);
+const [allPosts, weightEntries] = await Promise.all([
+  getPostSummaries(),
+  loadMergedWeights().catch(() => []),
+]);
 
-const terminalCommands: Record<string, string> = {
-  whoami: "Mdht — senior backend & AI systems engineer, occasional writer.",
-  "cat about.txt":
-    "I build Go microservices, deterministic AI agents & MCP servers,\nread old books, and write interactive explainers.",
-  "curl -s mdht.me/api/mcp | jq .tools":
-    "get_profile_and_resume   search_writing   read_post\nget_oss_projects   estimate_consulting_sprint   submit_project_inquiry",
-  "echo $STACK": "Go, TypeScript, Postgres, Redis, RabbitMQ, MCP",
-};
+const posts = allPosts.slice(0, 4);
+const latestPost = posts[0];
+
+// Strictly relative / shift-invariant progress only (zero absolute weights)
+const weightSummary =
+  weightEntries.length > 0 ? buildPublicWeightProgress(weightEntries) : null;
+const weightDeltaLabel = weightSummary
+  ? `${weightSummary.total_delta_kg > 0 ? "+" : "−"}${Math.abs(weightSummary.total_delta_kg).toFixed(1)} kg`
+  : "−37.2 kg";
+const weightWeeks = weightSummary ? Math.round(weightSummary.total_weeks) : 48;
 
 const featuredSystems = [
   {
     name: "sftpgo-manager",
     tag: "Go · Cloud Savings",
-    desc: "Self-hosted multi-tenant SFTP replacing AWS Transfer Family ($0.30/GB eliminated).",
+    desc: "Self-hosted multi-tenant SFTP replacing AWS Transfer Family ($0.30/hr + $0.04/GB eliminated).",
     href: "https://github.com/standard-librarian/sftpgo-manager",
   },
   {
@@ -46,44 +54,25 @@ const featuredSystems = [
 ---
 
 <BaseLayout>
-  <section class="hero">
-    <div class="container reveal">
-      <div class="hero-split">
-        <div>
-          <a
-            href="/hire"
-            class="tag"
-            style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; border: 1px solid rgba(34, 197, 94, 0.35); color: #86efac; background: rgba(34, 197, 94, 0.07); font-family: var(--font-mono); font-size: 0.76rem;"
-          >
-            <span class="live-dot" aria-hidden="true"></span>
-            Available for Go &amp; AI/MCP Sprints →
-          </a>
-          <h1 class="hero-title">Mdht</h1>
-          <p class="hero-lead">
-            Senior backend &amp; AI systems engineer. I build Go backends, custom MCP servers,
-            and interactive explainers about what I learn.
-          </p>
-          <div class="hero-cta">
-            <a class="btn primary" href="/posts">Read the notes</a>
-            <a class="btn ghost" href="/hire">Hire / Consulting</a>
-            <a class="btn ghost" href="/oss">Open Source</a>
-          </div>
-          <McpQuickCopy client:idle />
-        </div>
-        <div class="hero-terminal-col">
-          <InteractiveTerminal commands={terminalCommands} autoplay client:load />
-        </div>
-      </div>
-    </div>
-  </section>
+  <BlueprintHero
+    postCount={allPosts.length}
+    weightDeltaLabel={weightDeltaLabel}
+    weightWeeks={weightWeeks}
+    latestPostSlug={latestPost?.slug}
+    latestPostTitle={latestPost?.title}
+    client:load
+  />
 
-  <section class="section">
+  <section class="section" style="padding-top: 8px;">
     <div class="container">
+      <!-- #070 Chapter 01 -->
+      <div class="ch-divider is-compact">
+        <span class="ch-code"><em>01</em> // Field Notes</span>
+        <span class="ch-rule" aria-hidden="true"></span>
+        <a class="ch-action" href="/posts">All {allPosts.length} posts →</a>
+      </div>
+
       <div class="reveal delay-1">
-        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 18px;">
-          <h2 class="section-title" style="margin: 0;">Writing</h2>
-          <a href="/posts" style="font-size: 0.86rem; color: var(--muted);">All posts →</a>
-        </div>
         <div class="post-list">
           {posts.map((post, idx) => (
             <div class="post-list-item">
@@ -115,11 +104,14 @@ const featuredSystems = [
         </div>
       </div>
 
-      <div class="reveal delay-1" style="margin-top: 64px;">
-        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px 14px; flex-wrap: wrap; margin-bottom: 18px;">
-          <h2 class="section-title" style="margin: 0;">Selected Systems &amp; OSS</h2>
-          <a href="/oss" style="font-size: 0.86rem; color: var(--muted); white-space: nowrap;">GitHub activity →</a>
-        </div>
+      <!-- #070 Chapter 02 -->
+      <div class="ch-divider">
+        <span class="ch-code"><em>02</em> // Systems &amp; Proof</span>
+        <span class="ch-rule" aria-hidden="true"></span>
+        <a class="ch-action" href="/oss">GitHub activity →</a>
+      </div>
+
+      <div class="reveal delay-1">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;">
           {featuredSystems.map((item) => (
             <a
@@ -139,6 +131,22 @@ const featuredSystems = [
             </a>
           ))}
         </div>
+
+        <div class="proof-duo">
+          <AwsSftpCostComparator client:visible />
+          <EdgeLatencyProof client:visible />
+        </div>
+      </div>
+
+      <!-- #070 Chapter 03 -->
+      <div class="ch-divider">
+        <span class="ch-code"><em>03</em> // Library Shelf</span>
+        <span class="ch-rule" aria-hidden="true"></span>
+        <a class="ch-action" href="/about">About &amp; reading →</a>
+      </div>
+
+      <div class="reveal delay-1">
+        <LibrarySpines client:visible />
       </div>
     </div>
   </section>

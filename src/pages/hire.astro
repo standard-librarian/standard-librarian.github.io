@@ -2,6 +2,7 @@
 import "@/src/styles/resume.css";
 import BaseLayout from "@/src/layouts/BaseLayout.astro";
 import HireInteractiveProof from "@/src/components/svelte/HireInteractiveProof.svelte";
+import AwsSftpCostComparator from "@/src/components/svelte/AwsSftpCostComparator.svelte";
 
 Astro.response.headers.set("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
 
@@ -129,7 +130,21 @@ const proofLinks = [
 
         <HireInteractiveProof client:visible />
 
+        <div class="ch-divider is-compact">
+          <span class="ch-code"><em>01</em> // Cloud Cost Reduction Proof</span>
+          <span class="ch-rule" aria-hidden="true"></span>
+          <a class="ch-action" href="/oss">OSS proof →</a>
+        </div>
+        <div style="margin-bottom: 48px;">
+          <AwsSftpCostComparator client:visible />
+        </div>
+
         <div style="margin-bottom: 56px;">
+          <div class="ch-divider is-compact">
+            <span class="ch-code"><em>02</em> // Engagements</span>
+            <span class="ch-rule" aria-hidden="true"></span>
+            <span class="ch-action">Fixed-scope &amp; retainers</span>
+          </div>
           <h2 class="section-title">How We Can Work Together</h2>
           <div style="display: grid; gap: 20px;">
             {offers.map((offer) => (

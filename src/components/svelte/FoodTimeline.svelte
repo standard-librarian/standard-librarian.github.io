@@ -2,6 +2,7 @@
   import { DAILY_TARGETS, type DailyFoodLog } from "@/lib/daily-food-baseline";
   import { DOW_SHORT, dateToPath, formatShortDate, parseIsoUtc } from "@/lib/core/date";
   import MealSankey from "./MealSankey.svelte";
+  import MacroSequencer from "./MacroSequencer.svelte";
 
   interface Props {
     dates: string[];
@@ -73,6 +74,15 @@
     selectedIso
       ? `${formatShortDate(selectedIso)} · single-day flow from meals into protein & remaining kcal`
       : `Daily average across ${sankeyLogs.length} logged day${sankeyLogs.length === 1 ? "" : "s"} · tap a day above to inspect solo`
+  );
+
+  const sequencerLog = $derived<DailyFoodLog | null>(
+    selectedIso
+      ? (byDate.get(selectedIso) ?? null)
+      : ([...dates]
+          .reverse()
+          .map((iso) => byDate.get(iso))
+          .find((d): d is DailyFoodLog => Boolean(d && d.items.length > 0)) ?? null)
   );
 
   const maxBarKcal = $derived(
@@ -188,6 +198,8 @@
     {/each}
   </div>
 </section>
+
+<MacroSequencer log={sequencerLog} />
 
 <MealSankey logs={sankeyLogs} scopeLabel={sankeyScope} />
 

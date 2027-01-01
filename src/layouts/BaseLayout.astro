@@ -1,7 +1,10 @@
 ---
 import "@/src/styles/globals.css";
+import "@/src/styles/awwwards-system.css";
 import { site } from "@/lib/site";
 import CommandPalette from "@/src/components/svelte/CommandPalette.svelte";
+import SwissIndex from "@/src/components/svelte/SwissIndex.svelte";
+import ReadingProgressPill from "@/src/components/svelte/ReadingProgressPill.svelte";
 
 interface Props {
   title?: string;
@@ -23,6 +26,16 @@ const NAV_ITEMS = [
   { href: "/about", label: "About" },
   { href: "/resume", label: "Resume" },
   { href: "/hire", label: "Hire" },
+];
+
+const RAIL_ITEMS = [
+  { href: "/", code: "01", label: "Home" },
+  { href: "/posts", code: "02", label: "Writing" },
+  { href: "/foods", code: "03", label: "Foods" },
+  { href: "/weight", code: "04", label: "Weight" },
+  { href: "/oss", code: "05", label: "OSS" },
+  { href: "/about", code: "06", label: "About" },
+  { href: "/hire", code: "07", label: "Hire" },
 ];
 
 const SPECULATION_RULES = JSON.stringify({
@@ -78,7 +91,7 @@ const SPECULATION_RULES = JSON.stringify({
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400..700&display=swap"
       rel="stylesheet"
     />
     <meta property="og:title" content={fullTitle} />
@@ -99,8 +112,57 @@ const SPECULATION_RULES = JSON.stringify({
     <slot name="head" />
   </head>
   <body>
+    <!-- #006 Linear-Style Left Architectural Rail (Desktop >= 1240px) -->
+    <aside class="arch-rail no-print" aria-label="Architectural navigation rail">
+      <div class="arch-rail-top">
+        <a href="/" class="arch-rail-mark" aria-label="Home">M.</a>
+      </div>
+
+      <nav class="arch-rail-nav" aria-label="Quick routes">
+        {RAIL_ITEMS.map((item) => {
+          const active =
+            item.href === "/"
+              ? pathname === "/"
+              : pathname === item.href || pathname.startsWith(`${item.href}/`);
+          return (
+            <a
+              href={item.href}
+              class={`arch-rail-item ${active ? "is-active" : ""}`}
+              aria-current={active ? "page" : undefined}
+              aria-label={item.label}
+            >
+              <span>{item.code}</span>
+              <span class="arch-rail-tip">{item.label}</span>
+            </a>
+          );
+        })}
+      </nav>
+
+      <div class="arch-rail-bot">
+        <button
+          type="button"
+          class="arch-rail-item"
+          data-open-search
+          aria-label="Search site"
+        >
+          <span>/</span>
+          <span class="arch-rail-tip">Search ⌘K</span>
+        </button>
+        <button
+          type="button"
+          class="arch-rail-item"
+          data-open-index
+          aria-label="Open Swiss Index"
+        >
+          <span>≡</span>
+          <span class="arch-rail-tip">Index (M)</span>
+        </button>
+      </div>
+    </aside>
+
     <div class="page">
-      <header class="site-header">
+      <!-- #005 Minimal Bar + #043 Scroll-Aware Smart-Hide Navbar -->
+      <header class="site-header" id="mdht-site-header">
         <div class="container">
           <div class="nav-shell">
             <a class="logo" href="/">Mdht</a>
@@ -122,50 +184,107 @@ const SPECULATION_RULES = JSON.stringify({
                 );
               })}
             </nav>
-            <button
-              class="search-trigger"
-              type="button"
-              id="mdht-search-trigger"
-              aria-label="Search site"
-            >
-              <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5" />
-                <path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-              </svg>
-              <span class="search-label">Search</span>
-              <span class="search-keys">
-                <kbd class="search-key">⌘</kbd>
-                <kbd class="search-key">K</kbd>
-              </span>
-            </button>
+            <div class="nav-actions">
+              <button
+                class="search-trigger"
+                type="button"
+                id="mdht-search-trigger"
+                data-open-search
+                aria-label="Search site"
+              >
+                <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                <span class="search-label">Search</span>
+                <span class="search-keys">
+                  <kbd class="search-key">⌘</kbd>
+                  <kbd class="search-key">K</kbd>
+                </span>
+              </button>
+              <button
+                class="index-trigger"
+                type="button"
+                id="mdht-index-trigger"
+                data-open-index
+                aria-label="Open full-screen Swiss Index"
+              >
+                <span class="index-trigger-dots" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i>
+                </span>
+                <span>Index</span>
+              </button>
+            </div>
           </div>
         </div>
         <div class="scroll-progress" id="mdht-scroll-progress" aria-hidden="true"></div>
       </header>
 
       <CommandPalette client:idle />
+      <SwissIndex pathname={pathname} client:idle />
+      <ReadingProgressPill client:idle />
 
       <main>
         <slot />
       </main>
 
-      <footer class="site-footer">
-        <div class="container footer-grid">
-          <div>
-            <p class="footer-title">{site.title}</p>
-            <p class="footer-copy">Backend &amp; AI systems engineering — Go, MCP, distributed infra.</p>
-            <p class="footer-status">
-              <span class="live-dot" aria-hidden="true"></span>
-              <span>Cairo · <span id="mdht-cairo-time">--:--</span> EET · Available for Go &amp; AI sprints</span>
-            </p>
+      <!-- #032 Monumental Full-Bleed Swiss Footer -->
+      <footer class="swiss-footer">
+        <div class="container">
+          <div class="sf-columns">
+            <div class="sf-brand-col">
+              <p class="footer-title">{site.title}</p>
+              <p class="footer-copy" style="margin: 0; color: var(--muted); font-size: 0.9rem; max-width: 34ch;">
+                Backend &amp; AI systems engineering — Go microservices, deterministic MCP servers, and public notebooks.
+              </p>
+              <p class="footer-status">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>Cairo · <span id="mdht-cairo-time">--:--</span> EET · Available for Go &amp; AI sprints</span>
+              </p>
+            </div>
+
+            <div>
+              <h3 class="sf-col-head">01 // Index</h3>
+              <ul class="sf-list">
+                <li><a href="/">Home</a></li>
+                <li><a href="/posts">Writing</a></li>
+                <li><a href="/oss">Open Source</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/resume">Resume</a></li>
+                <li><a href="/hire">Hire / Consulting</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="sf-col-head">02 // Live Logs</h3>
+              <ul class="sf-list">
+                <li><a href="/foods">Foods &amp; Macro Synth</a></li>
+                <li><a href="/foods/latest">Latest 7 Days</a></li>
+                <li><a href="/days">Daily Archive</a></li>
+                <li><a href="/weight">Weight Progress</a></li>
+                <li><a href="/now">/now</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="sf-col-head">03 // Protocols</h3>
+              <ul class="sf-list">
+                <li><a href="/api/mcp">MCP Endpoint (7 tools)</a></li>
+                <li><a href="/llms.txt">llms.txt</a></li>
+                <li><a href="/rss.xml">RSS Feed</a></li>
+                <li><a href={site.socials.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+                <li><a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+              </ul>
+            </div>
           </div>
-          <div class="footer-links">
-            <a href="/hire">Hire</a>
-            <a href="/api/mcp">MCP</a>
-            <a href="/llms.txt">llms.txt</a>
-            <a href="/rss.xml">RSS</a>
-            <a href={site.socials.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+          <div class="sf-monument-wrap" aria-hidden="true">
+            <p class="sf-monument">MDHT.ME</p>
+          </div>
+
+          <div class="sf-bottom">
+            <span>Astro 5 · Svelte 5 · SW v7 Offline-First</span>
+            <span>Press / or ⌘K to search · Press M for Swiss Index</span>
           </div>
         </div>
       </footer>
@@ -174,10 +293,41 @@ const SPECULATION_RULES = JSON.stringify({
     <script type="speculationrules" set:html={SPECULATION_RULES} />
     <script is:inline>
       (function () {
-        var btn = document.getElementById("mdht-search-trigger");
-        if (btn) {
-          btn.addEventListener("click", function () {
+        document.querySelectorAll("[data-open-search]").forEach(function (el) {
+          el.addEventListener("click", function () {
             window.dispatchEvent(new Event("cmdk:open"));
+          });
+        });
+
+        document.querySelectorAll("[data-open-index]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            window.dispatchEvent(new Event("swiss-index:toggle"));
+          });
+        });
+
+        // #043 Scroll-Aware Smart-Hide Navbar
+        var headerEl = document.getElementById("mdht-site-header");
+        if (headerEl) {
+          var lastY = window.scrollY;
+          var tickingNav = false;
+          var updateNav = function () {
+            tickingNav = false;
+            var y = window.scrollY;
+            if (y < 90 || y < lastY - 6) {
+              headerEl.classList.remove("is-hidden");
+            } else if (y > lastY + 10 && y > 120) {
+              headerEl.classList.add("is-hidden");
+            }
+            lastY = y;
+          };
+          window.addEventListener("scroll", function () {
+            if (!tickingNav) {
+              tickingNav = true;
+              requestAnimationFrame(updateNav);
+            }
+          }, { passive: true });
+          headerEl.addEventListener("focusin", function () {
+            headerEl.classList.remove("is-hidden");
           });
         }
 
