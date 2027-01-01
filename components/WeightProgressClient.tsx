@@ -2,108 +2,15 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import type { WeightProgressPoint, WeightProgressSummary } from "@/lib/weights";
+import type { WeightProgressSummary } from "@/lib/weights";
 import { CopyLinkButton } from "@/components/FoodLogClient";
-
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const SYNTH_SCALE = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99];
-
-function parseISO(s: string): number {
-  const [y, m, d] = s.split("-").map(Number);
-  return Date.UTC(y, m - 1, d);
-}
-
-function fmtDate(s: string): string {
-  const d = new Date(parseISO(s));
-  return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
-}
-
-function fmtShortDate(s: string): string {
-  const d = new Date(parseISO(s));
-  return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
-}
-
-function fmtDelta(v: number): string {
-  if (Math.abs(v) < 0.05) return "0.0 kg";
-  return `${v > 0 ? "+" : "−"}${Math.abs(v).toFixed(1)} kg`;
-}
-
-function fmtRate(v: number): string {
-  if (Math.abs(v) < 0.005) return "0.00 kg/wk";
-  return `${v > 0 ? "+" : "−"}${Math.abs(v).toFixed(2)} kg/wk`;
-}
-
-function getAudioContext(ref: React.MutableRefObject<AudioContext | null>): AudioContext | null {
-  try {
-    const AudioCtx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!ref.current) ref.current = new AudioCtx();
-    if (ref.current.state === "suspended") ref.current.resume();
-    return ref.current;
-  } catch {
-    return null;
-  }
-}
-
-function playVernierTick(ref: React.MutableRefObject<AudioContext | null>, isNewLow: boolean) {
-  const ctx = getAudioContext(ref);
-  if (!ctx) return;
-  try {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(isNewLow ? 1280 : 760, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(160, ctx.currentTime + 0.024);
-    gain.gain.setValueAtTime(0.065, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.028);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.03);
-  } catch {
-    // ignore audio block
-  }
-}
-
-function playSynthNote(
-  ref: React.MutableRefObject<AudioContext | null>,
-  p: WeightProgressPoint,
-  prevDelta: number
-) {
-  const ctx = getAudioContext(ref);
-  if (!ctx) return;
-  try {
-    const norm = Math.min(1, Math.max(0, Math.abs(p.delta_kg) / 42));
-    const freq = SYNTH_SCALE[Math.min(SYNTH_SCALE.length - 1, Math.floor(norm * SYNTH_SCALE.length))];
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = p.is_new_low ? "sine" : "triangle";
-    osc.frequency.setValueAtTime(freq, ctx.currentTime);
-    gain.gain.setValueAtTime(0.08, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.17);
-
-    // Harmonic chime on every 10 kg milestone crossing
-    if (Math.floor(Math.abs(p.delta_kg) / 10) > Math.floor(Math.abs(prevDelta) / 10)) {
-      const bell = ctx.createOscillator();
-      const bg = ctx.createGain();
-      bell.type = "sine";
-      bell.frequency.setValueAtTime(freq * 2, ctx.currentTime);
-      bg.gain.setValueAtTime(0.095, ctx.currentTime);
-      bg.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.44);
-      bell.connect(bg);
-      bg.connect(ctx.destination);
-      bell.start();
-      bell.stop(ctx.currentTime + 0.46);
-    }
-  } catch {
-    // ignore audio block
-  }
-}
+import { VernierAudioEngine } from "@/lib/audio/vernier-synth";
+import {
+  formatMediumDate,
+  formatMonthDay,
+  formatSignedKg,
+  formatSignedRate,
+} from "@/lib/core/date";
 
 export function WeightProgressClient({ summary }: { summary: WeightProgressSummary }) {
   const { points } = summary;
@@ -114,8 +21,13 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
   const [playing, setPlaying] = useState(false);
   const [showAllRows, setShowAllRows] = useState(false);
 
-  const audioRef = useRef<AudioContext | null>(null);
+  const audioRef = useRef<VernierAudioEngine | null>(null);
   const timerRef = useRef<number | null>(null);
+
+  function getAudio(): VernierAudioEngine {
+    if (!audioRef.current) audioRef.current = new VernierAudioEngine();
+    return audioRef.current;
+  }
 
   const isReplay = activeIdx !== lastIdx && !playing;
   const current = points[activeIdx] ?? points[lastIdx];
@@ -136,9 +48,10 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
     stopPlayback();
     if (points.length === 0) return;
     setPlaying(true);
+    const engine = getAudio();
     let i = 0;
     setActiveIdx(0);
-    playSynthNote(audioRef, points[0], 0);
+    engine.playProgressNote(points[0].delta_kg, 0, points[0].is_new_low);
     i = 1;
 
     timerRef.current = window.setInterval(() => {
@@ -148,12 +61,17 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
         return;
       }
       setActiveIdx(i);
-      playSynthNote(audioRef, points[i], points[i - 1].delta_kg);
+      engine.playProgressNote(points[i].delta_kg, points[i - 1].delta_kg, points[i].is_new_low);
       i++;
     }, 145);
   }
 
-  useEffect(() => () => stopPlayback(), []);
+  useEffect(() => {
+    return () => {
+      stopPlayback();
+      audioRef.current?.dispose();
+    };
+  }, []);
 
   function scrubToIndex(next: number, playAudio = true) {
     if (playing) stopPlayback();
@@ -161,18 +79,16 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
     if (clamped !== activeIdx) {
       setActiveIdx(clamped);
       if (playAudio && ticksOn && points[clamped]) {
-        playVernierTick(audioRef, points[clamped].is_new_low);
+        getAudio().playTick(points[clamped].is_new_low);
       }
     }
   }
 
-  // Relative 10-kg drop milestones from Day 0 (strictly shift-invariant)
   const milestones = useMemo(() => {
-    const targets = [-10, -20, -30, -40, -50];
-    return targets.map((t) => {
-      const hit = points.find((p) => p.delta_kg <= t);
+    return [-10, -20, -30, -40, -50].map((target) => {
+      const hit = points.find((p) => p.delta_kg <= target);
       return {
-        target: t,
+        target,
         reached: Boolean(hit),
         date: hit?.date ?? null,
         index: hit?.index ?? null,
@@ -186,18 +102,17 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
 
   return (
     <div className="fl-page">
-      {/* Iconic Hero */}
       <section className="fl-weight-hero">
         <div>
           <div className="fl-hero-eyebrow">
-            Relative Progress · {fmtDate(summary.start_date)} → {fmtDate(summary.latest_date)}
+            Relative Progress · {formatMediumDate(summary.start_date)} → {formatMediumDate(summary.latest_date)}
           </div>
           <div className="fl-hero-number">
-            <span className="accent">{fmtDelta(current?.delta_kg ?? summary.total_delta_kg)}</span>
+            <span className="accent">{formatSignedKg(current?.delta_kg ?? summary.total_delta_kg)}</span>
           </div>
           <p className="fl-hero-caption">
             {summary.total_weeks} weeks · {summary.count} check-ins · peak{" "}
-            <strong style={{ color: "var(--ink)" }}>{fmtDelta(summary.peak_delta_kg)}</strong> ·{" "}
+            <strong style={{ color: "var(--ink)" }}>{formatSignedKg(summary.peak_delta_kg)}</strong> ·{" "}
             progress only (no absolute weights)
           </p>
         </div>
@@ -207,19 +122,18 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
         </div>
       </section>
 
-      {/* 3 calm inline metrics */}
       <section className="fl-stat-strip">
         <div className="fl-stat-cell">
           <span className="fl-stat-label">Recent Pace</span>
           <span className="fl-stat-val" style={{ color: "var(--fl-good)" }}>
-            {fmtRate(summary.recent_rate_wk)}
+            {formatSignedRate(summary.recent_rate_wk)}
           </span>
-          <span className="fl-stat-sub">Latest step {fmtDelta(summary.latest_step_kg)}</span>
+          <span className="fl-stat-sub">Latest step {formatSignedKg(summary.latest_step_kg)}</span>
         </div>
 
         <div className="fl-stat-cell">
           <span className="fl-stat-label">Overall Pace</span>
-          <span className="fl-stat-val">{fmtRate(summary.overall_rate_wk)}</span>
+          <span className="fl-stat-val">{formatSignedRate(summary.overall_rate_wk)}</span>
           <span className="fl-stat-sub">
             {summary.win_pct}% down · {summary.best_streak}-wk streak
           </span>
@@ -231,12 +145,11 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
             {summary.vs_avg_ratio.toFixed(1)}×
           </span>
           <span className="fl-stat-sub">
-            {fmtDelta(summary.total_delta_kg)} vs {fmtDelta(summary.avg_dieter_end_delta_kg)} · methodology
+            {formatSignedKg(summary.total_delta_kg)} vs {formatSignedKg(summary.avg_dieter_end_delta_kg)} · methodology
           </span>
         </Link>
       </section>
 
-      {/* UNIFIED CENTERPIECE: Vernier Scrubber + Web Audio 'Play 48 Weeks' Synth */}
       <section className="wv-instrument" aria-label="Interactive Vernier Scrubber and Year Audio Playback">
         <div className="wv-top">
           <div>
@@ -246,7 +159,7 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
             </div>
             <div className="wv-readout">
               <strong style={{ color: "var(--fl-good)" }}>
-                {current ? fmtDelta(current.delta_kg) : "0.0 kg"}
+                {current ? formatSignedKg(current.delta_kg) : "0.0 kg"}
               </strong>
               <span
                 className="wv-step"
@@ -259,7 +172,7 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
                         : "var(--muted)",
                 }}
               >
-                Step {current ? fmtDelta(current.step_kg) : "0.0 kg"}
+                Step {current ? formatSignedKg(current.step_kg) : "0.0 kg"}
               </span>
             </div>
           </div>
@@ -292,7 +205,6 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
           </div>
         </div>
 
-        {/* Interactive combined Bar Silhouette + Precision Vernier Tick Track */}
         <div
           className="wv-deck"
           onPointerDown={(e) => {
@@ -358,9 +270,9 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
 
           {first && latest && (
             <div className="wv-axis">
-              <span>{fmtShortDate(first.date)}</span>
-              {mid && <span>{fmtShortDate(mid.date)}</span>}
-              <span>{fmtShortDate(latest.date)}</span>
+              <span>{formatMonthDay(first.date)}</span>
+              {mid && <span>{formatMonthDay(mid.date)}</span>}
+              <span>{formatMonthDay(latest.date)}</span>
             </div>
           )}
         </div>
@@ -368,12 +280,11 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
         <div className="wv-foot">
           <span>Drag across ruler ticks or press Play to hear your 48-week progression</span>
           <span>
-            {latest ? `Latest: ${fmtShortDate(latest.date)} (${fmtDelta(latest.delta_kg)})` : ""}
+            {latest ? `Latest: ${formatMonthDay(latest.date)} (${formatSignedKg(latest.delta_kg)})` : ""}
           </span>
         </div>
       </section>
 
-      {/* Relative 10-kg Milestone Track (tap any reached milestone to jump) */}
       <section className="fl-milestones" aria-label="10 kg relative progress milestones">
         {milestones.map((m) => {
           const isSelected = m.index !== null && m.index === activeIdx;
@@ -389,14 +300,13 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
                 −{Math.abs(m.target)} kg {m.reached ? "✓" : ""}
               </span>
               <span className="fl-ms-sub">
-                {m.reached && m.date ? fmtShortDate(m.date) : "Next milestone"}
+                {m.reached && m.date ? formatMonthDay(m.date) : "Next milestone"}
               </span>
             </button>
           );
         })}
       </section>
 
-      {/* Compact Check-in History */}
       <section>
         <div className="fl-section-head">
           <h2 className="fl-section-title">Check-in History</h2>
@@ -433,7 +343,7 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
                 className={`fl-checkin-row ${p.index === activeIdx ? "selected" : ""}`}
                 onClick={() => scrubToIndex(p.index, true)}
               >
-                <span style={{ fontWeight: 500 }}>{fmtDate(p.date)}</span>
+                <span style={{ fontWeight: 500 }}>{formatMediumDate(p.date)}</span>
                 <span style={{ color: "var(--muted)" }}>Wk {p.wk.toFixed(0)}</span>
                 <div className="fl-step-bar-wrap">
                   <span className="fl-step-zero" aria-hidden="true" />
@@ -451,10 +361,10 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
                     color: isDown ? "#4ade80" : isUp ? "#f87171" : "var(--muted)",
                   }}
                 >
-                  {fmtDelta(p.step_kg)}
+                  {formatSignedKg(p.step_kg)}
                 </span>
                 <span style={{ textAlign: "right", fontWeight: 650 }}>
-                  {fmtDelta(p.delta_kg)}
+                  {formatSignedKg(p.delta_kg)}
                 </span>
               </div>
             );

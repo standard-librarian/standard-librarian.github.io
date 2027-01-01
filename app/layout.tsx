@@ -6,6 +6,29 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { site } from "@/lib/site";
 import { CommandPalette } from "@/components/CommandPalette";
+import { InstantEngine } from "@/components/InstantEngine";
+
+const SPECULATION_RULES = JSON.stringify({
+  prerender: [
+    {
+      where: {
+        and: [
+          { href_matches: "/*" },
+          { not: { href_matches: "/admin/*" } },
+          { not: { href_matches: "/days/ingest*" } },
+          { not: { href_matches: "/api/*" } },
+        ],
+      },
+      eagerness: "moderate",
+    },
+  ],
+  prefetch: [
+    {
+      urls: ["/", "/posts", "/foods", "/foods/latest", "/days", "/weight", "/weight/avg-dieter", "/oss", "/about", "/resume", "/hire"],
+      eagerness: "eager",
+    },
+  ],
+});
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -65,6 +88,11 @@ export default function RootLayout({
           <main>{children}</main>
           <SiteFooter />
         </div>
+        <InstantEngine />
+        <script
+          type="speculationrules"
+          dangerouslySetInnerHTML={{ __html: SPECULATION_RULES }}
+        />
         <Analytics />
       </body>
     </html>

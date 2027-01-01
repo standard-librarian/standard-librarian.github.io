@@ -4,27 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { DAILY_TARGETS, type DailyFoodLog } from "@/lib/daily-food-baseline";
 import { MealSankeyRibbon } from "@/components/MealSankeyRibbon";
-
-const DOW_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-
-function parseUtc(iso: string): Date {
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d));
-}
-
-function fmtLong(iso: string): string {
-  return new Intl.DateTimeFormat("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  }).format(parseUtc(iso));
-}
-
-function dateToPath(iso: string): string {
-  const [y, m, d] = iso.split("-");
-  return `/${y}/${m}/${d}`;
-}
+import { DOW_SHORT, dateToPath, formatShortDate, parseIsoUtc } from "@/lib/core/date";
 
 function statusInfo(status?: string): { label: string; dot: string; tag: string } {
   if (status === "on_track") return { label: "Complete", dot: "green", tag: "green" };
@@ -84,7 +64,7 @@ export function FoodTimelineView({
   }, [visibleDates, byDate]);
 
   const sankeyScope = selectedIso
-    ? `${fmtLong(selectedIso)} · single-day flow from meals into protein & remaining kcal`
+    ? `${formatShortDate(selectedIso)} · single-day flow from meals into protein & remaining kcal`
     : `Daily average across ${sankeyLogs.length} logged day${sankeyLogs.length === 1 ? "" : "s"} · tap a day above to inspect solo`;
 
   const maxBarKcal = Math.max(
@@ -161,7 +141,7 @@ export function FoodTimelineView({
 
         <div className={`fl-rhythm-grid ${dates.length === 8 ? "cols-8" : ""}`}>
           {dates.map((iso) => {
-            const dt = parseUtc(iso);
+            const dt = new Date(parseIsoUtc(iso));
             const log = byDate.get(iso) ?? null;
             const info = statusInfo(log?.status);
             const kcal = log?.total_calories ?? 0;
@@ -223,7 +203,7 @@ export function FoodTimelineView({
             <article key={iso} className={`fl-tl-day ${log ? "" : "is-empty"}`}>
               <aside className="fl-tl-aside">
                 <div className="fl-tl-date">
-                  <Link href={dateToPath(iso)}>{fmtLong(iso)}</Link>
+                  <Link href={dateToPath(iso)}>{formatShortDate(iso)}</Link>
                 </div>
                 <div className="fl-tl-meta">
                   <span className={`fl-tag ${info.tag}`}>{info.label}</span>
