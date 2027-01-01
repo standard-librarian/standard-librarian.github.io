@@ -361,6 +361,15 @@ export function extractDataParamFromHash(hash: string): string | null {
   return null;
 }
 
+export function extractKeyParamFromHash(hash: string): string | null {
+  const stripped = hash.startsWith("#") ? hash.slice(1) : hash;
+  if (!stripped.trim()) return null;
+  const params = new URLSearchParams(stripped);
+  const key = params.get("key") ?? params.get("token");
+  if (key && key.trim()) return key.trim();
+  return null;
+}
+
 export function parseFoodIngestSearchParams(
   params: URLSearchParams,
   fallbackDate?: string

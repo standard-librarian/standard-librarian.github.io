@@ -6,6 +6,7 @@ import {
   decodeFoodIngestPayload,
   encodeFoodIngestPayload,
   extractDataParamFromHash,
+  extractKeyParamFromHash,
   parseFoodIngestSearchParams,
   parseSmartFoodInput,
   validateFoodIngestInput,
@@ -163,5 +164,15 @@ describe("food-ingest Base64URL UTF-8 & schema validation", () => {
     expect(res.payload.items[0].calories).toBe(590);
     expect(res.payload.items[0].protein_g).toBe(30);
     expect(res.payload.items[0].title).toContain("بيض على فول");
+  });
+
+  it("extracts optional #key or #token alongside #data in URL hash", () => {
+    const hash = "#key=my-secret-key&data=eyJpdGVtcyI6W3sidGl0bGUiOiJUZWEifV19";
+    expect(extractKeyParamFromHash(hash)).toBe("my-secret-key");
+    expect(extractDataParamFromHash(hash)).toBe("eyJpdGVtcyI6W3sidGl0bGUiOiJUZWEifV19");
+
+    const hash2 = "#data=eyJpdGVtcyI6W3sidGl0bGUiOiJUZWEifV19&token=alt-token";
+    expect(extractKeyParamFromHash(hash2)).toBe("alt-token");
+    expect(extractDataParamFromHash(hash2)).toBe("eyJpdGVtcyI6W3sidGl0bGUiOiJUZWEifV19");
   });
 });

@@ -11,6 +11,7 @@ import {
   buildFoodIngestUrl,
   decodeFoodIngestPayload,
   extractDataParamFromHash,
+  extractKeyParamFromHash,
   isValidIsoDatePure,
   parseFoodIngestSearchParams,
   parseSmartFoodInput,
@@ -50,7 +51,7 @@ interface NavigatorWithModelContext extends Navigator {
   };
 }
 
-const SESSION_KEY_STORAGE = "mdht_ingest_owner_key";
+const LOCAL_KEY_STORAGE = "mdht_ingest_owner_key";
 
 let uidCounter = 0;
 function nextUid(): string {
@@ -121,6 +122,9 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
 
   const [cookieAuth, setCookieAuth] = useState<boolean | null>(null);
   const [ownerKey, setOwnerKey] = useState("");
+  const [keySource, setKeySource] = useState<"none" | "saved" | "link">("none");
+  const [keyVerified, setKeyVerified] = useState(false);
+  const [showKeyInput, setShowKeyInput] = useState(false);
   const [rememberKey, setRememberKey] = useState(true);
 
   const [saving, setSaving] = useState(false);
@@ -161,6 +165,34 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
 
   const loadFromLocation = useCallback(() => {
     if (typeof window === "undefined") return;
+
+    // Pick up optional #key=<token> (or #token=<token>) from URL hash and scrub it from the address bar
+    const hashKey = extractKeyParamFromHash(window.location.hash);
+    if (hashKey) {
+      setOwnerKey(hashKey);
+      setKeySource("link");
+      setShowKeyInput(false);
+      try {
+        window.localStorage.setItem(LOCAL_KEY_STORAGE, hashKey);
+      } catch {
+        // ignore if storage blocked
+      }
+      // Remove key/token from visible hash while keeping #data if present
+      try {
+        const rawHash = window.location.hash.startsWith("#")
+          ? window.location.hash.slice(1)
+          : window.location.hash;
+        const hp = new URLSearchParams(rawHash);
+        hp.delete("key");
+        hp.delete("token");
+        const nextHash = hp.toString();
+        const nextUrl = `${window.location.pathname}${window.location.search}${nextHash ? `#${nextHash}` : ""}`;
+        window.history.replaceState(null, "", nextUrl);
+      } catch {
+        // ignore
+      }
+    }
+
     const hashData = extractDataParamFromHash(window.location.hash);
     if (hashData) {
       const res = decodeFoodIngestPayload(hashData, defaultDate);
@@ -197,7 +229,11 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
 
     // No incoming payload: start with one blank editable row
     setRows((prev) => (prev.length > 0 ? prev : [emptyRow()]));
-    setSourceLabel("Manual entry or paste JSON / open a Gemini link");
+    setSourceLabel(
+      hashKey
+        ? "Device unlocked from link — ready for meals"
+        : "Manual entry or paste JSON / open a Gemini link"
+    );
   }, [applyPayload, defaultDate]);
 
   // Decode #data / ?params on mount & on hashchange
@@ -237,13 +273,18 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
     return () => window.removeEventListener("paste", onWindowPaste);
   }, [applyPayload, defaultDate]);
 
-  // Check existing owner cookie auth & restore tab-scoped key if saved
+  // Restore persistent device key & check cookie auth on mount
   useEffect(() => {
     try {
-      const stored = window.sessionStorage.getItem(SESSION_KEY_STORAGE);
-      if (stored) setOwnerKey(stored);
+      const stored =
+        window.localStorage.getItem(LOCAL_KEY_STORAGE) ||
+        window.sessionStorage.getItem(LOCAL_KEY_STORAGE);
+      if (stored) {
+        setOwnerKey((prev) => prev || stored);
+        setKeySource((prev) => (prev === "none" ? "saved" : prev));
+      }
     } catch {
-      // sessionStorage may be unavailable in restricted contexts
+      // storage may be unavailable
     }
 
     let cancelled = false;
@@ -261,6 +302,32 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
       cancelled = true;
     };
   }, []);
+
+  // Verify saved/link key automatically so the user sees a green ready state without re-typing
+  useEffect(() => {
+    if (cookieAuth || !ownerKey.trim()) {
+      setKeyVerified(false);
+      return;
+    }
+    let cancelled = false;
+    fetch("/api/days?auth=1", {
+      credentials: "same-origin",
+      cache: "no-store",
+      headers: { Authorization: `Bearer ${ownerKey.trim()}` },
+    })
+      .then((r) => r.json())
+      .then((data: { ok?: boolean; authenticated?: boolean }) => {
+        if (!cancelled) {
+          setKeyVerified(Boolean(data.authenticated));
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setKeyVerified(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [cookieAuth, ownerKey]);
 
   // Load existing logged meals for the selected date
   useEffect(() => {
@@ -540,20 +607,40 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
       if (!res.ok || !data.ok) {
         if (res.status === 401) {
           setCookieAuth(false);
+          setKeyVerified(false);
+          setShowKeyInput(true);
         }
         setSaveError(data.error || `Save failed (HTTP ${res.status}).`);
         return;
       }
 
       if (ownerKey.trim()) {
+        setKeyVerified(true);
+        setShowKeyInput(false);
         try {
           if (rememberKey) {
-            window.sessionStorage.setItem(SESSION_KEY_STORAGE, ownerKey.trim());
+            window.localStorage.setItem(LOCAL_KEY_STORAGE, ownerKey.trim());
+            setKeySource((prev) => (prev === "none" ? "saved" : prev));
           } else {
-            window.sessionStorage.removeItem(SESSION_KEY_STORAGE);
+            window.localStorage.removeItem(LOCAL_KEY_STORAGE);
           }
         } catch {
           // ignore
+        }
+        // If they entered ADMIN_PASSWORD, also upgrade to a persistent httpOnly cookie
+        if (!cookieAuth) {
+          fetch("/api/admin/login", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ password: ownerKey.trim() }),
+          })
+            .then((r) => {
+              if (r.ok) setCookieAuth(true);
+            })
+            .catch(() => {
+              // WEIGHT_API_KEY won't match /api/admin/login — localStorage key still works
+            });
         }
       }
 
@@ -1031,12 +1118,26 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
             {cookieAuth ? (
               <div className="ing-auth-ok">
                 <span className="fl-tag green">Owner session active</span>
-                <span className="ing-muted">Authenticated via admin cookie.</span>
+                <span className="ing-muted">Ready to save with 1 click.</span>
+              </div>
+            ) : keyVerified && !showKeyInput ? (
+              <div className="ing-auth-ok">
+                <span className="fl-tag green">
+                  {keySource === "link" ? "Authorized via link" : "Device unlocked"}
+                </span>
+                <span className="ing-muted">Ready to save — no password needed.</span>
+                <button
+                  type="button"
+                  className="fl-btn"
+                  onClick={() => setShowKeyInput(true)}
+                >
+                  Change key
+                </button>
               </div>
             ) : (
               <div className="ing-auth-inputs">
                 <label className="ing-mini" style={{ flex: 1 }}>
-                  <span>Owner Password or API Key (required to write)</span>
+                  <span>Owner Password or API Key (enter once — remembered on this device)</span>
                   <input
                     type="password"
                     autoComplete="current-password"
@@ -1052,7 +1153,7 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
                     checked={rememberKey}
                     onChange={(e) => setRememberKey(e.target.checked)}
                   />
-                  <span>Remember in this tab</span>
+                  <span>Remember on this device</span>
                 </label>
               </div>
             )}
