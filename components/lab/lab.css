@@ -486,6 +486,276 @@
   overflow-x: auto;
 }
 
+/* Round 3 — Modern Tactile, Fluid, Architectural UI */
+.r3-ruler {
+  margin-top: 8px;
+  height: 36px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 4px 10px 0;
+  border-top: 1px solid var(--line);
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+}
+.r3-ruler-tick {
+  width: 2px;
+  border-radius: 999px;
+  transition: height 0.12s ease, background 0.12s ease;
+}
+
+.r3-receipt {
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+}
+.r3-receipt.dark {
+  background: #060606;
+  color: #e5e5e5;
+  border: 1px solid var(--line-strong);
+}
+.r3-receipt.paper {
+  background: #f5f2eb;
+  color: #141414;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+}
+.r3-receipt-sep {
+  border-top: 1px dashed currentColor;
+  opacity: 0.22;
+  margin: 8px 0;
+}
+.r3-receipt-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 3px 0;
+}
+
+/* Magnetic dock */
+.r3-dock {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 14px 10px;
+  background: #060606;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+}
+.r3-dock-item {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease-out, border-color 0.15s;
+}
+.r3-dock-item.active {
+  border-color: #4ade80;
+  background: var(--surface-2);
+}
+
+/* Apple Wallet stack */
+.r3-wallet {
+  position: relative;
+  height: 186px;
+}
+.r3-wallet-card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  background: linear-gradient(180deg, #161616, #0a0a0a);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: transform 0.36s cubic-bezier(0.22, 1.15, 0.36, 1), opacity 0.25s;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.65);
+}
+.r3-wallet-card.front {
+  border-color: rgba(74, 222, 128, 0.45);
+}
+
+/* Calorie horizon */
+.r3-horizon-wrap {
+  position: relative;
+  padding-bottom: 34px;
+}
+.r3-horizon-aurora {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  height: 36px;
+  pointer-events: none;
+  filter: blur(8px);
+}
+.r3-horizon-line {
+  position: relative;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+}
+.r3-horizon-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+.r3-horizon-node {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #0a0a0a;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+}
+.r3-horizon-node.active {
+  transform: translate(-50%, -50%) scale(1.4);
+  background: #4ade80;
+  border-color: #ffffff;
+}
+
+/* Toggle rings meal rows */
+.r3-toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: opacity 0.18s, border-color 0.15s;
+}
+.r3-toggle-row:hover {
+  border-color: var(--line-strong);
+}
+
+/* Kinetic typography hero */
+.r3-kinetic-hero {
+  position: relative;
+  padding: 36px 20px;
+  overflow: hidden;
+  text-align: center;
+  cursor: ew-resize;
+  user-select: none;
+}
+.r3-kinetic-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+  transition: transform 0.12s ease-out;
+}
+.r3-kinetic-fg {
+  position: relative;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.12s ease-out;
+}
+
+/* Velocity blade array */
+.r3-blades {
+  position: relative;
+  height: 112px;
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  background: #060606;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.r3-blades-zero {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 50%;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.r3-blade-col {
+  flex: 1;
+  position: relative;
+  cursor: crosshair;
+}
+.r3-blade {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  border-radius: 999px;
+  transition: height 0.12s ease, background 0.12s ease;
+}
+
+/* Swap simulator */
+.r3-swap-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+.r3-swap-btn.active {
+  border-color: rgba(74, 222, 128, 0.5);
+  background: rgba(74, 222, 128, 0.06);
+}
+
+/* Unified bento snapshot */
+.r3-bento {
+  background: linear-gradient(180deg, #0d0d0d, #060606);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 16px;
+}
+.r3-bento-row {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.r3-bento-row small {
+  display: block;
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.r3-bento-row strong {
+  display: block;
+  font-size: 0.96rem;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 860px) {
   .lab-grid {
     grid-template-columns: 1fr;
