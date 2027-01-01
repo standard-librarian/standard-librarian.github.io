@@ -363,7 +363,7 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
                     current && current.step_kg < 0
                       ? "var(--fl-good)"
                       : current && current.step_kg > 0
-                        ? "var(--fl-orange)"
+                        ? "#f87171"
                         : "var(--muted)",
                 }}
               >
@@ -428,7 +428,7 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
                     style={{
                       height: `${barH}%`,
                       background: isCur
-                        ? "#ff5500"
+                        ? "#ef4444"
                         : isPast
                           ? playing
                             ? "#4ade80"
@@ -453,7 +453,7 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
                       height: isCur ? 34 : major ? 22 : 12,
                       width: isCur ? 3 : 1.5,
                       background: isCur
-                        ? "#ff5500"
+                        ? "#ef4444"
                         : p.is_new_low
                           ? "#4ade80"
                           : "rgba(255, 255, 255, 0.28)",
@@ -649,7 +649,7 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
               </g>
             )}
 
-            {/* Active OP-1 orange needle & inline readout badge */}
+            {/* Active red needle & inline readout badge */}
             {current && (
               <g>
                 <line
@@ -657,12 +657,12 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
                   y1={padT}
                   x2={curX}
                   y2={H - padB}
-                  stroke="rgba(255, 85, 0, 0.5)"
+                  stroke="rgba(239, 68, 68, 0.5)"
                   strokeWidth="1"
                   strokeDasharray="2 3"
                 />
-                <circle cx={curX} cy={curY} r="7" fill="rgba(255, 85, 0, 0.2)" />
-                <circle cx={curX} cy={curY} r="4" fill="#ff5500" stroke="#050505" strokeWidth="1.6" />
+                <circle cx={curX} cy={curY} r="7" fill="rgba(239, 68, 68, 0.2)" />
+                <circle cx={curX} cy={curY} r="4" fill="#ef4444" stroke="#050505" strokeWidth="1.6" />
                 <rect
                   x={tagX}
                   y={tagY}
@@ -670,7 +670,7 @@ export function WeightProgressClient({ summary }: { summary: WeightProgressSumma
                   height="18"
                   rx="4"
                   fill="#111111"
-                  stroke="rgba(255, 85, 0, 0.55)"
+                  stroke="rgba(239, 68, 68, 0.55)"
                   strokeWidth="1"
                 />
                 <text

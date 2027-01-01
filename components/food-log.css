@@ -773,7 +773,7 @@
   border-color: rgba(74, 222, 128, 0.55);
 }
 .fl-ms-node.selected {
-  border-color: #ff5500;
+  border-color: #ef4444;
 }
 .fl-ms-node.reached {
   border-color: var(--fl-good-line);
