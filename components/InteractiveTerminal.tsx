@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback, KeyboardEvent } from "react";
+import "./demo-system.css";
 
 type InteractiveTerminalProps = {
   commands: Record<string, string>;

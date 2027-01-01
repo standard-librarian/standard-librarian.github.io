@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { copyTextReliably } from "@/lib/clipboard";
+import "./post-article.css";
 
 type ShareButtonsProps = {
   title: string;

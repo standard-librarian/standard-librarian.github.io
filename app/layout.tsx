@@ -5,7 +5,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { site } from "@/lib/site";
-import { CommandPalette } from "@/components/CommandPalette";
+import { CommandPaletteLoader } from "@/components/CommandPaletteLoader";
 import { InstantEngine } from "@/components/InstantEngine";
 
 const SPECULATION_RULES = JSON.stringify({
@@ -32,7 +32,6 @@ const SPECULATION_RULES = JSON.stringify({
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -84,7 +83,7 @@ export default function RootLayout({
       <body className={spaceGrotesk.variable}>
         <div className="page">
           <SiteHeader />
-          <CommandPalette />
+          <CommandPaletteLoader />
           <main>{children}</main>
           <SiteFooter />
         </div>

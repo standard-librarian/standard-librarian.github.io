@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getResume } from "@/lib/resume";
 import { PrintResumeButton } from "@/components/PrintResumeButton";
+import "./resume.css";
 
 export const metadata: Metadata = {
   title: "Resume",

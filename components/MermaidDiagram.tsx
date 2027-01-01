@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import "./post-article.css";
 
 let initialized = false;
 let counter = 0;

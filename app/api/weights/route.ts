@@ -4,6 +4,7 @@ import { isAuthorizedApiRequest } from "@/lib/auth";
 import { todayCairoISO } from "@/lib/daily-food";
 import { ensureWeightsSchema, getDb } from "@/lib/db";
 import { buildPublicWeightProgress, loadMergedWeights } from "@/lib/weights";
+import { jsonWithEtag } from "@/lib/http-cache";
 
 export const dynamic = "force-dynamic";
 
@@ -37,18 +38,14 @@ export async function GET(req: NextRequest) {
 
   const entries = await loadMergedWeights();
   const progress = buildPublicWeightProgress(entries);
-  return NextResponse.json(
+  return jsonWithEtag(
+    req,
     {
       ok: true,
       mode: "progress_only",
       ...progress,
     },
-    {
-      headers: {
-        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
-        "Access-Control-Allow-Origin": "*",
-      },
-    }
+    { cacheControl: "public, s-maxage=60, stale-while-revalidate=300" }
   );
 }
 

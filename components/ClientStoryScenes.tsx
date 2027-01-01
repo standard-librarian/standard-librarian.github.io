@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import "./story-scenes.css";
 
 type SceneShellProps = {
   eyebrow: string;

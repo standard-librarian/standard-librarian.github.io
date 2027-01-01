@@ -650,13 +650,37 @@ export function FoodIngestClient({ defaultDate }: { defaultDate: string }) {
         }
       }
 
+      const savedDate = data.date || date;
       setExistingDay(data.day ?? null);
       setSavedResult({
-        date: data.date || date,
+        date: savedDate,
         mode: data.mode || mode,
         addedCount: data.addedCount ?? items.length,
         day: data.day ?? null,
       });
+
+      // Immediately evict & re-warm food/day pages in Service Worker + notify open tabs (0 stale flash!)
+      if (typeof window !== "undefined") {
+        const dayPath = dateToDayPath(savedDate);
+        try {
+          navigator.serviceWorker?.controller?.postMessage({
+            type: "INVALIDATE_PREFIXES",
+            prefixes: ["/foods", "/days", "/this-week", "/last-week", "/api/days", dayPath],
+            rewarm: ["/foods", "/foods/latest", "/days", dayPath],
+          });
+        } catch {
+          // ignore
+        }
+        try {
+          if ("BroadcastChannel" in window) {
+            const ch = new BroadcastChannel("mdht-sync");
+            ch.postMessage({ type: "food-updated", date: savedDate });
+            ch.close();
+          }
+        } catch {
+          // ignore
+        }
+      }
 
       // Clear #data hash so a refresh won't accidentally re-stage the same meal
       if (typeof window !== "undefined" && (window.location.hash || window.location.search)) {

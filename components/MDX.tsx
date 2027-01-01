@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef } from "react";
 import dynamic from "next/dynamic";
+import "./post-article.css";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Split } from "@/components/Split";
 import { CodeSnippet } from "@/components/CodeSnippet";

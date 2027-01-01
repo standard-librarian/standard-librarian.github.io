@@ -35,7 +35,7 @@ const nextConfig = {
         ],
       },
       {
-        source: "/:file(mdht\\.png|mdht-wink\\.png|icon\\.png|apple-icon\\.png|favicon\\.ico)",
+        source: "/:file(mdht\\.webp|mdht-wink\\.webp|icon\\.png|apple-icon\\.png|favicon\\.ico)",
         headers: [
           {
             key: "Cache-Control",

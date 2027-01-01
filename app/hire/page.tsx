@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HireInteractiveProof } from "@/components/HireInteractiveProof";
+import "@/app/resume/resume.css";
 
 export const metadata: Metadata = {
   title: "Hire Me — Backend & AI Systems Consulting",

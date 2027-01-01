@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import type { ComponentPropsWithoutRef, ReactNode, ReactElement } from "react";
 import { CopyButton } from "@/components/CopyButton";
+import "./post-article.css";
 
 const MermaidDiagram = dynamic(
   () => import("@/components/MermaidDiagram").then((m) => m.MermaidDiagram),

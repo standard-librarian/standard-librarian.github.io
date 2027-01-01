@@ -1,18 +1,16 @@
 /* eslint-disable no-restricted-globals */
 /**
- * mdht.me Offline-First & Sub-10ms Stale-While-Revalidate Service Worker
+ * mdht.me v2 Offline-First & Sub-Millisecond SWR Service Worker
  *
- * Partitioned Cache Storage prevents Next.js HTML and RSC Flight payloads
- * from ever colliding on the same URL:
- *   - mdht-static-v1 : immutable /_next/static/* & images -> Cache-First (~1ms)
- *   - mdht-html-v1   : document navigations               -> SWR (~2-5ms + bg refresh)
- *   - mdht-rsc-v1    : Next.js RSC Flight requests        -> SWR (~2-5ms + bg refresh)
- *   - mdht-api-v1    : public read-only JSON APIs         -> SWR (~2-5ms + bg refresh)
- *
- * Auth, mutations, /admin, /days/ingest, and ?fresh=1/?auth=1/?full=1 ALWAYS bypass cache.
+ * Martial-arts optimizations:
+ *   - Partitioned caches (static / html / rsc / api) prevent HTML/RSC collisions
+ *   - Navigation Preload eliminates cold SW boot latency
+ *   - Fast FNV-1a content diffing detects updates even on ETag-less Next.js RSC streams
+ *   - Instant INVALIDATE_PREFIXES + background rewarm right after mutations (0 stale flash!)
+ *   - Strict Network-Only bypass for auth, /admin, /days/ingest, mutations, and ?fresh=1
  */
 
-const VERSION = "v1";
+const VERSION = "v2";
 const STATIC_CACHE = `mdht-static-${VERSION}`;
 const HTML_CACHE = `mdht-html-${VERSION}`;
 const RSC_CACHE = `mdht-rsc-${VERSION}`;
@@ -33,10 +31,16 @@ const CORE_PREWARM_PAGES = [
   "/hire",
 ];
 
-const CORE_PREWARM_APIS = [
-  "/api/search",
-  "/api/weights",
-];
+const CORE_PREWARM_APIS = ["/api/search", "/api/weights"];
+
+function fnv1a(str) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(16);
+}
 
 function isBypassPath(url) {
   const p = url.pathname;
@@ -90,6 +94,20 @@ function notifyClients(message) {
   });
 }
 
+async function hasResponseChanged(prevRes, nextRes) {
+  if (!prevRes || !nextRes) return false;
+  const prevEtag = prevRes.headers.get("etag");
+  const nextEtag = nextRes.headers.get("etag");
+  if (prevEtag && nextEtag) return prevEtag !== nextEtag;
+  try {
+    const [a, b] = await Promise.all([prevRes.clone().text(), nextRes.clone().text()]);
+    if (a.length !== b.length) return true;
+    return fnv1a(a) !== fnv1a(b);
+  } catch {
+    return false;
+  }
+}
+
 async function cacheFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(request);
@@ -106,19 +124,23 @@ async function staleWhileRevalidate(event, request, cacheName, cacheKey, broadca
   const cache = await caches.open(cacheName);
   const cached = await cache.match(cacheKey);
 
-  const networkPromise = fetch(request)
-    .then(async (fresh) => {
+  const networkPromise = (async () => {
+    try {
+      // Use Navigation Preload response if browser already started fetching in parallel with SW boot
+      const preloaded = request.mode === "navigate" ? await event.preloadResponse : null;
+      const fresh = preloaded || (await fetch(request));
       if (fresh && fresh.ok && fresh.type === "basic") {
-        const prevEtag = cached ? cached.headers.get("etag") : null;
-        const nextEtag = fresh.headers.get("etag");
+        const changed = cached && broadcastPath ? await hasResponseChanged(cached, fresh) : false;
         await cache.put(cacheKey, fresh.clone());
-        if (cached && broadcastPath && prevEtag && nextEtag && prevEtag !== nextEtag) {
+        if (changed) {
           notifyClients({ type: "mdht:sw-updated", path: broadcastPath });
         }
       }
       return fresh;
-    })
-    .catch(() => null);
+    } catch {
+      return null;
+    }
+  })();
 
   if (cached) {
     event.waitUntil(networkPromise);
@@ -128,13 +150,12 @@ async function staleWhileRevalidate(event, request, cacheName, cacheKey, broadca
   const net = await networkPromise;
   if (net) return net;
 
-  // Offline fallback for uncached navigation routes
   if (request.mode === "navigate") {
     const htmlCache = await caches.open(HTML_CACHE);
     const home = await htmlCache.match(new Request(`${self.location.origin}/`));
     if (home) return home;
     return new Response(
-      "<!doctype html><html><body style='background:#000;color:#fff;font-family:system-ui;padding:40px'><h2>Offline</h2><p>This page wasn’t cached yet. Reconnect once to cache it locally.</p></body></html>",
+      "<!doctype html><html><body style='background:#000;color:#fff;font-family:system-ui;padding:40px'><h2>Offline</h2><p>This page wasn’t cached yet. Reconnect once to store it locally.</p></body></html>",
       { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }
     );
   }
@@ -142,44 +163,64 @@ async function staleWhileRevalidate(event, request, cacheName, cacheKey, broadca
   return new Response("Offline", { status: 503 });
 }
 
-async function prewarmUrls(urls) {
+async function prewarmUrls(urls, forceRefresh = false) {
   const htmlCache = await caches.open(HTML_CACHE);
   const apiCache = await caches.open(API_CACHE);
 
-  for (const rawPath of urls) {
-    try {
-      const url = new URL(rawPath, self.location.origin);
-      if (url.origin !== self.location.origin || isBypassPath(url)) continue;
+  await Promise.all(
+    urls.map(async (rawPath) => {
+      try {
+        const url = new URL(rawPath, self.location.origin);
+        if (url.origin !== self.location.origin || isBypassPath(url)) return;
 
-      if (isPublicApi(url)) {
-        const existing = await apiCache.match(url.href);
-        if (!existing) {
-          const res = await fetch(url.href, { credentials: "same-origin" });
+        if (isPublicApi(url)) {
+          if (!forceRefresh && (await apiCache.match(url.href))) return;
+          const res = await fetch(url.href, { credentials: "same-origin", cache: "no-cache" });
           if (res.ok && res.type === "basic") await apiCache.put(url.href, res);
-        }
-      } else {
-        const key = new Request(url.href, { method: "GET" });
-        const existing = await htmlCache.match(key);
-        if (!existing) {
+        } else {
+          const key = new Request(url.href, { method: "GET" });
+          if (!forceRefresh && (await htmlCache.match(key))) return;
           const res = await fetch(url.href, {
             credentials: "same-origin",
+            cache: "no-cache",
             headers: { Accept: "text/html" },
           });
           if (res.ok && res.type === "basic") await htmlCache.put(key, res);
         }
+      } catch {
+        // ignore offline/aborted prewarms
       }
-    } catch {
-      // ignore individual offline/aborted prewarms
-    }
+    })
+  );
+}
+
+async function invalidatePrefixes(prefixes, rewarm) {
+  const targetCaches = [HTML_CACHE, RSC_CACHE, API_CACHE];
+  await Promise.all(
+    targetCaches.map(async (name) => {
+      const cache = await caches.open(name);
+      const keys = await cache.keys();
+      await Promise.all(
+        keys.map((req) => {
+          const p = new URL(req.url).pathname;
+          if (prefixes.some((prefix) => p === prefix || p.startsWith(prefix))) {
+            return cache.delete(req);
+          }
+          return Promise.resolve(false);
+        })
+      );
+    })
+  );
+
+  if (Array.isArray(rewarm) && rewarm.length > 0) {
+    await prewarmUrls(rewarm, true);
   }
 }
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(HTML_CACHE).then((cache) =>
-      cache.addAll(["/"]).catch(() => {})
-    )
+    caches.open(HTML_CACHE).then((cache) => cache.addAll(["/"]).catch(() => {}))
   );
 });
 
@@ -190,6 +231,13 @@ self.addEventListener("activate", (event) => {
       await Promise.all(
         names.filter((n) => n.startsWith("mdht-") && !ALL_CACHES.has(n)).map((n) => caches.delete(n))
       );
+      if (self.registration.navigationPreload) {
+        try {
+          await self.registration.navigationPreload.enable();
+        } catch {
+          // ignore if unsupported
+        }
+      }
       await self.clients.claim();
     })()
   );
@@ -203,7 +251,12 @@ self.addEventListener("message", (event) => {
     const urls = Array.isArray(data.urls)
       ? data.urls
       : [...CORE_PREWARM_PAGES, ...CORE_PREWARM_APIS];
-    event.waitUntil(prewarmUrls(urls));
+    event.waitUntil(prewarmUrls(urls, Boolean(data.force)));
+    return;
+  }
+
+  if (data.type === "INVALIDATE_PREFIXES" && Array.isArray(data.prefixes)) {
+    event.waitUntil(invalidatePrefixes(data.prefixes, data.rewarm));
     return;
   }
 
@@ -245,14 +298,17 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 2. Next.js App Router RSC Flight transitions -> isolated SWR cache
+  // 2. Next.js App Router RSC Flight transitions -> isolated SWR cache + content-hash diff
   if (request.headers.get("rsc") === "1") {
     const key = buildRscCacheKey(request, url);
-    event.respondWith(staleWhileRevalidate(event, request, RSC_CACHE, key, null));
+    const isPrefetch = request.headers.get("next-router-prefetch") === "1";
+    event.respondWith(
+      staleWhileRevalidate(event, request, RSC_CACHE, key, isPrefetch ? null : url.pathname)
+    );
     return;
   }
 
-  // 3. Full document navigations -> isolated HTML SWR cache (~2-5ms + bg refresh)
+  // 3. Full document navigations -> isolated HTML SWR cache + Navigation Preload
   if (request.mode === "navigate") {
     const key = new Request(url.href, { method: "GET" });
     event.respondWith(staleWhileRevalidate(event, request, HTML_CACHE, key, url.pathname));

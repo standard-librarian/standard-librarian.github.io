@@ -2,6 +2,8 @@
 
 import { useReducer, useEffect, useCallback, useState, useRef } from "react";
 import type { ReactNode } from "react";
+import "./demo-system.css";
+import "@/app/admin/admin.css";
 import type {
   WidgetDef,
   BlockDef,

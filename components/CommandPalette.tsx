@@ -7,6 +7,7 @@ import type { SearchItem } from "@/lib/search";
 
 type CommandPaletteProps = {
   items?: SearchItem[];
+  defaultOpen?: boolean;
 };
 
 const MAX_RESULTS = 8;
@@ -25,9 +26,9 @@ const STATIC_PAGES: SearchItem[] = [
   { id: "page:now", title: "Now", summary: "Current focus and priorities.", type: "page", url: "/now" },
 ];
 
-export function CommandPalette({ items: initialItems }: CommandPaletteProps) {
+export function CommandPalette({ items: initialItems, defaultOpen = false }: CommandPaletteProps) {
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [items, setItems] = useState<SearchItem[]>(initialItems ?? STATIC_PAGES);

@@ -4,6 +4,7 @@ import RepoCard from "@/components/RepoCard";
 import PRList from "@/components/PRList";
 import type { GitHubCache } from "@/lib/github";
 import { fetchGitHubCache } from "@/lib/github";
+import "./oss.css";
 
 export const metadata: Metadata = {
   title: "OSS",

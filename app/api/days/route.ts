@@ -11,6 +11,7 @@ import {
   loadDailyFood,
 } from "@/lib/daily-food";
 import { persistDailyFoodIngest } from "@/lib/food-ingest-server";
+import { jsonWithEtag } from "@/lib/http-cache";
 
 export const dynamic = "force-dynamic";
 
@@ -28,12 +29,12 @@ export async function GET(req: NextRequest) {
   const endParam = (req.nextUrl.searchParams.get("end") || "").trim();
   const fresh = req.nextUrl.searchParams.get("fresh") === "1";
 
-  const headers: Record<string, string> = fresh
-    ? { "Cache-Control": "no-store" }
-    : {
-        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
-        "Access-Control-Allow-Origin": "*",
-      };
+  const respond = (payload: unknown) =>
+    fresh
+      ? NextResponse.json(payload, { headers: { "Cache-Control": "no-store" } })
+      : jsonWithEtag(req, payload, {
+          cacheControl: "public, s-maxage=60, stale-while-revalidate=300",
+        });
 
   if (dateParam) {
     if (!isValidIsoDate(dateParam)) {
@@ -43,7 +44,7 @@ export async function GET(req: NextRequest) {
       );
     }
     const day = await loadDailyFood(dateParam, { fresh });
-    return NextResponse.json({ ok: true, date: dateParam, day }, { headers });
+    return respond({ ok: true, date: dateParam, day });
   }
 
   const allDays = await loadAllDailyFoods({ fresh });
@@ -55,10 +56,7 @@ export async function GET(req: NextRequest) {
       date: dt,
       log: byDate.get(dt) ?? null,
     }));
-    return NextResponse.json(
-      { ok: true, start: wk.startIso, end: wk.endIso, days },
-      { headers }
-    );
+    return respond({ ok: true, start: wk.startIso, end: wk.endIso, days });
   }
 
   if (weekParam === "last" || endParam) {
@@ -68,13 +66,10 @@ export async function GET(req: NextRequest) {
       date: dt,
       log: byDate.get(dt) ?? null,
     }));
-    return NextResponse.json(
-      { ok: true, start: wk.startIso, end: wk.endIso, days },
-      { headers }
-    );
+    return respond({ ok: true, start: wk.startIso, end: wk.endIso, days });
   }
 
-  return NextResponse.json({ ok: true, count: allDays.length, days: allDays }, { headers });
+  return respond({ ok: true, count: allDays.length, days: allDays });
 }
 
 export async function POST(req: NextRequest) {

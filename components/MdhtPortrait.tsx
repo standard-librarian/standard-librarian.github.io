@@ -91,19 +91,21 @@ export function MdhtPortrait() {
     >
       <span className="mdht-portrait-stack">
         <Image
-          src="/mdht.png"
+          src="/mdht.webp"
           alt="Mdht"
           fill
           sizes="220px"
           className="mdht-portrait-img mdht-portrait-base"
+          unoptimized
           priority
         />
         <Image
-          src="/mdht-wink.png"
+          src="/mdht-wink.webp"
           alt="Mdht winking"
           fill
           sizes="220px"
           className="mdht-portrait-img mdht-portrait-wink"
+          unoptimized
         />
       </span>
     </button>

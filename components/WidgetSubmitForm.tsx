@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import "@/app/admin/admin.css";
 
 const PLACEHOLDER = JSON.stringify(
   {

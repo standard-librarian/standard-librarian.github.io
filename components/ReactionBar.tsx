@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import "./post-article.css";
 
 type Reaction = { emoji: string; count: number };
 

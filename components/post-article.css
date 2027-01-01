@@ -1,0 +1,317 @@
+/* Share buttons */
+.share-buttons {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 16px;
+}
+
+.share-btn {
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition:
+        border-color 0.15s,
+        color 0.15s;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.share-btn:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: var(--ink);
+}
+
+/* ─── Reactions ──────────────────────────────────────────────────────────── */
+
+.reaction-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin: 32px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+}
+
+.reaction-bar-top {
+    margin: 0 0 16px;
+    padding-top: 0;
+    border-top: none;
+}
+
+.reaction-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 3px 8px;
+    cursor: pointer;
+    transition: background 0.12s;
+    line-height: 1;
+    outline: none;
+}
+
+.reaction-pill:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.reaction-pill-active {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.reaction-emoji {
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.reaction-count {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+
+.reaction-pill-active .reaction-count {
+    color: var(--ink);
+}
+
+.reaction-add-btn {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px dashed var(--line-strong);
+    border-radius: 50%;
+    font-size: 0.9rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+        border-color 0.12s,
+        color 0.12s;
+    line-height: 1;
+    padding: 0;
+    margin-left: 2px;
+    outline: none;
+}
+
+.reaction-add-btn:hover {
+    border-style: solid;
+    border-color: var(--muted);
+    color: var(--ink);
+}
+
+/* Emoji picker — rendered via portal into document.body */
+.emoji-picker {
+    position: fixed;
+    background: #0c0c0c;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 10px;
+    z-index: 9999;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+.emoji-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+}
+
+.emoji-picker-btn {
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.4rem;
+    padding: 6px;
+    cursor: pointer;
+    transition: background 0.1s;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+}
+
+.emoji-picker-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.emoji-picker-btn-active {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Admin field error ───────────────────────────────────────────────────── */
+
+.admin-input-error {
+    border-color: #f38ba8 !important;
+}
+
+.admin-field-error {
+    color: #f38ba8;
+    font-size: 0.8rem;
+    margin: 4px 0 0;
+}
+
+
+/* Catppuccin Mocha syntax highlighting */
+.hljs {
+    background: transparent;
+    color: #cdd6f4;
+}
+.hljs-keyword,
+.hljs-selector-tag {
+    color: #cba6f7;
+}
+.hljs-string,
+.hljs-template-string,
+.hljs-template-tag {
+    color: #a6e3a1;
+}
+.hljs-comment {
+    color: #6c7086;
+    font-style: italic;
+}
+.hljs-number,
+.hljs-literal {
+    color: #fab387;
+}
+.hljs-function,
+.hljs-title.function_ {
+    color: #89b4fa;
+}
+.hljs-type,
+.hljs-class,
+.hljs-title.class_ {
+    color: #f38ba8;
+}
+.hljs-built_in {
+    color: #89dceb;
+}
+.hljs-attr,
+.hljs-variable.language_ {
+    color: #f5c2e7;
+}
+.hljs-operator,
+.hljs-punctuation {
+    color: #a6adc8;
+}
+.hljs-meta {
+    color: #f5c2e7;
+}
+.hljs-params {
+    color: #cdd6f4;
+}
+.hljs-property {
+    color: #89b4fa;
+}
+.hljs-tag {
+    color: #f38ba8;
+}
+.hljs-name {
+    color: #cba6f7;
+}
+.hljs-regexp {
+    color: #f38ba8;
+}
+.hljs-symbol,
+.hljs-bullet {
+    color: #fab387;
+}
+.hljs-deletion {
+    color: #f38ba8;
+    background: rgba(243, 139, 168, 0.1);
+}
+.hljs-addition {
+    color: #a6e3a1;
+    background: rgba(166, 227, 161, 0.1);
+}
+.hljs-emphasis {
+    font-style: italic;
+}
+.hljs-strong {
+    font-weight: bold;
+}
+
+/* Mermaid diagram wrapper */
+.mermaid-block {
+    margin: 24px 0;
+}
+.mermaid-placeholder {
+    height: 120px;
+    background: var(--surface);
+    border-radius: 8px;
+    border: 1px solid var(--line);
+}
+.mermaid-wrap {
+    display: flex;
+    justify-content: center;
+}
+.mermaid-wrap svg {
+    max-width: 100%;
+    height: auto;
+    background: #000 !important;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    padding: 16px;
+}
+
+.mdx-hr {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 32px 0;
+}
+
+/* MDX tables */
+.mdx-table-wrap {
+    overflow-x: auto;
+    margin: 24px 0;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+}
+
+.mdx-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+}
+
+.mdx-table th {
+    text-align: left;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--line-strong);
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+}
+
+.mdx-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+}
+
+.mdx-table tr:last-child td {
+    border-bottom: none;
+}
+
+.mdx-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.heading-anchor {
+    color: inherit;
+    text-decoration: none;
+}
+
