@@ -33,6 +33,21 @@ const currentIdx = summaries.findIndex((p) => p.slug === post.slug);
 const newerPost = currentIdx > 0 ? summaries[currentIdx - 1] : null;
 const olderPost =
   currentIdx >= 0 && currentIdx < summaries.length - 1 ? summaries[currentIdx + 1] : null;
+
+const tocHeadings = Array.from(
+  rendered.html.matchAll(/<h([23])[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h[23]>/gi)
+)
+  .map((m) => ({
+    level: Number(m[1]),
+    id: m[2],
+    text: m[3]
+      .replace(/<[^>]+>/g, "")
+      .replace(/&#x26;|&amp;/g, "&")
+      .replace(/&#39;/g, "'")
+      .replace(/&quot;/g, '"')
+      .trim(),
+  }))
+  .filter((h) => h.id && h.text.length > 0);
 ---
 
 <BaseLayout
@@ -40,7 +55,7 @@ const olderPost =
   description={post.summary}
   noIndex={post.isUnlisted}
 >
-  <PostTickToc client:idle />
+  <PostTickToc initialHeadings={tocHeadings} client:load />
 
   <section class="post-shell">
     <div class="container" style="max-width: 780px;">

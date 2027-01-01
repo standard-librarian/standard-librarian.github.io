@@ -1,30 +1,38 @@
 <script lang="ts">
   import { onMount } from "svelte";
 
-  interface HeadingItem {
+  export interface TocHeading {
     id: string;
     text: string;
     level: number;
   }
 
-  let headings = $state<HeadingItem[]>([]);
-  let activeId = $state<string>("");
+  interface Props {
+    initialHeadings?: TocHeading[];
+  }
+
+  let { initialHeadings = [] }: Props = $props();
+
+  let headings = $state<TocHeading[]>(initialHeadings);
+  let activeId = $state<string>(initialHeadings[0]?.id ?? "");
   let expanded = $state(false);
 
   onMount(() => {
     const nodes = Array.from(
       document.querySelectorAll<HTMLElement>("article h2[id], article h3[id]")
     );
-    headings = nodes
-      .map((el) => ({
-        id: el.id,
-        text: (el.textContent || "").replace(/^#+\s*/, "").trim(),
-        level: el.tagName === "H3" ? 3 : 2,
-      }))
-      .filter((h) => h.id && h.text.length > 0);
+    if (nodes.length > 0) {
+      headings = nodes
+        .map((el) => ({
+          id: el.id,
+          text: (el.textContent || "").replace(/^#+\s*/, "").trim(),
+          level: el.tagName === "H3" ? 3 : 2,
+        }))
+        .filter((h) => h.id && h.text.length > 0);
+    }
 
     if (headings.length === 0) return;
-    activeId = headings[0].id;
+    if (!activeId) activeId = headings[0].id;
 
     const io = new IntersectionObserver(
       (entries) => {

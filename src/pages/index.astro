@@ -121,9 +121,9 @@ const featuredSystems = [
               class="spotlight-card"
               style="display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; transition: border-color 0.15s ease;"
             >
-              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
-                <span style="font-weight: 600;">{item.name} ↗</span>
-                <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--muted);">{item.tag}</span>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 8px;">
+                <span style="font-weight: 600; white-space: nowrap;">{item.name} ↗</span>
+                <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--muted); white-space: nowrap;">{item.tag}</span>
               </div>
               <p style="margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.55;">
                 {item.desc}
