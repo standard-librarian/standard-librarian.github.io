@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>07 · المجلس — Advisory & Systems Consulting | mdht.me</title>
+<link rel="stylesheet" href="./obys.css" />
+<style>
+  .offer-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); border-top:1px solid var(--line); }
+  .offer { padding:28px 24px; border-bottom:1px solid var(--line); border-right:1px solid var(--line); display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
+  .offer:nth-child(2n) { border-right:none; }
+  .of-price { font-size:11px; color:var(--jade); letter-spacing:0.12em; text-transform:uppercase; }
+  .of-list { list-style:none; display:flex; flex-direction:column; gap:7px; font-size:11px; color:var(--muted); line-height:1.5; }
+  .of-list li::before { content:"— "; color:var(--gold); }
+  .of-proof { font-size:10.5px; color:var(--gold); border-top:1px solid var(--line); padding-top:12px; }
+
+  .calc-box { margin-top:40px; border:1px solid var(--gold); padding:26px; background:var(--surface); }
+  .calc-row { display:grid; grid-template-columns:1fr auto auto; gap:24px; align-items:center; margin-top:16px; }
+  input[type="range"] { width:100%; accent-color:#ebc168; cursor:pointer; }
+
+  @media (max-width: 860px) {
+    .offer-grid { grid-template-columns:1fr; }
+    .offer { border-right:none; padding:22px 0; }
+    .calc-row { grid-template-columns:1fr; gap:12px; }
+  }
+</style>
+</head>
+<body>
+<div class="swiss-grid"></div>
+<nav class="ob-nav">
+  <a class="ob-brand" href="./index.html"><span class="ob-brand-ar" dir="rtl">مقياس</span><span>07 · MDHT.ME</span></a>
+  <div class="ob-links">
+    <a href="./index.html">Home</a>
+    <a href="./foods.html">Foods</a>
+    <a href="./weight.html">Weight</a>
+    <a href="./posts.html">Posts</a>
+    <a href="./oss.html">OSS</a>
+    <a class="on" href="./hire.html">Hire</a>
+    <a href="./about.html">About</a>
+  </div>
+  <a class="ob-switch" href="../10/hire.html">⇄ Edition 10</a>
+</nav>
+
+<main class="page-wrap">
+  <header class="ob-hero">
+    <div>
+      <div class="ob-kicker">PLATE 05 · AVAILABLE FOR SPRINTS &amp; RETAINERS · CAIRO GMT+2</div>
+      <div class="ob-ar" dir="rtl">المَجْلِسُ وَالاسْتِشَارَةُ الهَنْدَسِيَّة</div>
+      <h1 class="ob-h1">Production Go, AI &amp; <em>MCP</em></h1>
+      <p class="ob-lead">Senior backend &amp; AI systems engineer (ex-4Sale International, ex-Opream). Deterministic microservices, custom MCP servers, and self-hosted infra shipped without bloat.</p>
+      <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="ob-btn solid" href="mailto:mdht.muhd@gmail.com?subject=Consulting%20Inquiry">mdht.muhd@gmail.com ↗</a>
+        <a class="ob-btn" href="https://wa.me/201032123841?text=Hi%20Medhat%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp ↗</a>
+        <a class="ob-btn" href="/resume">Resume ↗</a>
+      </div>
+    </div>
+    <div class="ob-art-box"><canvas id="art"></canvas></div>
+  </header>
+
+  <section class="offer-grid" id="offers"></section>
+
+  <!-- Live Interactive AWS Transfer Family vs SFTPGo Cost Comparator -->
+  <section class="calc-box">
+    <div class="ob-kicker">INTERACTIVE PROOF · AWS TRANSFER FAMILY VS SFTPGO-MANAGER</div>
+    <div class="calc-row">
+      <div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:8px">MONTHLY TRANSFER VOLUME: <strong id="gb-lbl" style="color:var(--gold)">5,000 GB / mo</strong></div>
+        <input type="range" id="gb-rng" min="500" max="25000" step="500" value="5000" />
+      </div>
+      <div><div class="st-k">AWS TRANSFER</div><div class="st-v" id="aws-v" style="color:var(--crimson)">$1,719/mo</div></div>
+      <div><div class="st-k">SFTPGO SELF-HOSTED</div><div class="st-v jade" id="sftp-v">$45/mo</div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="ob-foot">
+  <span>EDITION 07 · OBYS × IBN MUQLA</span>
+  <span>CAIRO GMT+2 · EU / GCC / US EAST OVERLAP</span>
+  <a href="./about.html">Next: 07 Al-Khizānah →</a>
+</footer>
+
+<script type="module">
+import { mountArt } from "../shared/art-engine.js";
+import { HIRE_OFFERS } from "../shared/site-data.js";
+
+mountArt(document.getElementById("art"), "majlis");
+
+document.getElementById("offers").innerHTML = HIRE_OFFERS.map(o => `
+  <article class="offer">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+        <span class="ed-num">${o.num}</span>
+        <span class="of-price">${o.price}</span>
+      </div>
+      <span class="ed-title-ar" dir="rtl" style="margin-top:8px">${o.ar}</span>
+      <h2 class="ed-title-en" style="margin-top:4px">${o.name}</h2>
+      <p class="ed-desc" style="margin-top:10px">${o.summary}</p>
+      <ul class="of-list" style="margin-top:14px">${o.deliverables.map(d => `<li>${d}</li>`).join("")}</ul>
+    </div>
+    <div class="of-proof">PROOF · ${o.proof}</div>
+  </article>`).join("");
+
+const rng = document.getElementById("gb-rng");
+function calc() {
+  const gb = +rng.value;
+  const aws = Math.round(219 + gb * 0.30);
+  const sftp = Math.round(25 + Math.ceil(gb / 5000) * 20);
+  document.getElementById("gb-lbl").textContent = `${gb.toLocaleString()} GB / mo`;
+  document.getElementById("aws-v").textContent = `$${aws.toLocaleString()}/mo`;
+  document.getElementById("sftp-v").textContent = `$${sftp}/mo (${Math.round(aws/sftp)}× cheaper)`;
+}
+rng.addEventListener("input", calc); calc();
+</script>
+</body>
+</html>

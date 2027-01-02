@@ -3,195 +3,121 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>mdht.me — 10 Awwwards-Grade Islamic Art, Kalām & Manṭiq Worlds</title>
+<title>mdht.me — Finalists 07 & 10 (Full 7-Page Websites · Zero AI Images)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0d0c0b; --ink:#f5efe3; --muted:#b2a898; --gold:#e2b65e; --line:rgba(245,239,227,0.14); }
+  :root { --bg:#08080a; --ink:#f5efe3; --muted:#aba295; --gold:#ebc168; --line:rgba(245,239,227,0.16); }
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Mono',monospace; min-height:100%; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
 
-  .top-bar {
-    position:fixed; top:0; left:0; right:0; z-index:40;
-    padding:18px 28px; display:flex; justify-content:space-between; align-items:center; gap:12px;
-    background:linear-gradient(180deg, rgba(13,12,11,0.95), rgba(13,12,11,0));
-    font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase;
+  .top { padding:20px 28px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase; }
+  .top a { color:var(--gold); text-decoration:none; }
+
+  .wrap { max-width:1360px; margin:0 auto; padding:42px 28px 72px; }
+  .head { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; padding-bottom:28px; border-bottom:1px solid var(--line); margin-bottom:36px; flex-wrap:wrap; }
+  h1 { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(36px, 5.2vw, 72px); font-weight:400; line-height:0.96; }
+  h1 em { font-style:italic; color:var(--gold); }
+  .sub { font-size:10.5px; letter-spacing:0.14em; color:var(--muted); text-transform:uppercase; line-height:1.8; text-align:right; }
+
+  .duo { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:28px; }
+  .ed { border:1px solid var(--line); background:#0c0c0f; display:flex; flex-direction:column; }
+  .ed.ten { background:#0a1c4d; border-color:rgba(247,189,56,0.45); }
+
+  .preview { width:100%; aspect-ratio:16 / 10; border-bottom:1px solid var(--line); position:relative; overflow:hidden; }
+  .preview canvas { width:100%; height:100%; display:block; }
+
+  .body { padding:26px 26px 28px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; flex:1; }
+  .kicker { font-size:10.5px; letter-spacing:0.18em; color:var(--gold); text-transform:uppercase; }
+  .ar { font-family:'Amiri',serif; font-size:32px; color:var(--gold); line-height:1.2; margin-top:4px; }
+  .en { font-family:'Cormorant Garamond',Georgia,serif; font-size:30px; font-weight:500; line-height:1.1; }
+  .desc { font-family:'Cormorant Garamond',Georgia,serif; font-size:19px; color:#d2cabd; line-height:1.48; margin-top:8px; }
+
+  .pages { display:flex; flex-wrap:wrap; gap:8px; padding-top:14px; border-top:1px solid var(--line); }
+  .p-link { text-decoration:none; color:var(--ink); border:1px solid var(--line); padding:6px 10px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; }
+  .p-link:hover { border-color:var(--gold); color:var(--gold); }
+
+  .enter {
+    display:block; text-align:center; text-decoration:none; background:var(--gold); color:#08080a;
+    padding:13px 16px; font-size:11px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase;
   }
-  .tb-l { display:flex; align-items:baseline; gap:14px; min-width:0; }
-  .tb-ar { font-family:'Amiri',serif; font-size:21px; letter-spacing:0; color:var(--gold); white-space:nowrap; }
-  .tb-sub { color:var(--muted); white-space:nowrap; }
-  .tb-r a { color:var(--ink); text-decoration:none; border-bottom:1px solid rgba(226,182,94,0.55); padding-bottom:2px; white-space:nowrap; }
-  .tb-r a:hover { color:var(--gold); border-color:var(--gold); }
+  .enter:hover { filter:brightness(1.08); }
 
-  .bot-bar {
-    position:fixed; bottom:0; left:0; right:0; z-index:40;
-    padding:14px 28px; display:flex; justify-content:space-between; align-items:center; gap:12px;
-    background:rgba(13,12,11,0.96); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-    border-top:1px solid rgba(226,182,94,0.26);
-    font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted);
-  }
-  .bot-r { display:flex; align-items:center; gap:16px; }
-  .hud-btn { background:none; border:none; border-bottom:1px solid var(--gold); color:var(--gold); font:inherit; cursor:pointer; padding-bottom:2px; text-transform:uppercase; letter-spacing:0.12em; }
-  .hud-btn:hover { color:var(--ink); border-color:var(--ink); }
-
-  .stage { max-width:1360px; margin:0 auto; padding:96px 28px 124px; }
-  .masthead { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; padding-bottom:32px; border-bottom:1px solid var(--line); }
-  .m-title { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(38px, 6.2vw, 88px); font-weight:400; line-height:0.95; letter-spacing:-0.025em; }
-  .m-title em { font-style:italic; color:var(--gold); }
-  .m-meta { font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); text-align:right; line-height:1.85; }
-
-  .index-list { list-style:none; }
-  .row {
-    position:relative; display:grid; grid-template-columns:52px 1.2fr 0.95fr 1.15fr 84px;
-    align-items:center; gap:20px; padding:21px 0;
-    border-bottom:1px solid var(--line); transition:opacity .28s ease;
-  }
-  .index-list:hover .row { opacity:0.38; }
-  .index-list .row:hover { opacity:1; }
-
-  .r-num { font-size:11px; color:var(--gold); letter-spacing:0.14em; }
-  .r-main { text-decoration:none; color:var(--ink); display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:0; }
-  .r-ar { font-family:'Amiri',serif; font-size:clamp(22px, 2.3vw, 30px); color:var(--ink); line-height:1.2; transition:transform .35s cubic-bezier(.16,1,.3,1), color .25s; }
-  .row:hover .r-ar { transform:translateX(6px); color:var(--gold); }
-  .r-en { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(18px, 1.75vw, 23px); color:#cfc5b4; font-style:italic; }
-  .r-mob-tech { display:none; font-size:9.5px; color:var(--muted); letter-spacing:0.06em; margin-top:3px; }
-  .r-ref { font-size:10.5px; letter-spacing:0.1em; color:#ebe3d5; text-transform:uppercase; }
-  .r-ref span { display:block; color:var(--muted); margin-top:3px; font-size:10px; }
-  .r-tech { font-size:10.5px; color:var(--muted); letter-spacing:0.05em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-
-  .r-act { display:flex; justify-content:flex-end; align-items:center; gap:16px; }
-  .r-pick { background:none; border:none; color:#c8beae; font:inherit; font-size:16px; cursor:pointer; transition:color .2s; }
-  .r-pick:hover, .r-pick.on { color:var(--gold); }
-  .r-go { color:var(--ink); text-decoration:none; font-size:16px; transition:color .2s; }
-  .r-go:hover { color:var(--gold); }
-
-  .float-preview {
-    position:fixed; top:0; left:0; width:236px; height:314px; pointer-events:none; z-index:30;
-    overflow:hidden; border:1px solid rgba(226,182,94,0.58);
-    opacity:0; transition:opacity .26s ease; will-change:transform;
-  }
-  .float-preview.show { opacity:1; }
-  .float-preview img { width:100%; height:100%; object-fit:cover; display:block; }
-
-  @media (max-width: 960px) {
-    .row { grid-template-columns:36px 1fr 64px; gap:12px; padding:18px 0; }
-    .r-ref, .r-tech { display:none; }
-    .r-mob-tech { display:block; }
-    .float-preview { display:none; }
-    .masthead { flex-direction:column; align-items:flex-start; }
-    .m-meta { text-align:left; }
-  }
-  @media (max-width: 600px) {
-    .top-bar { padding:14px 16px; }
-    .tb-sub { display:none; }
-    .bot-bar { padding:13px 16px; font-size:9.5px; }
-    .stage { padding:72px 16px 118px; }
-    .row { grid-template-columns:28px 1fr 58px; gap:10px; padding:15px 0; }
-    .r-ar { font-size:21px; }
-    .r-en { font-size:16.5px; }
-  }
+  @media (max-width: 900px) { .duo { grid-template-columns:1fr; } .sub { text-align:left; } }
+  @media (max-width: 600px) { .top { padding:14px 16px; font-size:9.5px; } .wrap { padding:24px 16px 56px; } .body { padding:18px; } }
 </style>
 </head>
 <body>
-<header class="top-bar">
-  <div class="tb-l"><span class="tb-ar" dir="rtl">معرض مدحت</span><span class="tb-sub">MDHT.ME · AWWWARDS EDITION</span></div>
-  <div class="tb-r"><a href="/">Live Site ↗</a></div>
+<header class="top">
+  <span>MDHT.ME · FINALISTS 07 &amp; 10</span>
+  <a href="/">← Live Site</a>
 </header>
 
-<div class="float-preview" id="fp"><img id="fp-img" src="./art/foods_clean.jpg" alt="" /></div>
-
-<main class="stage">
-  <header class="masthead">
-    <h1 class="m-title">Ten <em>Awwwards</em><br/>Islamic Worlds.</h1>
-    <div class="m-meta">
-      BENCHMARKED AGAINST 10 SOTD/SOTY WINNERS<br/>
-      THREE.JS · GLSL SHADERS · ZERO TEMPLATES
+<main class="wrap">
+  <header class="head">
+    <h1>Two Complete <em>7-Page</em><br/>Generative Websites.</h1>
+    <div class="sub">
+      ALL AI IMAGES REMOVED · 100% PROCEDURAL 60FPS ART<br/>
+      LIVE /API/DAYS &amp; /API/WEIGHTS · ZERO ABSOLUTE WEIGHTS
     </div>
   </header>
-  <ul class="index-list" id="list"></ul>
+
+  <section class="duo">
+    <article class="ed">
+      <div class="preview"><canvas id="cv-07"></canvas></div>
+      <div class="body">
+        <div>
+          <div class="kicker">FINALIST 07 · OBYS AGENCY × IBN MUQLA</div>
+          <div class="ar" dir="rtl">مِقْيَاسُ ابْنِ مُقْلَة</div>
+          <h2 class="en">Pitch-Black Proportional Aperture</h2>
+          <p class="desc">Monochrome `#050506` Swiss hairline architecture, 14vh edge numerals, and 6 real-time generative sacred-geometry installations across all 7 live pages.</p>
+        </div>
+        <div>
+          <div class="pages">
+            <a class="p-link" href="./07/index.html">Home</a>
+            <a class="p-link" href="./07/foods.html">Foods</a>
+            <a class="p-link" href="./07/weight.html">Weight</a>
+            <a class="p-link" href="./07/posts.html">Posts</a>
+            <a class="p-link" href="./07/oss.html">OSS</a>
+            <a class="p-link" href="./07/hire.html">Hire</a>
+            <a class="p-link" href="./07/about.html">About</a>
+          </div>
+          <a class="enter" href="./07/index.html" style="margin-top:16px">Launch Full Site 07 →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="ed ten">
+      <div class="preview"><canvas id="cv-10"></canvas></div>
+      <div class="body">
+        <div>
+          <div class="kicker">FINALIST 10 · LANDO NORRIS × ĀDĀB AL-BAḤTH</div>
+          <div class="ar" dir="rtl">دِيوَانُ المُنَاظَرَة</div>
+          <h2 class="en">Color-Blocked Editorial Disputation</h2>
+          <p class="desc">Bold per-chapter color worlds (Lapis, Emerald, Cinnabar, Limestone, Obsidian), playable Challenge/Proof dialectics, and 6 live procedural architectural plates.</p>
+        </div>
+        <div>
+          <div class="pages">
+            <a class="p-link" href="./10/index.html">Home</a>
+            <a class="p-link" href="./10/foods.html">Foods</a>
+            <a class="p-link" href="./10/weight.html">Weight</a>
+            <a class="p-link" href="./10/posts.html">Posts</a>
+            <a class="p-link" href="./10/oss.html">OSS</a>
+            <a class="p-link" href="./10/hire.html">Hire</a>
+            <a class="p-link" href="./10/about.html">About</a>
+          </div>
+          <a class="enter" href="./10/index.html" style="margin-top:16px">Launch Full Site 10 →</a>
+        </div>
+      </div>
+    </article>
+  </section>
 </main>
 
-<footer class="bot-bar">
-  <span>10 WORLDS · ZERO TEMPLATES</span>
-  <div class="bot-r">
-    <span>PICKED <strong id="cnt" style="color:var(--gold)">0</strong>/10</span>
-    <button class="hud-btn" id="copy-btn" type="button">Copy Picks</button>
-  </div>
-</footer>
-
-<script>
-const WORLDS = [
-  { id:"A01", href:"./a01-aristide-gallery.html", ar:"رِواق السُّكون", en:"The Quiet Slice Gallery", ref:"Aristide Benoist", refSub:"SOTM · Indep. Dev of the Year", tech:"Edge-bleeding slices · Spring reveal · Hijaz oud", img:"./art/foods_clean.jpg" },
-  { id:"A02", href:"./a02-igloo-muqarnas.html", ar:"القُبَّة البَلُّورِيَّة", en:"Crystalline 3D Muqarnas Vault", ref:"Igloo Inc.", refSub:"SOTM · SOTY Nominee", tech:"Faceted 3D dome · Zenith bloom · Arabic CAD grid", img:"./art/oss.jpg" },
-  { id:"A03", href:"./a03-bruno-sanctuary.html", ar:"سَاحَة الأَثَر", en:"3D Isometric Painting Courtyard", ref:"Bruno Simon", refSub:"SOTM · Legendary 3D World", tech:"Hex 3D courtyard · Electric beacon · Walkable orb", img:"./art/weight.jpg" },
-  { id:"A04", href:"./a04-freight-void.html", ar:"مَتْحَف الفَرَاغ", en:"Asymmetric Museum-White Void Wall", ref:"Studio Freight", refSub:"SOTD · Agency Excellence", tech:"10-plate 5-col mosaic · Kufic crest · Sacred void", img:"./art/posts_clean.jpg" },
-  { id:"A05", href:"./a05-dennis-curtain.html", ar:"مَعْرِض الجِهَات", en:"Arched Parallax Portal & Marquee", ref:"Dennis Snellenberg", refSub:"SOTD · Developer Award", tech:"Mamluk arch parallax · Velocity marquee · Trail", img:"./art/hire.jpg" },
-  { id:"A06", href:"./a06-locomotive-optic.html", ar:"بَصَر الكَلَام", en:"Full-Bleed Macro & Cobalt Prism", ref:"Locomotive", refSub:"Agency of the Year", tech:"Electric cobalt Girih lens · Kalām table · Scrims", img:"./art/foods_clean.jpg" },
-  { id:"A07", href:"./a07-obys-aperture.html", ar:"مِقْيَاس ابن مُقْلَة", en:"Proportional GLSL Aperture", ref:"Obys Agency", refSub:"Studio of the Year", tech:"Etched Ibn Muqla shader · Swiss grid · 14vh dial", img:"./art/oss.jpg" },
-  { id:"A08", href:"./a08-active-jawhar.html", ar:"الجَوْهَر الفَرْد", en:"6,000-Atom Volumetric Kalām Portal", ref:"Active Theory", refSub:"Multi-Time Studio of the Year", tech:"GLSL bokeh atoms · Geodesic rings · 3D shockwave", img:"./art/weight.jpg" },
-  { id:"A09", href:"./a09-lusion-caustics.html", ar:"نُور المَشْرَبِيَّة", en:"Cairo Solar Caustics Shader", ref:"Homunculus / Lusion", refSub:"SOTM · WebGL Shader Craft", tech:"Voronoi golden caustics · Solar prayer scrubber", img:"./art/about.jpg" },
-  { id:"A10", href:"./a10-lando-munazarah.html", ar:"دِيوَان المُنَاظَرَة", en:"Color-Blocked 2.5D Disputation", ref:"Lando Norris", refSub:"Awwwards Site of the Year", tech:"Asymmetric manifesto · 2.5D arch · Playable Manṭiq", img:"./art/hire.jpg" }
-];
-
-const KEY = "mdht_awwwards_islamic_picks_v1";
-const getP = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
-const setP = (a) => { localStorage.setItem(KEY, JSON.stringify([...new Set(a)])); render(); };
-
-const fp = document.getElementById("fp"), fpImg = document.getElementById("fp-img");
-let mx = innerWidth/2, my = innerHeight/2, cx = mx, cy = my, vx = 0;
-window.addEventListener("pointermove", e => { vx = e.clientX - mx; mx = e.clientX; my = e.clientY; }, { passive:true });
-(function anim(){
-  cx += (mx - cx) * 0.14; cy += (my - cy) * 0.14;
-  const rot = Math.max(-8, Math.min(8, vx * 0.22));
-  fp.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%,-50%) rotate(${rot.toFixed(2)}deg)`;
-  vx *= 0.85;
-  requestAnimationFrame(anim);
-})();
-
-function render() {
-  const picks = new Set(getP());
-  document.getElementById("cnt").textContent = picks.size;
-  const list = document.getElementById("list");
-  list.innerHTML = WORLDS.map((w, i) => `
-    <li class="row" data-img="${w.img}">
-      <span class="r-num">${String(i+1).padStart(2,"0")}</span>
-      <a class="r-main" href="${w.href}">
-        <span class="r-ar">${w.ar}</span>
-        <span class="r-en">${w.en}</span>
-        <span class="r-mob-tech">${w.ref} · ${w.tech}</span>
-      </a>
-      <div class="r-ref">${w.ref}<span>${w.refSub}</span></div>
-      <div class="r-tech">${w.tech}</div>
-      <div class="r-act">
-        <button class="r-pick ${picks.has(w.id)?'on':''}" type="button" data-pick="${w.id}">${picks.has(w.id)?"★":"☆"}</button>
-        <a class="r-go" href="${w.href}" aria-label="Open ${w.en}">↗</a>
-      </div>
-    </li>`).join("");
-
-  list.querySelectorAll(".row").forEach(r => {
-    r.addEventListener("pointerenter", () => { fpImg.src = r.dataset.img; fp.classList.add("show"); });
-    r.addEventListener("pointerleave", () => fp.classList.remove("show"));
-  });
-  list.querySelectorAll("[data-pick]").forEach(b => {
-    b.addEventListener("click", () => {
-      const s = new Set(getP());
-      s.has(b.dataset.pick) ? s.delete(b.dataset.pick) : s.add(b.dataset.pick);
-      setP([...s]);
-    });
-  });
-}
-
-document.getElementById("copy-btn").addEventListener("click", async () => {
-  const p = getP();
-  const chosen = WORLDS.filter(w => p.includes(w.id));
-  const txt = chosen.length ? chosen.map(w => `${w.id} (${w.ref}) — ${w.en}`).join("\n") : "Star 1+ worlds first.";
-  try { await navigator.clipboard.writeText(txt); } catch {}
-  const b = document.getElementById("copy-btn");
-  b.textContent = chosen.length ? `Copied ${chosen.length}` : "Pick 1+";
-  setTimeout(() => b.textContent = "Copy Picks", 1500);
-});
-render();
+<script type="module">
+import { mountArt } from "./shared/art-engine.js";
+mountArt(document.getElementById("cv-07"), "astrolabe", { palette: { bg:"#050506", gold:"#ebc168" } });
+mountArt(document.getElementById("cv-10"), "majlis", { palette: { bg:"#071438", gold:"#f7bd38" } });
 </script>
 </body>
 </html>

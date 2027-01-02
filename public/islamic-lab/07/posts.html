@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>07 · الوراق — Engineering Essays & Field Notes | mdht.me</title>
+<link rel="stylesheet" href="./obys.css" />
+</head>
+<body>
+<div class="swiss-grid"></div>
+<nav class="ob-nav">
+  <a class="ob-brand" href="./index.html"><span class="ob-brand-ar" dir="rtl">مقياس</span><span>07 · MDHT.ME</span></a>
+  <div class="ob-links">
+    <a href="./index.html">Home</a>
+    <a href="./foods.html">Foods</a>
+    <a href="./weight.html">Weight</a>
+    <a class="on" href="./posts.html">Posts</a>
+    <a href="./oss.html">OSS</a>
+    <a href="./hire.html">Hire</a>
+    <a href="./about.html">About</a>
+  </div>
+  <a class="ob-switch" href="../10/posts.html">⇄ Edition 10</a>
+</nav>
+
+<main class="page-wrap">
+  <header class="ob-hero">
+    <div>
+      <div class="ob-kicker">PLATE 04 · AL-WARRĀQ · PUBLISHED ESSAYS</div>
+      <div class="ob-ar" dir="rtl">دِيوَانُ الوَرَّاقِ وَالبَيَان</div>
+      <h1 class="ob-h1">Field Notes &amp; <em>Essays</em></h1>
+      <p class="ob-lead">Writing that wanders cleanly across coding agents, context engineering, distributed rate limiting, Go systems, mathematics, and classical logic.</p>
+    </div>
+    <div class="ob-art-box"><canvas id="art"></canvas></div>
+  </header>
+
+  <section id="posts-list"></section>
+
+  <div style="margin-top:40px;display:flex;gap:14px;flex-wrap:wrap">
+    <a class="ob-btn solid" href="/posts">Full Archive on mdht.me/posts ↗</a>
+    <a class="ob-btn" href="/rss.xml">RSS Feed ↗</a>
+  </div>
+</main>
+
+<footer class="ob-foot">
+  <span>EDITION 07 · OBYS × IBN MUQLA</span>
+  <span>IBN MUQLA PROPORTIONAL CANON (ALIF = 7 NUQĀṬ)</span>
+  <a href="./oss.html">Next: 05 Al-Asṭurlāb →</a>
+</footer>
+
+<script type="module">
+import { mountArt } from "../shared/art-engine.js";
+import { POSTS } from "../shared/site-data.js";
+
+mountArt(document.getElementById("art"), "warraq");
+
+document.getElementById("posts-list").innerHTML = POSTS.map(p => `
+  <a class="ed-row" href="${p.href}">
+    <span class="ed-num">${p.num}</span>
+    <div>
+      <span class="ed-title-ar" dir="rtl">${p.ar}</span>
+      <span class="ed-title-en">${p.title}</span>
+    </div>
+    <p class="ed-desc">${p.desc}</p>
+    <span class="ed-meta">${p.date} · READ ↗</span>
+  </a>`).join("");
+</script>
+</body>
+</html>

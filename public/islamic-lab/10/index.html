@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>10 · ديوان المناظرة — Lando × Ādāb al-Baḥth Edition | mdht.me</title>
+<link rel="stylesheet" href="./lando.css" />
+<style>
+  html, body { width:100%; height:100%; overflow:hidden; transition:background .65s cubic-bezier(.16,1,.3,1), color .45s; }
+  .hud-tl { position:fixed; top:20px; left:28px; z-index:20; display:flex; gap:14px; align-items:baseline; font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); }
+  .hud-tl a { color:var(--ink); text-decoration:none; }
+  .hud-tr { position:fixed; top:20px; right:28px; z-index:20; font-size:10.5px; letter-spacing:0.15em; text-transform:uppercase; display:flex; gap:16px; align-items:center; }
+  .hud-tr a { color:var(--ink); text-decoration:none; }
+  .hud-tr a:hover { color:var(--accent); }
+
+  .stage {
+    position:fixed; inset:0; z-index:5; display:grid;
+    grid-template-columns:1.25fr 0.78fr; align-items:center; gap:52px; padding:56px 56px 76px;
+    max-width:1380px; margin:0 auto;
+  }
+  .manifesto { display:flex; flex-direction:column; gap:18px; }
+  .proof-block { border-left:2px solid var(--accent); padding:4px 0 4px 18px; max-width:580px; }
+  .stance-kicker { font-size:10.5px; letter-spacing:0.18em; color:var(--accent); text-transform:uppercase; margin-bottom:6px; font-weight:600; }
+  .stance-text { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(19px, 2vw, 24px); line-height:1.42; color:var(--ink); }
+
+  .moves { display:flex; gap:20px; flex-wrap:wrap; margin-top:6px; }
+  .mv {
+    background:none; border:none; color:var(--muted); font:inherit; font-size:11px; font-weight:600;
+    letter-spacing:0.14em; text-transform:uppercase; cursor:pointer; padding-bottom:4px;
+    border-bottom:1.5px solid transparent; text-decoration:none;
+  }
+  .mv:hover, .mv.on { color:var(--accent); border-bottom-color:var(--accent); }
+
+  .chapters {
+    position:fixed; bottom:22px; left:28px; z-index:20;
+    display:flex; gap:18px; font-size:11px; letter-spacing:0.16em;
+  }
+  .ch { background:none; border:none; color:var(--muted); font:inherit; cursor:pointer; padding-bottom:2px; text-transform:uppercase; }
+  .ch.on, .ch:hover { color:var(--accent); border-bottom:1.5px solid var(--accent); }
+
+  @media (max-width: 900px) {
+    .hud-tl { top:14px; left:16px; font-size:9px; }
+    .hud-tl .desk-only { display:none; }
+    .hud-tr { top:14px; right:16px; gap:10px; font-size:9.5px; }
+    .stage { grid-template-columns:1fr; align-content:space-between; gap:14px; padding:48px 18px 54px; }
+    .ln-plate { order:-1; justify-self:center; width:74vw; max-width:260px; height:32vh; aspect-ratio:auto; padding:6px; }
+    .manifesto { gap:10px; }
+    .ln-ar { font-size:24px; }
+    .ln-h1 { font-size:20px; }
+    .stance-text { font-size:16.5px; }
+    .chapters { bottom:14px; left:16px; gap:10px; font-size:9.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="hud-tl">
+  <a href="../index.html">← 10 / 10</a>
+  <span>ĀDĀB AL-BAḤTH<span class="desk-only"> · GENERATIVE EDITORIAL DISPUTATION</span></span>
+</div>
+<div class="hud-tr">
+  <a href="./foods.html">Foods</a>
+  <a href="./weight.html">Weight</a>
+  <a href="./posts.html">Posts</a>
+  <a class="ln-switch" href="../07/index.html">⇄ Edition 07</a>
+</div>
+
+<div class="ln-watermark"><span id="gw">AL-MAJLIS</span></div>
+
+<main class="stage">
+  <section class="manifesto">
+    <div class="ln-tags">
+      <span class="ln-kicker" id="t-num">CHAPTER 01 · DAʿWĀ</span>
+      <span class="ln-badge" id="m-badge">30× LEANER</span>
+    </div>
+    <div class="ln-ar" id="t-ar" dir="rtl"></div>
+    <h1 class="ln-h1" id="t-en"></h1>
+
+    <div class="proof-block">
+      <div class="stance-kicker" id="s-k">DALĪL · AUDITED PROOF</div>
+      <p class="stance-text" id="s-txt"></p>
+    </div>
+
+    <div class="moves">
+      <button class="mv" id="m-man" type="button">Challenge (مَنع)</button>
+      <button class="mv on" id="m-dalil" type="button">Proof (دَليل)</button>
+      <a class="mv" id="m-go" href="./hire.html" style="color:var(--accent)">Enter Hire ↗</a>
+    </div>
+  </section>
+
+  <div class="ln-plate" id="plate-box" title="Click to enter chapter">
+    <canvas id="art"></canvas>
+  </div>
+</main>
+
+<nav class="chapters" id="chaps"></nav>
+
+<script type="module">
+import { mountArt } from "../shared/art-engine.js";
+import { playTone } from "../shared/site-data.js";
+
+const CHAPTERS = [
+  { key:"majlis", tab:"01 Hire", word:"AL-MAJLIS", badge:"30× LEANER", bg:"#0a1c4d", artBg:"#071438", ink:"#f7f2e8", muted:"#c8d5f2", accent:"#f7bd38", accentInk:"#0a1228", route:"./hire.html", freq:440,
+    ar:"الصَّنْعَةُ تَغْلِبُ الفَاتُورَةَ ثَلَاثِينَ ضِعْفًا", en:`Calm Go systems beat managed cloud sprawl <span class="hl">30×</span> over.`,
+    man:"Objection (Manʿ): Doesn’t managed cloud reduce operational risk?",
+    dalil:`Replacing AWS Transfer Family with SFTPGo cut monthly spend <span class="hl">30×</span> and jumped throughput <span class="hl">10×</span>.` },
+  { key:"mizan", tab:"02 Weight", word:"AL-MIZAN", badge:"−37.2 KG Δ", bg:"#0a2b23", artBg:"#061e18", ink:"#f7f2e8", muted:"#bce2d6", accent:"#6ef0ba", accentInk:"#061e18", route:"./weight.html", freq:369.99,
+    ar:"العِبْرَةُ بِالتَّغْيِيرِ لَا بِالرَّقْمِ المُطْلَق", en:`Shift-invariant <span class="hl">−37.2 kg</span> over 48 weeks proves discipline.`,
+    man:"Objection (Manʿ): Why omit absolute weights from the public chart?",
+    dalil:`Every delta, slope, and <span class="hl">3.2×</span> avg-dieter ratio stays verifiable while preserving complete personal privacy.` },
+  { key:"maidah", tab:"03 Foods", word:"AL-MAIDAH", badge:"1,620 KCAL", bg:"#7a1f17", artBg:"#56140e", ink:"#fbf6eb", muted:"#f5cfc5", accent:"#fbd97b", accentInk:"#2a0a06", route:"./foods.html", freq:293.66,
+    ar:"قُوتٌ مَوْزُونٌ يُصَفِّي الذِّهْن", en:`<span class="hl">1,620 kcal</span> &amp; <span class="hl">154g protein</span> fuel deep engineering focus.`,
+    man:"Objection (Manʿ): Isn’t logging every single meal heavy friction?",
+    dalil:`One Base64URL link from chat appends today’s food directly into <span class="hl">/api/days</span> in one tap.` },
+  { key:"warraq", tab:"04 Posts", word:"AL-WARRAQ", badge:"ESSAYS", bg:"#ede5d5", artBg:"#1a1510", ink:"#16120e", muted:"#594f43", accent:"#a6281c", accentInk:"#fbf6eb", route:"./posts.html", freq:311.13,
+    ar:"الكِتَابَةُ تَكْشِفُ خَلَلَ النَّظَر", en:`Writing <span class="hl">visualized postmortems</span> beats silent assumptions.`,
+    man:"Objection (Manʿ): Doesn’t shipped code already speak for itself?",
+    dalil:`Essays on Claude Code, LLM context, and rate limiting turn debugging wins into durable blueprints.` },
+  { key:"astrolabe", tab:"05 OSS", word:"AL-ASTURLAB", badge:"48-TOOL MCP", bg:"#100f14", artBg:"#09080c", ink:"#f5efe2", muted:"#beb8cb", accent:"#f2be54", accentInk:"#100f14", route:"./oss.html", freq:392,
+    ar:"أَجْوَدُ الآلَاتِ أَبْسَطُهَا وَجْهًا", en:`<span class="hl">48-tool MCP</span> &amp; self-hosted Go automata.`,
+    man:"Objection (Manʿ): Why build custom tooling instead of heavy SaaS?",
+    dalil:`sftpgo-manager, shapeshifter, rabbitmq-super-stream, and context-engineer run lean with zero vendor tax.` },
+  { key:"khizanah", tab:"06 About", word:"AL-KHIZANAH", badge:"CAIRO 30°N", bg:"#17111a", artBg:"#0e0a11", ink:"#f5efe2", muted:"#c8bed0", accent:"#e8be5e", accentInk:"#17111a", route:"./about.html", freq:466.16,
+    ar:"مِنَ الكَلَامِ وَالمَنْطِقِ إِلَى الأَنْظِمَةِ المُوزَّعَة", en:`Go backends, <span class="hl">Category Theory</span>, Isagoge &amp; Kalām.`,
+    man:"Objection (Manʿ): What connects classical logic to distributed Go systems?",
+    dalil:`Separating essential invariants from transient state prevents the hardest failure modes in production.` }
+];
+
+const engine = mountArt(document.getElementById("art"), "majlis", { palette: { bg: "#071438", gold: "#f7bd38" } });
+let cur = 0, mode = "dalil";
+
+const chaps = document.getElementById("chaps");
+chaps.innerHTML = CHAPTERS.map((c, i) => `<button class="ch ${i===0?'on':''}" type="button" data-i="${i}">${c.tab}</button>`).join("");
+
+function render(sound = false) {
+  const c = CHAPTERS[cur];
+  if (sound) playTone(c.freq, 0.25, "triangle", 0.045);
+  document.documentElement.style.setProperty("--bg", c.bg);
+  document.documentElement.style.setProperty("--ink", c.ink);
+  document.documentElement.style.setProperty("--muted", c.muted);
+  document.documentElement.style.setProperty("--accent", c.accent);
+  document.documentElement.style.setProperty("--accent-ink", c.accentInk);
+  engine.setKind(c.key);
+  engine.setPalette({ bg: c.artBg, gold: c.accent });
+
+  document.getElementById("gw").textContent = c.word;
+  document.getElementById("m-badge").textContent = c.badge;
+  document.getElementById("t-num").textContent = `CHAPTER 0${cur+1} · DAʿWĀ`;
+  document.getElementById("t-ar").textContent = c.ar;
+  document.getElementById("t-en").innerHTML = c.en;
+  document.getElementById("m-go").href = c.route;
+  document.getElementById("m-go").textContent = `Enter ${c.tab.slice(3)} ↗`;
+  document.getElementById("s-k").textContent = mode === "man" ? "MANʿ · CHALLENGE RAISED" : "DALĪL · AUDITED PROOF";
+  document.getElementById("s-txt").innerHTML = mode === "man" ? c.man : c.dalil;
+  document.getElementById("m-man").classList.toggle("on", mode === "man");
+  document.getElementById("m-dalil").classList.toggle("on", mode === "dalil");
+  chaps.querySelectorAll(".ch").forEach((b, i) => b.classList.toggle("on", i === cur));
+}
+
+chaps.querySelectorAll(".ch").forEach(b => b.addEventListener("click", () => { cur = +b.dataset.i; mode = "dalil"; render(true); }));
+document.getElementById("m-man").addEventListener("click", () => { mode = "man"; render(false); });
+document.getElementById("m-dalil").addEventListener("click", () => { mode = "dalil"; render(false); });
+document.getElementById("plate-box").addEventListener("click", () => { window.location.href = CHAPTERS[cur].route; });
+
+let wheelLock = 0;
+window.addEventListener("wheel", e => {
+  if (Date.now() - wheelLock < 280) return;
+  wheelLock = Date.now();
+  cur = (cur + (e.deltaY > 0 ? 1 : -1) + CHAPTERS.length) % CHAPTERS.length;
+  mode = "dalil"; render(false);
+}, { passive:true });
+render(false);
+</script>
+</body>
+</html>

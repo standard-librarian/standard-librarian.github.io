@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>10 · المائدة — Foods & Daily Sustenance | mdht.me</title>
+<link rel="stylesheet" href="./lando.css" />
+<style>
+  :root { --bg:#7a1f17; --ink:#fbf6eb; --muted:#f5cfc5; --accent:#fbd97b; --accent-ink:#2a0a06; --stroke:rgba(251,217,123,0.18); }
+  .day-tabs { display:flex; gap:10px; overflow-x:auto; padding-bottom:14px; margin-bottom:24px; border-bottom:1px solid var(--line); scrollbar-width:none; }
+  .d-tab { flex:0 0 auto; background:none; border:1px solid var(--line); color:var(--muted); padding:7px 12px; font:inherit; font-size:10.5px; cursor:pointer; }
+  .d-tab.on, .d-tab:hover { border-color:var(--accent); color:var(--accent); }
+  .grid-2 { display:grid; grid-template-columns:1.25fr 0.75fr; gap:36px; align-items:start; }
+  .meal-row { display:grid; grid-template-columns:68px 1fr auto; gap:16px; padding:18px 0; border-bottom:1px solid var(--line); align-items:baseline; }
+  .panel { border:1px solid var(--accent); padding:24px; background:var(--surface); }
+  .bar-track { height:5px; background:rgba(255,255,255,0.15); margin:6px 0 16px; }
+  .bar-fill { height:100%; background:var(--accent); transition:width .4s ease; }
+  @media (max-width: 860px) { .grid-2 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="ln-watermark"><span>AL-MAIDAH</span></div>
+<nav class="ln-nav">
+  <a class="ln-brand" href="./index.html"><span class="ln-brand-ar" dir="rtl">المناظرة</span><span>10 · MDHT.ME</span></a>
+  <div class="ln-links">
+    <a href="./index.html">Home</a>
+    <a class="on" href="./foods.html">Foods</a>
+    <a href="./weight.html">Weight</a>
+    <a href="./posts.html">Posts</a>
+    <a href="./oss.html">OSS</a>
+    <a href="./hire.html">Hire</a>
+    <a href="./about.html">About</a>
+  </div>
+  <a class="ln-switch" href="../07/foods.html">⇄ Edition 07</a>
+</nav>
+
+<main class="ln-wrap">
+  <header class="ln-hero">
+    <div>
+      <div class="ln-tags"><span class="ln-kicker">CHAPTER 03 · LIVE /API/DAYS</span><span class="ln-badge">1,700 KCAL CAP</span></div>
+      <div class="ln-ar" dir="rtl">قُوتٌ مَوْزُونٌ يُصَفِّي الذِّهْن</div>
+      <h1 class="ln-h1">Al-Māʾidah · <span class="hl">Daily Sustenance</span></h1>
+      <p class="ln-lead">High-protein Cairo nutrition discipline: zero liquid calories, one-tap Gemini Base64URL ingestion, and a generative 12-fold Shamsa macro mandala.</p>
+    </div>
+    <div class="ln-plate"><canvas id="art"></canvas></div>
+  </header>
+
+  <section class="ln-stats">
+    <div class="ln-st"><div class="ln-stk">CALORIES</div><div class="ln-stv" id="st-kcal" dir="ltr">1,620</div><div class="ln-sts">CAP 1,700 KCAL</div></div>
+    <div class="ln-st"><div class="ln-stk">PROTEIN</div><div class="ln-stv" id="st-prot" dir="ltr">154g</div><div class="ln-sts">FLOOR 150G+</div></div>
+    <div class="ln-st"><div class="ln-stk">WATER</div><div class="ln-stv" id="st-water" dir="ltr">3.5L</div><div class="ln-sts">ZERO LIQUID CAL</div></div>
+    <div class="ln-st"><div class="ln-stk">WALK</div><div class="ln-stv" id="st-walk" dir="ltr">60m</div><div class="ln-sts">12:30–20:00 EET</div></div>
+  </section>
+
+  <div class="day-tabs" id="day-tabs"></div>
+
+  <section class="grid-2">
+    <div id="meals"></div>
+    <aside class="panel">
+      <div class="ln-kicker">MACRO HARMONICS</div>
+      <div style="margin-top:16px;font-size:10.5px;display:flex;justify-content:space-between"><span>CALORIES</span><span id="p-cal">95%</span></div>
+      <div class="bar-track"><div class="bar-fill" id="b-cal" style="width:95%"></div></div>
+      <div style="font-size:10.5px;display:flex;justify-content:space-between"><span>PROTEIN FLOOR</span><span id="p-pro">100%</span></div>
+      <div class="bar-track"><div class="bar-fill" id="b-pro" style="width:100%"></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <button class="ln-btn solid" id="play-btn" type="button">▶ Play Macro Synth</button>
+        <a class="ln-btn" href="/days/ingest">Ingest Meal ↗</a>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="ln-foot">
+  <span>EDITION 10 · LANDO × ĀDĀB AL-BAḤTH</span>
+  <span>LIVE FROM <a href="/foods">/FOODS</a></span>
+  <a href="./weight.html">Next: Al-Mīzān →</a>
+</footer>
+
+<script type="module">
+import { mountArt } from "../shared/art-engine.js";
+import { loadFoods, playTone } from "../shared/site-data.js";
+
+mountArt(document.getElementById("art"), "maidah", { palette: { bg:"#56140e", gold:"#fbd97b", accent:"#6ef0ba" } });
+
+const data = await loadFoods();
+const days = (data.days || []).slice(0, 7);
+let curIdx = 0;
+
+function renderDay(idx) {
+  curIdx = idx;
+  const d = days[idx] || days[0]; if (!d) return;
+  document.querySelectorAll(".d-tab").forEach((b, i) => b.classList.toggle("on", i === idx));
+  const kcal = Math.round(d.total_calories || 0), prot = Math.round(d.total_protein || 0);
+  document.getElementById("st-kcal").textContent = kcal.toLocaleString();
+  document.getElementById("st-prot").textContent = `${prot}g`;
+  document.getElementById("st-water").textContent = d.water_liters ? `${d.water_liters}L` : "3.5L";
+  document.getElementById("st-walk").textContent = d.walk_minutes ? `${d.walk_minutes}m` : "60m";
+  const cp = Math.min(100, Math.round(kcal/1700*100)), pp = Math.min(100, Math.round(prot/150*100));
+  document.getElementById("p-cal").textContent = `${cp}%`; document.getElementById("b-cal").style.width = `${cp}%`;
+  document.getElementById("p-pro").textContent = `${pp}%`; document.getElementById("b-pro").style.width = `${pp}%`;
+
+  const items = d.items || [];
+  document.getElementById("meals").innerHTML = items.map(it => `
+    <div class="meal-row">
+      <div style="font-size:11px;color:var(--accent)">${it.time || "—"}</div>
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600">${it.title}</div>
+        ${it.note ? `<div style="font-size:11px;color:var(--muted);margin-top:3px">${it.note}</div>` : ""}
+      </div>
+      <div style="text-align:right;font-size:11.5px;white-space:nowrap" dir="ltr">${it.calories||0} kcal<div style="color:var(--accent)">${it.protein_g||0}g P</div></div>
+    </div>`).join("");
+}
+
+document.getElementById("day-tabs").innerHTML = days.map((d, i) => `<button class="d-tab ${i===0?'on':''}" type="button" data-i="${i}">${d.date} · ${Math.round(d.total_calories||0)} kcal</button>`).join("");
+document.querySelectorAll(".d-tab").forEach(b => b.addEventListener("click", () => renderDay(+b.dataset.i)));
+renderDay(0);
+
+document.getElementById("play-btn").addEventListener("click", () => {
+  const items = (days[curIdx] && days[curIdx].items) || [];
+  const sc = [293.66, 311.13, 369.99, 392, 440, 466.16, 587.33];
+  items.forEach((it, i) => setTimeout(() => playTone(sc[Math.min(sc.length-1, Math.floor((it.calories||100)/140))], 0.34, "triangle", 0.06), i * 240));
+});
+</script>
+</body>
+</html>

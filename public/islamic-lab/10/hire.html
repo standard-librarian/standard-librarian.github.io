@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>10 · المجلس — Advisory & Systems Consulting | mdht.me</title>
+<link rel="stylesheet" href="./lando.css" />
+<style>
+  :root { --bg:#0a1c4d; --ink:#f7f2e8; --muted:#c8d5f2; --accent:#f7bd38; --accent-ink:#0a1228; --stroke:rgba(247,189,56,0.18); }
+  .offers { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:22px; margin-bottom:36px; }
+  .of-card { border:1px solid var(--line); background:var(--surface); padding:26px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
+  .of-list { list-style:none; display:flex; flex-direction:column; gap:7px; font-size:11px; color:var(--muted); line-height:1.5; }
+  .of-list li::before { content:"— "; color:var(--accent); }
+  .calc-box { border:1px solid var(--accent); padding:26px; background:var(--surface); }
+  .calc-row { display:grid; grid-template-columns:1fr auto auto; gap:24px; align-items:center; margin-top:14px; }
+  input[type="range"] { width:100%; accent-color:#f7bd38; cursor:pointer; }
+  @media (max-width: 860px) { .offers { grid-template-columns:1fr; } .calc-row { grid-template-columns:1fr; gap:12px; } }
+</style>
+</head>
+<body>
+<div class="ln-watermark"><span>AL-MAJLIS</span></div>
+<nav class="ln-nav">
+  <a class="ln-brand" href="./index.html"><span class="ln-brand-ar" dir="rtl">المناظرة</span><span>10 · MDHT.ME</span></a>
+  <div class="ln-links">
+    <a href="./index.html">Home</a>
+    <a href="./foods.html">Foods</a>
+    <a href="./weight.html">Weight</a>
+    <a href="./posts.html">Posts</a>
+    <a href="./oss.html">OSS</a>
+    <a class="on" href="./hire.html">Hire</a>
+    <a href="./about.html">About</a>
+  </div>
+  <a class="ln-switch" href="../07/hire.html">⇄ Edition 07</a>
+</nav>
+
+<main class="ln-wrap">
+  <header class="ln-hero">
+    <div>
+      <div class="ln-tags"><span class="ln-kicker">CHAPTER 01 · AVAILABLE FOR SPRINTS</span><span class="ln-badge">CAIRO GMT+2</span></div>
+      <div class="ln-ar" dir="rtl">الصَّنْعَةُ تَغْلِبُ الفَاتُورَةَ ثَلَاثِينَ ضِعْفًا</div>
+      <h1 class="ln-h1">Al-Majlis · <span class="hl">Go, AI Agents &amp; MCP</span></h1>
+      <p class="ln-lead">Senior backend &amp; AI systems engineer (ex-4Sale International, ex-Opream). Fixed-scope sprints and retainers shipping deterministic backends with zero bloat.</p>
+      <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="ln-btn solid" href="mailto:mdht.muhd@gmail.com?subject=Consulting%20Inquiry">mdht.muhd@gmail.com ↗</a>
+        <a class="ln-btn" href="https://wa.me/201032123841?text=Hi%20Medhat%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp ↗</a>
+        <a class="ln-btn" href="/resume">Resume ↗</a>
+      </div>
+    </div>
+    <div class="ln-plate"><canvas id="art"></canvas></div>
+  </header>
+
+  <section class="offers" id="offers"></section>
+
+  <section class="calc-box">
+    <div class="ln-kicker">AUDITED DALĪL · AWS TRANSFER FAMILY VS SFTPGO</div>
+    <div class="calc-row">
+      <div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:8px">MONTHLY TRANSFER: <strong id="gb-lbl" style="color:var(--accent)">5,000 GB / mo</strong></div>
+        <input type="range" id="gb-rng" min="500" max="25000" step="500" value="5000" />
+      </div>
+      <div><div class="ln-stk">AWS TRANSFER</div><div class="ln-stv" id="aws-v" style="color:#ff8474">$1,719/mo</div></div>
+      <div><div class="ln-stk">SFTPGO SELF-HOSTED</div><div class="ln-stv" id="sftp-v" style="color:#6ef0ba">$45/mo</div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="ln-foot">
+  <span>EDITION 10 · LANDO × ĀDĀB AL-BAḤTH</span>
+  <span>EU / GCC / US EAST OVERLAP</span>
+  <a href="./about.html">Next: Al-Khizānah →</a>
+</footer>
+
+<script type="module">
+import { mountArt } from "../shared/art-engine.js";
+import { HIRE_OFFERS } from "../shared/site-data.js";
+
+mountArt(document.getElementById("art"), "majlis", { palette: { bg:"#071438", gold:"#f7bd38" } });
+
+document.getElementById("offers").innerHTML = HIRE_OFFERS.map(o => `
+  <article class="of-card">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+        <span class="ln-num">${o.num}</span>
+        <span style="font-size:10.5px;color:#6ef0ba;letter-spacing:0.1em">${o.price}</span>
+      </div>
+      <span class="ln-rar" dir="rtl" style="margin-top:6px">${o.ar}</span>
+      <h2 class="ln-ren" style="margin-top:4px">${o.name}</h2>
+      <p class="ln-rdesc" style="margin-top:10px">${o.summary}</p>
+      <ul class="of-list" style="margin-top:14px">${o.deliverables.map(d => `<li>${d}</li>`).join("")}</ul>
+    </div>
+    <div style="font-size:10.5px;color:var(--accent);border-top:1px solid var(--line);padding-top:12px">DALĪL · ${o.proof}</div>
+  </article>`).join("");
+
+const rng = document.getElementById("gb-rng");
+function calc() {
+  const gb = +rng.value;
+  const aws = Math.round(219 + gb * 0.30);
+  const sftp = Math.round(25 + Math.ceil(gb / 5000) * 20);
+  document.getElementById("gb-lbl").textContent = `${gb.toLocaleString()} GB / mo`;
+  document.getElementById("aws-v").textContent = `$${aws.toLocaleString()}/mo`;
+  document.getElementById("sftp-v").textContent = `$${sftp}/mo (${Math.round(aws/sftp)}× cheaper)`;
+}
+rng.addEventListener("input", calc); calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>10 · الخزانة — Library, Identity Graph & Now | mdht.me</title>
+<link rel="stylesheet" href="./lando.css" />
+<style>
+  :root { --bg:#17111a; --ink:#f5efe2; --muted:#c8bed0; --accent:#e8be5e; --accent-ink:#17111a; --stroke:rgba(232,190,94,0.16); }
+  .pillars { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:22px; margin-bottom:36px; }
+  .pil { border:1px solid var(--line); background:var(--surface); padding:26px; }
+  .p-list { list-style:none; margin-top:14px; display:flex; flex-direction:column; gap:8px; font-family:'Cormorant Garamond',serif; font-size:21px; color:var(--muted); }
+  .p-list li::before { content:"✦ "; color:var(--accent); font-size:13px; }
+  @media (max-width: 820px) { .pillars { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="ln-watermark"><span>AL-KHIZANAH</span></div>
+<nav class="ln-nav">
+  <a class="ln-brand" href="./index.html"><span class="ln-brand-ar" dir="rtl">المناظرة</span><span>10 · MDHT.ME</span></a>
+  <div class="ln-links">
+    <a href="./index.html">Home</a>
+    <a href="./foods.html">Foods</a>
+    <a href="./weight.html">Weight</a>
+    <a href="./posts.html">Posts</a>
+    <a href="./oss.html">OSS</a>
+    <a href="./hire.html">Hire</a>
+    <a class="on" href="./about.html">About</a>
+  </div>
+  <a class="ln-switch" href="../07/about.html">⇄ Edition 07</a>
+</nav>
+
+<main class="ln-wrap">
+  <header class="ln-hero">
+    <div>
+      <div class="ln-tags"><span class="ln-kicker">CHAPTER 06 · AL-KHIZĀNAH</span><span class="ln-badge">STANDARD-LIBRARIAN</span></div>
+      <div class="ln-ar" dir="rtl">مِنَ الكَلَامِ وَالمَنْطِقِ إِلَى الأَنْظِمَةِ المُوزَّعَة</div>
+      <h1 class="ln-h1">Medhat <span class="hl">Mohammed</span></h1>
+      <p class="ln-lead">Expect writing that wanders across Go backends, category theory, Isagoge &amp; Kalām, weight-loss discipline, books, and poetry. If it breaks the template of a tech blog — good.</p>
+    </div>
+    <div class="ln-plate"><canvas id="art"></canvas></div>
+  </header>
+
+  <section class="pillars" id="pillars"></section>
+
+  <section style="border:1px solid var(--accent);padding:26px;background:var(--surface)">
+    <div class="ln-kicker">CURRENT FOCUS · /NOW</div>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.55;margin-top:10px">
+      Independent consulting sprints in Go microservices, deterministic AI agents &amp; MCP servers, and self-hosted Keycloak/SFTPGo infra — leading Cairo-based delivery for GCC &amp; global teams.
+    </p>
+    <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+      <a class="ln-btn solid" href="./hire.html">Work Together →</a>
+      <a class="ln-btn" href="/now">/now ↗</a>
+      <a class="ln-btn" href="/resume">/resume ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer class="ln-foot">
+  <span>EDITION 10 · LANDO × ĀDĀB AL-BAḤTH</span>
+  <span>ZERO AI IMAGES · 100% PROCEDURAL GEOMETRY</span>
+  <a href="./index.html">Return to Disputation Home →</a>
+</footer>
+
+<script type="module">
+import { mountArt } from "../shared/art-engine.js";
+import { IDENTITY_PILLARS } from "../shared/site-data.js";
+
+mountArt(document.getElementById("art"), "khizanah", { palette: { bg:"#0e0a11", gold:"#e8be5e" } });
+
+document.getElementById("pillars").innerHTML = IDENTITY_PILLARS.map(p => `
+  <article class="pil">
+    <div class="ln-kicker">PILLAR ${p.code}</div>
+    <span class="ln-rar" dir="rtl" style="margin-top:6px">${p.ar}</span>
+    <h2 class="ln-ren">${p.en}</h2>
+    <ul class="p-list">${p.items.map(it => `<li>${it}</li>`).join("")}</ul>
+  </article>`).join("");
+</script>
+</body>
+</html>

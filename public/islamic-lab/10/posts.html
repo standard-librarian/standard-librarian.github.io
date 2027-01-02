@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>10 · الوراق — Essays & Engineering Field Notes | mdht.me</title>
+<link rel="stylesheet" href="./lando.css" />
+<style>
+  :root { --bg:#ede5d5; --surface:rgba(22,18,14,0.05); --ink:#16120e; --muted:#5a4f42; --accent:#a6281c; --accent-ink:#fbf6eb; --line:rgba(22,18,14,0.18); --stroke:rgba(166,40,28,0.14); }
+</style>
+</head>
+<body>
+<div class="ln-watermark"><span>AL-WARRAQ</span></div>
+<nav class="ln-nav">
+  <a class="ln-brand" href="./index.html"><span class="ln-brand-ar" dir="rtl">المناظرة</span><span>10 · MDHT.ME</span></a>
+  <div class="ln-links">
+    <a href="./index.html">Home</a>
+    <a href="./foods.html">Foods</a>
+    <a href="./weight.html">Weight</a>
+    <a class="on" href="./posts.html">Posts</a>
+    <a href="./oss.html">OSS</a>
+    <a href="./hire.html">Hire</a>
+    <a href="./about.html">About</a>
+  </div>
+  <a class="ln-switch" href="../07/posts.html">⇄ Edition 07</a>
+</nav>
+
+<main class="ln-wrap">
+  <header class="ln-hero">
+    <div>
+      <div class="ln-tags"><span class="ln-kicker">CHAPTER 04 · AL-WARRĀQ</span><span class="ln-badge">LIMESTONE PRESS</span></div>
+      <div class="ln-ar" dir="rtl">الكِتَابَةُ تَكْشِفُ خَلَلَ النَّظَر</div>
+      <h1 class="ln-h1">Al-Warrāq · <span class="hl">Field Notes &amp; Essays</span></h1>
+      <p class="ln-lead">Long-form writing on coding agents, what the LLM actually sees, interactive rate-limiting algorithms, Go systems, and classical Manṭiq.</p>
+    </div>
+    <div class="ln-plate"><canvas id="art"></canvas></div>
+  </header>
+
+  <section id="posts-list"></section>
+
+  <div style="margin-top:36px;display:flex;gap:12px;flex-wrap:wrap">
+    <a class="ln-btn solid" href="/posts">Full Archive on mdht.me/posts ↗</a>
+    <a class="ln-btn" href="/rss.xml">RSS Feed ↗</a>
+  </div>
+</main>
+
+<footer class="ln-foot">
+  <span>EDITION 10 · LANDO × ĀDĀB AL-BAḤTH</span>
+  <span>IBN MUQLA PROPORTIONAL CANON (ALIF = 7 NUQĀṬ)</span>
+  <a href="./oss.html">Next: Al-Asṭurlāb →</a>
+</footer>
+
+<script type="module">
+import { mountArt } from "../shared/art-engine.js";
+import { POSTS } from "../shared/site-data.js";
+
+mountArt(document.getElementById("art"), "warraq", { palette: { bg:"#1a1510", gold:"#ebc168", crimson:"#d95344", ink:"#f5efe3" } });
+
+document.getElementById("posts-list").innerHTML = POSTS.map(p => `
+  <a class="ln-row" href="${p.href}">
+    <span class="ln-num">${p.num}</span>
+    <div>
+      <span class="ln-rar" dir="rtl">${p.ar}</span>
+      <span class="ln-ren">${p.title}</span>
+    </div>
+    <p class="ln-rdesc">${p.desc}</p>
+    <span class="ln-rmeta">${p.date} · READ ↗</span>
+  </a>`).join("");
+</script>
+</body>
+</html>

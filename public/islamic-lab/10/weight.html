@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>10 · الميزان — Shift-Invariant Weight Balance | mdht.me</title>
+<link rel="stylesheet" href="./lando.css" />
+<style>
+  :root { --bg:#0a2b23; --ink:#f7f2e8; --muted:#bce2d6; --accent:#6ef0ba; --accent-ink:#061e18; --stroke:rgba(110,240,186,0.16); }
+  .panel { border:1px solid var(--line); padding:24px; background:var(--surface); margin-bottom:24px; }
+  svg#traj { width:100%; height:260px; display:block; overflow:visible; }
+  .ticks-row { display:flex; align-items:flex-end; gap:6px; height:62px; margin-top:16px; overflow-x:auto; }
+  .vt { flex:1; min-width:8px; background:rgba(255,255,255,0.22); border:none; cursor:pointer; }
+  .vt.down { background:rgba(110,240,186,0.58); }
+  .vt.up { background:rgba(240,115,96,0.65); }
+  .vt.on { background:#fbd97b !important; }
+</style>
+</head>
+<body>
+<div class="ln-watermark"><span>AL-MIZAN</span></div>
+<nav class="ln-nav">
+  <a class="ln-brand" href="./index.html"><span class="ln-brand-ar" dir="rtl">المناظرة</span><span>10 · MDHT.ME</span></a>
+  <div class="ln-links">
+    <a href="./index.html">Home</a>
+    <a href="./foods.html">Foods</a>
+    <a class="on" href="./weight.html">Weight</a>
+    <a href="./posts.html">Posts</a>
+    <a href="./oss.html">OSS</a>
+    <a href="./hire.html">Hire</a>
+    <a href="./about.html">About</a>
+  </div>
+  <a class="ln-switch" href="../07/weight.html">⇄ Edition 07</a>
+</nav>
+
+<main class="ln-wrap">
+  <header class="ln-hero">
+    <div>
+      <div class="ln-tags"><span class="ln-kicker">CHAPTER 02 · SHIFT-INVARIANT TELEMETRY</span><span class="ln-badge">ZERO ABSOLUTE WEIGHTS</span></div>
+      <div class="ln-ar" dir="rtl">العِبْرَةُ بِالتَّغْيِيرِ لَا بِالرَّقْمِ المُطْلَق</div>
+      <h1 class="ln-h1">Al-Mīzān · <span class="hl">−37.2 kg</span> Across 48 Weeks</h1>
+      <p class="ln-lead">Every slope, streak, and 3.2× average-dieter benchmark remains mathematically verifiable from Day 0 without revealing absolute scale numbers.</p>
+    </div>
+    <div class="ln-plate"><canvas id="art"></canvas></div>
+  </header>
+
+  <section class="ln-stats">
+    <div class="ln-st"><div class="ln-stk">TOTAL DELTA</div><div class="ln-stv" id="s-tot" dir="ltr">−37.2 kg</div><div class="ln-sts">FROM DAY 0</div></div>
+    <div class="ln-st"><div class="ln-stk">PEAK DELTA</div><div class="ln-stv" id="s-peak" dir="ltr">−41.3 kg</div><div class="ln-sts">OCT 2026</div></div>
+    <div class="ln-st"><div class="ln-stk">VS AVG DIETER</div><div class="ln-stv" id="s-ratio" dir="ltr">3.2×</div><div class="ln-sts">AVG −11.5 KG</div></div>
+    <div class="ln-st"><div class="ln-stk">WIN WEEKS</div><div class="ln-stv" id="s-win" dir="ltr">82%</div><div class="ln-sts">18-WK STREAK</div></div>
+  </section>
+
+  <section class="panel">
+    <div class="ln-kicker" style="margin-bottom:14px">LIVE /API/WEIGHTS TRAJECTORY · Δ KG</div>
+    <svg id="traj" viewBox="0 0 900 260" preserveAspectRatio="none"></svg>
+  </section>
+
+  <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+    <div style="flex:1;min-width:260px">
+      <div class="ln-kicker">VERNIER SCRUBBER · CLICK ANY WEEK</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:48px;color:var(--accent);line-height:1;margin-top:6px" id="v-val" dir="ltr">−37.2 kg</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px" id="v-meta" dir="ltr">WK 48 · 2026-12-26</div>
+      <div class="ticks-row" id="v-ticks"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button class="ln-btn solid" id="synth-btn" type="button">▶ Play 48-Week Synth</button>
+      <a class="ln-btn" href="/weight/avg-dieter">Avg Dieter Study ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer class="ln-foot">
+  <span>EDITION 10 · LANDO × ĀDĀB AL-BAḤTH</span>
+  <span>PRIVACY-LOCKED PROGRESS ONLY</span>
+  <a href="./posts.html">Next: Al-Warrāq →</a>
+</footer>
+
+<script type="module">
+import { mountArt } from "../shared/art-engine.js";
+import { loadWeights, playTone, playWeightSonification } from "../shared/site-data.js";
+
+mountArt(document.getElementById("art"), "mizan", { palette: { bg:"#061e18", gold:"#6ef0ba", accent:"#fbd97b" } });
+
+const w = await loadWeights();
+const pts = w.points || [];
+document.getElementById("s-tot").textContent = `${w.total_delta_kg} kg`;
+document.getElementById("s-peak").textContent = `${w.peak_delta_kg} kg`;
+document.getElementById("s-ratio").textContent = `${w.vs_avg_ratio}×`;
+document.getElementById("s-win").textContent = `${w.win_pct}%`;
+
+const minY = Math.min(-45, ...pts.map(p => p.delta_kg || 0)) - 3;
+const mapX = (i) => 20 + (i / Math.max(1, pts.length - 1)) * 860;
+const mapY = (v) => 18 + (v / minY) * 224;
+const lineD = pts.map((p, i) => `${i===0?'M':'L'}${mapX(i).toFixed(1)},${mapY(p.delta_kg||0).toFixed(1)}`).join(" ");
+const avgY = mapY(w.avg_dieter_end_delta_kg || -11.5);
+
+document.getElementById("traj").innerHTML = `
+  <line x1="20" y1="18" x2="880" y2="18" stroke="rgba(255,255,255,0.25)"/>
+  <path d="M20,18 Q450,${(18+avgY)*0.58} 880,${avgY.toFixed(1)}" fill="none" stroke="rgba(251,217,123,0.55)" stroke-dasharray="4 5" stroke-width="1.5"/>
+  <text x="876" y="${(avgY-6).toFixed(1)}" text-anchor="end" fill="#fbd97b" font-size="10" font-family="IBM Plex Mono">AVG DIETER (${w.avg_dieter_end_delta_kg} kg)</text>
+  <path d="${lineD} L${mapX(pts.length-1).toFixed(1)},18 L20,18 Z" fill="rgba(110,240,186,0.14)"/>
+  <path d="${lineD}" fill="none" stroke="#6ef0ba" stroke-width="2.5"/>
+  <circle id="adot" cx="${mapX(pts.length-1).toFixed(1)}" cy="${mapY(pts[pts.length-1]?.delta_kg||0).toFixed(1)}" r="5" fill="#fbd97b"/>
+`;
+
+const ticks = document.getElementById("v-ticks");
+ticks.innerHTML = pts.map((p, i) => `<button class="vt ${(p.step_kg||0)<=0?'down':'up'} ${i===pts.length-1?'on':''}" style="height:${Math.max(18,Math.min(58,16+Math.abs(p.delta_kg||0)*1.05))}px" type="button" data-i="${i}"></button>`).join("");
+
+function selectIdx(i, sound = false) {
+  const p = pts[i]; if (!p) return;
+  ticks.querySelectorAll(".vt").forEach((b, j) => b.classList.toggle("on", j === i));
+  const st = p.step_kg || 0;
+  document.getElementById("v-val").textContent = `${p.delta_kg} kg`;
+  document.getElementById("v-meta").textContent = `WK ${p.wk} · ${p.date} · STEP ${st>0?'+':''}${st} KG`;
+  document.getElementById("adot").setAttribute("cx", mapX(i).toFixed(1));
+  document.getElementById("adot").setAttribute("cy", mapY(p.delta_kg||0).toFixed(1));
+  if (sound) playTone(260 + Math.abs(p.delta_kg||0)*9, 0.12, "triangle", 0.04);
+}
+ticks.querySelectorAll(".vt").forEach(b => b.addEventListener("click", () => selectIdx(+b.dataset.i, true)));
+selectIdx(pts.length - 1, false);
+document.getElementById("synth-btn").addEventListener("click", () => playWeightSonification(pts, (idx) => selectIdx(idx, false)));
+</script>
+</body>
+</html>

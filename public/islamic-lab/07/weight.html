@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>07 · الميزان — Shift-Invariant Weight Balance | mdht.me</title>
+<link rel="stylesheet" href="./obys.css" />
+<style>
+  .chart-frame { border:1px solid var(--line); padding:24px; background:var(--surface); margin-bottom:28px; }
+  .chart-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+  svg#traj { width:100%; height:260px; display:block; overflow:visible; }
+
+  /* Tactile OP-1 Vernier Scrubber */
+  .vernier-box { border:1px solid var(--line); padding:24px; background:var(--surface); display:grid; grid-template-columns:1fr auto; gap:20px; align-items:center; }
+  .v-readout { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(38px, 5vw, 60px); color:var(--jade); line-height:1; }
+  .v-meta { font-size:11px; color:var(--muted); margin-top:6px; letter-spacing:0.12em; }
+  .ticks-row { display:flex; align-items:flex-end; gap:6px; height:64px; margin-top:18px; cursor:ew-resize; overflow-x:auto; padding-bottom:4px; }
+  .vt { flex:1; min-width:8px; background:rgba(245,239,227,0.22); transition:background .15s, height .15s; border:none; padding:0; cursor:pointer; }
+  .vt.down { background:rgba(56,201,168,0.55); }
+  .vt.up { background:rgba(224,90,74,0.55); }
+  .vt.on { background:var(--gold) !important; }
+
+  @media (max-width: 720px) { .vernier-box { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="swiss-grid"></div>
+<nav class="ob-nav">
+  <a class="ob-brand" href="./index.html"><span class="ob-brand-ar" dir="rtl">مقياس</span><span>07 · MDHT.ME</span></a>
+  <div class="ob-links">
+    <a href="./index.html">Home</a>
+    <a href="./foods.html">Foods</a>
+    <a class="on" href="./weight.html">Weight</a>
+    <a href="./posts.html">Posts</a>
+    <a href="./oss.html">OSS</a>
+    <a href="./hire.html">Hire</a>
+    <a href="./about.html">About</a>
+  </div>
+  <a class="ob-switch" href="../10/weight.html">⇄ Edition 10</a>
+</nav>
+
+<main class="page-wrap">
+  <header class="ob-hero">
+    <div>
+      <div class="ob-kicker">PLATE 03 · SHIFT-INVARIANT PROGRESS ONLY</div>
+      <div class="ob-ar" dir="rtl">المِيزَانُ وَالثَّبَاتُ عَلَى الأَسَابِيع</div>
+      <h1 class="ob-h1">48 Weeks of <em>Delta</em></h1>
+      <p class="ob-lead">Only relative change from Day 0 is ever published — zero absolute numbers, verifiable weekly slope, tactile Vernier scrubber, and Web Audio sonification.</p>
+    </div>
+    <div class="ob-art-box"><canvas id="art"></canvas></div>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-cell"><div class="st-k">TOTAL DELTA</div><div class="st-v jade" id="s-tot" dir="ltr">−37.2 kg</div><div class="st-sub">FROM DAY 0</div></div>
+    <div class="stat-cell"><div class="st-k">PEAK DELTA</div><div class="st-v gold" id="s-peak" dir="ltr">−41.3 kg</div><div class="st-sub">OCT 2026 MILESTONE</div></div>
+    <div class="stat-cell"><div class="st-k">VS AVG DIETER</div><div class="st-v" id="s-ratio" dir="ltr">3.2×</div><div class="st-sub">AVG BENCHMARK −11.5 KG</div></div>
+    <div class="stat-cell"><div class="st-k">WIN WEEKS</div><div class="st-v" id="s-win" dir="ltr">82%</div><div class="st-sub">BEST STREAK · 18 WKS</div></div>
+  </section>
+
+  <section class="chart-frame">
+    <div class="chart-head">
+      <span class="ob-kicker">LIVE /API/WEIGHTS TRAJECTORY · Δ KG FROM DAY 0</span>
+      <span style="font-size:10.5px;color:var(--muted)" id="c-meta">35 CHECK-INS · 48 WEEKS</span>
+    </div>
+    <svg id="traj" viewBox="0 0 900 260" preserveAspectRatio="none"></svg>
+  </section>
+
+  <section class="vernier-box">
+    <div>
+      <div class="ob-kicker">TACTILE VERNIER RULER · CLICK ANY CHECK-IN</div>
+      <div class="v-readout" id="v-val" dir="ltr">−37.2 kg</div>
+      <div class="v-meta" id="v-meta" dir="ltr">WK 48 · 2026-12-26 · STEP −1.8 KG</div>
+      <div class="ticks-row" id="v-ticks"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button class="ob-btn solid" id="synth-btn" type="button">▶ Play 48 Weeks (Audio)</button>
+      <a class="ob-btn" href="/weight/avg-dieter">Avg Dieter Study ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer class="ob-foot">
+  <span>EDITION 07 · OBYS × IBN MUQLA</span>
+  <span>PRIVACY-LOCKED · ZERO ABSOLUTE WEIGHTS</span>
+  <a href="./posts.html">Next: 04 Al-Warrāq →</a>
+</footer>
+
+<script type="module">
+import { mountArt } from "../shared/art-engine.js";
+import { loadWeights, playTone, playWeightSonification } from "../shared/site-data.js";
+
+mountArt(document.getElementById("art"), "mizan");
+
+const w = await loadWeights();
+const pts = w.points || [];
+document.getElementById("s-tot").textContent = `${w.total_delta_kg} kg`;
+document.getElementById("s-peak").textContent = `${w.peak_delta_kg} kg`;
+document.getElementById("s-ratio").textContent = `${w.vs_avg_ratio}×`;
+document.getElementById("s-win").textContent = `${w.win_pct}%`;
+document.getElementById("c-meta").textContent = `${w.count || pts.length} CHECK-INS · ${w.total_weeks} WEEKS`;
+
+// Render clean shift-invariant SVG trajectory + Avg Dieter dashed curve
+const minY = Math.min(-45, ...pts.map(p => p.delta_kg || 0)) - 3;
+const mapX = (i) => 20 + (i / Math.max(1, pts.length - 1)) * 860;
+const mapY = (v) => 18 + (v / minY) * 224;
+
+const lineD = pts.map((p, i) => `${i===0?'M':'L'}${mapX(i).toFixed(1)},${mapY(p.delta_kg || 0).toFixed(1)}`).join(" ");
+const areaD = `${lineD} L${mapX(pts.length-1).toFixed(1)},18 L20,18 Z`;
+const avgY = mapY(w.avg_dieter_end_delta_kg || -11.5);
+
+document.getElementById("traj").innerHTML = `
+  <line x1="20" y1="18" x2="880" y2="18" stroke="rgba(245,239,227,0.22)" stroke-width="1"/>
+  <path d="M20,18 Q450,${(18 + avgY)*0.58} 880,${avgY.toFixed(1)}" fill="none" stroke="rgba(235,193,104,0.45)" stroke-dasharray="4 5" stroke-width="1.4"/>
+  <text x="876" y="${(avgY - 6).toFixed(1)}" text-anchor="end" fill="#ebc168" font-size="10" font-family="IBM Plex Mono">AVG DIETER (${w.avg_dieter_end_delta_kg} kg)</text>
+  <path d="${areaD}" fill="rgba(56,201,168,0.12)"/>
+  <path d="${lineD}" fill="none" stroke="#38c9a8" stroke-width="2.4"/>
+  <circle id="active-dot" cx="${mapX(pts.length-1).toFixed(1)}" cy="${mapY(pts[pts.length-1]?.delta_kg || 0).toFixed(1)}" r="5" fill="#ebc168"/>
+`;
+
+const ticksEl = document.getElementById("v-ticks");
+ticksEl.innerHTML = pts.map((p, i) => {
+  const h = Math.max(18, Math.min(60, Math.round(16 + Math.abs(p.delta_kg || 0) * 1.05)));
+  const cls = (p.step_kg || 0) <= 0 ? "down" : "up";
+  return `<button class="vt ${cls} ${i===pts.length-1?'on':''}" style="height:${h}px" type="button" data-i="${i}" aria-label="Week ${p.wk}"></button>`;
+}).join("");
+
+function selectIdx(i, sound = false) {
+  const p = pts[i]; if (!p) return;
+  ticksEl.querySelectorAll(".vt").forEach((b, j) => b.classList.toggle("on", j === i));
+  const step = p.step_kg || 0;
+  document.getElementById("v-val").textContent = `${p.delta_kg} kg`;
+  document.getElementById("v-meta").textContent = `WK ${p.wk} · ${p.date} · STEP ${step > 0 ? '+' : ''}${step} KG`;
+  const dot = document.getElementById("active-dot");
+  dot.setAttribute("cx", mapX(i).toFixed(1));
+  dot.setAttribute("cy", mapY(p.delta_kg || 0).toFixed(1));
+  if (sound) playTone(260 + Math.abs(p.delta_kg || 0) * 9, 0.12, "triangle", 0.04);
+}
+ticksEl.querySelectorAll(".vt").forEach(b => b.addEventListener("click", () => selectIdx(+b.dataset.i, true)));
+selectIdx(pts.length - 1, false);
+
+document.getElementById("synth-btn").addEventListener("click", () => {
+  playWeightSonification(pts, (idx) => selectIdx(idx, false));
+});
+</script>
+</body>
+</html>
