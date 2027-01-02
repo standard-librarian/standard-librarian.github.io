@@ -1,12 +1,7 @@
 /* ==========================================================================
    mdht.me — OS 9 Theme (html[data-theme="platinum"])
-   Diverging indx.co × Early-GUI Workstation Aesthetic:
-   - Void-black dot-matrix desk (#0A0A0C + 6x6px radial dot grid)
-   - Multi-surface color blocking: Putty Stone (#ADACA6), BIOS Cobalt (#1515BD),
-     Brick Accent (#C2261C), Carbon Monitor (#0A0A0C + #FFF06C + #72F5D8)
-   - 0px sharp corners, 3px double inset frames, floating top-border titles,
-     [■] close boxes, conic-gradient 4x4px pixel-dithered L-drop shadows
-   - @property --live-a rotating conic live border + Pause Motion support
+   100% Diverging indx.co × Early-GUI Workstation System
+   ZERO legacy Linear rail, ZERO rounded SaaS pills, ZERO soft glow cards!
    ========================================================================== */
 
 @property --live-a {
@@ -18,17 +13,6 @@
 @keyframes os9-live-round {
   100% {
     --live-a: 360deg;
-  }
-}
-
-@keyframes os9-win-enter {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -45,7 +29,7 @@ html[data-theme="platinum"] .hide-in-os9 {
   display: none !important;
 }
 
-/* ─── Root Palette & Dot-Matrix Desk Ground ──────────────────────────────── */
+/* ─── Root Palette, Full-Bleed Canvas & 0px Hard Geometry ────────────────── */
 html[data-theme="platinum"] {
   --bg: #0a0a0c;
   --surface: #121216;
@@ -65,13 +49,35 @@ html[data-theme="platinum"] {
   --lv7: #efefeb;
   --lv8: #fbfbf8;
   --os9-signal: #ff4238;
-  --os9-go: #adaca6;
+  --os9-go: #b8b5af;
   --os9-go-hover: #fbfbf8;
   --os9-shade: #58575b;
   --os9-shadow: #2a2a2e;
   --os9-yellow: #fff06c;
   --os9-teal: #72f5d8;
   color-scheme: dark;
+}
+
+/* Ruthlessly kill all legacy SaaS rounded corners & soft radial spotlights */
+html[data-theme="platinum"] * {
+  border-radius: 0 !important;
+}
+
+html[data-theme="platinum"] body {
+  padding-left: 0 !important;
+}
+
+html[data-theme="platinum"] .arch-rail {
+  display: none !important;
+}
+
+html[data-theme="platinum"] .spotlight-card::before,
+html[data-theme="platinum"] .oss-repo::before,
+html[data-theme="platinum"] .fl-day-card::before,
+html[data-theme="platinum"] .ad-card::before,
+html[data-theme="platinum"] .wv-instrument::before,
+html[data-theme="platinum"] .fl-sankey-shell::before {
+  display: none !important;
 }
 
 html[data-theme="platinum"] ::selection {
@@ -149,7 +155,6 @@ html[data-theme="platinum"] .page {
   isolation: isolate;
   padding: 5px;
   position: relative;
-  border-radius: 0;
   box-sizing: border-box;
 }
 
@@ -182,7 +187,7 @@ html[data-theme="platinum"] .page {
   flex-direction: column;
   gap: 10px;
   height: 100%;
-  padding: 18px 12px 12px;
+  padding: 18px 14px 14px;
   position: relative;
   box-sizing: border-box;
 }
@@ -263,7 +268,7 @@ html[data-theme="platinum"] .page {
   font: 500 11px/22px var(--font-mono);
   background: #adaca6;
   gap: 16px;
-  margin: auto -12px -12px;
+  margin: auto -14px -14px;
   padding: 0 10px;
   display: flex;
   flex-wrap: wrap;
@@ -318,7 +323,7 @@ html[data-motion="paused"] .os9-live::before {
   }
 }
 
-/* ─── Dotted-Leader Kickers & Bracketed [ Go ] Buttons ───────────────────── */
+/* ─── Dotted-Leader Kickers, Headings & Bracketed [ Go ] Buttons ─────────── */
 .os9-kicker {
   font: 400 12px/1.5 var(--font-mono);
   color: #adaca6;
@@ -343,6 +348,13 @@ html[data-motion="paused"] .os9-live::before {
   color: #58575b;
 }
 
+.os9-big {
+  margin: 0;
+  font: 400 clamp(2rem, 4.4vw, 3.8rem)/0.98 var(--font-sans);
+  letter-spacing: -0.035em;
+  color: #fbfbf8;
+}
+
 .os9-btn-go {
   display: inline-flex;
   align-items: center;
@@ -352,7 +364,6 @@ html[data-motion="paused"] .os9-live::before {
   font: 600 13px/1 var(--font-mono);
   padding: 10px 16px;
   border: 0;
-  border-radius: 0;
   box-shadow: 6px 5px 0 #2a2a2e;
   cursor: pointer;
   text-decoration: none;
@@ -388,7 +399,6 @@ html[data-motion="paused"] .os9-live::before {
   background: rgba(10, 10, 12, 0.72);
   color: #fbfbf8;
   font: 500 13px/1 var(--font-mono);
-  border-radius: 0;
   cursor: pointer;
   text-decoration: none;
   transition: background 0.14s ease, border-color 0.14s ease;
@@ -399,7 +409,7 @@ html[data-motion="paused"] .os9-live::before {
   border-color: #fbfbf8;
 }
 
-/* ─── Hero Stage (Stippled Wireframe Globe + News Window + Spec Bar) ─────── */
+/* ─── Hero Stage ─────────────────────────────────────────────────────────── */
 .os9-hero {
   position: relative;
   min-height: 620px;
@@ -413,7 +423,7 @@ html[data-motion="paused"] .os9-live::before {
 }
 
 .os9-hero-wrap {
-  width: min(1180px, 92%);
+  width: min(1220px, 92%);
   margin: 0 auto;
   position: relative;
   z-index: 2;
@@ -513,7 +523,7 @@ html[data-motion="paused"] .os9-live::before {
 }
 
 .os9-hero-stack ul {
-  width: min(1180px, 92%);
+  width: min(1220px, 92%);
   margin: 0 auto;
   padding: 13px 0;
   list-style: none;
@@ -539,15 +549,15 @@ html[data-motion="paused"] .os9-live::before {
   display: inline-block;
 }
 
-/* ─── Staggered Overlapping Draggable Desktop Band (indx.co deskBand) ────── */
+/* ─── Staggered Overlapping Draggable Desktop Band ───────────────────────── */
 .os9-desk-band {
-  padding: 68px 0 36px;
+  padding: 72px 0 28px;
   position: relative;
 }
 
 .os9-desktop {
   position: relative;
-  width: min(1180px, 92%);
+  width: min(1220px, 92%);
   margin: 0 auto;
   min-height: 640px;
 }
@@ -582,6 +592,255 @@ html[data-motion="paused"] .os9-live::before {
   top: 378px;
   left: 24%;
   z-index: 3;
+}
+
+/* ─── Native OS 9 Content Bands (PCB, 4-Col Grid, Cost/Edge Pair, Notes, Library) */
+.os9-section-band {
+  padding: 64px 0 24px;
+}
+
+.os9-band-wrap {
+  width: min(1220px, 92%);
+  margin: 0 auto;
+}
+
+.os9-band-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+/* indx.co 4-column hairline-divided OSS feature grid */
+.os9-cols4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 48px;
+  gap: 0;
+}
+
+.os9-col4-cell {
+  border-left: 1px solid #58575b;
+  padding: 6px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.os9-col4-meta {
+  display: flex;
+  justify-content: space-between;
+  font: 500 11px var(--font-mono);
+  color: #adaca6;
+}
+
+.os9-col4-meta span:first-child {
+  color: #ff4238;
+}
+
+.os9-col4-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #fbfbf8;
+}
+
+.os9-col4-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #adaca6;
+  flex: 1;
+}
+
+.os9-more-link {
+  font: 500 13px/1 var(--font-mono);
+  color: #fbfbf8;
+  border-bottom: 1px solid #58575b;
+  padding-bottom: 3px;
+  align-self: flex-start;
+  margin-top: 6px;
+}
+
+.os9-more-link:hover {
+  border-color: #fff06c;
+  color: #fff06c;
+}
+
+.os9-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: stretch;
+}
+
+/* ASCII Cost Proof inside Cobalt Window */
+.os9-ascii-bars {
+  display: grid;
+  gap: 14px;
+  margin: 8px 0;
+  font-family: var(--font-mono);
+}
+
+.os9-ascii-row {
+  display: grid;
+  gap: 4px;
+}
+
+.os9-ascii-lbl {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #fbfbf8;
+}
+
+.os9-ascii-track {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.os9-kv3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  font-family: var(--font-mono);
+}
+
+.os9-kv3 span {
+  display: block;
+  font-size: 9.5px;
+  color: #d6d5cf;
+}
+
+.os9-kv3 strong {
+  font-size: 15px;
+  color: #fbfbf8;
+}
+
+/* Live Edge Probe inside Putty Window */
+.os9-probe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  font-family: var(--font-mono);
+}
+
+.os9-probe-cell {
+  border: 1px solid #58575b;
+  background: #a7a49e;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.os9-probe-cell span {
+  font-size: 10px;
+  color: #28282c;
+}
+
+.os9-probe-cell strong {
+  font-size: 16px;
+  color: #0a0a0c;
+}
+
+/* NOTES.DIR invert-on-hover TUI post list (exact indx.co .links a:hover!) */
+.os9-dir-list {
+  display: grid;
+  gap: 0;
+}
+
+.os9-dir-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 10px;
+  border-bottom: 1px solid #3a393d;
+  color: #fbfbf8;
+  transition: background 0.1s ease, color 0.1s ease;
+}
+
+.os9-dir-row:last-child {
+  border-bottom: 0;
+}
+
+.os9-dir-row:hover {
+  background: #fbfbf8;
+  color: #0a0a0c;
+}
+
+.os9-dir-row:hover .os9-dir-sum,
+.os9-dir-row:hover .os9-dir-date,
+.os9-dir-row:hover .os9-dir-idx {
+  color: #0a0a0c;
+}
+
+.os9-dir-idx {
+  font: 600 12px var(--font-mono);
+  color: #72f5d8;
+}
+
+.os9-dir-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.os9-dir-sum {
+  font-size: 0.84rem;
+  color: #adaca6;
+  margin-top: 2px;
+}
+
+.os9-dir-tags {
+  display: flex;
+  gap: 5px;
+}
+
+.os9-dir-tag {
+  background: #1515bd;
+  color: #fff06c;
+  font: 600 10px var(--font-mono);
+  padding: 2px 6px;
+  text-transform: uppercase;
+}
+
+.os9-dir-date {
+  font: 500 11.5px var(--font-mono);
+  color: #adaca6;
+  white-space: nowrap;
+}
+
+/* LIBRARY.IDX Putty file selector */
+.os9-lib-dir {
+  display: grid;
+  gap: 2px;
+}
+
+.os9-lib-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #8c8983;
+  background: transparent;
+  color: #0a0a0c;
+  font: 600 12px/1.4 var(--font-mono);
+  padding: 9px 8px;
+  cursor: pointer;
+}
+
+.os9-lib-row:hover,
+.os9-lib-row.is-on {
+  background: #0a0a0c;
+  color: #fff06c;
 }
 
 /* TUI Search/Ask inside Cobalt Window 1 */
@@ -673,7 +932,7 @@ html[data-motion="paused"] .os9-live::before {
   color: #0a0a0c;
   border: 0;
   font: 700 11px var(--font-mono);
-  padding: 5px 10px;
+  padding: 6px 11px;
   cursor: pointer;
   text-decoration: none;
 }
@@ -684,7 +943,6 @@ html[data-motion="paused"] .os9-live::before {
   border: 1px solid rgba(255, 255, 255, 0.5);
 }
 
-/* FEATURES.TXT 2-column list inside Putty Window 2 */
 .os9-feat-list {
   columns: 2;
   column-gap: 14px;
@@ -708,12 +966,6 @@ html[data-motion="paused"] .os9-live::before {
   color: #14a35c;
 }
 
-/* Full-width PCB / Silicon Die Schematic Window */
-.os9-pcb-band {
-  width: min(1180px, 92%);
-  margin: 24px auto 0;
-}
-
 .os9-pcb-cv {
   width: 100%;
   height: 230px;
@@ -728,18 +980,17 @@ html[data-motion="paused"] .os9-live::before {
   image-rendering: pixelated;
 }
 
-/* Fixed Bottom-Left Pause Motion Button (exact indx.co position!) */
+/* Fixed Bottom-Left Pause Motion Button */
 .os9-motion-btn {
   position: fixed;
-  left: 64px;
+  left: 16px;
   bottom: 16px;
   z-index: 60;
   border: 1px solid #58575b;
-  background: rgba(10, 10, 12, 0.92);
+  background: rgba(10, 10, 12, 0.94);
   color: #fbfbf8;
   font: 500 11px/1 var(--font-mono);
   padding: 7px 11px;
-  border-radius: 0;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -752,19 +1003,13 @@ html[data-motion="paused"] .os9-live::before {
   background: #1c1c22;
 }
 
-@media (max-width: 1239px) {
-  .os9-motion-btn {
-    left: 14px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .os9-motion-btn {
     display: none;
   }
 }
 
-/* Monumental Footer Voxel ASCII Lockup in OS 9 */
+/* Monumental Footer Voxel ASCII Lockup */
 .os9-footer-voxel {
   position: relative;
   height: 170px;
@@ -795,12 +1040,40 @@ html[data-motion="paused"] .os9-live::before {
   text-shadow: 0 2px 18px rgba(10, 10, 12, 0.85);
 }
 
-/* ─── Global Shell & Subpage Restyling for OS 9 (indx.co Dark Hardware) ──── */
+/* ─── Global Header, Footer & Subpage Complete OS 9 Transformation ─────────── */
 html[data-theme="platinum"] .site-header {
-  background: rgba(10, 10, 12, 0.9);
+  background: rgba(10, 10, 12, 0.94);
   border-bottom: 1px solid #3a393d;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-theme="platinum"] .logo {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+html[data-theme="platinum"] .logo::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: #ff4238;
+  display: inline-block;
+}
+
+html[data-theme="platinum"] .nav-links {
+  font-family: var(--font-mono);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.82rem;
+}
+
+html[data-theme="platinum"] .nav-links a::after {
+  background: #fff06c;
 }
 
 html[data-theme="platinum"] .scroll-progress {
@@ -808,24 +1081,15 @@ html[data-theme="platinum"] .scroll-progress {
   height: 2px;
 }
 
-html[data-theme="platinum"] .nav-links a::after {
-  background: #fff06c;
-}
-
 html[data-theme="platinum"] .nav-hire-dot,
 html[data-theme="platinum"] .live-dot {
   background: #72f5d8;
-  box-shadow: 0 0 0 0 rgba(114, 245, 216, 0.5);
+  box-shadow: none;
 }
 
 html[data-theme="platinum"] .theme-sw {
-  border-radius: 0;
   border: 1px solid #58575b;
   background: #0a0a0c;
-}
-
-html[data-theme="platinum"] .theme-sw-btn {
-  border-radius: 0;
 }
 
 html[data-theme="platinum"] .theme-sw-btn.is-on {
@@ -833,102 +1097,117 @@ html[data-theme="platinum"] .theme-sw-btn.is-on {
   color: #0a0a0c;
 }
 
-html[data-theme="platinum"] .arch-rail {
-  background: #0a0a0c;
-  border-right: 1px solid #3a393d;
-}
-
-html[data-theme="platinum"] .arch-rail-mark,
-html[data-theme="platinum"] .arch-rail-item,
 html[data-theme="platinum"] .search-trigger,
-html[data-theme="platinum"] .index-trigger,
-html[data-theme="platinum"] .btn,
-html[data-theme="platinum"] .fl-btn,
-html[data-theme="platinum"] .fl-seg,
-html[data-theme="platinum"] .fl-seg-btn,
-html[data-theme="platinum"] .tag {
-  border-radius: 0;
+html[data-theme="platinum"] .index-trigger {
+  background: #0a0a0c;
+  border: 1px solid #58575b;
+  color: #fbfbf8;
+  font-family: var(--font-mono);
 }
 
-html[data-theme="platinum"] .arch-rail-item.is-active {
+html[data-theme="platinum"] .search-trigger:hover,
+html[data-theme="platinum"] .index-trigger:hover {
   background: #1515bd;
-  color: #fff06c;
   border-color: #fff06c;
+  color: #fff06c;
 }
 
-html[data-theme="platinum"] .arch-rail-item.is-active::before {
-  background: #ff4238;
+/* Subpages (/foods, /days, /weight, /posts, /oss, /about, /hire, /resume) */
+html[data-theme="platinum"] .fl-page {
+  --fl-good: #72f5d8;
+  --fl-good-bg: rgba(114, 245, 216, 0.1);
+  --fl-good-line: #72f5d8;
+  --fl-warn: #fff06c;
+  --fl-orange: #ff4238;
+  --fl-blue: #6b9eff;
+  --fl-purple: #d290cb;
+  --fl-gray-bg: #1a1a1f;
+  --fl-gray-fg: #adaca6;
 }
 
-/* Sharp double-bordered + halftone-shadowed cards across ALL subpages */
+html[data-theme="platinum"] .fl-stat-strip,
+html[data-theme="platinum"] .fl-rhythm-wrap,
+html[data-theme="platinum"] .fl-tl-day,
+html[data-theme="platinum"] .fl-card,
+html[data-theme="platinum"] .fl-day-card,
+html[data-theme="platinum"] .ad-card,
 html[data-theme="platinum"] .spotlight-card,
-html[data-theme="platinum"] .cost-cmp,
 html[data-theme="platinum"] .edge-proof,
 html[data-theme="platinum"] .lib-detail,
 html[data-theme="platinum"] .oss-repo,
-html[data-theme="platinum"] .card,
+html[data-theme="platinum"] .card {
+  border: 3px double #adaca6 !important;
+  background: #0e0e12 !important;
+  box-shadow: 7px 7px 0 #26262b !important;
+}
+
 html[data-theme="platinum"] .wv-instrument,
 html[data-theme="platinum"] .fl-sankey-shell {
-  border-radius: 0;
-  border: 3px double #adaca6;
-  background: #0e0e12;
-  box-shadow: none;
-  position: relative;
+  border: 3px double #fbfbf8 !important;
+  background: #0a0a0c !important;
+  box-shadow: 8px 8px 0 #2a2a2e !important;
 }
 
-html[data-theme="platinum"] .cost-cmp {
-  background: #1515bd;
-  border-color: #fbfbf8;
-  color: #fbfbf8;
-}
-
-html[data-theme="platinum"] .cost-cmp .cc-eyebrow,
-html[data-theme="platinum"] .cost-cmp .cc-note,
-html[data-theme="platinum"] .cost-cmp .cc-sum-label {
-  color: #d6d5cf;
-}
-
-html[data-theme="platinum"] .cost-cmp .cc-title,
-html[data-theme="platinum"] .cost-cmp .cc-sum-good,
-html[data-theme="platinum"] .cost-cmp .cc-sftp-num {
-  color: #fff06c;
-}
-
-html[data-theme="platinum"] .cost-cmp .cc-scale-btn.is-on {
-  background: #fff06c;
-  color: #0a0a0c;
-  border-color: #fff06c;
-}
-
+html[data-theme="platinum"] .cost-cmp,
 html[data-theme="platinum"] .seq-shell {
-  border-radius: 0;
-  background: #1515bd;
-  border: 3px double #fbfbf8;
-  color: #fbfbf8;
+  background: #1515bd !important;
+  border: 3px double #fbfbf8 !important;
+  color: #fbfbf8 !important;
+  box-shadow: 8px 8px 0 #2a2a2e !important;
 }
 
 html[data-theme="platinum"] .seq-shell .seq-eyebrow,
-html[data-theme="platinum"] .seq-shell .seq-prot {
-  color: #fff06c;
-}
-
-html[data-theme="platinum"] .seq-shell .seq-sub,
-html[data-theme="platinum"] .seq-shell .seq-date {
-  color: #d6d5cf;
+html[data-theme="platinum"] .seq-shell .seq-prot,
+html[data-theme="platinum"] .cost-cmp .cc-title,
+html[data-theme="platinum"] .cost-cmp .cc-sum-good,
+html[data-theme="platinum"] .cost-cmp .cc-sftp-num {
+  color: #fff06c !important;
 }
 
 html[data-theme="platinum"] .seq-shell .seq-play-btn {
   background: #fff06c;
   color: #0a0a0c;
   border: 0;
-  border-radius: 0;
-  box-shadow: 4px 4px 0 #0a0a30;
+  box-shadow: 5px 5px 0 #090930;
 }
 
 html[data-theme="platinum"] .seq-shell .seq-pad {
-  border-radius: 0;
-  background: rgba(10, 10, 30, 0.45);
-  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(10, 10, 32, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+html[data-theme="platinum"] .fl-tag,
+html[data-theme="platinum"] .tag {
+  background: #1515bd;
+  color: #fff06c;
+  border: 1px solid #fff06c;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+html[data-theme="platinum"] .fl-fill,
+html[data-theme="platinum"] .fl-rhythm-col.kcal {
+  background: #fff06c;
+}
+
+html[data-theme="platinum"] .fl-fill.good,
+html[data-theme="platinum"] .fl-rhythm-col.prot {
+  background: #72f5d8;
+}
+
+html[data-theme="platinum"] .fl-fill.over,
+html[data-theme="platinum"] .fl-rhythm-col.kcal.over {
+  background: #ff4238;
+}
+
+html[data-theme="platinum"] .btn.primary,
+html[data-theme="platinum"] .fl-btn.primary,
+html[data-theme="platinum"] .fl-btn.active {
+  background: #b8b5af;
+  color: #0a0a0c;
+  border: 0;
+  box-shadow: 5px 5px 0 #2a2a2e;
+  font-family: var(--font-mono);
 }
 
 html[data-theme="platinum"] .ch-code em {
@@ -936,23 +1215,7 @@ html[data-theme="platinum"] .ch-code em {
 }
 
 html[data-theme="platinum"] .ch-rule {
-  background: repeating-linear-gradient(
-    90deg,
-    #58575b 0 4px,
-    transparent 4px 8px
-  );
-}
-
-html[data-theme="platinum"] .btn.primary {
-  background: #b8b5af;
-  color: #0a0a0c;
-  border-color: #b8b5af;
-  box-shadow: 5px 5px 0 #2a2a2e;
-  font-family: var(--font-mono);
-}
-
-html[data-theme="platinum"] .btn.primary:hover {
-  background: #fbfbf8;
+  background: repeating-linear-gradient(90deg, #58575b 0 4px, transparent 4px 8px);
 }
 
 html[data-theme="platinum"] .swiss-footer {
@@ -966,7 +1229,6 @@ html[data-theme="platinum"] .swiss-footer .sf-monument-wrap {
 }
 
 html[data-theme="platinum"] .top-pill {
-  border-radius: 0;
   border: 1px solid #adaca6;
   background: #0a0a0c;
   box-shadow: 4px 4px 0 #2a2a2e;
@@ -980,10 +1242,10 @@ html[data-theme="platinum"] .swx-sheet,
 html[data-theme="platinum"] .cmdk-modal,
 html[data-theme="platinum"] .cmdk,
 html[data-theme="platinum"] .toc-drawer {
-  border-radius: 0;
   border: 3px double #fbfbf8;
   background: #1515bd;
   color: #fbfbf8;
+  box-shadow: 10px 10px 0 #05051a;
 }
 
 html[data-theme="platinum"] .swx-row:hover,
@@ -998,20 +1260,7 @@ html[data-theme="platinum"] .cmdk-item:hover * {
   color: #0a0a0c !important;
 }
 
-html[data-theme="platinum"] .os9-reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-html[data-theme="platinum"] .os9-reveal.is-shown {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ─── Responsive Mobile Stack (0px horizontal overflow!) ─────────────────── */
+/* ─── Responsive Mobile Stack (0px overflow!) ────────────────────────────── */
 @media (max-width: 960px) {
   .os9-hero {
     min-height: auto;
@@ -1037,7 +1286,7 @@ html[data-theme="platinum"] .os9-reveal.is-shown {
 
   .os9-hero-stack {
     position: relative;
-    margin-top: 28px;
+    margin-top: 26px;
   }
 
   .os9-desktop {
@@ -1056,6 +1305,26 @@ html[data-theme="platinum"] .os9-reveal.is-shown {
     transform: none !important;
   }
 
+  .os9-cols4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 24px;
+  }
+
+  .os9-pair {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .os9-dir-row {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 6px 10px;
+  }
+
+  .os9-dir-tags,
+  .os9-dir-date {
+    grid-column: 2;
+  }
+
   .os9-feat-list {
     columns: 1;
   }
@@ -1069,14 +1338,21 @@ html[data-theme="platinum"] .os9-reveal.is-shown {
   }
 }
 
+@media (max-width: 560px) {
+  .os9-cols4 {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 720px) {
   html[data-theme="platinum"] .nav-links {
-    font-size: 0.66rem;
-    gap: 5px;
-    letter-spacing: 0.02em;
+    font-size: 0.65rem;
+    gap: 4px;
+    letter-spacing: 0;
   }
 
   .os9-motion-btn {
+    left: 12px;
     bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     padding: 6px 9px;
     font-size: 10px;

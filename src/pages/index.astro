@@ -67,15 +67,15 @@ const featuredSystems = [
   </div>
 
   <Os9DeskExperience
-    postCount={allPosts.length}
+    posts={posts}
+    totalPostCount={allPosts.length}
+    systems={featuredSystems}
     weightDeltaLabel={weightDeltaLabel}
     weightWeeks={weightWeeks}
-    latestPostSlug={latestPost?.slug}
-    latestPostTitle={latestPost?.title}
     client:load
   />
 
-  <section class="section" style="padding-top: 8px;">
+  <section class="section hide-in-os9" style="padding-top: 8px;">
     <div class="container">
       <!-- #070 Chapter 01 -->
       <div class="ch-divider is-compact">
