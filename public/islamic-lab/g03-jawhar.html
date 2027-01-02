@@ -27,8 +27,9 @@
 
   .layout {
     max-width:1240px; margin:0 auto; padding:30px 24px 56px;
-    display:grid; grid-template-columns:1.05fr 1fr; gap:34px; align-items:center;
+    display:grid; grid-template-columns:minmax(0, 1.05fr) minmax(0, 1fr); gap:34px; align-items:center;
   }
+  .layout > * { min-width:0; max-width:100%; }
 
   .kicker { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.16em; color:var(--gold); text-transform:uppercase; }
   .instant-pill {
@@ -93,9 +94,9 @@
   }
 
   @media (max-width: 960px) {
-    .layout { grid-template-columns:1fr; gap:22px; padding:20px 16px 48px; }
-    .stage { aspect-ratio:auto; height:360px; padding:20px; order:-1; }
-    .manifest-card { width:min(280px, 86%); }
+    .layout { grid-template-columns:minmax(0, 1fr); gap:20px; padding:18px 14px 48px; }
+    .stage { aspect-ratio:auto; height:340px; padding:18px; order:-1; width:100%; }
+    .manifest-card { width:min(280px, 90%); }
   }
   @media (max-width: 640px) {
     .chrome { padding:8px 12px; flex-direction:column; align-items:stretch; gap:6px; }
@@ -103,10 +104,13 @@
     .ch-title { font-size:17px; }
     .ch-nav { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; }
     .ch-btn { text-align:center; padding:6px 4px; font-size:10.5px; }
-    .realms { display:flex; overflow-x:auto; gap:8px; padding-bottom:4px; scrollbar-width:none; }
-    .realms::-webkit-scrollbar { display:none; }
-    .realm-btn { flex:0 0 112px; }
-    .stage { height:320px; }
+    .h-ar { font-size:21px; }
+    h1 { font-size:30px; }
+    .realms { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; }
+    .realm-btn { padding:8px 4px; }
+    .r-ar { font-size:15px; }
+    .r-meta { font-size:9px; }
+    .stage { height:310px; }
   }
 </style>
 </head>

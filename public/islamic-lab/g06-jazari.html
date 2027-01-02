@@ -94,7 +94,9 @@
     .ch-title { font-size:17px; }
     .ch-nav { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; }
     .ch-btn { text-align:center; padding:6px 4px; font-size:10.5px; }
-    .stage-wrap { height:200px; }
+    .draft-head { flex-direction:column; align-items:flex-start; gap:2px; }
+    .d-ar { font-size:19px; }
+    .stage-wrap { height:210px; }
     .mech-tabs { gap:4px; }
     .m-lbl { font-size:13px; }
     .plate-body { padding:16px; }
@@ -279,13 +281,13 @@ function frame() {
   ctx.beginPath(); ctx.arc(54 * sc, 46 * sc, 8 * sc, 0, Math.PI * 2); ctx.fillStyle = "#b7872a"; ctx.fill();
   ctx.restore();
 
-  // Arabic manuscript engineering callouts
-  ctx.fillStyle = "#6b5c49"; ctx.font = `600 ${Math.max(12, 15 * sc)}px Amiri, serif`;
-  ctx.fillText("عَجَلَةُ التَّوَازُن", g1x - 36 * sc, g1y - r1 - 18 * sc);
+  // Arabic manuscript engineering callouts (clear vertical breathing room above gear rims)
+  ctx.fillStyle = "#5c4d3a"; ctx.font = `700 ${Math.max(12, 15 * sc)}px Amiri, serif`;
+  ctx.fillText("عَجَلَةُ التَّوَازُن", g1x - 38 * sc, Math.max(20, g1y - r1 - 28 * sc));
   ctx.fillStyle = "#1f5a56";
-  ctx.fillText("دُولَابُ الإِفْلَات", g2x - 24 * sc, g2y - r2 - 14 * sc);
+  ctx.fillText("دُولَابُ الإِفْلَات", g2x - 28 * sc, Math.max(20, g2y - r2 - 24 * sc));
   ctx.fillStyle = "#a8382b";
-  ctx.fillText("كِفَّةُ المَاء", lx - 24 * sc, ly - 16 * sc);
+  ctx.fillText("كِفَّةُ المَاء", lx - 26 * sc, Math.max(20, ly - 24 * sc));
 
   requestAnimationFrame(frame);
 }
