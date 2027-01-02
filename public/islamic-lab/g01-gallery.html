@@ -2,231 +2,444 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>G01 · رواق الصور — The Living Islamic Art Gallery | mdht.me</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--wall:#f4efe6;--wall2:#eae2d3;--walnut:#221811;--gold:#b68d40;--gold-hi:#d8b366;--ink:#1b1510;--muted:#6c5e50;--line:rgba(27,21,16,.14);--serif:"Cormorant Garamond",Georgia,serif;--ar:"Amiri",Georgia,serif;--mono:"JetBrains Mono",monospace}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--wall);color:var(--ink);font-family:var(--serif);max-width:100%;overflow-x:clip}
-body{background-image:radial-gradient(circle at var(--lx,50%) var(--ly,22%),rgba(255,244,214,.85) 0%,rgba(244,239,230,.2) 38%,rgba(218,205,184,.38) 100%),repeating-linear-gradient(90deg,rgba(27,21,16,.018) 0 1px,transparent 1px 64px)}
-a{color:inherit;text-decoration:none}
+  :root {
+    --wall: #f4eee1;
+    --wall-deep: #e8decb;
+    --ink: #1e1710;
+    --muted: #6e5f4b;
+    --brass: #b58932;
+    --walnut: #2b1f15;
+    --mat: #fbf8f1;
+    --mx: 50%;
+    --my: 30%;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--wall); color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif; min-height: 100%; overflow-x: hidden;
+  }
 
-/* Exhibition Bar */
-.ex-bar{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(16px,4vw,48px);background:rgba(244,239,230,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.ex-brand{display:flex;align-items:center;gap:12px}
-.ex-num{font:500 11px var(--mono);padding:3px 8px;border:1px solid var(--gold);color:#7c5b1e;letter-spacing:.12em}
-.ex-title{font-family:var(--ar);font-size:21px;font-weight:700;line-height:1}
-.ex-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ex-btn{font:500 11px var(--mono);padding:6px 11px;border:1px solid var(--line);background:rgba(255,255,255,.55);color:var(--ink);cursor:pointer;transition:.18s}
-.ex-btn:hover{border-color:var(--walnut);background:var(--walnut);color:var(--wall)}
-.ex-btn.pk.on{background:var(--gold);border-color:var(--gold);color:#fff}
+  /* Ambient museum ceiling spotlight following pointer */
+  .spotlight {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(620px 460px at var(--mx) var(--my), rgba(255, 248, 224, 0.72), rgba(232, 222, 203, 0.14) 55%, rgba(162, 140, 108, 0.14) 100%);
+    transition: background 0.12s linear;
+  }
 
-/* Museum Entrance Header */
-.hall-intro{max-width:1180px;margin:0 auto;padding:clamp(36px,6vw,74px) clamp(16px,4vw,40px) 28px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end}
-.hall-ar{font-family:var(--ar);font-size:clamp(1.3rem,2.4vw,1.9rem);color:var(--gold);margin:0 0 6px}
-.hall-h1{margin:0;font-size:clamp(2.4rem,5.2vw,4.6rem);font-weight:600;line-height:.96;letter-spacing:-.02em}
-.hall-lead{margin:0;font-size:1.14rem;line-height:1.58;color:var(--muted)}
-.hall-note{font:400 11px/1.6 var(--mono);color:var(--muted);margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  /* Compact Museum Switcher Bar */
+  .chrome {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(244, 238, 225, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(181, 137, 50, 0.28);
+    padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .ch-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .ch-badge { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; padding: 3px 8px; border: 1px solid var(--brass); color: #7a5814; white-space: nowrap; }
+  .ch-title { font-family: 'Amiri', serif; font-size: 20px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ch-nav { display: flex; align-items: center; gap: 6px; }
+  .ch-btn {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em;
+    padding: 6px 10px; border: 1px solid rgba(30,23,16,0.2); background: transparent; color: var(--ink);
+    text-decoration: none; cursor: pointer; white-space: nowrap; transition: all .2s;
+  }
+  .ch-btn:hover { border-color: var(--brass); color: #7a5814; }
+  .ch-btn.picked { background: var(--walnut); color: #f6e2b4; border-color: var(--walnut); }
 
-/* Gallery Wall & Framed Paintings */
-.gallery-wrap{max-width:1280px;margin:0 auto;padding:12px clamp(16px,4vw,40px) 84px}
-.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,42px)}
-.exhibit{display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;transition:transform .45s cubic-bezier(.16,1,.3,1)}
-.exhibit:hover{transform:translateY(-8px)}
-.spot-cone{width:68%;height:18px;margin-bottom:-6px;background:radial-gradient(ellipse at 50% 0%,rgba(216,179,102,.48),transparent 72%);filter:blur(4px);opacity:.7;transition:opacity .3s}
-.exhibit:hover .spot-cone{opacity:1}
+  /* Tighter hero so Row 1 frames + brass plaques sit 100% above the 900px fold */
+  .hero {
+    position: relative; z-index: 1; text-align: center;
+    padding: 24px 20px 18px; max-width: 820px; margin: 0 auto;
+  }
+  .hero-ar { font-family: 'Amiri', serif; font-size: clamp(22px, 3vw, 32px); color: #8c6518; line-height: 1.45; }
+  .hero h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(28px, 3.6vw, 42px); font-weight: 600; line-height: 1.08; margin: 2px 0 6px; }
+  .hero-sub { font-size: 13.5px; color: var(--muted); max-width: 600px; margin: 0 auto; }
+  .hero-hint {
+    margin-top: 8px; display: inline-flex; align-items: center; gap: 14px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #7c6230;
+  }
+  .sound-toggle { background: none; border: 1px solid rgba(181,137,50,0.45); color: #7a5814; padding: 3px 9px; font: inherit; cursor: pointer; }
 
-/* Museum Walnut + Gold Fillet Frame */
-.frame-outer{width:100%;padding:14px;background:linear-gradient(145deg,#33251b,#18100a);border:1px solid #4a3728;box-shadow:0 24px 44px rgba(27,21,16,.24),0 4px 10px rgba(27,21,16,.18),inset 0 1px 0 rgba(255,235,190,.25);position:relative;transition:box-shadow .4s ease}
-.exhibit:hover .frame-outer{box-shadow:0 34px 62px rgba(27,21,16,.34),0 0 0 1px var(--gold)}
-.frame-mat{padding:11px;background:#f8f3e8;box-shadow:inset 0 2px 6px rgba(27,21,16,.25);border:1px solid rgba(182,141,64,.65)}
-.frame-art{position:relative;aspect-ratio:3/4;overflow:hidden;background:#1a1410}
-.frame-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.16,1,.3,1),filter .4s}
-.exhibit:hover .frame-art img{transform:scale(1.045)}
-.frame-veil{position:absolute;inset:0;background:linear-gradient(180deg,transparent 56%,rgba(20,14,10,.82) 100%);opacity:0;transition:opacity .35s;display:flex;align-items:flex-end;justify-content:center;padding:16px}
-.exhibit:hover .frame-veil{opacity:1}
-.frame-enter{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#f6ebd4;border:1px solid rgba(216,179,102,.7);padding:6px 12px;background:rgba(20,14,10,.65)}
+  /* Gallery Wall with Architectural Wainscoting Molding */
+  .hall-wrap { position: relative; z-index: 1; max-width: 1220px; margin: 0 auto; padding: 14px 28px 64px; }
+  .wall-row {
+    position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 38px; padding: 20px 0 34px;
+  }
+  /* Subtle stone dado / wainscot line behind frames */
+  .wall-row::before {
+    content: ""; position: absolute; left: -28px; right: -28px; bottom: 72px; height: 2px; z-index: 0;
+    background: linear-gradient(90deg, transparent, rgba(162, 134, 92, 0.35) 12%, rgba(162, 134, 92, 0.35) 88%, transparent);
+    box-shadow: 0 3px 0 rgba(255,255,255,0.55);
+  }
 
-/* Brass Museum Placard */
-.plaque{margin-top:16px;padding:11px 16px;width:88%;background:linear-gradient(180deg,#efe5cf,#e2d3b4);border:1px solid rgba(140,104,38,.45);box-shadow:0 2px 6px rgba(27,21,16,.08);position:relative}
-.plaque::before,.plaque::after{content:"";position:absolute;top:50%;width:4px;height:4px;border-radius:99px;background:#8c6826;transform:translateY(-50%)}
-.plaque::before{left:7px}.plaque::after{right:7px}
-.plaque-ar{font-family:var(--ar);font-size:1.25rem;font-weight:700;color:var(--walnut);line-height:1.15}
-.plaque-en{font-size:.98rem;font-weight:600;color:var(--ink);margin-top:2px}
-.plaque-meta{font:400 10px var(--mono);color:#6a5534;margin-top:5px;letter-spacing:.06em;text-transform:uppercase}
+  .exhibit {
+    position: relative; z-index: 1; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center;
+    perspective: 900px; outline: none;
+  }
+  /* Museum track-light cone above each painting */
+  .exhibit::before {
+    content: ""; position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
+    width: 78%; height: 26px; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255, 240, 198, 0.9), transparent 72%);
+    opacity: 0.72; transition: opacity .35s;
+  }
+  .exhibit:hover::before { opacity: 1; }
 
-/* Archway Curatorial Zoom Modal */
-.modal{position:fixed;inset:0;z-index:80;background:rgba(18,13,9,.86);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
-.modal.open{display:flex}
-.modal-card{width:min(920px,100%);max-height:92vh;overflow-y:auto;background:var(--wall);border:2px solid var(--gold);display:grid;grid-template-columns:1fr 1.1fr;box-shadow:0 36px 90px rgba(0,0,0,.6)}
-.modal-img{background:#150f0a;padding:22px;display:grid;place-items:center}
-.modal-img img{width:100%;max-height:66vh;object-fit:contain;border:2px solid rgba(216,179,102,.55)}
-.modal-body{padding:28px 30px;display:flex;flex-direction:column;justify-content:center;gap:12px}
-.modal-ar{font-family:var(--ar);font-size:2rem;color:var(--gold);margin:0;line-height:1.1}
-.modal-h2{margin:0;font-size:2rem;font-weight:600;line-height:1.05}
-.modal-desc{margin:0;font-size:1.08rem;line-height:1.6;color:var(--muted)}
-.modal-kalam{padding:12px 14px;border-left:2px solid var(--gold);background:rgba(182,141,64,.09);font-size:.98rem;color:var(--ink)}
-.modal-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.m-cta{padding:11px 20px;background:var(--walnut);color:var(--wall);font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--walnut);cursor:pointer}
-.m-cta:hover{background:var(--gold);border-color:var(--gold);color:#120d09}
-.m-close{padding:11px 16px;background:transparent;color:var(--ink);font:500 11.5px var(--mono);border:1px solid var(--line);cursor:pointer}
+  /* Brass hanging wire & hook */
+  .wire {
+    width: 44px; height: 14px; position: relative; margin-bottom: -1px;
+  }
+  .wire::before {
+    content: ""; position: absolute; top: 0; left: 50%; width: 6px; height: 6px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f0d084, #7d5b18); transform: translateX(-50%);
+  }
+  .wire::after {
+    content: ""; position: absolute; top: 4px; left: 50%; width: 32px; height: 12px;
+    border-left: 1px solid rgba(135, 102, 42, 0.45); border-top: 1px solid rgba(135, 102, 42, 0.45);
+    transform: translateX(-50%) rotate(45deg); transform-origin: top left;
+  }
 
-@media(max-width:960px){.hall-intro{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.modal-card{grid-template-columns:1fr}}
-@media(max-width:580px){.gallery-grid{grid-template-columns:1fr}.ex-title{font-size:17px}}
+  /* Unified Walnut Museum Frame + Generous Ivory Mat + Recessed Inner Bevel */
+  .frame-outer {
+    width: 100%; background: linear-gradient(145deg, #3b2b1d, #1f160e);
+    padding: 10px;
+    border: 1px solid rgba(213, 170, 87, 0.42);
+    box-shadow:
+      0 22px 38px -12px rgba(32, 22, 12, 0.34),
+      0 6px 14px rgba(32, 22, 12, 0.16),
+      inset 0 1px 0 rgba(255, 232, 180, 0.24);
+    transition: transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s;
+    transform-style: preserve-3d;
+  }
+  .exhibit:hover .frame-outer {
+    box-shadow:
+      0 30px 54px -12px rgba(32, 22, 12, 0.42),
+      0 10px 20px rgba(181, 137, 50, 0.18),
+      inset 0 1px 0 rgba(255, 236, 190, 0.4);
+  }
+  .mat {
+    background: var(--mat); padding: 14px;
+    box-shadow: inset 0 1px 4px rgba(0,0,0,0.16);
+  }
+  .canvas-well {
+    position: relative; aspect-ratio: 4 / 5; overflow: hidden;
+    box-shadow: inset 0 2px 7px rgba(0,0,0,0.38);
+    outline: 1px solid rgba(181, 137, 50, 0.45);
+  }
+  .canvas-well img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform .7s cubic-bezier(.16,1,.3,1), filter .4s;
+  }
+  .exhibit:hover .canvas-well img { transform: scale(1.045); }
+
+  /* Engraved Brass Museum Placard */
+  .placard {
+    margin-top: 12px; width: 88%; text-align: center;
+    background: linear-gradient(180deg, #faf5ea, #efe5d2);
+    border: 1px solid rgba(181, 137, 50, 0.42);
+    padding: 8px 12px 9px;
+    box-shadow: 0 3px 10px rgba(30,23,16,0.08);
+    transition: border-color .25s, transform .25s;
+  }
+  .exhibit:hover .placard { border-color: var(--brass); transform: translateY(-2px); }
+  .pl-top { display: flex; align-items: center; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #8c6518; text-transform: uppercase; margin-bottom: 2px; }
+  .pl-ar { font-family: 'Amiri', serif; font-size: 19px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+  .pl-en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15px; font-weight: 600; color: var(--muted); }
+
+  /* Archway Curatorial Modal (Warm Bronze + Travertine — Zero Stark Black!) */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(24, 18, 12, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: center; padding: 22px;
+    opacity: 0; pointer-events: none; transition: opacity .28s ease;
+  }
+  .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+  .modal-card {
+    width: min(940px, 100%); max-height: 88vh; overflow: auto;
+    display: grid; grid-template-columns: 1fr 1.05fr;
+    background: #f7f1e5; border: 1px solid rgba(181, 137, 50, 0.65);
+    box-shadow: 0 34px 80px rgba(0,0,0,0.55);
+    transform: translateY(16px) scale(0.97); transition: transform .34s cubic-bezier(.16,1,.3,1);
+  }
+  .modal-backdrop.open .modal-card { transform: translateY(0) scale(1); }
+
+  .modal-art {
+    background: radial-gradient(circle at 50% 35%, #3c2d1f, #221810);
+    padding: 28px; display: flex; align-items: center; justify-content: center;
+  }
+  .modal-art-mat {
+    background: var(--mat); padding: 14px; border: 8px solid #2b1f15;
+    box-shadow: 0 20px 44px rgba(0,0,0,0.48), inset 0 1px 4px rgba(0,0,0,0.18);
+    width: min(330px, 100%);
+  }
+  .modal-art-mat img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; outline: 1px solid rgba(181,137,50,0.45); }
+
+  .modal-info { padding: 30px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; position: relative; }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px; width: 32px; height: 32px;
+    border: 1px solid rgba(30,23,16,0.22); background: transparent; color: var(--ink);
+    font-size: 16px; cursor: pointer;
+  }
+  .modal-close:hover { border-color: var(--brass); color: #8c6518; }
+  .m-plate { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #8c6518; text-transform: uppercase; }
+  .m-ar { font-family: 'Amiri', serif; font-size: 30px; font-weight: 700; color: var(--ink); line-height: 1.3; margin-top: 4px; }
+  .m-en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 600; color: #4f4131; }
+  .m-desc { font-size: 14.5px; line-height: 1.65; color: #4c4032; }
+  .m-quote {
+    border-left: 2px solid var(--brass); padding: 8px 14px; background: rgba(181,137,50,0.08);
+    font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 16px; color: #3d3123;
+  }
+  .m-stat { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #7a5814; background: rgba(181,137,50,0.12); padding: 7px 10px; display: inline-block; }
+  .m-cta {
+    display: inline-block; text-align: center; text-decoration: none;
+    background: var(--walnut); color: #f6e4bc; padding: 13px 20px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase;
+    transition: background .2s;
+  }
+  .m-cta:hover { background: #42301f; }
+
+  /* Mobile Compact 2-Row Museum Chrome & Responsive Hall */
+  @media (max-width: 900px) {
+    .wall-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .modal-card { grid-template-columns: 1fr; }
+    .modal-art { padding: 20px; }
+    .modal-art-mat { width: 220px; padding: 10px; }
+    .modal-info { padding: 20px; }
+  }
+  @media (max-width: 640px) {
+    .chrome { padding: 8px 12px; flex-direction: column; align-items: stretch; gap: 6px; }
+    .ch-left { justify-content: space-between; }
+    .ch-title { font-size: 17px; }
+    .ch-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .ch-btn { text-align: center; padding: 6px 4px; font-size: 10.5px; }
+    .hero { padding: 16px 14px 12px; }
+    .hall-wrap { padding: 10px 14px 48px; }
+    .wall-row { grid-template-columns: 1fr; gap: 26px; padding: 12px 0 20px; }
+    .wall-row::before { display: none; }
+    .mat { padding: 10px; }
+  }
 </style>
 </head>
 <body>
-<header class="ex-bar">
-  <div class="ex-brand">
-    <span class="ex-num">G01 / 10</span>
-    <span class="ex-title" lang="ar" dir="rtl">رواق الصُّوَر</span>
+<div class="spotlight" id="spotlight"></div>
+
+<header class="chrome">
+  <div class="ch-left">
+    <span class="ch-badge">01 / 10</span>
+    <span class="ch-title" dir="rtl">رواق الصُّوَر — المعرض الحي</span>
   </div>
-  <nav class="ex-nav">
-    <a class="ex-btn" href="/islamic-lab/">All 10</a>
-    <a class="ex-btn" href="/islamic-lab/g10-astrolabe.html">← G10</a>
-    <a class="ex-btn" href="/islamic-lab/g02-hashiyah.html">G02 →</a>
-    <button type="button" class="ex-btn" id="audio-btn" onclick="toggleChime()">♪ Oud Chime: ON</button>
-    <button type="button" class="ex-btn pk" id="pk-btn" onclick="togglePick()">★ Pick G01</button>
+  <nav class="ch-nav">
+    <a class="ch-btn" href="./index.html">All 10</a>
+    <a class="ch-btn" href="./g10-astrolabe.html">← G10</a>
+    <a class="ch-btn" href="./g02-hashiyah.html">G02 →</a>
+    <button class="ch-btn" id="pick-btn" type="button">+ Pick</button>
   </nav>
 </header>
 
-<section class="hall-intro">
-  <div>
-    <p class="hall-ar" lang="ar" dir="rtl">مَعْرِضُ مِدْحَت — بَابُ كُلِّ فَنٍّ صُورَتُهُ</p>
-    <h1 class="hall-h1">A Quiet Gallery of Six Portals.</h1>
-  </div>
-  <div>
-    <p class="hall-lead">No cluttered navbar, no SaaS grid. Walk the warm Cairo travertine gallery — the painting of the banquet opens your food ledger, the scribe's desk opens your essays, the golden balance opens your relative weight journey.</p>
-    <div class="hall-note">
-      <span>CURATOR: MEDHAT MOHAMMED · CAIRO</span>
-      <span>CLICK ANY PAINTING TO ENTER ROOM</span>
-    </div>
+<section class="hero">
+  <div class="hero-ar" dir="rtl">مَعْرِضُ مِدْحَت — بَابُ كُلِّ فَنٍّ صُورَتُهُ</div>
+  <h1>The Living Islamic Art Gallery</h1>
+  <p class="hero-sub">Walk a quiet Cairo travertine hall. Every painting is a doorway: touch the banquet to enter <strong>/foods</strong>, the scribe’s desk to read <strong>/posts</strong>, the golden balance to inspect <strong>/weight</strong>.</p>
+  <div class="hero-hint">
+    <span>Click any framed painting to step inside</span>
+    <button class="sound-toggle" id="snd-btn" type="button">Oud Chime: ON</button>
   </div>
 </section>
 
-<main class="gallery-wrap">
-  <div class="gallery-grid" id="grid"></div>
+<main class="hall-wrap">
+  <div class="wall-row" id="row-1"></div>
+  <div class="wall-row" id="row-2"></div>
 </main>
 
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-en">
   <div class="modal-card">
-    <div class="modal-img"><img id="m-img" src="" alt="" /></div>
-    <div class="modal-body">
-      <div class="plaque-meta" id="m-plate"></div>
-      <h3 class="modal-ar" id="m-ar" lang="ar" dir="rtl"></h3>
-      <h2 class="modal-h2" id="m-title"></h2>
-      <p class="modal-desc" id="m-desc"></p>
-      <div class="modal-kalam" id="m-kalam"></div>
-      <div class="modal-acts">
-        <a class="m-cta" id="m-go" href="/">Enter Full Page →</a>
-        <button type="button" class="m-close" onclick="closeModal()">Return to Gallery</button>
+    <div class="modal-art">
+      <div class="modal-art-mat">
+        <img id="m-img" src="./art/foods_clean.jpg" alt="Selected museum painting" />
+      </div>
+    </div>
+    <div class="modal-info">
+      <button class="modal-close" id="m-close" type="button" aria-label="Close">✕</button>
+      <div>
+        <div class="m-plate" id="m-plate">PLATE I · /FOODS</div>
+        <div class="m-ar" id="m-ar" dir="rtl">المَائِدَة وَالقُوت</div>
+        <h2 class="m-en" id="m-en">Al-Māʾidah — Sustenance & Macros</h2>
+        <p class="m-desc" id="m-desc" style="margin-top:12px"></p>
+      </div>
+      <blockquote class="m-quote" id="m-quote"></blockquote>
+      <div>
+        <div class="m-stat" id="m-stat"></div>
+        <div style="margin-top:14px">
+          <a class="m-cta" id="m-cta" href="/foods">Enter /foods →</a>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-const EXHIBITS = [
+const PAINTINGS = [
   {
-    id:"foods", plate:"ROOM I · /FOODS", ar:"المائدة والقوت", title:"Al-Māʾidah — The Banquet",
-    meta:"1,620 kcal avg · 154g protein · Macro Synth", img:"/islamic-lab/art/foods.jpg", href:"/foods", freq:293.66,
-    desc:"A Mamluk still-life of roasted spiced fowl, split ruby pomegranates, flatbread, and turquoise water ewer — portal to your live 7-day nutrition ledger and Web Audio macro sequencer.",
-    kalam:"In classical ethics (Tahdhīb al-Akhlāq), measured sustenance (قوت) is the material condition for clear thought and sustained craft."
+    plate: "PLATE I", route: "/foods", freq: 293.66,
+    ar: "المَائِدَة وَالقُوت", en: "Al-Māʾidah · Daily Sustenance",
+    img: "./art/foods_clean.jpg", pos: "center 35%",
+    stat: "7-DAY AVG · 1,620 kcal · 154g PROTEIN",
+    desc: "A warm still-life of roasted protein, ruby pomegranate, and hammered copper vessels. Opens the live nutrition telemetry, daily meals ledger, and macro sequencer.",
+    quote: "“Moderation in nourishment is the first geometry of a clear mind.” — Ibn Miskawayh, Tahdhīb al-Akhlāq"
   },
   {
-    id:"posts", plate:"ROOM II · /POSTS", ar:"الورّاق والبيان", title:"Al-Warrāq — The Scribe's Desk",
-    meta:"Interactive Explainers · AI & Systems", img:"/islamic-lab/art/posts.jpg", href:"/posts", freq:311.13,
-    desc:"Reed qalam, brass inkwell, and gold-ruled manuscript scroll under a Cairo arch — portal to technical essays on Claude Code, LLM context windows, and rate-limiting algorithms.",
-    kalam:"Al-Bayān (البيان): making the hidden architecture of complex systems self-evident through crisp diagrams and prose."
+    plate: "PLATE II", route: "/posts", freq: 311.13,
+    ar: "الوَرَّاق وَالبَيَان", en: "Al-Warrāq · Essays & Field Notes",
+    img: "./art/posts_clean.jpg", pos: "center 30%",
+    stat: "ENGINEERING ESSAYS · GO · DISTRIBUTED SYSTEMS",
+    desc: "Reed qalam, walnut inkwell, and illuminated parchment scroll. Opens long-form architectural writing on deterministic backends, SFTPGo cost cuts, and systems craft.",
+    quote: "“The ink of the scholar outlives the noise of the marketplace.” — Classical Baghdadi Warrāq maxim"
   },
   {
-    id:"weight", plate:"ROOM III · /WEIGHT", ar:"الميزان والعدل", title:"Al-Mīzān — The Golden Balance",
-    meta:"−37.2 kg relative · 48 weeks · Shift-Invariant", img:"/islamic-lab/art/weight.jpg", href:"/weight", freq:369.99,
-    desc:"A gilded 13th-century brass balance suspended in equilibrium before lapis and emerald mosaic — portal to your strictly shift-invariant relative weight trajectory (zero absolute numbers).",
-    kalam:"Al-Mīzān measures change and proportion (النسبة والمقدار), honoring privacy while recording steady discipline across 48 weeks."
+    plate: "PLATE III", route: "/weight", freq: 369.99,
+    ar: "المِيزَان وَالعَدْل", en: "Al-Mīzān · 48-Week Trajectory",
+    img: "./art/weight.jpg", pos: "center 30%",
+    stat: "SHIFT-INVARIANT · −37.2 kg OVER 48 WEEKS",
+    desc: "A suspended brass apothecary balance glowing against lapis and emerald zellige. Opens the shift-invariant weight-loss trajectory, vernier scrubber, and sonification synth.",
+    quote: "“Measure only the change, never the ego; the scale remembers consistency.” — Kitāb Mīzān al-Ḥikmah"
   },
   {
-    id:"oss", plate:"ROOM IV · /OSS", ar:"الأسطرلاب والصنعة", title:"Al-Asṭurlāb — Al-Jazari's Machine",
-    meta:"Go · MCP 7 Tools · SFTPGo −95% AWS", img:"/islamic-lab/art/oss.jpg", href:"/oss", freq:392.00,
-    desc:"Planispheric brass astrolabe and interlocking bronze gears inspired by Al-Jazari (1206) — portal to open-source Go libraries, sftpgo-manager, shapeshifter, and MCP servers.",
-    kalam:"Ṣināʿah (الصناعة): engineering that turns expensive fragility into quiet, deterministic, self-hosted precision."
+    plate: "PLATE IV", route: "/oss", freq: 392.00,
+    ar: "الأَسْطُرْلَاب وَالحِيَل", en: "Al-Asṭurlāb · Open-Source Machines",
+    img: "./art/oss.jpg", pos: "center 18%",
+    stat: "GO · 7-TOOL MCP · 10× FASTER · 30× CHEAPER",
+    desc: "Engraved celestial brass mechanics resting on cobalt manuscript linen. Opens open-source tools, Temporal workflows, MCP servers, and lean edge experiments.",
+    quote: "“Every refined instrument hides its complexity behind a single calm dial.” — Al-Jazarī, 1206 CE"
   },
   {
-    id:"hire", plate:"ROOM V · /HIRE", ar:"المجلس والعقد", title:"Al-Majlis — The Cairo Courtyard",
-    meta:"Available · Go & AI/MCP Consulting", img:"/islamic-lab/art/hire.jpg", href:"/hire", freq:440.00,
-    desc:"An Ablaq stone horseshoe archway opening onto a tranquil candlelit fountain — portal to fixed-scope architecture sprints, custom MCP servers, and backend retainers.",
-    kalam:"A welcoming threshold for serious builders: direct conversation, clear deliverables, zero agency layers."
+    plate: "PLATE V", route: "/hire", freq: 440.00,
+    ar: "المَجْلِس وَالصُّحْبَة", en: "Al-Majlis · Advisory & Systems",
+    img: "./art/hire.jpg", pos: "center 28%",
+    stat: "GO · AI/MCP · TEMPORAL · BACKEND ARCHITECTURE",
+    desc: "A quiet dusk Mamluk ablaq courtyard with a glowing brass lantern and still fountain. Opens consulting engagement terms, case studies, and direct contact.",
+    quote: "“Enter the council with proof in hand and leave with the architecture simpler.” — Ādāb al-Majlis"
   },
   {
-    id:"about", plate:"ROOM VI · /ABOUT", ar:"الخزانة والمنطق", title:"Al-Khizānah — The Scholar's Alcove",
-    meta:"Isagoge · Borges · /now & Portrait", img:"/islamic-lab/art/about.jpg", href:"/about", freq:466.16,
-    desc:"Carved cedarwood manuscripts bathed in Mashrabiya afternoon light — portal to your story, reading shelf (Al-Abharī, Ousterhout, Borges), and /now.",
-    kalam:"Standard-librarian: where classical Arabic logic (إيساغوجي) meets category theory and modern systems engineering."
+    plate: "PLATE VI", route: "/about", freq: 466.16,
+    ar: "الخِزَانَة وَالسِّيرَة", en: "Al-Khizānah · Library & Colophon",
+    img: "./art/about.jpg", pos: "center 25%",
+    stat: "CAIRO · BACKEND ENGINEER · STANDARD-LIBRARIAN",
+    desc: "Sunlight shafts streaming through a carved cedar mashrabiya onto stacked manuscripts. Opens Medhat’s biography, reading shelves, and technical principles.",
+    quote: "“A person is known by the shelves they return to at dawn.” — Al-Jāḥiẓ, Kitāb al-Ḥayawān"
   }
 ];
 
-let chimeOn = true, ac = null;
-function playOud(hz){
-  if(!chimeOn) return;
-  try{
-    const C = window.AudioContext || window.webkitAudioContext; if(!C) return;
-    if(!ac) ac = new C(); if(ac.state==="suspended") ac.resume();
-    const t = ac.currentTime, o = ac.createOscillator(), o2 = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
-    o.type="triangle"; o.frequency.setValueAtTime(hz,t);
-    o2.type="sine"; o2.frequency.setValueAtTime(hz*1.5,t);
-    f.type="lowpass"; f.frequency.setValueAtTime(1400,t); f.frequency.exponentialRampToValueAtTime(340,t+.65);
-    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.09,t+.015); g.gain.exponentialRampToValueAtTime(.0001,t+.7);
-    o.connect(f); o2.connect(f); f.connect(g); g.connect(ac.destination);
-    o.start(t); o2.start(t); o.stop(t+.72); o2.stop(t+.72);
-  }catch{}
+let soundOn = true, audioCtx = null;
+function playOud(freq) {
+  if (!soundOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "triangle"; osc2.type = "sine";
+    osc.frequency.setValueAtTime(freq, now);
+    osc2.frequency.setValueAtTime(freq * 2, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.85);
+    osc.connect(gain); osc2.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(now); osc2.start(now); osc.stop(now + 0.9); osc2.stop(now + 0.9);
+  } catch {}
 }
-function toggleChime(){chimeOn=!chimeOn;document.getElementById("audio-btn").textContent="♪ Oud Chime: "+(chimeOn?"ON":"OFF");}
 
-const grid = document.getElementById("grid");
-EXHIBITS.forEach(ex=>{
-  const el = document.createElement("article");
-  el.className="exhibit";
-  el.innerHTML=`<div class="spot-cone"></div>
-    <div class="frame-outer"><div class="frame-mat"><div class="frame-art">
-      <img src="${ex.img}" alt="${ex.title}" loading="lazy"/>
-      <div class="frame-veil"><span class="frame-enter">Enter ${ex.href} ↗</span></div>
-    </div></div></div>
-    <div class="plaque">
-      <div class="plaque-ar" lang="ar" dir="rtl">${ex.ar}</div>
-      <div class="plaque-en">${ex.title}</div>
-      <div class="plaque-meta">${ex.meta}</div>
-    </div>`;
-  el.onclick=()=>openModal(ex);
-  grid.appendChild(el);
+document.getElementById("snd-btn").addEventListener("click", (e) => {
+  soundOn = !soundOn;
+  e.target.textContent = soundOn ? "Oud Chime: ON" : "Oud Chime: OFF";
 });
 
-function openModal(ex){
-  playOud(ex.freq);
-  document.getElementById("m-img").src=ex.img;
-  document.getElementById("m-plate").textContent=ex.plate+" · "+ex.meta;
-  document.getElementById("m-ar").textContent=ex.ar;
-  document.getElementById("m-title").textContent=ex.title;
-  document.getElementById("m-desc").textContent=ex.desc;
-  document.getElementById("m-kalam").textContent=ex.kalam;
-  document.getElementById("m-go").href=ex.href;
-  document.getElementById("m-go").textContent="Open "+ex.href+" →";
-  document.getElementById("modal").classList.add("open");
-}
-function closeModal(){document.getElementById("modal").classList.remove("open");}
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
-document.addEventListener("pointermove",e=>{
-  document.body.style.setProperty("--lx",(e.clientX/window.innerWidth*100).toFixed(1)+"%");
-  document.body.style.setProperty("--ly",(e.clientY/window.innerHeight*100).toFixed(1)+"%");
-},{passive:true});
+// Subtle gallery ceiling spotlight tracking
+window.addEventListener("pointermove", (e) => {
+  document.documentElement.style.setProperty("--mx", (e.clientX / window.innerWidth * 100).toFixed(1) + "%");
+  document.documentElement.style.setProperty("--my", (e.clientY / window.innerHeight * 100).toFixed(1) + "%");
+}, { passive: true });
 
-const PK="mdht_islamic_picks_v1";
-function getPicks(){return new Set(JSON.parse(localStorage.getItem(PK)||"[]"));}
-function syncPick(){const on=getPicks().has("G01");const b=document.getElementById("pk-btn");b.classList.toggle("on",on);b.textContent=on?"★ Picked G01":"★ Pick G01";}
-function togglePick(){const s=getPicks();if(s.has("G01"))s.delete("G01");else s.add("G01");localStorage.setItem(PK,JSON.stringify([...s]));syncPick();}
+function cardHTML(p, idx) {
+  return `
+    <article class="exhibit" tabindex="0" role="button" data-idx="${idx}" aria-label="Open ${p.en}">
+      <div class="wire"></div>
+      <div class="frame-outer">
+        <div class="mat">
+          <div class="canvas-well">
+            <img src="${p.img}" style="object-position:${p.pos}" alt="${p.en}" />
+          </div>
+        </div>
+      </div>
+      <div class="placard">
+        <div class="pl-top"><span>${p.plate}</span><span>${p.route}</span></div>
+        <div class="pl-ar" dir="rtl">${p.ar}</div>
+        <div class="pl-en">${p.en}</div>
+      </div>
+    </article>`;
+}
+
+document.getElementById("row-1").innerHTML = PAINTINGS.slice(0, 3).map((p, i) => cardHTML(p, i)).join("");
+document.getElementById("row-2").innerHTML = PAINTINGS.slice(3, 6).map((p, i) => cardHTML(p, i + 3)).join("");
+
+// Subtle 3D tilt on frame hover + modal opening
+const modal = document.getElementById("modal");
+function openModal(idx) {
+  const p = PAINTINGS[idx];
+  playOud(p.freq);
+  document.getElementById("m-img").src = p.img;
+  document.getElementById("m-img").style.objectPosition = p.pos;
+  document.getElementById("m-plate").textContent = `${p.plate} · ${p.route.toUpperCase()}`;
+  document.getElementById("m-ar").textContent = p.ar;
+  document.getElementById("m-en").textContent = p.en;
+  document.getElementById("m-desc").textContent = p.desc;
+  document.getElementById("m-quote").textContent = p.quote;
+  document.getElementById("m-stat").innerHTML = `<span dir="ltr">${p.stat}</span>`;
+  document.getElementById("m-cta").href = p.route;
+  document.getElementById("m-cta").textContent = `Step Into ${p.route} →`;
+  modal.classList.add("open");
+}
+
+document.querySelectorAll(".exhibit").forEach(el => {
+  const frame = el.querySelector(".frame-outer");
+  el.addEventListener("pointermove", (e) => {
+    const r = frame.getBoundingClientRect();
+    const rx = ((e.clientY - r.top) / r.height - 0.5) * -7;
+    const ry = ((e.clientX - r.left) / r.width - 0.5) * 7;
+    frame.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+  });
+  el.addEventListener("pointerleave", () => { frame.style.transform = ""; });
+  el.addEventListener("click", () => openModal(+el.dataset.idx));
+  el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(+el.dataset.idx); } });
+});
+
+document.getElementById("m-close").addEventListener("click", () => modal.classList.remove("open"));
+modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+window.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.classList.remove("open"); });
+
+// Shared picker state
+const KEY = "mdht_islamic_lab_picks_v2", ID = "G01";
+const pb = document.getElementById("pick-btn");
+const syncPick = () => {
+  const arr = JSON.parse(localStorage.getItem(KEY) || "[]");
+  const on = arr.includes(ID);
+  pb.classList.toggle("picked", on);
+  pb.textContent = on ? "★ Picked" : "+ Pick";
+};
+pb.addEventListener("click", () => {
+  const s = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+  s.has(ID) ? s.delete(ID) : s.add(ID);
+  localStorage.setItem(KEY, JSON.stringify([...s]));
+  syncPick();
+});
 syncPick();
 </script>
 </body>

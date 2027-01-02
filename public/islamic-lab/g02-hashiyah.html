@@ -2,181 +2,320 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>G02 · حاشية على متن الحياة — Concentric Illuminated Ḥāshiyah Folio | mdht.me</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--parch:#efe6d4;--parch2:#e4d6bb;--lapis:#183157;--rubric:#a8241c;--gold:#b98b2f;--ink:#1b1610;--muted:#5c4e3e;--serif:"Cormorant Garamond",Georgia,serif;--ar:"Amiri",Georgia,serif;--mono:"JetBrains Mono",monospace}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--parch);color:var(--ink);font-family:var(--serif);max-width:100%;overflow-x:clip}
-body{background-image:radial-gradient(circle at 50% 18%,rgba(255,250,238,.7),rgba(220,203,172,.45))}
-a{color:inherit;text-decoration:none}
-.ex-bar{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px clamp(14px,4vw,40px);background:rgba(239,230,212,.94);backdrop-filter:blur(10px);border-bottom:2px solid var(--lapis)}
-.ex-brand{display:flex;align-items:center;gap:10px}
-.ex-num{font:600 11px var(--mono);padding:3px 8px;background:var(--lapis);color:#f4e6c3}
-.ex-title{font-family:var(--ar);font-size:21px;font-weight:700;color:var(--lapis)}
-.ex-nav{display:flex;gap:7px;flex-wrap:wrap}
-.ex-btn{font:500 11px var(--mono);padding:6px 10px;border:1px solid rgba(24,49,87,.35);background:rgba(255,255,255,.45);color:var(--lapis);cursor:pointer}
-.ex-btn:hover,.ex-btn.on{background:var(--lapis);color:#f4e6c3}
+  :root {
+    --vellum: #f4ecd8;
+    --vellum-deep: #eadec0;
+    --ink: #221912;
+    --muted: #6b5a44;
+    --vermilion: #9d2b24;
+    --gold: #b88b35;
+    --emerald: #1c5a4c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--vellum); color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif; min-height: 100%; overflow-x: hidden;
+  }
+  /* Subtle vellum paper fiber texture */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.45;
+    background-image: radial-gradient(rgba(120, 88, 42, 0.08) 1px, transparent 0);
+    background-size: 18px 18px;
+  }
 
-/* Illuminated Manuscript Folio Layout: Outer Hashiyah -> Mid Sharh -> Inner Matn */
-.folio-stage{max-width:1240px;margin:28px auto 72px;padding:0 16px}
-.shamsa-wrap{display:flex;justify-content:center;align-items:center;gap:18px;margin-bottom:22px;flex-wrap:wrap}
-.shamsa{width:84px;height:84px;animation:rot 38s linear infinite}
-@keyframes rot{to{transform:rotate(360deg)}}
-.folio-outer{border:3px double var(--lapis);padding:14px;background:linear-gradient(180deg,#f5eedf,#ebe0c9);box-shadow:0 24px 60px rgba(27,22,16,.18)}
-.folio-grid{display:grid;grid-template-columns:280px minmax(0,1fr) 290px;gap:16px;align-items:stretch}
+  /* Unified Compact Museum Chrome */
+  .chrome {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(244, 236, 216, 0.94); backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(184, 139, 53, 0.36);
+    padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .ch-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .ch-badge { font-family: 'IBM Plex Mono', monospace; font-size: 11px; padding: 3px 8px; border: 1px solid var(--vermilion); color: var(--vermilion); white-space: nowrap; }
+  .ch-title { font-family: 'Amiri', serif; font-size: 20px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ch-nav { display: flex; align-items: center; gap: 6px; }
+  .ch-btn { font-family: 'IBM Plex Mono', monospace; font-size: 11px; padding: 6px 10px; border: 1px solid rgba(34,25,18,0.22); background: transparent; color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; }
+  .ch-btn:hover { border-color: var(--vermilion); color: var(--vermilion); }
+  .ch-btn.picked { background: var(--vermilion); color: #fdf7eb; border-color: var(--vermilion); }
 
-/* Columns */
-.col-hashiyah,.col-sharh,.col-matn{border:1px solid rgba(185,139,47,.65);padding:18px;position:relative;display:flex;flex-direction:column;gap:12px}
-.col-matn{border:2px solid var(--gold);background:#faf5e8;box-shadow:inset 0 0 0 4px rgba(185,139,47,.12)}
-.col-tag{font:600 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lapis);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(24,49,87,.2);padding-bottom:8px}
-.col-tag .ar{font-family:var(--ar);font-size:15px;letter-spacing:0;color:var(--rubric)}
+  /* Two-tier Hero Lockup — ZERO collision between Arabic tashkil and English eyebrow */
+  .hero { position: relative; z-index: 1; text-align: center; padding: 26px 20px 18px; max-width: 820px; margin: 0 auto; }
+  .hero-ar { font-family: 'Amiri', serif; font-size: clamp(24px, 3.2vw, 34px); color: var(--vermilion); line-height: 2.05; font-weight: 700; }
+  .hero-en {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--muted); margin-top: 6px;
+  }
 
-/* Core Matn clickable rubricated phrases */
-.matn-ar{font-family:var(--ar);font-size:1.75rem;line-height:1.75;text-align:center;color:var(--ink);margin:6px 0}
-.matn-en{font-size:1.25rem;line-height:1.72;color:var(--ink);margin:4px 0}
-.rubric{color:var(--rubric);border-bottom:1.5px dashed var(--rubric);cursor:pointer;padding:0 3px;font-weight:700;transition:background .15s}
-.rubric:hover,.rubric.active{background:rgba(168,36,28,.12)}
+  /* Double-ruled Jadwal Illuminated Manuscript Folio */
+  .folio-wrap { position: relative; z-index: 1; max-width: 1220px; margin: 0 auto; padding: 8px 24px 64px; }
+  .folio {
+    position: relative; background: #f8f2e3;
+    border: 2px solid var(--gold); outline: 1px solid rgba(157, 43, 36, 0.45); outline-offset: 5px;
+    display: grid; grid-template-columns: 270px 1fr 290px;
+    min-height: 540px;
+  }
+  /* Rotating illuminated Shamsa medallion at top center of the jadwal */
+  .shamsa {
+    position: absolute; top: -24px; left: 50%; transform: translateX(-50%); z-index: 4;
+    width: 48px; height: 48px; background: #f8f2e3; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .shamsa svg { width: 44px; height: 44px; animation: spinSlow 46s linear infinite; }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
 
-.mini-thumb{width:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid var(--gold);display:block}
-.sharh-title{font-size:1.45rem;font-weight:700;margin:0;color:var(--lapis)}
-.sharh-ar{font-family:var(--ar);font-size:1.35rem;color:var(--rubric);margin:0}
-.sharh-p{font-size:1.02rem;line-height:1.55;color:var(--muted);margin:0}
-.portal-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;background:var(--lapis);color:#f5ebd4;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-top:auto}
-.portal-btn:hover{background:var(--rubric)}
-.gloss-item{padding:9px 10px;border-left:2px solid var(--gold);background:rgba(255,255,255,.45);font-size:.95rem;line-height:1.45}
-.gloss-item strong{display:block;font:600 10px var(--mono);color:var(--lapis);margin-bottom:3px;text-transform:uppercase}
+  .lane { padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+  .lane-hashiyah {
+    border-right: 1px solid rgba(184, 139, 53, 0.4);
+    background: linear-gradient(180deg, rgba(234,222,192,0.45), rgba(244,236,216,0.2));
+  }
+  .lane-matn {
+    padding: 36px 34px; position: relative;
+    background: #fbf7ec;
+    box-shadow: inset 0 0 0 1px rgba(157, 43, 36, 0.25);
+  }
+  .lane-sharh {
+    border-left: 1px solid rgba(184, 139, 53, 0.4);
+    background: linear-gradient(180deg, rgba(234,222,192,0.35), rgba(244,236,216,0.15));
+  }
 
-@media(max-width:980px){.folio-grid{grid-template-columns:1fr}.col-matn{order:-1}}
+  .lane-kicker {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--gold); border-bottom: 1px solid rgba(184,139,53,0.3);
+    padding-bottom: 6px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .lane-kicker span[dir="rtl"] { font-family: 'Amiri', serif; font-size: 15px; letter-spacing: 0; color: var(--vermilion); }
+
+  /* Center Matn (Vocalized Arabic + Parallel English) */
+  .matn-ar {
+    font-family: 'Amiri', serif; font-size: clamp(23px, 2.3vw, 29px); line-height: 2.35;
+    text-align: right; color: var(--ink);
+  }
+  .matn-en {
+    margin-top: 18px; padding-top: 16px; border-top: 1px dashed rgba(184,139,53,0.45);
+    font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; line-height: 1.7; color: #47392a;
+  }
+  .rubric {
+    color: var(--vermilion); cursor: pointer;
+    border-bottom: 1.5px dotted var(--vermilion); padding: 1px 4px; border-radius: 2px;
+    transition: background .2s, color .2s;
+  }
+  .rubric:hover, .rubric.active {
+    background: rgba(157, 43, 36, 0.13); border-bottom-style: solid;
+  }
+
+  /* Outer Hashiyah Marginalia + Plate */
+  .h-art {
+    position: relative; border: 1px solid var(--gold); padding: 5px; background: #fffbf0;
+  }
+  .h-art img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+  .h-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+  .h-arrow {
+    background: var(--ink); color: #f6e4bc; border: none; padding: 5px 11px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; cursor: pointer;
+  }
+  .h-arrow:hover { background: var(--vermilion); }
+  .h-step { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--muted); }
+  .h-diag {
+    font-family: 'Amiri', serif; font-size: 17px; color: var(--muted); line-height: 1.7;
+    border-right: 2px solid var(--gold); padding-right: 10px; text-align: right;
+  }
+
+  /* Right Sharh Commentary */
+  .s-title-ar { font-family: 'Amiri', serif; font-size: 26px; font-weight: 700; color: var(--vermilion); line-height: 1.4; }
+  .s-title-en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+  .s-metric {
+    margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--emerald);
+    background: rgba(28, 90, 76, 0.1); border: 1px solid rgba(28,90,76,0.28); padding: 6px 9px;
+  }
+  .s-body { font-size: 14px; line-height: 1.65; color: #433526; margin-top: 12px; }
+  .s-cta {
+    display: block; text-align: center; text-decoration: none;
+    background: var(--vermilion); color: #fdf6e8; padding: 12px 14px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .s-cta:hover { background: #7d1f19; }
+
+  /* Mobile Instant Slide-Up Sharh Sheet */
+  .mobile-tap-hint { display: none; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--vermilion); margin-bottom: 10px; text-align: center; }
+  .sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: #fbf6e9; border-top: 2px solid var(--gold);
+    box-shadow: 0 -18px 46px rgba(25,17,10,0.34);
+    padding: 18px 18px 24px; transform: translateY(105%); transition: transform .3s cubic-bezier(.16,1,.3,1);
+  }
+  .sheet.open { transform: translateY(0); }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .sheet-close { background: none; border: 1px solid rgba(34,25,18,0.25); padding: 4px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; cursor: pointer; }
+
+  @media (max-width: 980px) {
+    .folio { grid-template-columns: 1fr; }
+    .lane-hashiyah, .lane-sharh { border: none; border-top: 1px solid rgba(184,139,53,0.35); }
+    .lane-matn { order: -1; padding: 32px 20px 24px; }
+    .mobile-tap-hint { display: block; }
+  }
+  @media (max-width: 640px) {
+    .chrome { padding: 8px 12px; flex-direction: column; align-items: stretch; gap: 6px; }
+    .ch-left { justify-content: space-between; }
+    .ch-title { font-size: 17px; }
+    .ch-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .ch-btn { text-align: center; padding: 6px 4px; font-size: 10.5px; }
+    .hero { padding: 16px 14px 14px; }
+    .hero-ar { font-size: 21px; line-height: 2.0; }
+    .folio-wrap { padding: 6px 12px 48px; }
+    .matn-ar { font-size: 21px; line-height: 2.25; }
+    .matn-en { font-size: 17.5px; }
+  }
 </style>
 </head>
 <body>
-<header class="ex-bar">
-  <div class="ex-brand"><span class="ex-num">G02 / 10</span><span class="ex-title" lang="ar" dir="rtl">حاشية على متن الحياة</span></div>
-  <nav class="ex-nav">
-    <a class="ex-btn" href="/islamic-lab/">All 10</a>
-    <a class="ex-btn" href="/islamic-lab/g01-gallery.html">← G01</a>
-    <a class="ex-btn" href="/islamic-lab/g03-jawhar.html">G03 →</a>
-    <button type="button" class="ex-btn" id="pk-btn" onclick="togglePick()">★ Pick G02</button>
+<header class="chrome">
+  <div class="ch-left">
+    <span class="ch-badge">02 / 10</span>
+    <span class="ch-title" dir="rtl">حاشية على متن الحياة</span>
+  </div>
+  <nav class="ch-nav">
+    <a class="ch-btn" href="./index.html">All 10</a>
+    <a class="ch-btn" href="./g01-gallery.html">← G01</a>
+    <a class="ch-btn" href="./g03-jawhar.html">G03 →</a>
+    <button class="ch-btn" id="pick-btn" type="button">+ Pick</button>
   </nav>
 </header>
 
-<main class="folio-stage">
-  <div class="shamsa-wrap">
-    <svg class="shamsa" viewBox="0 0 100 100" aria-hidden="true">
-      <g transform="translate(50,50)" fill="none" stroke="#b98b2f" stroke-width="1.3">
-        <circle r="44" stroke="#183157" stroke-dasharray="3 3"/><circle r="34"/>
-        <rect x="-24" y="-24" width="48" height="48"/><rect x="-24" y="-24" width="48" height="48" transform="rotate(45)"/>
-        <rect x="-15" y="-15" width="30" height="30" stroke="#a8241c" transform="rotate(22.5)"/>
-        <circle r="7" fill="#183157"/>
-      </g>
-    </svg>
-    <div>
-      <div style="font:600 10.5px var(--mono);letter-spacing:.18em;color:var(--lapis)">CONCENTRIC MANUSCRIPT NAVIGATION · CLICK ANY RED RUBRICATED PHRASE</div>
-      <div style="font-family:var(--ar);font-size:1.85rem;color:var(--ink);line-height:1.1" lang="ar" dir="rtl">المتنُ في الوسط، والشرحُ يليه، والحاشيةُ تحيطُ به</div>
+<section class="hero">
+  <div class="hero-ar" dir="rtl">المَتْنُ فِي الوَسَطِ، وَالشَّرْحُ يَلِيهِ، وَالحَاشِيَةُ تُحِيطُ بِهِ</div>
+  <div class="hero-en">Concentric Manuscript Navigation · Click Any Red Rubricated Phrase</div>
+</section>
+
+<main class="folio-wrap">
+  <div class="folio">
+    <div class="shamsa" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="28" stroke="#b88b35" stroke-width="1.2"/>
+        <polygon points="32,6 38,24 56,24 41,35 47,54 32,43 17,54 23,35 8,24 26,24" fill="rgba(184,139,53,0.22)" stroke="#9d2b24" stroke-width="1"/>
+        <circle cx="32" cy="32" r="7" fill="#b88b35"/>
+      </svg>
     </div>
-  </div>
 
-  <div class="folio-outer">
-    <div class="folio-grid">
-      <!-- OUTER LEFT: HASHIYAH (Super-commentary & Telemetry) -->
-      <aside class="col-hashiyah">
-        <div class="col-tag"><span>Outer Ḥāshiyah</span><span class="ar" lang="ar" dir="rtl">الحاشية والتقرير</span></div>
-        <img class="mini-thumb" id="h-img" src="/islamic-lab/art/foods.jpg" alt="" />
-        <div class="gloss-item"><strong>Manuscript Citation</strong><span id="h-cite"></span></div>
-        <div class="gloss-item"><strong>Kalām / Manṭiq Principle</strong><span id="h-kalam"></span></div>
-        <div class="gloss-item"><strong>Live Cairo Telemetry</strong><span id="h-stat"></span></div>
-      </aside>
+    <!-- Left: Outer Hashiyah (Gloss + Plate) -->
+    <aside class="lane lane-hashiyah">
+      <div>
+        <div class="lane-kicker"><span>OUTER ḤĀSHIYAH</span><span dir="rtl">الحاشية</span></div>
+        <div class="h-art" style="margin-top:14px">
+          <img id="h-img" src="./art/foods.jpg" alt="Manuscript illumination" />
+        </div>
+        <div class="h-nav">
+          <button class="h-arrow" id="h-prev" type="button">← Prev</button>
+          <span class="h-step" id="h-step">FOLIO 1 / 6</span>
+          <button class="h-arrow" id="h-next" type="button">Next →</button>
+        </div>
+      </div>
+      <div class="h-diag" id="h-diag" dir="rtl"></div>
+    </aside>
 
-      <!-- CENTER: MATN (Core Text — Clickable Rubrication) -->
-      <section class="col-matn">
-        <div class="col-tag"><span>Core Matn · Medhat Mohammed</span><span class="ar" lang="ar" dir="rtl">المتن الأصلي</span></div>
-        <p class="matn-ar" lang="ar" dir="rtl">
-          قال مدحت القاهريّ: إنّما تُقاسُ الأيّامُ بخمسٍ:
-          <span class="rubric active" data-k="foods" onclick="pick('foods')">قُوتٍ موزون</span>،
-          و<span class="rubric" data-k="posts" onclick="pick('posts')">بَيانٍ مكتوب</span>،
-          و<span class="rubric" data-k="weight" onclick="pick('weight')">مِيزانٍ محفوظ</span>،
-          و<span class="rubric" data-k="oss" onclick="pick('oss')">صَنْعةٍ مُحكَمة</span>،
-          و<span class="rubric" data-k="hire" onclick="pick('hire')">مَجلِسِ عَملٍ صادق</span>.
+    <!-- Center: Matn (Primary Vocalized Statement) -->
+    <section class="lane lane-matn">
+      <div class="lane-kicker"><span>CENTRAL MATN · THE CORE TEXT</span><span dir="rtl">المَتْن</span></div>
+      <div class="mobile-tap-hint">Tap any highlighted red phrase to open its Sharḥ commentary drawer ↓</div>
+      <div style="margin:auto 0">
+        <p class="matn-ar" dir="rtl">
+          أَنَا مِدْحَتُ، مُهَنْدِسٌ مِنَ القَاهِرَةِ؛ أَحْفَظُ جَسَدِي بِـ<span class="rubric active" data-k="foods">قُوتٍ مَوْزُون</span>، وَأَقِيسُ ثَبَاتِي فِي <span class="rubric" data-k="weight">مِيزَانِ الأَسَابِيع</span>، وَأَصُوغُ تَجَارِبِي فِي <span class="rubric" data-k="posts">دِيوَانِ المَقَالَات</span>، وَأَبْنِي <span class="rubric" data-k="oss">آلَاتٍ مَفْتُوحَة</span>، وَأَسْتَقْبِلُ الشُّرَكَاءَ فِي <span class="rubric" data-k="hire">مَجْلِسِ الاستِشَارَة</span>، وَأَعُودُ دَائِمًا إِلَى <span class="rubric" data-k="about">خِزَانَةِ الكُتُب</span>.
         </p>
         <p class="matn-en">
-          I build from Cairo along five measured threads:
-          <span class="rubric active" data-k="foods" onclick="pick('foods')">daily sustenance</span>
-          logged with macro clarity,
-          <span class="rubric" data-k="posts" onclick="pick('posts')">written notes</span>
-          explaining AI and systems,
-          <span class="rubric" data-k="weight" onclick="pick('weight')">steady equilibrium</span>
-          measured only in relative progress,
-          <span class="rubric" data-k="oss" onclick="pick('oss')">open-source Go craft</span>
-          free of bloated cloud bills, and
-          <span class="rubric" data-k="hire" onclick="pick('hire')">direct consulting</span>
-          for teams shipping fast.
+          I am Medhat, a backend architect from Cairo: guarding clarity through <span class="rubric active" data-k="foods">daily sustenance</span>, charting discipline on <span class="rubric" data-k="weight">the balance of weeks</span>, inscribing lessons in <span class="rubric" data-k="posts">field notes</span>, forging <span class="rubric" data-k="oss">open-source machines</span>, welcoming teams in <span class="rubric" data-k="hire">the advisory majlis</span>, and returning at dawn to <span class="rubric" data-k="about">the scholar’s alcove</span>.
         </p>
-        <div style="margin-top:auto;padding-top:12px;border-top:1px solid rgba(185,139,47,.4);font:400 10.5px var(--mono);color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
-          <span>TAP ANY RED WORD TO UNFOLD SHARḤ &amp; ḤĀSHIYAH</span>
-          <a href="/about" style="color:var(--lapis);text-decoration:underline">Read Full About →</a>
-        </div>
-      </section>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);text-align:center">
+        CLICK ANY RUBRICATED PHRASE · FOLIO MS. CAIRO 1448
+      </div>
+    </section>
 
-      <!-- RIGHT: SHARH (Commentary & Direct Route Portal) -->
-      <aside class="col-sharh">
-        <div class="col-tag"><span>Sharḥ · Commentary</span><span class="ar" lang="ar" dir="rtl">الشرح</span></div>
-        <h3 class="sharh-ar" id="s-ar" lang="ar" dir="rtl"></h3>
-        <h2 class="sharh-title" id="s-title"></h2>
-        <p class="sharh-p" id="s-desc"></p>
-        <div class="gloss-item"><strong>Live Contents Inside</strong><span id="s-live"></span></div>
-        <a class="portal-btn" id="s-link" href="/foods">Open Folio →</a>
-      </aside>
-    </div>
+    <!-- Right: Sharh (Live Commentary) -->
+    <aside class="lane lane-sharh">
+      <div>
+        <div class="lane-kicker"><span>INNER SHARḤ · EXPOSITION</span><span dir="rtl">الشَّرْح</span></div>
+        <div style="margin-top:16px">
+          <div class="s-title-ar" id="s-ar" dir="rtl"></div>
+          <h2 class="s-title-en" id="s-en"></h2>
+          <div class="s-metric" id="s-metric" dir="ltr"></div>
+          <p class="s-body" id="s-body"></p>
+        </div>
+      </div>
+      <a class="s-cta" id="s-cta" href="/foods">Open /foods →</a>
+    </aside>
   </div>
 </main>
 
+<!-- Mobile Slide-up Commentary Sheet -->
+<div class="sheet" id="sheet" aria-live="polite">
+  <div class="sheet-head">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.14em;color:var(--gold)">SHARḤ & ḤĀSHIYAH</span>
+    <button class="sheet-close" id="sheet-close" type="button">Close ✕</button>
+  </div>
+  <div class="s-title-ar" id="sh-ar" dir="rtl" style="font-size:22px"></div>
+  <div class="s-title-en" id="sh-en" style="font-size:18px"></div>
+  <div class="s-metric" id="sh-metric" dir="ltr" style="margin-top:6px"></div>
+  <p class="s-body" id="sh-body" style="margin-top:8px;font-size:13.5px"></p>
+  <a class="s-cta" id="sh-cta" href="/foods" style="margin-top:12px">Open /foods →</a>
+</div>
+
 <script>
-const GLOSS = {
-  foods:{ar:"بابُ القُوت والمائدة",title:"Sustenance & Macro Ledger",href:"/foods",img:"/islamic-lab/art/foods.jpg",
-    desc:"Every meal photographed, estimated, and logged in Cairo time — paired with a 7-day Sankey flow and a Web Audio pentatonic Macro Sequencer.",
-    live:"Latest 7 days · Pantry plate calculator · Shareable /foods/latest link",
-    cite:"Folio I · Kitāb al-Aṭʿimah · /foods",kalam:"Taqdīr (التقدير): knowing the exact measure before acting.",stat:"1,620 kcal avg · 154g protein"},
-  posts:{ar:"بابُ الورّاق والبيان",title:"Technical Essays & Explainers",href:"/posts",img:"/islamic-lab/art/posts.jpg",
-    desc:"Interactive long-form notes demystifying Claude Code tool loops, what LLMs actually see in context windows, and rate-limiting algorithms.",
-    live:"Working with Claude Code · What the LLM actually sees · Rate Limiting Visualized",
-    cite:"Folio II · Kitāb al-Bayān · /posts",kalam:"Al-Taṣawwur qabl al-Taṣdīq: visualize clearly before judging.",stat:"Zero React · Instant SW cache"},
-  weight:{ar:"بابُ الميزان والعدل",title:"Relative Equilibrium (−37.2 kg)",href:"/weight",img:"/islamic-lab/art/weight.jpg",
-    desc:"A 48-week shift-invariant weight trajectory with Teenage Engineering OP-1 Vernier scrubbing and musical sonification — zero absolute numbers ever exposed.",
-    live:"−37.2 kg net · −41.3 kg peak · 3.2× clinical avg dieter benchmark",
-    cite:"Folio III · Kitāb al-Mīzān · /weight",kalam:"Al-Nisbah (النسبة): proportion reveals truth without exposing private absolutes.",stat:"−37.2 kg across 35 check-ins"},
-  oss:{ar:"بابُ الأسطرلاب والصنعة",title:"Go Systems & MCP Servers",href:"/oss",img:"/islamic-lab/art/oss.jpg",
-    desc:"Self-hosted multi-tenant SFTPGo manager replacing AWS Transfer Family (−95% cost), HTTP contract middleware (shapeshifter), and 7-tool MCP endpoints.",
-    live:"sftpgo-manager · shapeshifter · rabbitmq-super-stream · context-engineer",
-    cite:"Folio IV · Ṣināʿat al-Ḥiyal · /oss",kalam:"Itqān (الإتقان): engineering deep modules with narrow interfaces.",stat:"−95% cloud bill · 7 MCP tools"},
-  hire:{ar:"بابُ المجلس والعقد",title:"Consulting & Architecture Sprints",href:"/hire",img:"/islamic-lab/art/hire.jpg",
-    desc:"Direct 2-week Go microservices, deterministic AI agents, OAuth 2.0 MCP servers, and cloud cost-reduction sprints from Cairo (EU/GCC/US East overlap).",
-    live:"2-week AI/MCP sprints · Go retainers · 3-day architecture audit",
-    cite:"Folio V · Ādāb al-ʿAqd · /hire",kalam:"Ṣidq al-Muʿāmalah: concrete deliverables, fixed scope, zero bloat.",stat:"Available · Replies < 12h"}
-};
-function pick(k){
-  const g=GLOSS[k];
-  document.querySelectorAll(".rubric").forEach(el=>el.classList.toggle("active",el.dataset.k===k));
-  document.getElementById("h-img").src=g.img;
-  document.getElementById("h-cite").textContent=g.cite;
-  document.getElementById("h-kalam").textContent=g.kalam;
-  document.getElementById("h-stat").textContent=g.stat;
-  document.getElementById("s-ar").textContent=g.ar;
-  document.getElementById("s-title").textContent=g.title;
-  document.getElementById("s-desc").textContent=g.desc;
-  document.getElementById("s-live").textContent=g.live;
-  document.getElementById("s-link").href=g.href;
-  document.getElementById("s-link").textContent="Open "+g.href+" →";
+const GLOSSES = [
+  { k:"foods", route:"/foods", img:"./art/foods.jpg", ar:"قُوتٌ مَوْزُون", en:"Al-Māʾidah — Nutrition & Macros", metric:"7-day avg: 1,620 kcal · 154g protein", body:"Every meal logged from Cairo with strict protein floors, zero liquid calories, and a live meals-to-macros Sankey & audio macro sequencer.", diag:"حاشية: وَالقُوتُ المَوْزُونُ يَحْفَظُ صَفَاءَ الذِّهْنِ وَيَقْطَعُ فُضُولَ التَّشَتُّتِ." },
+  { k:"weight", route:"/weight", img:"./art/weight.jpg", ar:"مِيزَانُ الأَسَابِيع", en:"Al-Mīzān — Shift-Invariant Progress", metric:"−37.2 kg cumulative across 48 weeks", body:"Only relative progress from Day 0 is ever published — zero absolute numbers, paired with a tactile vernier scrubber and 48-week Web Audio sonification.", diag:"حاشية: العِبْرَةُ بِالمِقْدَارِ المُتَحَقِّقِ مِنَ التَّغْيِيرِ لَا بِالرَّقْمِ المُطْلَقِ." },
+  { k:"posts", route:"/posts", img:"./art/posts.jpg", ar:"دِيوَانُ المَقَالَات", en:"Al-Warrāq — Engineering Essays", metric:"Systems · Go · Distributed Architecture", body:"Deep postmortems and architectural notes: cutting cloud file-transfer spend 30× with SFTPGo, deterministic concurrency, and zero-bloat web performance.", diag:"حاشية: تَقْيِيدُ العِلْمِ بِالكِتَابَةِ يَصُونُ التَّجْرِبَةَ مِنَ النِّسْيَانِ." },
+  { k:"oss", route:"/oss", img:"./art/oss.jpg", ar:"آلَاتٌ مَفْتُوحَة", en:"Al-Asṭurlāb — Open-Source Tools", metric:"Go · 7-Tool MCP · Local MLX AI", body:"Public repositories spanning Go services, Model Context Protocol servers, GPS route renderers, and sub-10ms edge-cached web architectures.", diag:"حاشية: أَجْوَدُ الآلَاتِ مَا أَخْفَى تَعْقِيدَهُ خَلْفَ بَسَاطَةِ الاستِعْمَالِ." },
+  { k:"hire", route:"/hire", img:"./art/hire.jpg", ar:"مَجْلِسُ الاستِشَارَة", en:"Al-Majlis — Consulting & Architecture", metric:"Go · Temporal · AI/MCP · GCC & Remote", body:"Partnering with engineering teams to untangle slow distributed backends, reduce cloud bills dramatically, and ship reliable AI agent workflows.", diag:"حاشية: الصُّحْبَةُ فِي العَمَلِ مَبْنِيَّةٌ عَلَى الصِّدْقِ وَالبُرْهَانِ العَمَلِيِّ." },
+  { k:"about", route:"/about", img:"./art/about.jpg", ar:"خِزَانَةُ الكُتُب", en:"Al-Khizānah — Colophon & Shelves", metric:"Cairo (UTC+2) · standard-librarian", body:"Who Medhat is, the books and classical treatises shaping his engineering philosophy, and the exact stack running mdht.me.", diag:"حاشية: فِي الخِزَانَةِ تَلْتَقِي الهَنْدَسَةُ الحَدِيثَةُ بِأُصُولِ النَّظَرِ الكَلَامِيِّ." }
+];
+
+let cur = 0;
+function select(idx, openMobileSheet = false) {
+  cur = (idx + GLOSSES.length) % GLOSSES.length;
+  const g = GLOSSES[cur];
+  document.querySelectorAll(".rubric").forEach(el => el.classList.toggle("active", el.dataset.k === g.k));
+  document.getElementById("h-img").src = g.img;
+  document.getElementById("h-step").textContent = `FOLIO ${cur + 1} / ${GLOSSES.length}`;
+  document.getElementById("h-diag").textContent = g.diag;
+  document.getElementById("s-ar").textContent = g.ar;
+  document.getElementById("s-en").textContent = g.en;
+  document.getElementById("s-metric").textContent = g.metric;
+  document.getElementById("s-body").textContent = g.body;
+  document.getElementById("s-cta").href = g.route;
+  document.getElementById("s-cta").textContent = `Open ${g.route} →`;
+
+  // Sync mobile drawer
+  document.getElementById("sh-ar").textContent = g.ar;
+  document.getElementById("sh-en").textContent = g.en;
+  document.getElementById("sh-metric").textContent = g.metric;
+  document.getElementById("sh-body").textContent = g.body;
+  document.getElementById("sh-cta").href = g.route;
+  document.getElementById("sh-cta").textContent = `Open ${g.route} →`;
+  if (openMobileSheet && window.innerWidth <= 980) {
+    document.getElementById("sheet").classList.add("open");
+  }
 }
-pick("foods");
-const PK="mdht_islamic_picks_v1";
-function getPicks(){return new Set(JSON.parse(localStorage.getItem(PK)||"[]"));}
-function syncPick(){const on=getPicks().has("G02");const b=document.getElementById("pk-btn");b.classList.toggle("on",on);b.textContent=on?"★ Picked G02":"★ Pick G02";}
-function togglePick(){const s=getPicks();if(s.has("G02"))s.delete("G02");else s.add("G02");localStorage.setItem(PK,JSON.stringify([...s]));syncPick();}
+
+document.querySelectorAll(".rubric").forEach(el => {
+  el.addEventListener("click", () => {
+    const idx = GLOSSES.findIndex(g => g.k === el.dataset.k);
+    select(idx, true);
+  });
+});
+document.getElementById("h-prev").addEventListener("click", () => select(cur - 1, false));
+document.getElementById("h-next").addEventListener("click", () => select(cur + 1, false));
+document.getElementById("sheet-close").addEventListener("click", () => document.getElementById("sheet").classList.remove("open"));
+select(0, false);
+
+const KEY = "mdht_islamic_lab_picks_v2", ID = "G02";
+const pb = document.getElementById("pick-btn");
+const syncPick = () => { const on = JSON.parse(localStorage.getItem(KEY) || "[]").includes(ID); pb.classList.toggle("picked", on); pb.textContent = on ? "★ Picked" : "+ Pick"; };
+pb.addEventListener("click", () => { const s = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); s.has(ID) ? s.delete(ID) : s.add(ID); localStorage.setItem(KEY, JSON.stringify([...s])); syncPick(); });
 syncPick();
 </script>
 </body>

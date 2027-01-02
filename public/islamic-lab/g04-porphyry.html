@@ -2,138 +2,255 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>G04 · شجرة فرفوريوس — Porphyry's Tree Manṭiq Navigator | mdht.me</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--jade:#0a241c;--jade2:#103328;--ivory:#f7f3e9;--gold:#cfa54d;--crimson:#d6453a;--ink:#f7f3e9;--muted:#a9bfb5;--line:rgba(207,165,77,.28);--serif:"Cormorant Garamond",serif;--ar:"Amiri",serif;--mono:"JetBrains Mono",monospace}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--jade);color:var(--ink);font-family:var(--serif);max-width:100%;overflow-x:clip}
-a{color:inherit;text-decoration:none}
-.ex-bar{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px clamp(14px,4vw,40px);background:rgba(10,36,28,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.ex-brand{display:flex;align-items:center;gap:10px}
-.ex-num{font:600 11px var(--mono);padding:3px 8px;border:1px solid var(--gold);color:var(--gold)}
-.ex-title{font-family:var(--ar);font-size:21px}
-.ex-nav{display:flex;gap:7px;flex-wrap:wrap}
-.ex-btn{font:500 11px var(--mono);padding:6px 10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer}
-.ex-btn:hover,.ex-btn.on{background:var(--gold);color:#0a241c;border-color:var(--gold)}
+  :root {
+    --bg:#081f17; --bg2:#0d2c21; --ivory:#f6efe1; --ink:#f5efe2;
+    --muted:rgba(245, 239, 226, 0.78); --gold:#f2c97d; --brass:#c99c47; --line:rgba(242,201,125,0.26);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; min-height:100%; overflow-x:hidden; }
 
-.wrap{max-width:1200px;width:92%;margin:26px auto 72px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
-.tree-card{background:var(--jade2);border:1px solid var(--line);padding:22px}
-.t-tier{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;position:relative;margin-bottom:24px}
-.t-tier-lbl{width:100%;text-align:center;font:500 10px var(--mono);letter-spacing:.16em;color:var(--gold);margin-bottom:6px;text-transform:uppercase}
-.node{border:1px solid var(--line);background:rgba(10,36,28,.85);color:var(--ink);padding:10px 14px;cursor:pointer;text-align:center;min-width:128px;transition:.2s}
-.node .ar{display:block;font-family:var(--ar);font-size:1.25rem;color:var(--gold);line-height:1.1}
-.node .en{display:block;font:500 11px var(--mono);margin-top:3px}
-.node:hover,.node.on{background:var(--gold);color:#0a241c;border-color:var(--gold)}
-.node:hover .ar,.node.on .ar{color:#0a241c}
-.arrow-down{text-align:center;color:var(--gold);font-family:var(--mono);font-size:12px;margin:-14px 0 10px;opacity:.65}
+  .chrome {
+    position:sticky; top:0; z-index:30; background:rgba(8,31,23,0.94); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line); padding:10px 24px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  }
+  .ch-left { display:flex; align-items:center; gap:10px; min-width:0; }
+  .ch-badge { font-family:'IBM Plex Mono',monospace; font-size:11px; padding:3px 8px; border:1px solid var(--gold); color:var(--gold); white-space:nowrap; }
+  .ch-title { font-family:'Amiri',serif; font-size:20px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ch-nav { display:flex; align-items:center; gap:6px; }
+  .ch-btn { font-family:'IBM Plex Mono',monospace; font-size:11px; padding:6px 10px; border:1px solid rgba(245,239,226,0.24); background:transparent; color:var(--ink); text-decoration:none; cursor:pointer; white-space:nowrap; }
+  .ch-btn:hover { border-color:var(--gold); color:var(--gold); }
+  .ch-btn.picked { background:var(--gold); color:#081f17; border-color:var(--gold); }
 
-.hadd-box{margin-top:8px;padding:14px 16px;background:rgba(0,0,0,.28);border:1px solid var(--gold);font-size:1.05rem;line-height:1.55}
-.hadd-lbl{font:600 10px var(--mono);color:var(--crimson);letter-spacing:.14em;margin-bottom:5px;text-transform:uppercase}
+  .wrap { max-width:1240px; margin:0 auto; padding:26px 24px 56px; display:grid; grid-template-columns:1.18fr 0.88fr; gap:30px; align-items:start; }
 
-.leaf-panel{background:var(--ivory);color:#171511;border:2px solid var(--gold);padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.leaf-panel img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid rgba(10,36,28,.25);display:block}
-.leaf-ar{font-family:var(--ar);font-size:1.8rem;color:#0a241c;margin:0;line-height:1.1}
-.leaf-h2{margin:0;font-size:1.7rem;font-weight:700}
-.leaf-p{margin:0;font-size:1.05rem;line-height:1.55;color:#4f4940}
-.leaf-cta{display:inline-block;padding:11px 18px;background:#0a241c;color:var(--ivory);font:600 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:center}
-.leaf-cta:hover{background:var(--crimson)}
-@media(max-width:920px){.wrap{grid-template-columns:1fr}}
+  .hdr-ar { font-family:'Amiri',serif; font-size:26px; color:var(--gold); line-height:1.45; }
+  h1 { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(30px,3.8vw,44px); font-weight:600; line-height:1.08; margin-bottom:6px; }
+  .sub { font-size:14px; color:var(--muted); line-height:1.55; margin-bottom:20px; }
+
+  /* Botanical Illuminated Tree Canvas */
+  .tree-box {
+    background:rgba(13, 44, 33, 0.72); border:1px solid var(--line); padding:20px 20px 18px;
+  }
+  .tier-lbl {
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em;
+    color:var(--muted); text-transform:uppercase; text-align:center; margin-bottom:8px;
+  }
+  .genus-node {
+    margin:0 auto; width:fit-content; padding:9px 22px;
+    border:1.5px solid var(--gold); background:rgba(242,201,125,0.12);
+    text-align:center;
+  }
+  .genus-ar { font-family:'Amiri',serif; font-size:20px; color:var(--gold); line-height:1.2; }
+  .genus-en { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink); letter-spacing:0.1em; }
+
+  /* Real Animated SVG Tree Branches */
+  .branches { width:100%; height:44px; display:block; overflow:visible; }
+  .branch-path { fill:none; stroke:#275946; stroke-width:1.6; transition:stroke .35s, stroke-width .35s; }
+  .branch-path.active { stroke:var(--gold); stroke-width:2.4; stroke-dasharray:260; animation:drawBranch .55s ease forwards; }
+  @keyframes drawBranch { from { stroke-dashoffset:260; } to { stroke-dashoffset:0; } }
+
+  .diff-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; }
+  .node-btn {
+    background:rgba(8,31,23,0.85); border:1px solid rgba(242,201,125,0.26); color:var(--ink);
+    padding:11px 8px; cursor:pointer; text-align:center; transition:all .22s;
+  }
+  .node-btn:hover { border-color:var(--gold); }
+  .node-btn.active { background:rgba(242,201,125,0.16); border-color:var(--gold); box-shadow:0 0 18px rgba(242,201,125,0.14); }
+  .n-ar { font-family:'Amiri',serif; font-size:19px; color:var(--gold); line-height:1.25; }
+  .n-en { font-size:13px; font-weight:600; margin-top:2px; }
+  .n-sub { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); margin-top:2px; }
+
+  .spec-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+
+  /* High-Contrast Complete Aristotelian Definition Box (WCAG AAA Gold on Deep Emerald) */
+  .def-box {
+    margin-top:16px; padding:14px 16px;
+    background:#061711; border:1px solid var(--gold);
+  }
+  .def-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px; }
+  .def-kicker { font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.14em; color:var(--muted); text-transform:uppercase; }
+  .def-ar { font-family:'Amiri',serif; font-size:21px; font-weight:700; color:var(--gold); }
+  .def-text { font-family:'Cormorant Garamond',Georgia,serif; font-size:19px; color:#fff9ed; line-height:1.45; }
+
+  /* Right Ivory Specimen Placard — Unclipped 4:5 Portrait Framing */
+  .specimen {
+    background:var(--ivory); color:#1f1810; border:2px solid var(--brass);
+    padding:18px; box-shadow:0 24px 54px rgba(0,0,0,0.42);
+  }
+  .sp-img-wrap { width:100%; aspect-ratio:4/5; max-height:360px; overflow:hidden; border:1px solid rgba(181,137,50,0.5); background:#18130e; }
+  .sp-img-wrap img { width:100%; height:100%; object-fit:cover; object-position:center 18%; display:block; }
+  .sp-tag { font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.12em; color:#7c5b18; text-transform:uppercase; margin-top:14px; }
+  .sp-ar { font-family:'Amiri',serif; font-size:26px; font-weight:700; color:#1f1810; line-height:1.3; margin-top:2px; }
+  .sp-en { font-family:'Cormorant Garamond',Georgia,serif; font-size:24px; font-weight:600; color:#4b3d2b; }
+  .sp-desc { font-size:14px; line-height:1.6; color:#4a3f31; margin-top:8px; }
+  .sp-cta {
+    margin-top:14px; display:block; text-align:center; text-decoration:none;
+    background:#081f17; color:var(--gold); padding:12px 14px;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
+  }
+  .sp-cta:hover { background:#113629; }
+
+  @media (max-width: 960px) {
+    .wrap { grid-template-columns:1fr; gap:20px; padding:18px 14px 48px; }
+    .sp-img-wrap { max-height:260px; aspect-ratio:16/10; }
+  }
+  @media (max-width: 640px) {
+    .chrome { padding:8px 12px; flex-direction:column; align-items:stretch; gap:6px; }
+    .ch-left { justify-content:space-between; }
+    .ch-title { font-size:17px; }
+    .ch-nav { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; }
+    .ch-btn { text-align:center; padding:6px 4px; font-size:10.5px; }
+    .tree-box { padding:14px 12px; }
+    .diff-grid { gap:6px; }
+    .node-btn { padding:8px 4px; }
+    .n-ar { font-size:16px; }
+    .n-en { font-size:11.5px; }
+    .n-sub { display:none; }
+  }
 </style>
 </head>
 <body>
-<header class="ex-bar">
-  <div class="ex-brand"><span class="ex-num">G04 / 10</span><span class="ex-title" lang="ar" dir="rtl">شجرة فرفوريوس — الكليات الخمس</span></div>
-  <nav class="ex-nav">
-    <a class="ex-btn" href="/islamic-lab/">All 10</a>
-    <a class="ex-btn" href="/islamic-lab/g03-jawhar.html">← G03</a>
-    <a class="ex-btn" href="/islamic-lab/g05-mashrabiya.html">G05 →</a>
-    <button type="button" class="ex-btn" id="pk-btn" onclick="togglePick()">★ Pick G04</button>
+<header class="chrome">
+  <div class="ch-left">
+    <span class="ch-badge">04 / 10</span>
+    <span class="ch-title" dir="rtl">شَجَرَةُ فُرْفُورْيُوس — الكُلِّيَّاتُ الخَمْس</span>
+  </div>
+  <nav class="ch-nav">
+    <a class="ch-btn" href="./index.html">All 10</a>
+    <a class="ch-btn" href="./g03-jawhar.html">← G03</a>
+    <a class="ch-btn" href="./g05-mashrabiya.html">G05 →</a>
+    <button class="ch-btn" id="pick-btn" type="button">+ Pick</button>
   </nav>
 </header>
 
 <main class="wrap">
-  <section class="tree-card">
-    <div style="margin-bottom:18px">
-      <div style="font:500 10.5px var(--mono);color:var(--gold);letter-spacing:.16em">ISAGOGE (إيساغوجي) · TAXONOMIC NAVIGATION BY GENUS &amp; DIFFERENTIA</div>
-      <h1 style="margin:6px 0 0;font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:600">Navigate by Logical Definition.</h1>
-    </div>
+  <section>
+    <div class="hdr-ar" dir="rtl">الحَدُّ التَّامُّ يَتَأَلَّفُ مِنَ الجِنْسِ وَالفَصْل</div>
+    <h1>Porphyry’s Tree of mdht.me</h1>
+    <p class="sub">Navigate classical Manṭiq’s <em>Five Universals</em> (<span dir="rtl">الجنس، النوع، الفصل، الخاصة، العرض</span>). Pick a Differentia to divide the Genus and compose the exact Aristotelian definition of each room.</p>
 
-    <div class="t-tier">
-      <div class="t-tier-lbl">1. Summum Genus · الجنس العالي</div>
-      <div class="node on"><span class="ar" lang="ar" dir="rtl">الجَوْهَر — مِدْحَت</span><span class="en">MDHT.ME (Substance)</span></div>
-    </div>
-    <div class="arrow-down">↓ divided by Differentia (الفصل) ↓</div>
+    <div class="tree-box">
+      <div class="tier-lbl">1. SUMMUM GENUS (الجِنْسُ الأَعْلَى)</div>
+      <div class="genus-node">
+        <div class="genus-ar" dir="rtl">مِدْحَت — MDHT.ME</div>
+        <div class="genus-en">CAIRO ARCHITECT · LIVING ARCHIVE</div>
+      </div>
 
-    <div class="t-tier" id="branches"></div>
-    <div class="arrow-down">↓ concrete Species (النوع السافل) ↓</div>
+      <!-- Animated SVG Branches: Genus -> 3 Differentia -->
+      <svg class="branches" id="svg-top" viewBox="0 0 600 44" preserveAspectRatio="none">
+        <path class="branch-path" id="bt-0" d="M300,0 C300,22 100,18 100,44" />
+        <path class="branch-path" id="bt-1" d="M300,0 C300,22 300,22 300,44" />
+        <path class="branch-path" id="bt-2" d="M300,0 C300,22 500,18 500,44" />
+      </svg>
 
-    <div class="t-tier" id="leaves"></div>
+      <div class="tier-lbl">2. DIFFERENTIA (الفَصْلُ المُقَوِّم)</div>
+      <div class="diff-grid" id="diff-grid"></div>
 
-    <div class="hadd-box">
-      <div class="hadd-lbl">الحدّ التامّ · Complete Aristotelian Definition (Genus + Differentia)</div>
-      <div id="hadd-text"></div>
+      <!-- Animated SVG Branches: Active Differentia -> 2 Infima Species -->
+      <svg class="branches" id="svg-bot" viewBox="0 0 600 44" preserveAspectRatio="none">
+        <path class="branch-path" id="bb-0" d="M100,0 C100,22 150,20 150,44" />
+        <path class="branch-path" id="bb-1" d="M100,0 C100,22 450,20 450,44" />
+      </svg>
+
+      <div class="tier-lbl">3. INFIMA SPECIES (النَّوْعُ السَّافِل)</div>
+      <div class="spec-grid" id="spec-grid"></div>
+
+      <div class="def-box">
+        <div class="def-head">
+          <span class="def-kicker">Complete Aristotelian Definition</span>
+          <span class="def-ar" dir="rtl">الحَدُّ التَّامّ</span>
+        </div>
+        <div class="def-text" id="def-text"></div>
+      </div>
     </div>
   </section>
 
-  <aside class="leaf-panel">
-    <img id="l-img" src="/islamic-lab/art/oss.jpg" alt="" />
-    <div id="l-path" style="font:500 10.5px var(--mono);color:#7c5b1e"></div>
-    <div class="leaf-ar" id="l-ar" lang="ar" dir="rtl"></div>
-    <h2 class="leaf-h2" id="l-title"></h2>
-    <p class="leaf-p" id="l-desc"></p>
-    <a class="leaf-cta" id="l-href" href="/oss">Enter Species →</a>
+  <aside class="specimen">
+    <div class="sp-img-wrap"><img id="sp-img" src="./art/oss.jpg" alt="Taxonomic specimen" /></div>
+    <div class="sp-tag" id="sp-tag">SPECIES · /OSS</div>
+    <div class="sp-ar" id="sp-ar" dir="rtl"></div>
+    <h2 class="sp-en" id="sp-en"></h2>
+    <p class="sp-desc" id="sp-desc"></p>
+    <a class="sp-cta" id="sp-cta" href="/oss">Inspect /oss →</a>
   </aside>
 </main>
 
 <script>
 const TREE = [
-  {id:"craft",ar:"الصَّنْعَة",en:"Engineering",leaves:[
-    {ar:"الأسطرلاب",en:"OSS & Go",href:"/oss",img:"/islamic-lab/art/oss.jpg",hadd:"MDHT.ME → Engineering (by deterministic code) → Open-Source Go & 7-Tool MCP Systems.",desc:"Self-hosted sftpgo-manager (−95% AWS Transfer bills), shapeshifter HTTP contracts, and RabbitMQ Super Streams."},
-    {ar:"المجلس",en:"Consulting",href:"/hire",img:"/islamic-lab/art/hire.jpg",hadd:"MDHT.ME → Engineering (by direct covenant) → Fixed-Scope Go & AI/MCP Sprints.",desc:"2-week architecture & AI agent delivery from Cairo with zero agency overhead."}
-  ]},
-  {id:"thought",ar:"النَّظَر",en:"Contemplation",leaves:[
-    {ar:"الورّاق",en:"Writing",href:"/posts",img:"/islamic-lab/art/posts.jpg",hadd:"MDHT.ME → Contemplation (by articulated prose) → Interactive Technical Explainers.",desc:"Visual essays on Claude Code tool loops, LLM context mechanics, and distributed rate limiting."},
-    {ar:"الخزانة",en:"About & Books",href:"/about",img:"/islamic-lab/art/about.jpg",hadd:"MDHT.ME → Contemplation (by classical reading) → Al-Abharī, Borges & /now.",desc:"Portrait, classical Arabic logic shelf, and what Medhat is exploring right now."}
-  ]},
-  {id:"discipline",ar:"المُجَاهَدَة",en:"Discipline",leaves:[
-    {ar:"المائدة",en:"Foods",href:"/foods",img:"/islamic-lab/art/foods.jpg",hadd:"MDHT.ME → Discipline (by measured sustenance) → 7-Day Macro Ledger & Synth.",desc:"1,620 kcal avg, 154g protein, pantry calculator, and playable Web Audio Macro Sequencer."},
-    {ar:"الميزان",en:"−37.2 kg",href:"/weight",img:"/islamic-lab/art/weight.jpg",hadd:"MDHT.ME → Discipline (by relative proportion) → 48-Week Shift-Invariant Equilibrium.",desc:"−37.2 kg relative progress across 48 weeks with OP-1 Vernier scrubbing and zero absolute weights."}
-  ]}
+  {
+    ar:"الهَنْدَسَة", en:"Engineering", diff:"by deterministic code", x:100,
+    species: [
+      { ar:"الأَسْطُرْلَاب", en:"Open-Source Go & 7-Tool MCP", route:"/oss", img:"./art/oss.jpg", pos:"center 16%", desc:"Production Go tools, Model Context Protocol servers, and 30× leaner cloud replacements engineered for zero waste." },
+      { ar:"المَجْلِس", en:"Backend & AI Systems Advisory", route:"/hire", img:"./art/hire.jpg", pos:"center 26%", desc:"Hands-on consulting for distributed Go systems, Temporal workflows, and high-trust engineering teams." }
+    ]
+  },
+  {
+    ar:"التَّأَمُّل", en:"Contemplation", diff:"by written inquiry", x:300,
+    species: [
+      { ar:"الوَرَّاق", en:"Long-Form Field Notes", route:"/posts", img:"./art/posts_clean.jpg", pos:"center 28%", desc:"Architectural essays, AWS-vs-SFTPGo cost breakdowns, and reflections on clean software craft." },
+      { ar:"الخِزَانَة", en:"Library & Colophon", route:"/about", img:"./art/about.jpg", pos:"center 25%", desc:"Medhat’s Cairo background, favorite classical & technical books, and personal engineering axioms." }
+    ]
+  },
+  {
+    ar:"الرِّيَاضَة", en:"Discipline", diff:"by measured restraint", x:500,
+    species: [
+      { ar:"المَائِدَة", en:"Daily Foods & Macro Ledger", route:"/foods", img:"./art/foods_clean.jpg", pos:"center 32%", desc:"Live 7-day nutrition stream averaging 1,620 kcal and 154g protein with zero liquid calories." },
+      { ar:"المِيزَان", en:"48-Week Progress Balance", route:"/weight", img:"./art/weight.jpg", pos:"center 28%", desc:"Shift-invariant relative trajectory (−37.2 kg over 48 weeks) with zero absolute numbers exposed." }
+    ]
+  }
 ];
-let curBranch=TREE[0], curLeaf=TREE[0].leaves[0];
-function render(){
-  const bEl=document.getElementById("branches"), lEl=document.getElementById("leaves");
-  bEl.innerHTML='<div class="t-tier-lbl">2. Differentia · الفصل المميّز</div>';
-  TREE.forEach(b=>{
-    const d=document.createElement("button"); d.type="button"; d.className="node"+(b===curBranch?" on":"");
-    d.innerHTML=`<span class="ar" lang="ar" dir="rtl">${b.ar}</span><span class="en">${b.en}</span>`;
-    d.onclick=()=>{curBranch=b;curLeaf=b.leaves[0];render();}; bEl.appendChild(d);
-  });
-  lEl.innerHTML='<div class="t-tier-lbl">3. Infima Species · النوع السافل (Portal)</div>';
-  curBranch.leaves.forEach(lf=>{
-    const d=document.createElement("button"); d.type="button"; d.className="node"+(lf===curLeaf?" on":"");
-    d.innerHTML=`<span class="ar" lang="ar" dir="rtl">${lf.ar}</span><span class="en">${lf.en} (${lf.href})</span>`;
-    d.onclick=()=>{curLeaf=lf;render();}; lEl.appendChild(d);
-  });
-  document.getElementById("hadd-text").textContent=curLeaf.hadd;
-  document.getElementById("l-img").src=curLeaf.img;
-  document.getElementById("l-path").textContent=`GENUS: MDHT → ${curBranch.en.toUpperCase()} → ${curLeaf.href.toUpperCase()}`;
-  document.getElementById("l-ar").textContent=curLeaf.ar;
-  document.getElementById("l-title").textContent=curLeaf.en;
-  document.getElementById("l-desc").textContent=curLeaf.desc;
-  document.getElementById("l-href").href=curLeaf.href;
-  document.getElementById("l-href").textContent="Open "+curLeaf.href+" →";
+
+let dIdx = 0, sIdx = 0;
+function render() {
+  const d = TREE[dIdx], sp = d.species[sIdx];
+
+  document.getElementById("diff-grid").innerHTML = TREE.map((t, i) => `
+    <button class="node-btn ${i===dIdx?'active':''}" type="button" data-d="${i}">
+      <div class="n-ar" dir="rtl">${t.ar}</div>
+      <div class="n-en">${t.en}</div>
+      <div class="n-sub">${t.diff}</div>
+    </button>`).join("");
+
+  document.getElementById("spec-grid").innerHTML = d.species.map((s, i) => `
+    <button class="node-btn ${i===sIdx?'active':''}" type="button" data-s="${i}">
+      <div class="n-ar" dir="rtl">${s.ar}</div>
+      <div class="n-en">${s.en}</div>
+      <div class="n-sub">${s.route}</div>
+    </button>`).join("");
+
+  // Update animated SVG branches
+  [0,1,2].forEach(i => document.getElementById(`bt-${i}`).classList.toggle("active", i === dIdx));
+  const bb0 = document.getElementById("bb-0"), bb1 = document.getElementById("bb-1");
+  bb0.setAttribute("d", `M${d.x},0 C${d.x},22 150,18 150,44`);
+  bb1.setAttribute("d", `M${d.x},0 C${d.x},22 450,18 450,44`);
+  bb0.classList.toggle("active", sIdx === 0);
+  bb1.classList.toggle("active", sIdx === 1);
+
+  document.getElementById("def-text").innerHTML = `<strong>MDHT.ME</strong> → <em>${d.en} (${d.diff})</em> → <strong>${sp.en}</strong>`;
+  const img = document.getElementById("sp-img");
+  img.src = sp.img; img.style.objectPosition = sp.pos;
+  document.getElementById("sp-tag").textContent = `INFIMA SPECIES · ${sp.route.toUpperCase()}`;
+  document.getElementById("sp-ar").textContent = sp.ar;
+  document.getElementById("sp-en").textContent = sp.en;
+  document.getElementById("sp-desc").textContent = sp.desc;
+  document.getElementById("sp-cta").href = sp.route;
+  document.getElementById("sp-cta").textContent = `Enter ${sp.route} →`;
+
+  document.querySelectorAll("[data-d]").forEach(b => b.addEventListener("click", () => { dIdx = +b.dataset.d; sIdx = 0; render(); }));
+  document.querySelectorAll("[data-s]").forEach(b => b.addEventListener("click", () => { sIdx = +b.dataset.s; render(); }));
 }
 render();
-const PK="mdht_islamic_picks_v1";
-function getPicks(){return new Set(JSON.parse(localStorage.getItem(PK)||"[]"));}
-function syncPick(){const on=getPicks().has("G04");const b=document.getElementById("pk-btn");b.classList.toggle("on",on);b.textContent=on?"★ Picked G04":"★ Pick G04";}
-function togglePick(){const s=getPicks();if(s.has("G04"))s.delete("G04");else s.add("G04");localStorage.setItem(PK,JSON.stringify([...s]));syncPick();}
+
+const KEY = "mdht_islamic_lab_picks_v2", ID = "G04";
+const pb = document.getElementById("pick-btn");
+const syncPick = () => { const on = JSON.parse(localStorage.getItem(KEY) || "[]").includes(ID); pb.classList.toggle("picked", on); pb.textContent = on ? "★ Picked" : "+ Pick"; };
+pb.addEventListener("click", () => { const s = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); s.has(ID) ? s.delete(ID) : s.add(ID); localStorage.setItem(KEY, JSON.stringify([...s])); syncPick(); });
 syncPick();
 </script>
 </body>
