@@ -44,7 +44,7 @@
   }
   .ribbon { display:flex; align-items:center; gap:12px; height:44vh; flex-wrap:nowrap; }
   .slice {
-    position:relative; height:100%; width:68px; flex:0 0 auto; overflow:hidden; cursor:pointer;
+    position:relative; height:100%; width:76px; flex:0 0 auto; overflow:hidden; cursor:pointer;
     background:#1a1816;
     transition:width .68s cubic-bezier(.16,1,.3,1), filter .5s ease;
     filter:saturate(0.18) brightness(0.92) contrast(1.22);
@@ -152,8 +152,8 @@ const BASE = [
 ];
 // 10-slice continuous museum gallery bleeding cleanly off the right viewport edge (exact Aristide silhouette!)
 const ROOMS = [...BASE,
-  { ...BASE[0], num:"07", img:"./art/foods.jpg" },
-  { ...BASE[1], num:"08", img:"./art/posts.jpg" },
+  { ...BASE[0], num:"07", img:"./art/foods_clean.jpg" },
+  { ...BASE[1], num:"08", img:"./art/posts_clean.jpg" },
   { ...BASE[2], num:"09", img:"./art/weight.jpg" },
   { ...BASE[3], num:"10", img:"./art/oss.jpg" }
 ];

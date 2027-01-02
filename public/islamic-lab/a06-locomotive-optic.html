@@ -180,10 +180,12 @@ function draw() {
 
     // Bold high-contrast luminous ochre Arabic light-projection sweeping inside the cobalt band!
     ctx.globalCompositeOperation = "screen";
-    ctx.fillStyle = "rgba(245, 194, 92, 0.88)";
-    ctx.font = `700 ${Math.round(bh * 0.72)}px Amiri, serif`;
+    ctx.fillStyle = "rgba(245, 194, 92, 0.90)";
+    const isMob = W < 640;
+    ctx.font = `700 ${Math.round(bh * (isMob ? 0.34 : 0.72))}px Amiri, serif`;
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(`${WORKS[cur].ar}    ✳    ${WORKS[cur].en.toUpperCase()}    ✳    ${WORKS[cur].ar}`, W * 0.5 + Math.sin(phase * 0.6) * 40, by + bh * 0.55);
+    const bandLabel = isMob ? `${WORKS[cur].ar}  ✳  ${WORKS[cur].en.toUpperCase()}` : `${WORKS[cur].ar}    ✳    ${WORKS[cur].en.toUpperCase()}    ✳    ${WORKS[cur].ar}`;
+    ctx.fillText(bandLabel, W * 0.5 + Math.sin(phase * 0.6) * (isMob ? 10 : 40), by + bh * 0.54);
 
     // Razor-sharp white/gold geometric Girih vertical optical subdivisions
     ctx.globalCompositeOperation = "source-over";

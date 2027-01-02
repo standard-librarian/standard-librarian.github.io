@@ -48,8 +48,8 @@
     .bot-bar { padding:14px 16px 18px; flex-direction:column; align-items:stretch; gap:10px; }
     .active-door { justify-content:space-between; }
     .ad-ar { font-size:23px; }
-    .nodes { gap:14px; }
-    .n-btn { font-size:10px; }
+    .nodes { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px 10px; overflow:visible; }
+    .n-btn { font-size:9.5px; text-align:left; }
   }
 </style>
 </head>
@@ -128,7 +128,7 @@ function makeCoord(txt) {
   sp.scale.set(0.55, 0.28, 1);
   return sp;
 }
-[["٣٠°",-3.6,-0.72,1.9],["٠٨",-2.1,-0.74,3.1],["١٢",1.5,-0.74,2.8],["١٦",3.1,-0.7,-0.6],["٤٢",-3.5,-0.68,-1.8],["٥٥",0.6,-0.72,-3.3]]
+[["٣٠°",-2.8,-0.72,1.9],["٠٨",-1.9,-0.74,3.0],["١٢",1.5,-0.74,2.8],["١٦",2.9,-0.7,-0.6],["٤٢",-2.9,-0.68,-1.8],["٥٥",0.6,-0.72,-3.2]]
   .forEach(([t,x,y,z]) => { const s = makeCoord(t); s.position.set(x,y,z); scene.add(s); });
 
 // 2. Unified Crystalline Faceted Pointed-Arch Dome (ZERO plastic frustum cups, ZERO detached golf ball!)
