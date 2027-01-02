@@ -453,7 +453,7 @@
       ctx.fillText("MDHT 2.0 CORE", cx, cy - 2);
       ctx.fillStyle = "#72f5d8";
       ctx.font = '500 9.5px "JetBrains Mono", monospace';
-      ctx.fillText("GO · ASTRO 5 · SW v15", cx, cy + 16);
+      ctx.fillText("GO · ASTRO 5 · SW v16", cx, cy + 16);
 
       ctx.fillStyle = "#adaca6";
       ctx.font = '600 10px "JetBrains Mono", monospace';
@@ -512,7 +512,7 @@
         </p>
 
         <div class="os9-hero-btns">
-          <a href="/hire" class="os9-btn-go os9-live">Hire / Consulting</a>
+          <span class="os9-live"><a href="/hire" class="os9-btn-go">Hire / Consulting</a></span>
           <a href="/foods" class="os9-btn-ghost">Foods &amp; Macro Synth</a>
           <a href="/weight" class="os9-btn-ghost">Weight ({weightDeltaLabel})</a>
           <a href="/posts" class="os9-btn-ghost">Writing ({totalPostCount})</a>
@@ -545,7 +545,7 @@
               </span>
             </div>
             <div class="os9-news-body">
-              <span>Cairo · SW v15 · 0 KB React</span>
+              <span>Cairo · SW v16 · 0 KB React</span>
               <a href="/hire" class="os9-news-link">Available for Go &amp; AI/MCP Sprints →</a>
               {#if latestPost}
                 <a href={`/posts/${latestPost.slug}`} style="font-size: 11px; color: #28282c;">
@@ -760,7 +760,7 @@
             <div>
               <div style="font-size: 10px; color: #adaca6;">CACHE TTFB</div>
               <div style="font-size: 18px; font-weight: 700; color: #fbfbf8;">~1 ms</div>
-              <div style="font-size: 10px; color: #adaca6;">SW v15</div>
+              <div style="font-size: 10px; color: #adaca6;">SW v16</div>
             </div>
           </div>
 
@@ -854,9 +854,9 @@
               <div class="os9-ascii-row">
                 <div class="os9-ascii-lbl">
                   <span>AWS TRANSFER FAMILY</span>
-                  <strong style="color: #ff4238;">${activeScale.aws.toLocaleString()}/MO</strong>
+                  <strong class="os9-tui-tag" style="font-size: 11px;">${activeScale.aws.toLocaleString()}/MO</strong>
                 </div>
-                <div class="os9-ascii-track" style="color: #ff4238;">████████████████████ 100%</div>
+                <div class="os9-ascii-track" style="color: #ffb4ae;">████████████████████ 100%</div>
               </div>
               <div class="os9-ascii-row">
                 <div class="os9-ascii-lbl">
@@ -903,7 +903,7 @@
               </div>
               <div class="os9-probe-cell">
                 <span>SW CACHE</span>
-                <strong>{swCached > 0 ? `${swCached} items` : "SW v15"}</strong>
+                <strong>{swCached > 0 ? `${swCached} items` : "SW v16"}</strong>
               </div>
               <div class="os9-probe-cell">
                 <span>SW vs EDGE</span>

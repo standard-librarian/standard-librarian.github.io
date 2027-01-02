@@ -282,6 +282,7 @@ html[data-theme="platinum"] .page {
 /* ─── Conic Live Border (@property --live-a) ─────────────────────────────── */
 .os9-live {
   position: relative;
+  display: inline-flex;
 }
 
 .os9-live::before {
@@ -1185,9 +1186,13 @@ html[data-theme="platinum"] .tag {
   font-size: 0.72rem;
 }
 
+html[data-theme="platinum"] .fl-rhythm-wrap {
+  padding: 16px 18px !important;
+}
+
 html[data-theme="platinum"] .fl-fill,
 html[data-theme="platinum"] .fl-rhythm-col.kcal {
-  background: #fff06c;
+  background: #fbfbf8;
 }
 
 html[data-theme="platinum"] .fl-fill.good,
