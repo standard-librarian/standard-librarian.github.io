@@ -1,50 +1,25 @@
 ---
 import BaseLayout from "@/src/layouts/BaseLayout.astro";
-import MdhtPortrait from "@/src/components/svelte/MdhtPortrait.svelte";
-import MermaidHydrator from "@/src/components/svelte/MermaidHydrator.svelte";
+import AboutInteractiveMap from "@/src/components/svelte/AboutInteractiveMap.svelte";
 import LibrarySpines from "@/src/components/svelte/LibrarySpines.svelte";
-import { getPageBySlug } from "@/lib/pages";
-import { renderMarkdownToHtml } from "@/lib/markdown";
 
 Astro.response.headers.set("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
-
-const page = getPageBySlug("about");
-if (!page) {
-  return Astro.redirect("/404");
-}
-
-const hasHero = /<MdhtHero\s*\/>/.test(page.content);
-const contentWithoutHero = page.content.replace(/<MdhtHero\s*\/>/g, "").trim();
-const rendered = await renderMarkdownToHtml(contentWithoutHero);
 ---
 
-<BaseLayout title="About" description="About Medhat Mohammed — backend systems, AI agents, math, and books.">
-  <section class="section">
-    <div class="container">
-      <div class="reveal">
-        <h1 class="section-title">{page.title}</h1>
-        {hasHero && (
-          <div class="mdht-hero">
-            <div class="mdht-hero-text">
-              <p class="mdx-p">
-                I&apos;m Mdht. I build software, think about math, read old books, and occasionally write things worth reading. My interests don&apos;t fit neatly into one box — which is probably why I have a blog instead of a LinkedIn summary.
-              </p>
-              <p class="mdx-p">
-                By day I work on backend systems and developer platforms, mostly in Go. By night (and honestly also by day) I fall down rabbit holes: category theory, classical Islamic logic texts, array languages, AI agents that actually work. This blog is the place where all of that leaks out.
-              </p>
-            </div>
-            <MdhtPortrait client:visible />
-          </div>
-        )}
-        <div set:html={rendered.html} />
-        <div class="ch-divider">
-          <span class="ch-code"><em>02</em> // Bookshelf</span>
-          <span class="ch-rule" aria-hidden="true"></span>
-          <a class="ch-action" href="/now">/now →</a>
-        </div>
-        <LibrarySpines client:visible />
-        {rendered.hasMermaid && <MermaidHydrator client:idle />}
+<BaseLayout
+  world="plum"
+  title="About"
+  description="About Medhat Mohammed — Go backend systems, AI agents, math, and books."
+>
+  <AboutInteractiveMap client:load />
+
+  <section class="k-wrap" style="padding-top: 6px;">
+    <div style="border: 2px solid var(--line); background: var(--surface); padding: 22px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+        <span class="k-kicker">BOOKSHELF · CLICK ANY SPINE</span>
+        <a href="/now" style="font-size:10.5px;font-weight:700;color:var(--accent);text-decoration:none">/now →</a>
       </div>
+      <LibrarySpines client:visible />
     </div>
   </section>
 </BaseLayout>

@@ -1,0 +1,392 @@
+/* mdht.me — Primary Edition 10 Brutalist Kinetic Design System
+   7 Native Architectural Color Worlds · Floating Pit-Board Dock · Zero Generic SaaS Chrome */
+
+:root,
+html[data-world="cobalt"] {
+  --bg: #0b22c9;
+  --surface: rgba(5, 11, 64, 0.72);
+  --surface-2: rgba(5, 11, 64, 0.90);
+  --ink: #faf6ec;
+  --muted: #cedbff;
+  --accent: #ffe033;
+  --accent-ink: #0b1138;
+  --good: #5effa9;
+  --bad: #ff5e57;
+  --line: rgba(255, 255, 255, 0.24);
+  --line-strong: rgba(255, 224, 51, 0.55);
+  --dock-accent: #ffe033;
+  --dock-ink: #0b1138;
+}
+
+html[data-world="vermilion"] {
+  --bg: #be2116;
+  --surface: rgba(28, 7, 6, 0.78);
+  --surface-2: rgba(20, 5, 5, 0.92);
+  --ink: #fdf6ea;
+  --muted: #ffd8cc;
+  --accent: #ffe066;
+  --accent-ink: #290704;
+  --good: #5effa9;
+  --bad: #ff8078;
+  --line: rgba(255, 224, 102, 0.30);
+  --line-strong: rgba(255, 224, 102, 0.65);
+  --dock-accent: #ffe066;
+  --dock-ink: #290704;
+}
+
+html[data-world="viridian"] {
+  --bg: #04241a;
+  --surface: rgba(3, 20, 15, 0.84);
+  --surface-2: rgba(2, 14, 10, 0.94);
+  --ink: #f4fcf8;
+  --muted: #a6dfc5;
+  --accent: #5effa9;
+  --accent-ink: #031f16;
+  --good: #5effa9;
+  --bad: #ff6b63;
+  --line: rgba(94, 255, 169, 0.26);
+  --line-strong: rgba(94, 255, 169, 0.62);
+  --dock-accent: #5effa9;
+  --dock-ink: #031f16;
+}
+
+html[data-world="limestone"] {
+  --bg: #efe6d4;
+  --surface: #f8f2e6;
+  --surface-2: #e6dcc7;
+  --ink: #14110e;
+  --muted: #453c33;
+  --accent: #b82218;
+  --accent-ink: #faf5eb;
+  --good: #0e7a50;
+  --bad: #b82218;
+  --line: rgba(20, 17, 14, 0.22);
+  --line-strong: rgba(20, 17, 14, 0.72);
+  --dock-accent: #ffe066;
+  --dock-ink: #14110e;
+}
+
+html[data-world="carbon"] {
+  --bg: #0b0b0e;
+  --surface: #14141a;
+  --surface-2: #1c1b24;
+  --ink: #f5f0e6;
+  --muted: #b8b2c4;
+  --accent: #ffb800;
+  --accent-ink: #0b0b0e;
+  --good: #5effa9;
+  --bad: #ff5e57;
+  --line: rgba(255, 255, 255, 0.16);
+  --line-strong: rgba(255, 184, 0, 0.55);
+  --dock-accent: #ffb800;
+  --dock-ink: #0b0b0e;
+}
+
+html[data-world="yellow"] {
+  --bg: #f3d634;
+  --surface: #faf4df;
+  --surface-2: #0e0e10;
+  --ink: #0e0e10;
+  --muted: #343025;
+  --accent: #0e0e10;
+  --accent-ink: #f3d634;
+  --good: #0c784e;
+  --bad: #c92418;
+  --line: rgba(14, 14, 16, 0.24);
+  --line-strong: #0e0e10;
+  --dock-accent: #f3d634;
+  --dock-ink: #0e0e10;
+}
+
+html[data-world="plum"] {
+  --bg: #240933;
+  --surface: rgba(14, 3, 22, 0.76);
+  --surface-2: rgba(10, 2, 16, 0.92);
+  --ink: #fbf4ff;
+  --muted: #e0c9ea;
+  --accent: #ffb36b;
+  --accent-ink: #240933;
+  --good: #5effa9;
+  --bad: #ff6e66;
+  --line: rgba(255, 179, 107, 0.28);
+  --line-strong: rgba(255, 179, 107, 0.65);
+  --dock-accent: #ffb36b;
+  --dock-ink: #240933;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  min-height: 100%;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+/* 2px Top Scroll Progress Hairline */
+.e10-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2.5px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 90;
+  pointer-events: none;
+}
+
+main.e10-main {
+  min-height: 100svh;
+  padding-bottom: 112px;
+}
+
+/* Signature Floating Bottom Pit-Board Navigation Dock (Zero Right-Edge Clipping on iPhone!) */
+.pit-dock {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 5px 6px;
+  background: rgba(8, 8, 10, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 2px solid var(--dock-accent);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.50);
+  max-width: calc(100vw - 16px);
+}
+.pit-link {
+  color: #e2ded4;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  font: inherit;
+  padding: 7px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.pit-link:hover { color: var(--dock-accent); }
+.pit-link.on { background: var(--dock-accent); color: var(--dock-ink); }
+.pit-sep { width: 1px; height: 15px; background: rgba(255, 255, 255, 0.22); margin: 0 3px; flex: 0 0 auto; }
+
+/* Shared Kinetic Typography & Buttons */
+.k-wrap { max-width: 1340px; margin: 0 auto; padding: 26px 28px 20px; }
+.k-ar { font-family: 'Amiri', Georgia, serif; line-height: 1.54; text-align: left; }
+.k-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+.k-disp {
+  font-family: 'Inter', 'Space Grotesk', -apple-system, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+.k-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.k-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+  padding: 10px 15px;
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .15s;
+}
+.k-btn:hover, .k-btn.solid { background: var(--accent); color: var(--accent-ink); }
+
+.k-card {
+  border: 2px solid var(--line-strong);
+  background: var(--surface);
+  padding: 22px;
+}
+
+/* Harmonize Secondary Routes (/posts/[slug], /days, /days/ingest, /foods/latest, /resume, /now, /weight/avg-dieter) */
+.container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 36px 0 40px; }
+.section-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 4.2vw, 3.6rem);
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1.5px solid var(--line-strong);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 2px solid var(--accent);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  color: var(--accent);
+}
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { border-color: var(--line-strong); color: var(--ink); }
+.btn:hover { filter: brightness(1.06); }
+
+/* Post Article Reading Experience on Warm Swiss Limestone */
+html[data-world="limestone"] .post-shell { padding: 36px 0 64px; }
+html[data-world="limestone"] .post-header {
+  border-top: 4px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: 20px 0 22px;
+  margin-bottom: 32px;
+}
+html[data-world="limestone"] .post-meta {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+html[data-world="limestone"] .post-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.04;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+html[data-world="limestone"] article {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.32rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+html[data-world="limestone"] article h2,
+html[data-world="limestone"] article h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin-top: 2.2rem;
+  color: var(--ink);
+}
+html[data-world="limestone"] article pre,
+html[data-world="limestone"] .code-block {
+  background: #14110e;
+  color: #f6f0e4;
+  border: 2px solid #14110e;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  margin: 1.5rem 0;
+}
+html[data-world="limestone"] article code:not(pre code) {
+  background: rgba(20, 17, 14, 0.09);
+  padding: 2px 6px;
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+}
+html[data-world="limestone"] article blockquote {
+  border-left: 4px solid var(--accent);
+  padding: 6px 0 6px 18px;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* Food-Log Pages Harmonization (/foods/latest, /days, /days/ingest, /this-week, /last-week, /weight/avg-dieter) */
+.fl-page { max-width: 1240px; margin: 0 auto; padding: 24px 24px 36px; }
+.fl-topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding-bottom: 14px; border-bottom: 2px solid var(--line); margin-bottom: 24px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.fl-crumbs { display: flex; gap: 8px; align-items: center; }
+.fl-crumbs a { color: var(--accent); text-decoration: none; }
+.fl-nav-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.fl-btn {
+  display: inline-flex; align-items: center; padding: 6px 11px;
+  border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  text-decoration: none; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.fl-btn.active, .fl-btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.fl-title { font-family: 'Inter', sans-serif; font-weight: 900; font-size: clamp(1.8rem, 4vw, 3.2rem); letter-spacing: -0.04em; text-transform: uppercase; margin: 0; }
+.fl-sub { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.25rem; color: var(--muted); margin-top: 8px; }
+.fl-day-card, .ad-card, .fl-callout, .wt-diagram {
+  background: var(--surface) !important;
+  border: 2px solid var(--line-strong) !important;
+  border-radius: 0 !important;
+  color: var(--ink) !important;
+}
+.fl-tag { border-radius: 0 !important; font-family: var(--font-mono); font-weight: 700; }
+
+/* Resume Clean Print Support */
+@media print {
+  .pit-dock, .no-print, .e10-progress { display: none !important; }
+  html, body { background: #fff !important; color: #111 !important; }
+  main.e10-main { padding-bottom: 0 !important; }
+}
+
+@media (max-width: 680px) {
+  main.e10-main { padding-bottom: 96px; }
+  .k-wrap { padding: 16px 14px 16px; }
+  .container { padding: 0 14px; }
+  .fl-page { padding: 16px 14px 28px; }
+  .pit-dock {
+    bottom: 10px;
+    padding: 4px 5px;
+    gap: 1px;
+    width: calc(100vw - 14px);
+    justify-content: space-between;
+  }
+  .pit-link {
+    padding: 6px 4px;
+    font-size: 8.2px;
+    letter-spacing: 0.02em;
+  }
+  .pit-sep { margin: 0 1px; height: 12px; }
+}

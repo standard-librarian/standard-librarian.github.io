@@ -1,46 +1,64 @@
 ---
-import "@/src/styles/globals.css";
-import "@/src/styles/awwwards-system.css";
-import "@/src/styles/themes-u12-u18.css";
-import "@/src/styles/os9-indx.css";
+import "@/src/styles/edition10.css";
 import { site } from "@/lib/site";
 import CommandPalette from "@/src/components/svelte/CommandPalette.svelte";
-import SwissIndex from "@/src/components/svelte/SwissIndex.svelte";
-import ReadingProgressPill from "@/src/components/svelte/ReadingProgressPill.svelte";
-import ThemeSwitcher from "@/src/components/svelte/ThemeSwitcher.svelte";
-import Os9MotionControls from "@/src/components/svelte/Os9MotionControls.svelte";
+
+type WorldTheme = "cobalt" | "vermilion" | "viridian" | "limestone" | "carbon" | "yellow" | "plum";
 
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
   noIndex?: boolean;
+  world?: WorldTheme;
 }
 
-const { title, description = site.description, ogImage, noIndex = false } = Astro.props;
+const { title, description = site.description, ogImage, noIndex = false, world } = Astro.props;
 const fullTitle = title ? `${title} | ${site.title}` : site.title;
 const pathname = Astro.url.pathname;
 const canonicalUrl = `${site.url}${pathname}`;
 
-const NAV_ITEMS = [
-  { href: "/posts", label: "Posts" },
+function inferWorld(p: string): WorldTheme {
+  if (p.startsWith("/foods") || p.startsWith("/days") || p.startsWith("/this-week") || p.startsWith("/last-week") || /^\/\d{4}\/\d{2}\/\d{2}/.test(p)) return "vermilion";
+  if (p.startsWith("/weight")) return "viridian";
+  if (p.startsWith("/posts")) return "limestone";
+  if (p.startsWith("/oss")) return "carbon";
+  if (p.startsWith("/hire") || p.startsWith("/resume")) return "yellow";
+  if (p.startsWith("/about") || p.startsWith("/now")) return "plum";
+  return "cobalt";
+}
+
+const activeWorld: WorldTheme = world ?? inferWorld(pathname);
+
+const THEME_HEX: Record<WorldTheme, string> = {
+  cobalt: "#0b22c9",
+  vermilion: "#be2116",
+  viridian: "#04241a",
+  limestone: "#efe6d4",
+  carbon: "#0b0b0e",
+  yellow: "#f3d634",
+  plum: "#240933",
+};
+
+const DOCK_ITEMS = [
+  { href: "/", label: "Home" },
   { href: "/foods", label: "Foods" },
   { href: "/weight", label: "Weight" },
+  { href: "/posts", label: "Posts" },
   { href: "/oss", label: "OSS" },
-  { href: "/about", label: "About" },
-  { href: "/resume", label: "Resume" },
   { href: "/hire", label: "Hire" },
+  { href: "/about", label: "About" },
 ];
 
-const RAIL_ITEMS = [
-  { href: "/", code: "01", label: "Home" },
-  { href: "/posts", code: "02", label: "Writing" },
-  { href: "/foods", code: "03", label: "Foods" },
-  { href: "/weight", code: "04", label: "Weight" },
-  { href: "/oss", code: "05", label: "OSS" },
-  { href: "/about", code: "06", label: "About" },
-  { href: "/hire", code: "07", label: "Hire" },
-];
+function isDockActive(href: string, p: string): boolean {
+  if (href === "/") return p === "/";
+  if (href === "/foods") {
+    return p.startsWith("/foods") || p.startsWith("/days") || p.startsWith("/this-week") || p.startsWith("/last-week");
+  }
+  if (href === "/hire") return p.startsWith("/hire") || p.startsWith("/resume");
+  if (href === "/about") return p.startsWith("/about") || p.startsWith("/now");
+  return p === href || p.startsWith(`${href}/`);
+}
 
 const SPECULATION_RULES = JSON.stringify({
   prerender: [
@@ -58,19 +76,7 @@ const SPECULATION_RULES = JSON.stringify({
   ],
   prefetch: [
     {
-      urls: [
-        "/",
-        "/posts",
-        "/foods",
-        "/foods/latest",
-        "/days",
-        "/weight",
-        "/weight/avg-dieter",
-        "/oss",
-        "/about",
-        "/resume",
-        "/hire",
-      ],
+      urls: ["/", "/posts", "/foods", "/foods/latest", "/days", "/weight", "/weight/avg-dieter", "/oss", "/about", "/resume", "/hire"],
       eagerness: "eager",
     },
   ],
@@ -78,24 +84,11 @@ const SPECULATION_RULES = JSON.stringify({
 ---
 
 <!doctype html>
-<html lang="en" data-theme="crimson">
+<html lang="en" data-world={activeWorld}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#d61f1f" />
-    <meta name="color-scheme" content="light dark" />
-    <script is:inline>
-      (function () {
-        try {
-          var t = localStorage.getItem("mdht_theme");
-          if (t === "crimson" || t === "platinum" || t === "obsidian") {
-            document.documentElement.dataset.theme = t;
-            var m = document.querySelector('meta[name="theme-color"]');
-            if (m) m.setAttribute("content", t === "crimson" ? "#d61f1f" : t === "platinum" ? "#0a0a0c" : "#050507");
-          }
-        } catch (_) {}
-      })();
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content={THEME_HEX[activeWorld]} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
@@ -107,7 +100,7 @@ const SPECULATION_RULES = JSON.stringify({
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <meta property="og:title" content={fullTitle} />
@@ -121,197 +114,46 @@ const SPECULATION_RULES = JSON.stringify({
     <meta name="twitter:description" content={description} />
     <style is:global>
       :root {
-        --font-sans: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       }
     </style>
     <slot name="head" />
   </head>
   <body>
-    <!-- #006 Linear-Style Left Architectural Rail (Desktop >= 1240px) -->
-    <aside class="arch-rail no-print" aria-label="Architectural navigation rail">
-      <div class="arch-rail-top">
-        <a href="/" class="arch-rail-mark" aria-label="Home">M.</a>
-      </div>
+    <div class="e10-progress" id="mdht-scroll-progress" aria-hidden="true"></div>
 
-      <nav class="arch-rail-nav" aria-label="Quick routes">
-        {RAIL_ITEMS.map((item) => {
-          const active =
-            item.href === "/"
-              ? pathname === "/"
-              : pathname === item.href || pathname.startsWith(`${item.href}/`);
-          return (
-            <a
-              href={item.href}
-              class={`arch-rail-item ${active ? "is-active" : ""}`}
-              aria-current={active ? "page" : undefined}
-              aria-label={item.label}
-            >
-              <span>{item.code}</span>
-              <span class="arch-rail-tip">{item.label}</span>
-            </a>
-          );
-        })}
-      </nav>
+    <main class="e10-main">
+      <slot />
+    </main>
 
-      <div class="arch-rail-bot">
-        <button
-          type="button"
-          class="arch-rail-item"
-          data-open-search
-          aria-label="Search site"
-        >
-          <span>/</span>
-          <span class="arch-rail-tip">Search ⌘K</span>
-        </button>
-        <button
-          type="button"
-          class="arch-rail-item"
-          data-open-index
-          aria-label="Open Swiss Index"
-        >
-          <span>≡</span>
-          <span class="arch-rail-tip">Index (M)</span>
-        </button>
-      </div>
-    </aside>
+    <!-- Primary Edition 10 Floating Pit-Board Navigation Dock -->
+    <nav class="pit-dock no-print" aria-label="Main navigation">
+      {DOCK_ITEMS.map((item) => {
+        const active = isDockActive(item.href, pathname);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? "page" : undefined}
+            class={`pit-link ${active ? "on" : ""}`}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+      <span class="pit-sep" aria-hidden="true"></span>
+      <button
+        type="button"
+        class="pit-link"
+        data-open-search
+        aria-label="Search site"
+        style="color: var(--dock-accent);"
+      >
+        ⌘K
+      </button>
+    </nav>
 
-    <div class="page">
-      <!-- #005 Minimal Bar + #043 Scroll-Aware Smart-Hide Navbar -->
-      <header class="site-header" id="mdht-site-header">
-        <div class="container">
-          <div class="nav-shell">
-            <a class="logo" href="/">Mdht</a>
-            <nav class="nav-links" aria-label="Main navigation">
-              {NAV_ITEMS.map((item) => {
-                const active =
-                  pathname === item.href ||
-                  (item.href !== "/" && pathname.startsWith(`${item.href}/`));
-                const isHire = item.href === "/hire";
-                return (
-                  <a
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    class={`${active ? "is-active" : ""}${isHire ? " nav-hire" : ""}`.trim() || undefined}
-                  >
-                    {isHire && <span class="nav-hire-dot" aria-hidden="true" />}
-                    {item.label}
-                  </a>
-                );
-              })}
-            </nav>
-            <div class="nav-actions">
-              <ThemeSwitcher client:load />
-              <button
-                class="search-trigger"
-                type="button"
-                id="mdht-search-trigger"
-                data-open-search
-                aria-label="Search site"
-              >
-                <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5" />
-                  <path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                </svg>
-                <span class="search-label">Search</span>
-                <span class="search-keys">
-                  <kbd class="search-key">⌘</kbd>
-                  <kbd class="search-key">K</kbd>
-                </span>
-              </button>
-              <button
-                class="index-trigger"
-                type="button"
-                id="mdht-index-trigger"
-                data-open-index
-                aria-label="Open full-screen Swiss Index"
-              >
-                <span class="index-trigger-dots" aria-hidden="true">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-                <span>Index</span>
-              </button>
-            </div>
-          </div>
-        </div>
-        <div class="scroll-progress" id="mdht-scroll-progress" aria-hidden="true"></div>
-      </header>
-
-      <CommandPalette client:idle />
-      <SwissIndex pathname={pathname} client:idle />
-      <ReadingProgressPill client:idle />
-      <Os9MotionControls client:idle />
-
-      <main>
-        <slot />
-      </main>
-
-      <!-- #032 Monumental Full-Bleed Swiss Footer -->
-      <footer class="swiss-footer">
-        <div class="container">
-          <div class="sf-columns">
-            <div class="sf-brand-col">
-              <p class="footer-title">{site.title}</p>
-              <p class="footer-copy" style="margin: 0; color: var(--muted); font-size: 0.9rem; max-width: 34ch;">
-                Backend &amp; AI systems engineering — Go microservices, deterministic MCP servers, and public notebooks.
-              </p>
-              <p class="footer-status">
-                <span class="live-dot" aria-hidden="true"></span>
-                <span>Cairo · <span id="mdht-cairo-time">--:--</span> EET · Available for Go &amp; AI sprints</span>
-              </p>
-            </div>
-
-            <div>
-              <h3 class="sf-col-head">01 // Index</h3>
-              <ul class="sf-list">
-                <li><a href="/">Home</a></li>
-                <li><a href="/posts">Writing</a></li>
-                <li><a href="/oss">Open Source</a></li>
-                <li><a href="/about">About</a></li>
-                <li><a href="/resume">Resume</a></li>
-                <li><a href="/hire">Hire / Consulting</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 class="sf-col-head">02 // Live Logs</h3>
-              <ul class="sf-list">
-                <li><a href="/foods">Foods &amp; Macro Synth</a></li>
-                <li><a href="/foods/latest">Latest 7 Days</a></li>
-                <li><a href="/days">Daily Archive</a></li>
-                <li><a href="/weight">Weight Progress</a></li>
-                <li><a href="/now">/now</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 class="sf-col-head">03 // Protocols</h3>
-              <ul class="sf-list">
-                <li><a href="/api/mcp">MCP Endpoint (7 tools)</a></li>
-                <li><a href="/llms.txt">llms.txt</a></li>
-                <li><a href="/rss.xml">RSS Feed</a></li>
-                <li><a href={site.socials.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-                <li><a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="sf-monument-wrap" aria-hidden="true">
-            <p class="sf-monument">MDHT.ME</p>
-          </div>
-
-          <div class="os9-footer-voxel only-os9" id="mdht-os9-footer-voxel" aria-hidden="true">
-            <canvas width="960" height="170"></canvas>
-            <div class="os9-footer-lockup">MDHT.ME</div>
-          </div>
-
-          <div class="sf-bottom">
-            <span>Astro 5 · Svelte 5 · SW v16 Offline-First</span>
-            <span>Press / or ⌘K to search · Press M for Swiss Index</span>
-          </div>
-        </div>
-      </footer>
-    </div>
+    <CommandPalette client:idle />
 
     <script type="speculationrules" set:html={SPECULATION_RULES} />
     <script is:inline>
@@ -322,93 +164,21 @@ const SPECULATION_RULES = JSON.stringify({
           });
         });
 
-        document.querySelectorAll("[data-open-index]").forEach(function (el) {
-          el.addEventListener("click", function () {
-            window.dispatchEvent(new Event("swiss-index:toggle"));
-          });
-        });
-
-        // #043 Scroll-Aware Smart-Hide Navbar
-        var headerEl = document.getElementById("mdht-site-header");
-        if (headerEl) {
-          var lastY = window.scrollY;
-          var tickingNav = false;
-          var updateNav = function () {
-            tickingNav = false;
-            var y = window.scrollY;
-            if (y < 90 || y < lastY - 6) {
-              headerEl.classList.remove("is-hidden");
-            } else if (y > lastY + 10 && y > 120) {
-              headerEl.classList.add("is-hidden");
-            }
-            lastY = y;
+        var bar = document.getElementById("mdht-scroll-progress");
+        if (bar) {
+          var tick = false;
+          var updateBar = function () {
+            tick = false;
+            var max = document.documentElement.scrollHeight - window.innerHeight;
+            var pct = max > 40 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            bar.style.transform = "scaleX(" + pct.toFixed(4) + ")";
           };
           window.addEventListener("scroll", function () {
-            if (!tickingNav) {
-              tickingNav = true;
-              requestAnimationFrame(updateNav);
-            }
+            if (!tick) { tick = true; requestAnimationFrame(updateBar); }
           }, { passive: true });
-          headerEl.addEventListener("focusin", function () {
-            headerEl.classList.remove("is-hidden");
-          });
+          updateBar();
         }
 
-        // Live Cairo local clock in footer (0 layout shift, tabular-nums)
-        var clockEl = document.getElementById("mdht-cairo-time");
-        if (clockEl) {
-          var fmtClock = function () {
-            try {
-              clockEl.textContent = new Intl.DateTimeFormat("en-GB", {
-                timeZone: "Africa/Cairo",
-                hour: "2-digit",
-                minute: "2-digit",
-                hour12: false,
-              }).format(new Date());
-            } catch (_) {}
-          };
-          fmtClock();
-          setInterval(fmtClock, 30000);
-        }
-
-        // Pointer-tracking specular spotlight on desktop cards (zero layout shift, disabled on touch)
-        if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-          var SPOT_SEL = ".spotlight-card, .oss-repo, .fl-day-card, .ad-card, .wv-instrument, .fl-sankey-shell";
-          var lastCard = null;
-          document.addEventListener("pointermove", function (e) {
-            var card = e.target instanceof Element ? e.target.closest(SPOT_SEL) : null;
-            if (lastCard && lastCard !== card) {
-              lastCard.style.removeProperty("--mx");
-              lastCard.style.removeProperty("--my");
-            }
-            if (card) {
-              var rect = card.getBoundingClientRect();
-              card.style.setProperty("--mx", (e.clientX - rect.left).toFixed(0) + "px");
-              card.style.setProperty("--my", (e.clientY - rect.top).toFixed(0) + "px");
-            }
-            lastCard = card;
-          }, { passive: true });
-        }
-
-        // Scroll-progress hairline fallback for browsers without native CSS scroll-driven animations
-        if (!(window.CSS && CSS.supports && CSS.supports("animation-timeline", "scroll()"))) {
-          var bar = document.getElementById("mdht-scroll-progress");
-          if (bar) {
-            var tick = false;
-            var updateBar = function () {
-              tick = false;
-              var max = document.documentElement.scrollHeight - window.innerHeight;
-              var pct = max > 40 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-              bar.style.transform = "scaleX(" + pct.toFixed(4) + ")";
-            };
-            window.addEventListener("scroll", function () {
-              if (!tick) { tick = true; requestAnimationFrame(updateBar); }
-            }, { passive: true });
-            updateBar();
-          }
-        }
-
-        // Delegate copy-code buttons in server-rendered articles (0 framework JS!)
         document.addEventListener("click", function (e) {
           var t = e.target;
           if (!(t instanceof Element)) return;
@@ -469,7 +239,6 @@ const SPECULATION_RULES = JSON.stringify({
           } catch (_) {}
         }
 
-        // Hover prewarm into SW cache (35ms intent) + Mousedown instant navigation (~100ms head-start!)
         var hoverTimer = null;
         var resolveSafeLink = function (target) {
           if (!(target instanceof Element)) return null;
@@ -491,35 +260,6 @@ const SPECULATION_RULES = JSON.stringify({
             if (w) w.postMessage({ type: "PREWARM", urls: [a.pathname + a.search] });
           }, 35);
         }, { passive: true });
-
-        document.addEventListener("mousedown", function (e) {
-          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
-          var a = resolveSafeLink(e.target);
-          if (!a) return;
-          if (a.pathname + a.search === location.pathname + location.search) return;
-          location.assign(a.href);
-        });
-
-        window.__mdhtPerf = async function () {
-          var nav = performance.getEntriesByType("navigation")[0];
-          var swStats = null;
-          var w = (swReg && swReg.active) || (navigator.serviceWorker && navigator.serviceWorker.controller);
-          if (w) {
-            swStats = await new Promise(function (resolve) {
-              var mc = new MessageChannel();
-              mc.port1.onmessage = function (ev) { resolve(ev.data); };
-              setTimeout(function () { resolve(null); }, 800);
-              w.postMessage({ type: "STATS" }, [mc.port2]);
-            });
-          }
-          return {
-            engine: "Astro 5 + Svelte 5 + Bun",
-            prerendered: Boolean(nav && nav.activationStart > 0),
-            ttfbMs: nav ? Math.round(nav.responseStart - nav.requestStart) : null,
-            domInteractiveMs: nav ? Math.round(nav.domInteractive) : null,
-            sw: swStats
-          };
-        };
       })();
     </script>
   </body>
