@@ -3,69 +3,70 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>10 · المائدة — Thermal Cairo Receipt & Physics Gravity Jar | mdht.me</title>
+<title>10 · المائدة — Thermal Cairo Receipt & Glass Macro Physics Jar | mdht.me</title>
 <link rel="stylesheet" href="./lando.css" />
 <style>
-  :root { --bg: #c42318; --ink: #fdf6ea; --muted: #ffd8cc; --accent: #ffe066; --accent-ink: #290704; --line: rgba(255,224,102,0.32); }
+  :root { --bg: #c42318; --ink: #fdf6ea; --muted: #ffd8cc; --accent: #ffe066; --accent-ink: #290704; --line: rgba(255,224,102,0.34); }
 
-  /* SPLIT BRUTALIST STUDIO: REAL SERRATED THERMAL RECEIPT ON LEFT + RIGID-BODY GRAVITY PHYSICS JAR ON RIGHT! */
   .kitchen-grid {
     min-height: 100svh; max-width: 1340px; margin: 0 auto;
-    padding: 28px 28px 96px;
-    display: grid; grid-template-columns: 440px 1fr; gap: 32px; align-items: start;
+    padding: 24px 28px 116px;
+    display: grid; grid-template-columns: 430px 1fr; gap: 30px; align-items: start;
   }
 
-  /* Physical Serrated Thermal Butcher/Kitchen Receipt */
+  .mob-tabs { display: none; gap: 8px; margin-bottom: 14px; }
+  .mob-tabs button { flex: 1; }
+
   .receipt-col { display: flex; flex-direction: column; gap: 14px; }
   .day-pills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
   .day-pills::-webkit-scrollbar { display: none; }
-  .dp { flex: 0 0 auto; background: rgba(0,0,0,0.28); border: 1.5px solid var(--line); color: var(--ink); padding: 6px 10px; font: inherit; font-size: 9.5px; font-weight: 700; cursor: pointer; }
+  .dp { flex: 0 0 auto; background: rgba(0,0,0,0.30); border: 1.5px solid var(--line); color: var(--ink); padding: 6px 10px; font: inherit; font-size: 9.5px; font-weight: 700; cursor: pointer; }
   .dp.on, .dp:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
   .receipt {
-    background: #f8f2e4; color: #16120e; padding: 26px 24px 32px;
+    background: #f8f2e4; color: #16120e; padding: 24px 22px 30px;
     box-shadow: 0 22px 50px rgba(0,0,0,0.42);
-    position: relative;
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), 96% 100%, 92% calc(100% - 10px), 88% 100%, 84% calc(100% - 10px), 80% 100%, 76% calc(100% - 10px), 72% 100%, 68% calc(100% - 10px), 64% 100%, 60% calc(100% - 10px), 56% 100%, 52% calc(100% - 10px), 48% 100%, 44% calc(100% - 10px), 40% 100%, 36% calc(100% - 10px), 32% 100%, 28% calc(100% - 10px), 24% 100%, 20% calc(100% - 10px), 16% 100%, 12% calc(100% - 10px), 8% 100%, 4% calc(100% - 10px), 0 100%);
   }
-  .rc-head { text-align: center; border-bottom: 2px dashed #16120e; padding-bottom: 14px; margin-bottom: 14px; }
-  .rc-ar { font-family: 'Amiri', serif; font-size: 28px; font-weight: 700; color: #b82218; }
+  .rc-head { text-align: center; border-bottom: 2px dashed #16120e; padding-bottom: 12px; margin-bottom: 12px; }
+  .rc-ar { font-family: 'Amiri', serif; font-size: 27px; font-weight: 700; color: #b82218; line-height: 1.45; }
   .rc-sub { font-size: 10px; letter-spacing: 0.16em; margin-top: 2px; }
-  .rc-line { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px dotted rgba(22,18,14,0.28); font-size: 11.5px; }
+  .rc-line { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px dotted rgba(22,18,14,0.28); font-size: 11.5px; }
   .rc-line strong { font-weight: 700; display: block; font-size: 12px; }
-  .rc-totals { margin-top: 14px; padding-top: 12px; border-top: 2px dashed #16120e; display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; }
+  .rc-totals { margin-top: 12px; padding-top: 10px; border-top: 2px dashed #16120e; display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; }
   .barcode {
-    height: 36px; margin-top: 16px;
+    height: 32px; margin-top: 14px;
     background: repeating-linear-gradient(90deg, #16120e 0 3px, transparent 3px 5px, #16120e 5px 6px, transparent 6px 9px, #16120e 9px 13px, transparent 13px 16px);
   }
 
-  /* RIGHT SIDE: Interactive 2D Gravity Physics Jar where Meals Drop & Bounce! */
-  .jar-panel {
-    display: flex; flex-direction: column; gap: 14px; height: 100%;
-  }
-  .jar-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+  .jar-panel { display: flex; flex-direction: column; gap: 14px; }
+  .jar-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
   .jar-stage {
-    width: 100%; height: 540px; background: #140808;
+    width: 100%; height: 540px; background: #120707;
     border: 3px solid var(--accent); position: relative; overflow: hidden; cursor: grab;
   }
   .jar-stage:active { cursor: grabbing; }
   .jar-stage canvas { width: 100%; height: 100%; display: block; }
-  .jar-cap {
-    position: absolute; top: 14%; left: 0; right: 0; border-top: 2px dashed rgba(255,224,102,0.55);
-    padding: 4px 12px; font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 0.14em; pointer-events: none;
-  }
 
   @media (max-width: 960px) {
-    .kitchen-grid { grid-template-columns: 1fr; padding: 18px 14px 86px; }
-    .jar-stage { height: 390px; }
+    .kitchen-grid { grid-template-columns: 1fr; padding: 16px 14px 106px; gap: 16px; }
+    .mob-tabs { display: flex; }
+    .kitchen-grid.show-jar .receipt-col { display: none; }
+    .kitchen-grid.show-rc .jar-panel { display: none; }
+    .jar-stage { height: 430px; }
   }
 </style>
 </head>
 <body>
-<main class="kitchen-grid">
+<main class="kitchen-grid show-jar" id="kgrid">
+  <div class="mob-tabs">
+    <button class="k-btn solid" id="tab-jar" type="button">⚗ Physics Jar</button>
+    <button class="k-btn" id="tab-rc" type="button">🧾 Thermal Receipt</button>
+  </div>
+
   <section class="receipt-col">
     <div class="day-pills" id="dpills"></div>
-    <div class="receipt" id="receipt-el">
+    <div class="receipt">
       <div class="rc-head">
         <div class="rc-ar" lang="ar"><bdi dir="rtl">مَطْبَخُ القَاهِرَةِ — المَائِدَة</bdi></div>
         <div class="rc-sub" id="rc-date">CAIRO LIVE LEDGER · 2027-01-01</div>
@@ -87,19 +88,18 @@
   <section class="jar-panel">
     <div class="jar-head">
       <div>
-        <div style="font-size:10px;font-weight:700;letter-spacing:0.18em;color:var(--accent)">INTERACTIVE GRAVITY PHYSICS JAR · DRAG &amp; TOSS MEAL BLOCKS</div>
-        <h1 class="k-disp" style="font-size:clamp(30px,4.5vw,58px);margin-top:4px">DROP YOUR MACROS.</h1>
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.18em;color:var(--accent)">APOTHECARY GRAVITY JAR · DRAG &amp; TOSS MEALS</div>
+        <h1 class="k-disp" style="font-size:clamp(28px,4.2vw,54px);margin-top:4px">DROP YOUR MACROS.</h1>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="k-btn solid" id="drop-egg" type="button">+ Drop Egg</button>
-        <button class="k-btn" id="drop-chk" type="button">+ Drop Chicken</button>
-        <button class="k-btn" id="shake-jar" type="button">⚡ Shake Jar</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="k-btn solid" id="drop-egg" type="button">+ Egg</button>
+        <button class="k-btn" id="drop-chk" type="button">+ Chicken</button>
+        <button class="k-btn" id="shake-jar" type="button">⚡ Shake</button>
       </div>
     </div>
 
-    <div class="jar-stage" id="jar-box">
+    <div class="jar-stage">
       <canvas id="phy"></canvas>
-      <div class="jar-cap">1,700 KCAL CEILING LINE — DRAG OR THROW ANY BLOCK</div>
     </div>
   </section>
 </main>
@@ -110,10 +110,20 @@ import { loadFoods, playTone } from "../shared/site-data.js";
 
 mountPitDock("foods", "../07/foods.html");
 
+const grid = document.getElementById("kgrid");
+document.getElementById("tab-jar").addEventListener("click", () => {
+  grid.classList.add("show-jar"); grid.classList.remove("show-rc");
+  document.getElementById("tab-jar").classList.add("solid"); document.getElementById("tab-rc").classList.remove("solid");
+});
+document.getElementById("tab-rc").addEventListener("click", () => {
+  grid.classList.add("show-rc"); grid.classList.remove("show-jar");
+  document.getElementById("tab-rc").classList.add("solid"); document.getElementById("tab-jar").classList.remove("solid");
+});
+
 const data = await loadFoods();
 const days = (data.days || []).slice(0, 7);
 
-// Lightweight 60fps Rigid-Body Box Physics Engine (Gravity, Elastic Bounce, Floor/Wall/Block Collisions, Pointer Toss!)
+// Rigid-Body Apothecary Glass Jar Physics (ZERO Clipped Text — Auto-Fitted via ctx.measureText!)
 const cv = document.getElementById("phy");
 const ctx = cv.getContext("2d");
 let W = 600, H = 540, blocks = [], drag = null, dragOff = { x: 0, y: 0 }, lastP = { x: 0, y: 0 };
@@ -128,69 +138,116 @@ function resizeJar() {
 new ResizeObserver(resizeJar).observe(cv.parentElement);
 resizeJar();
 
-const COLORS = ["#ffe066", "#5effa9", "#f8f2e4", "#ff8474", "#4cd3e0"];
+function fitText(str, maxW, font) {
+  ctx.font = font;
+  if (ctx.measureText(str).width <= maxW) return str;
+  let s = str;
+  while (s.length > 3 && ctx.measureText(s + "…").width > maxW) s = s.slice(0, -1);
+  return s + "…";
+}
+
+const COLORS = ["#ffe066", "#5effa9", "#f8f2e4", "#ff8d7a", "#66e2f2"];
 function spawnBlock(title, kcal, prot, idx = 0) {
-  const bw = Math.max(115, Math.min(230, 95 + (kcal || 120) * 0.2));
-  const bh = Math.max(52, Math.min(96, 44 + (kcal || 120) * 0.085));
+  const kStr = `${Math.round(kcal || 0)} KCAL · ${Math.round(prot || 0)}G P`;
+  ctx.font = "900 13px 'Inter', sans-serif";
+  const minW = Math.max(176, Math.ceil(ctx.measureText(kStr).width) + 26);
+  const bw = Math.min(W - 70, Math.max(minW, 165 + (kcal || 100) * 0.14));
+  const bh = Math.max(58, Math.min(82, 54 + (kcal || 100) * 0.055));
   blocks.push({
-    x: 40 + Math.random() * Math.max(60, W - bw - 80),
-    y: 40 + (idx * -70),
-    vx: (Math.random() - 0.5) * 4,
-    vy: 1 + Math.random() * 2,
+    x: 42 + Math.random() * Math.max(20, W - bw - 84),
+    y: 70 + idx * -72,
+    vx: (Math.random() - 0.5) * 3.5, vy: 1.5,
     w: bw, h: bh,
-    title: title.slice(0, 22),
-    kcal: Math.round(kcal || 0),
-    prot: Math.round(prot || 0),
+    title: String(title || "Meal"),
+    kStr,
     col: COLORS[blocks.length % COLORS.length]
   });
 }
 
-function stepPhysics() {
-  ctx.fillStyle = "#140808"; ctx.fillRect(0, 0, W, H);
-  // Subtle blueprint grid inside jar
-  ctx.strokeStyle = "rgba(255,224,102,0.07)"; ctx.lineWidth = 1;
-  for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-  for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+function drawJarFrame() {
+  const padL = 24, padR = 24, neckY = 48, botY = H - 16;
+  // Glass Apothecary Jar Silhouette + Diagonal Specular Highlight + Kcal Graduation Ticks
+  ctx.strokeStyle = "rgba(255, 224, 102, 0.42)"; ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(W * 0.28, 12); ctx.lineTo(W * 0.72, 12); // Jar Rim
+  ctx.moveTo(W * 0.30, 12); ctx.lineTo(W * 0.30, neckY);
+  ctx.quadraticCurveTo(padL, neckY + 12, padL, neckY + 42);
+  ctx.lineTo(padL, botY - 14);
+  ctx.quadraticCurveTo(padL, botY, padL + 16, botY);
+  ctx.lineTo(W - padR - 16, botY);
+  ctx.quadraticCurveTo(W - padR, botY, W - padR, botY - 14);
+  ctx.lineTo(W - padR, neckY + 42);
+  ctx.quadraticCurveTo(W - padR, neckY + 12, W * 0.70, neckY);
+  ctx.lineTo(W * 0.70, 12);
+  ctx.stroke();
 
+  // Left Glass Specular Sheen
+  const sheen = ctx.createLinearGradient(padL + 10, neckY, padL + 36, botY);
+  sheen.addColorStop(0, "rgba(255,255,255,0.09)");
+  sheen.addColorStop(1, "rgba(255,255,255,0.01)");
+  ctx.fillStyle = sheen;
+  ctx.fillRect(padL + 10, neckY + 48, 16, botY - neckY - 70);
+
+  // Right Side Calibration Scale (1,700 KCAL CEILING -> 500 KCAL)
+  const ticks = [{ y: 0.22, lbl: "1,700 KCAL CAP" }, { y: 0.50, lbl: "1,100" }, { y: 0.78, lbl: "500" }];
+  ticks.forEach((t, idx) => {
+    const ty = H * t.y;
+    ctx.strokeStyle = idx === 0 ? "rgba(255,224,102,0.58)" : "rgba(255,224,102,0.22)";
+    ctx.setLineDash(idx === 0 ? [6, 5] : []);
+    ctx.beginPath(); ctx.moveTo(padL + 6, ty); ctx.lineTo(W - padR - 6, ty); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = idx === 0 ? "#ffe066" : "rgba(255,224,102,0.55)";
+    ctx.font = "700 9.5px 'IBM Plex Mono', monospace";
+    ctx.fillText(t.lbl, padL + 12, ty - 6);
+  });
+}
+
+function stepPhysics() {
+  ctx.fillStyle = "#120707"; ctx.fillRect(0, 0, W, H);
+  drawJarFrame();
+
+  const minX = 30, maxX = W - 30, floorY = H - 22;
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
     if (b !== drag) {
-      b.vy += 0.42;
-      b.x += b.vx; b.y += b.vy;
-      b.vx *= 0.992;
-      if (b.x < 8) { b.x = 8; b.vx = Math.abs(b.vx) * 0.65; }
-      if (b.x + b.w > W - 8) { b.x = W - 8 - b.w; b.vx = -Math.abs(b.vx) * 0.65; }
-      if (b.y + b.h > H - 8) { b.y = H - 8 - b.h; b.vy = -Math.abs(b.vy) * 0.45; b.vx *= 0.88; }
+      b.vy += 0.44; b.x += b.vx; b.y += b.vy; b.vx *= 0.99;
+      if (b.x < minX) { b.x = minX; b.vx = Math.abs(b.vx) * 0.6; }
+      if (b.x + b.w > maxX) { b.x = maxX - b.w; b.vx = -Math.abs(b.vx) * 0.6; }
+      if (b.y + b.h > floorY) { b.y = floorY - b.h; b.vy = -Math.abs(b.vy) * 0.42; b.vx *= 0.86; }
     }
-    // Simple AABB separation against other blocks
     for (let j = i + 1; j < blocks.length; j++) {
       const o = blocks[j];
       const ox = Math.min(b.x + b.w, o.x + o.w) - Math.max(b.x, o.x);
       const oy = Math.min(b.y + b.h, o.y + o.h) - Math.max(b.y, o.y);
       if (ox > 0 && oy > 0) {
         if (oy < ox) {
-          const dir = b.y < o.y ? -1 : 1;
-          if (b !== drag) { b.y += dir * oy * 0.5; b.vy *= -0.35; }
-          if (o !== drag) { o.y -= dir * oy * 0.5; o.vy *= -0.35; }
+          const d = b.y < o.y ? -1 : 1;
+          if (b !== drag) { b.y += d * oy * 0.5; b.vy *= -0.3; }
+          if (o !== drag) { o.y -= d * oy * 0.5; o.vy *= -0.3; }
         } else {
-          const dir = b.x < o.x ? -1 : 1;
-          if (b !== drag) { b.x += dir * ox * 0.5; b.vx *= -0.4; }
-          if (o !== drag) { o.x -= dir * ox * 0.5; o.vx *= -0.4; }
+          const d = b.x < o.x ? -1 : 1;
+          if (b !== drag) { b.x += d * ox * 0.5; b.vx *= -0.35; }
+          if (o !== drag) { o.x -= d * ox * 0.5; o.vx *= -0.35; }
         }
       }
     }
 
-    // Draw brutalist typographic macro block
+    // Draw razor-sharp macro capsule block with 100% auto-fitted text (ZERO clipping!)
     ctx.fillStyle = b.col;
     ctx.fillRect(b.x, b.y, b.w, b.h);
-    ctx.strokeStyle = "#140808"; ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#120707"; ctx.lineWidth = 2.5;
     ctx.strokeRect(b.x, b.y, b.w, b.h);
 
-    ctx.fillStyle = "#140808";
-    ctx.font = "700 11px 'IBM Plex Mono', monospace";
-    ctx.fillText(b.title.toUpperCase(), b.x + 10, b.y + 22);
-    ctx.font = "900 16px 'Inter', sans-serif";
-    ctx.fillText(`${b.kcal} KCAL · ${b.prot}G P`, b.x + 10, b.y + b.h - 12);
+    ctx.fillStyle = "#120707";
+    const tFont = "700 10.5px 'IBM Plex Mono', monospace";
+    const fitTitle = fitText(b.title.toUpperCase(), b.w - 20, tFont);
+    ctx.font = tFont;
+    ctx.fillText(fitTitle, b.x + 10, b.y + 22);
+
+    const kFont = "900 13.5px 'Inter', sans-serif";
+    const fitK = fitText(b.kStr, b.w - 20, kFont);
+    ctx.font = kFont;
+    ctx.fillText(fitK, b.x + 10, b.y + b.h - 13);
   }
   requestAnimationFrame(stepPhysics);
 }
@@ -235,8 +292,7 @@ function renderDay(idx) {
   items.forEach((it, i) => spawnBlock(it.title, it.calories, it.protein_g, i));
 }
 
-document.getElementById("dpills").innerHTML = days.map((d, i) =>
-  `<button class="dp ${i===0?'on':''}" type="button" data-i="${i}">${d.date}</button>`).join("");
+document.getElementById("dpills").innerHTML = days.map((d, i) => `<button class="dp ${i===0?'on':''}" type="button" data-i="${i}">${d.date}</button>`).join("");
 document.querySelectorAll(".dp").forEach(b => b.addEventListener("click", () => renderDay(+b.dataset.i)));
 renderDay(0);
 
@@ -246,12 +302,9 @@ document.getElementById("shake-jar").addEventListener("click", () => {
   blocks.forEach(b => { b.vy = -12 - Math.random() * 8; b.vx = (Math.random() - 0.5) * 18; });
   playTone(220, 0.22, "sawtooth", 0.05);
 });
-
-// Pure Canvas PNG Receipt Exporter!
 document.getElementById("dl-png").addEventListener("click", () => {
   const c = document.createElement("canvas"); c.width = 720; c.height = 880;
-  const g = c.getContext("2d");
-  g.fillStyle = "#f8f2e4"; g.fillRect(0, 0, 720, 880);
+  const g = c.getContext("2d"); g.fillStyle = "#f8f2e4"; g.fillRect(0, 0, 720, 880);
   g.fillStyle = "#b82218"; g.font = "bold 32px serif"; g.fillText("CAIRO KITCHEN · AL-MAIDAH", 40, 70);
   g.fillStyle = "#16120e"; g.font = "bold 18px monospace"; g.fillText(`DATE: ${curDay.date} · MDHT.ME/FOODS`, 40, 110);
   let y = 170;

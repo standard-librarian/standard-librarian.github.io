@@ -1,4 +1,4 @@
-/* Edition 10 — BRUTALIST KINETIC MANṬIQ ENGINE (Zero Top Navbar · Floating Pit-Board Dock · Radical Per-Page Architectures) */
+/* Edition 10 — BRUTALIST KINETIC MANṬIQ ENGINE (Zero Pit-Dock Clipping · Zero Overlap · 7 Radically Unique Worlds) */
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@800;900&display=swap');
 
 :root {
@@ -7,7 +7,7 @@
   --muted: #cedbff;
   --accent: #ffe033;
   --accent-ink: #0b1138;
-  --line: rgba(255, 255, 255, 0.25);
+  --line: rgba(255, 255, 255, 0.26);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -18,36 +18,37 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Signature Kinetic Bottom Pit-Board Navigation Dock (100% Different from Edition 07!) */
+/* Signature Kinetic Bottom Pit-Board Dock — 100% Fits Inside 390–428px Mobile With ZERO Clipping! */
 .pit-dock {
-  position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 80;
-  display: flex; align-items: center; gap: 4px; padding: 6px;
-  background: rgba(8, 8, 10, 0.90); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 80;
+  display: flex; align-items: center; justify-content: center; gap: 3px; padding: 5px 6px;
+  background: rgba(8, 8, 10, 0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   border: 2px solid var(--accent);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.48);
-  max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.52);
+  max-width: calc(100vw - 16px);
 }
-.pit-dock::-webkit-scrollbar { display: none; }
 .pit-link {
-  color: #d8d4ca; text-decoration: none; padding: 7px 11px;
-  font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: #dedad0; text-decoration: none; padding: 7px 10px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
   white-space: nowrap; transition: background .15s, color .15s;
 }
 .pit-link:hover { color: var(--accent); }
 .pit-link.on { background: var(--accent); color: var(--accent-ink); }
-.pit-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.22); margin: 0 4px; flex: 0 0 auto; }
+.pit-sep { width: 1px; height: 16px; background: rgba(255,255,255,0.24); margin: 0 3px; flex: 0 0 auto; }
 
 .k-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   border: 2px solid var(--accent); color: var(--accent); background: transparent;
-  padding: 10px 16px; font: inherit; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
-  text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all .15s;
+  padding: 10px 15px; font: inherit; font-size: 10.5px; font-weight: 700; letter-spacing: 0.13em;
+  text-transform: uppercase; text-decoration: none; cursor: pointer; white-space: nowrap; transition: all .15s;
 }
 .k-btn:hover, .k-btn.solid { background: var(--accent); color: var(--accent-ink); }
-.k-ar { font-family: 'Amiri', serif; line-height: 1.48; text-align: left; }
+.k-ar { font-family: 'Amiri', serif; line-height: 1.56; text-align: left; }
 .k-disp { font-family: 'Inter', -apple-system, sans-serif; font-weight: 900; letter-spacing: -0.045em; line-height: 0.92; text-transform: uppercase; }
 
 @media (max-width: 680px) {
-  .pit-dock { bottom: 10px; padding: 5px; gap: 2px; }
-  .pit-link { padding: 7px 8px; font-size: 9px; letter-spacing: 0.08em; }
+  .pit-dock { bottom: 10px; padding: 4px 5px; gap: 1px; width: calc(100vw - 16px); justify-content: space-between; }
+  .pit-link { padding: 6px 4px; font-size: 8px; letter-spacing: 0.03em; }
+  .pit-sep { margin: 0 1px; height: 12px; }
+  .pit-prefix { display: none; }
 }

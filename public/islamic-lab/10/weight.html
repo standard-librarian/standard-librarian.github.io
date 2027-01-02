@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>10 · الميزان — F1 Telemetry Split-Flap & 48-Week Laser Race | mdht.me</title>
+<title>10 · الميزان — F1 Telemetry Dual-Trace Laser Race | mdht.me</title>
 <link rel="stylesheet" href="./lando.css" />
 <style>
   :root { --bg: #04241a; --ink: #f4fcf8; --muted: #a6dfc5; --accent: #5effa9; --accent-ink: #031f16; --line: rgba(94,255,169,0.28); }
@@ -12,51 +12,44 @@
 
   .pit-wrap {
     position: relative; z-index: 5; max-width: 1320px; margin: 0 auto;
-    padding: 28px 28px 96px; display: flex; flex-direction: column; gap: 22px;
+    padding: 26px 28px 114px; display: flex; flex-direction: column; gap: 20px;
   }
 
-  /* Mechanical Split-Flap Telemetry Board */
-  .flap-board {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
-  }
+  .flap-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .flap-unit {
-    background: rgba(3, 20, 15, 0.86); border: 2px solid var(--accent);
-    padding: 20px 22px; backdrop-filter: blur(12px);
-    position: relative;
+    background: rgba(3, 20, 15, 0.88); border: 2px solid var(--accent);
+    padding: 18px 20px; backdrop-filter: blur(12px); position: relative;
   }
-  .flap-unit::after {
-    content: ""; position: absolute; left: 0; right: 0; top: 54%; height: 2px;
-    background: rgba(0,0,0,0.65); pointer-events: none;
-  }
-  .fl-k { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; color: var(--muted); }
+  .flap-unit::after { content: ""; position: absolute; left: 0; right: 0; top: 54%; height: 2px; background: rgba(0,0,0,0.62); pointer-events: none; }
+  .fl-k { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: var(--muted); }
   .fl-v {
-    font-family: 'Inter', sans-serif; font-weight: 900; font-size: clamp(38px, 5.2vw, 72px);
+    font-family: 'Inter', sans-serif; font-weight: 900; font-size: clamp(34px, 4.8vw, 66px);
     color: var(--accent); letter-spacing: -0.04em; line-height: 1.02; margin-top: 6px; font-variant-numeric: tabular-nums;
   }
   .fl-sub { font-size: 10px; color: var(--ink); margin-top: 6px; letter-spacing: 0.12em; }
 
-  /* Head-to-Head 48-Week F1 Laser Race Circuit */
+  /* REAL ANIMATED DUAL-TRACE F1 TELEMETRY LASER CHART (Killed the 49 colliding W0..W48 pixel soup!) */
   .race-box {
-    background: rgba(3, 20, 15, 0.88); border: 2px solid var(--line); padding: 24px; backdrop-filter: blur(14px);
+    background: rgba(3, 20, 15, 0.90); border: 2px solid var(--line); padding: 22px 24px; backdrop-filter: blur(14px);
   }
-  .race-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
-  .lane { margin: 16px 0; }
-  .lane-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; margin-bottom: 7px; }
-  .track { height: 28px; background: rgba(255,255,255,0.08); border: 1px solid var(--line); position: relative; overflow: hidden; }
-  .bar-you { height: 100%; background: linear-gradient(90deg, #1b9963, #5effa9); transition: width .12s linear; }
-  .bar-avg { height: 100%; background: linear-gradient(90deg, #a67617, #ffd966); transition: width .12s linear; }
+  .race-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  svg#f1-chart { width: 100%; height: 240px; display: block; overflow: visible; }
 
-  .sector-row { display: flex; gap: 5px; margin-top: 18px; overflow-x: auto; padding-bottom: 4px; }
+  /* 8 Clean Milestone Sectors (ZERO Overlapping Labels on Desktop OR Mobile!) */
+  .sector-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-top: 16px; }
   .sec-btn {
-    flex: 1; min-width: 26px; height: 34px; border: 1px solid var(--line); background: rgba(255,255,255,0.05);
-    color: var(--muted); font: inherit; font-size: 9px; font-weight: 700; cursor: pointer;
+    border: 1.5px solid var(--line); background: rgba(255,255,255,0.04);
+    color: var(--muted); padding: 8px 4px; font: inherit; font-size: 9.5px; font-weight: 700; cursor: pointer;
+    text-align: center;
   }
-  .sec-btn.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .sec-btn.on, .sec-btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
   @media (max-width: 820px) {
-    .pit-wrap { padding: 18px 14px 86px; }
+    .pit-wrap { padding: 18px 14px 104px; gap: 14px; }
     .flap-board { grid-template-columns: 1fr; gap: 10px; }
-    .fl-v { font-size: 46px; }
+    .fl-v { font-size: 42px; }
+    svg#f1-chart { height: 190px; }
+    .sector-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 </style>
 </head>
@@ -66,10 +59,10 @@
 <main class="pit-wrap">
   <header style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap">
     <div>
-      <div style="font-size:10.5px;font-weight:700;letter-spacing:0.2em;color:var(--accent)">F1 SHIFT-INVARIANT TELEMETRY · ZERO ABSOLUTE WEIGHTS</div>
-      <div class="k-ar" style="font-size:clamp(26px,3.6vw,46px);color:#ffd966;margin-top:4px" lang="ar"><bdi dir="rtl">سِبَاقُ الثَّبَاتِ — ثَمَانٍ وَأَرْبَعُونَ أُسْبُوعًا</bdi></div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.18em;color:var(--accent);line-height:1.5">F1 SHIFT-INVARIANT TELEMETRY · ZERO ABSOLUTE WEIGHTS</div>
+      <div class="k-ar" style="font-size:clamp(24px,3.4vw,44px);color:#ffd966;margin-top:14px" lang="ar"><bdi dir="rtl">سِبَاقُ الثَّبَاتِ — ثَمَانٍ وَأَرْبَعُونَ أُسْبُوعًا</bdi></div>
     </div>
-    <a class="k-btn" href="/weight/avg-dieter">Full Avg-Dieter Study ↗</a>
+    <a class="k-btn" href="/weight/avg-dieter">Avg-Dieter Study ↗</a>
   </header>
 
   <section class="flap-board">
@@ -93,22 +86,14 @@
   <section class="race-box">
     <div class="race-head">
       <div>
-        <div style="font-size:10.5px;font-weight:700;letter-spacing:0.16em;color:var(--accent)">HEAD-TO-HEAD 48-WEEK TELEMETRY RACE</div>
-        <div style="font-size:11px;color:var(--muted);margin-top:3px">PRESS RACE TO WATCH YOUR DESCENT LAP THE CLINICAL AVG DIETER LIVE</div>
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:0.16em;color:var(--accent)">DUAL-TRACE 48-WEEK TELEMETRY CIRCUIT</div>
+        <div style="font-size:10.5px;color:var(--muted);margin-top:3px">GREEN: YOUR REAL DESCENT · GOLD: CLINICAL AVG DIETER (−11.5 KG)</div>
       </div>
       <button class="k-btn solid" id="race-btn" type="button">▶ RACE 48 WEEKS</button>
     </div>
 
-    <div class="lane">
-      <div class="lane-top"><span>YOU · MEDHAT (SHIFT-INVARIANT)</span><span id="l-you" style="color:var(--accent)" dir="ltr">−37.2 kg</span></div>
-      <div class="track"><div class="bar-you" id="b-you" style="width:90%"></div></div>
-    </div>
-    <div class="lane">
-      <div class="lane-top"><span style="color:#ffd966">CLINICAL AVG DIETER BENCHMARK</span><span id="l-avg" style="color:#ffd966" dir="ltr">−11.5 kg</span></div>
-      <div class="track"><div class="bar-avg" id="b-avg" style="width:28%"></div></div>
-    </div>
-
-    <div class="sector-row" id="sectors"></div>
+    <svg id="f1-chart" viewBox="0 0 920 240" preserveAspectRatio="none"></svg>
+    <div class="sector-grid" id="sectors"></div>
   </section>
 </main>
 
@@ -118,40 +103,64 @@ import { mountShader } from "../shared/gl-shaders.js";
 import { loadWeights, playTone } from "../shared/site-data.js";
 
 mountPitDock("weight", "../07/weight.html");
-
-const gl = mountShader(document.getElementById("gl"), "laserCircuit", {
-  bg: "#04241a", accent: "#5effa9", gold: "#ffd966", speed: 0.35
-});
+const gl = mountShader(document.getElementById("gl"), "laserCircuit", { bg: "#04241a", accent: "#5effa9", gold: "#ffd966", speed: 0.35 });
 
 const w = await loadWeights();
 const pts = w.points || [];
-const maxAbs = Math.max(43, ...pts.map(p => Math.abs(p.delta_kg || 0)));
+const minY = Math.min(-45, ...pts.map(p => p.delta_kg || 0)) - 3;
 
 document.getElementById("fl-win").textContent = `${w.win_pct}%`;
 document.getElementById("fl-peak").textContent = `PEAK ${w.peak_delta_kg} KG · ${w.best_streak}-WK STREAK`;
 
+const mapX = (i) => 22 + (i / Math.max(1, pts.length - 1)) * 876;
+const mapY = (v) => 18 + (v / minY) * 204;
+const avgAtIdx = (i) => +((w.avg_dieter_end_delta_kg || -11.5) * Math.sin((i / Math.max(1, pts.length - 1)) * Math.PI * 0.56)).toFixed(1);
+
+const youPath = pts.map((p, i) => `${i===0?'M':'L'}${mapX(i).toFixed(1)},${mapY(p.delta_kg||0).toFixed(1)}`).join(" ");
+const avgPath = pts.map((_, i) => `${i===0?'M':'L'}${mapX(i).toFixed(1)},${mapY(avgAtIdx(i)).toFixed(1)}`).join(" ");
+const gapPoly = pts.map((p, i) => `${mapX(i).toFixed(1)},${mapY(p.delta_kg||0).toFixed(1)}`).join(" ") + " " +
+  pts.slice().reverse().map((_, ri) => { const i = pts.length - 1 - ri; return `${mapX(i).toFixed(1)},${mapY(avgAtIdx(i)).toFixed(1)}`; }).join(" ");
+
+document.getElementById("f1-chart").innerHTML = `
+  <line x1="22" y1="18" x2="898" y2="18" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+  <line x1="22" y1="${mapY(-20).toFixed(1)}" x2="898" y2="${mapY(-20).toFixed(1)}" stroke="rgba(94,255,169,0.12)" stroke-dasharray="4 4"/>
+  <line x1="22" y1="${mapY(-40).toFixed(1)}" x2="898" y2="${mapY(-40).toFixed(1)}" stroke="rgba(94,255,169,0.12)" stroke-dasharray="4 4"/>
+  <polygon points="${gapPoly}" fill="rgba(94,255,169,0.12)"/>
+  <path d="${avgPath}" fill="none" stroke="#ffd966" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="${youPath}" fill="none" stroke="#5effa9" stroke-width="3"/>
+  <line id="scan-x" x1="898" y1="14" x2="898" y2="226" stroke="#ffd966" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <circle id="dot-avg" cx="898" cy="${mapY(avgAtIdx(pts.length-1)).toFixed(1)}" r="5" fill="#ffd966"/>
+  <circle id="dot-you" cx="898" cy="${mapY(pts[pts.length-1]?.delta_kg||0).toFixed(1)}" r="6.5" fill="#5effa9" stroke="#04241a" stroke-width="2"/>
+  <text x="892" y="${(mapY(avgAtIdx(pts.length-1)) - 9).toFixed(1)}" text-anchor="end" fill="#ffd966" font-size="10" font-family="IBM Plex Mono">AVG DIETER (${w.avg_dieter_end_delta_kg} kg)</text>
+`;
+
+// Sample exactly 8 crisp evenly spaced milestone sectors (ZERO overlapping week labels!)
+const sectorIndices = Array.from({ length: 8 }, (_, k) => Math.round((k / 7) * (pts.length - 1)));
 const secEl = document.getElementById("sectors");
-secEl.innerHTML = pts.map((p, i) => `<button class="sec-btn ${i===pts.length-1?'on':''}" type="button" data-i="${i}">W${p.wk}</button>`).join("");
+secEl.innerHTML = sectorIndices.map((idx, k) => {
+  const p = pts[idx] || pts[0];
+  return `<button class="sec-btn ${k===7?'on':''}" type="button" data-idx="${idx}">WK ${p.wk}</button>`;
+}).join("");
 
 function showSector(i, sound = false) {
   const p = pts[i]; if (!p) return;
-  const frac = i / Math.max(1, pts.length - 1);
-  const avgAt = +( (w.avg_dieter_end_delta_kg || -11.5) * Math.sin(frac * Math.PI * 0.56) ).toFixed(1);
-  const gap = +((p.delta_kg || 0) - avgAt).toFixed(1);
-
+  const avg = avgAtIdx(i);
+  const gap = +((p.delta_kg || 0) - avg).toFixed(1);
   document.getElementById("fl-delta").textContent = `${p.delta_kg} KG`;
   document.getElementById("fl-wk").textContent = `WEEK ${p.wk} · ${p.date}`;
   document.getElementById("fl-gap").textContent = `${gap} KG`;
   document.getElementById("fl-ratio").textContent = `${w.vs_avg_ratio}× AVG DIETER PACE`;
-  document.getElementById("l-you").textContent = `${p.delta_kg} kg`;
-  document.getElementById("l-avg").textContent = `${avgAt} kg`;
-  document.getElementById("b-you").style.width = `${Math.min(100, Math.round((Math.abs(p.delta_kg||0)/maxAbs)*100))}%`;
-  document.getElementById("b-avg").style.width = `${Math.min(100, Math.round((Math.abs(avgAt)/maxAbs)*100))}%`;
-  secEl.querySelectorAll(".sec-btn").forEach((b, j) => b.classList.toggle("on", j === i));
+
+  const x = mapX(i).toFixed(1);
+  document.getElementById("scan-x").setAttribute("x1", x); document.getElementById("scan-x").setAttribute("x2", x);
+  document.getElementById("dot-you").setAttribute("cx", x); document.getElementById("dot-you").setAttribute("cy", mapY(p.delta_kg||0).toFixed(1));
+  document.getElementById("dot-avg").setAttribute("cx", x); document.getElementById("dot-avg").setAttribute("cy", mapY(avg).toFixed(1));
+
+  secEl.querySelectorAll(".sec-btn").forEach(b => b.classList.toggle("on", +b.dataset.idx === i));
   if (sound) playTone(240 + Math.abs(p.delta_kg || 0) * 11, 0.12, "sawtooth", 0.035);
 }
 
-secEl.querySelectorAll(".sec-btn").forEach(b => b.addEventListener("click", () => showSector(+b.dataset.i, true)));
+secEl.querySelectorAll(".sec-btn").forEach(b => b.addEventListener("click", () => showSector(+b.dataset.idx, true)));
 showSector(pts.length - 1, false);
 
 let racing = false;
@@ -162,7 +171,7 @@ document.getElementById("race-btn").addEventListener("click", () => {
     setTimeout(() => {
       showSector(idx, true);
       if (idx === pts.length - 1) { racing = false; gl.setUniform("speed", 0.35); }
-    }, idx * Math.min(120, 3400 / pts.length));
+    }, idx * Math.min(115, 3200 / pts.length));
   });
 });
 </script>

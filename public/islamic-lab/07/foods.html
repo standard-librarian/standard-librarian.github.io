@@ -8,10 +8,15 @@
 <style>
   /* FULL-BLEED LIQUID-GOLD METABOLIC TANK HERO (ZERO 2-COL HERO! ZERO 4-KPI BOX STRIP!) */
   .vessel-stage {
-    position: relative; width: 100%; height: 66svh; min-height: 440px;
+    position: relative; width: 100%; height: 68svh; min-height: 460px;
     border-bottom: 1px solid var(--line); overflow: hidden;
   }
   .vessel-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* Protective obsidian upper sky scrim so typography NEVER washes out against liquid gold! */
+  .vessel-stage::after {
+    content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(180deg, rgba(5,5,7,0.88) 0%, rgba(5,5,7,0.62) 38%, rgba(5,5,7,0.08) 58%, rgba(5,5,7,0.52) 100%);
+  }
   .vessel-overlay {
     position: relative; z-index: 5; height: 100%; max-width: 1320px; margin: 0 auto;
     padding: 86px 28px 28px; display: flex; flex-direction: column; justify-content: space-between;
@@ -60,9 +65,11 @@
   .mn-fill { height: 100%; background: var(--jade); }
 
   @media (max-width: 720px) {
-    .vessel-stage { height: auto; min-height: 480px; }
-    .vessel-overlay { padding: 74px 14px 20px; gap: 20px; }
+    .vessel-stage { height: auto; min-height: 500px; }
+    .vessel-overlay { padding: 74px 14px 20px; gap: 18px; }
     .v-meta-col { text-align: left; width: 100%; }
+    .sim-pills { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 8px; }
+    .pour-btn { padding: 9px 8px; font-size: 9px; text-align: center; }
     .deck { padding: 22px 14px 52px; }
   }
 </style>
@@ -113,7 +120,7 @@ import { loadFoods, playTone } from "../shared/site-data.js";
 mountCompass("foods", "../10/foods.html");
 
 const vessel = mountShader(document.getElementById("gl"), "liquidVessel", {
-  bg: "#050507", gold: "#ebc168", accent: "#38c9a8", fill: 0.78, protein: 0.95
+  bg: "#050507", gold: "#ebc168", accent: "#38c9a8", fill: 0.48, protein: 0.95
 });
 
 const data = await loadFoods();
@@ -125,7 +132,7 @@ function updateVessel(kcal, prot) {
   const totPro = prot + extraPro;
   document.getElementById("big-kcal").innerHTML = `${totCal.toLocaleString()}<span>/ 1,700 KCAL</span>`;
   document.getElementById("v-pro").textContent = `${totPro}g`;
-  vessel.setUniform("fill", Math.min(0.95, Math.max(0.14, (totCal / 1700) * 0.92)));
+  vessel.setUniform("fill", Math.min(0.55, Math.max(0.18, 0.16 + (totCal / 1700) * 0.39)));
   vessel.setUniform("protein", Math.min(1.0, totPro / 150));
   vessel.pulseWave(0.9);
 }

@@ -3,41 +3,45 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>10 · الأسطرلاب — Hardware Patch-Bay & Live Rate-Limiter Simulator | mdht.me</title>
+<title>10 · الأسطرلاب — Eurorack Hardware Patch-Bay & Token-Bucket Engine | mdht.me</title>
 <link rel="stylesheet" href="./lando.css" />
 <style>
-  :root { --bg: #0c0c10; --ink: #f5f0e6; --muted: #b8b2c4; --accent: #ffb800; --accent-ink: #0c0c10; --line: rgba(255,184,0,0.3); }
+  :root { --bg: #0b0b0e; --ink: #f5f0e6; --muted: #b8b2c4; --accent: #ffb800; --accent-ink: #0b0b0e; --line: rgba(255,184,0,0.34); }
 
-  /* TEENAGE-ENGINEERING HARDWARE PATCH-BAY + LIVE INTERACTIVE TOKEN-BUCKET PACKET SIMULATOR */
-  .rack-wrap { max-width: 1340px; margin: 0 auto; padding: 24px 28px 98px; display: flex; flex-direction: column; gap: 24px; }
+  .rack-wrap { max-width: 1340px; margin: 0 auto; padding: 24px 28px 118px; display: flex; flex-direction: column; gap: 22px; }
 
   .sim-rack {
-    border: 2px solid var(--accent); background: #131318; padding: 22px;
-    display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: center;
+    border: 2px solid var(--accent); background: #14141a; padding: 22px;
+    display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: center;
   }
-  .sim-screen { width: 100%; height: 190px; background: #070709; border: 1px solid var(--line); position: relative; overflow: hidden; }
+  .sim-screen { width: 100%; height: 220px; background: #070709; border: 2px solid rgba(255,184,0,0.45); position: relative; overflow: hidden; }
   .sim-screen canvas { width: 100%; height: 100%; display: block; }
-  .led-row { display: flex; gap: 14px; margin-top: 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; }
+  .led-row { display: flex; gap: 14px; margin-top: 12px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; }
+  input[type="range"] { width: 100%; accent-color: #ffb800; margin-top: 6px; cursor: pointer; }
 
-  /* 6 Hardware Synth Rack Modules */
-  .patch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .module {
-    border: 2px solid rgba(255,255,255,0.16); background: #131318; padding: 20px;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  /* ASYMMETRIC EURORACK BAY (12HP Featured Modules + 6HP Compact Modules — ZERO Cookie-Cutter 3×2 Grid!) */
+  .eurorack { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+  .mod {
+    border: 2px solid rgba(255,255,255,0.16); background: #14141a; padding: 20px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s;
-    position: relative;
   }
-  .module:hover { border-color: var(--accent); transform: translateY(-3px); }
-  .screws { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); letter-spacing: 0.14em; }
-  .jack { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--accent); display: inline-block; background: #070709; }
+  .mod:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .mod.wide { grid-column: span 6; border-color: rgba(255,184,0,0.42); background: #18171e; }
+  .mod.std { grid-column: span 4; }
+  .screws { display: flex; justify-content: space-between; align-items: center; font-size: 9.5px; color: var(--muted); letter-spacing: 0.14em; }
+  .jacks { display: flex; gap: 5px; }
+  .jack { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--accent); background: #070709; display: inline-block; }
+  .jack.cyan { border-color: #4cd3e0; }
   .mod-name { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 24px; letter-spacing: -0.03em; margin-top: 4px; }
-  .mod-badge { display: inline-block; background: rgba(255,184,0,0.14); color: var(--accent); padding: 3px 8px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; margin-top: 6px; }
+  .mod-badge { display: inline-block; background: rgba(255,184,0,0.15); color: var(--accent); padding: 3px 8px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; margin-top: 6px; }
   .mod-desc { font-family: 'Cormorant Garamond', serif; font-size: 19px; color: var(--muted); line-height: 1.42; }
 
   @media (max-width: 960px) {
-    .rack-wrap { padding: 16px 14px 86px; }
+    .rack-wrap { padding: 16px 14px 106px; }
     .sim-rack { grid-template-columns: 1fr; }
-    .patch-grid { grid-template-columns: 1fr; }
+    .eurorack { grid-template-columns: 1fr; }
+    .mod.wide, .mod.std { grid-column: span 1; }
   }
 </style>
 </head>
@@ -45,8 +49,8 @@
 <main class="rack-wrap">
   <header style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap">
     <div>
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.2em;color:var(--accent)">MODULAR HARDWARE PATCH-BAY · GITHUB.COM/STANDARD-LIBRARIAN</div>
-      <h1 class="k-disp" style="font-size:clamp(32px,5vw,64px);margin-top:4px">AL-ASṬURLĀB RACK.</h1>
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.2em;color:var(--accent)">TEENAGE-ENGINEERING EURORACK · GITHUB.COM/STANDARD-LIBRARIAN</div>
+      <h1 class="k-disp" style="font-size:clamp(30px,4.8vw,60px);margin-top:4px">AL-ASṬURLĀB RACK.</h1>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <a class="k-btn solid" href="https://github.com/standard-librarian" target="_blank" rel="noopener">GitHub ↗</a>
@@ -56,24 +60,28 @@
 
   <section class="sim-rack">
     <div>
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.16em;color:var(--accent)">LIVE TOKEN-BUCKET RATE-LIMITER</div>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--muted);margin-top:6px;line-height:1.4">
-        Hammer the burst button to fire Go/Redis traffic packets through a live token bucket (cap: 12 tokens, refill: 4/sec).
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.16em;color:var(--accent)">HARDWARE TOKEN-BUCKET SIMULATOR</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:19.5px;color:var(--muted);margin-top:6px;line-height:1.4">
+        Fire burst traffic into the anodized Go/Redis token bucket. Tune refill rate and watch live `200 PASS` vs `429 REJECT` physics.
       </div>
-      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
-        <button class="k-btn solid" id="burst-btn" type="button">⚡ BURST +8 PACKETS</button>
-        <button class="k-btn" id="refill-btn" type="button">↺ REFILL BUCKET</button>
+      <div style="margin-top:12px;font-size:10px;color:var(--ink);display:flex;justify-content:space-between">
+        <span>REFILL RATE</span><strong id="rate-lbl" style="color:var(--accent)">3 TOK / SEC</strong>
+      </div>
+      <input type="range" id="rate-rng" min="1" max="8" step="1" value="3" />
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="k-btn solid" id="burst-btn" type="button">⚡ BURST +10</button>
+        <button class="k-btn" id="refill-btn" type="button">↺ REFILL</button>
       </div>
       <div class="led-row">
-        <span style="color:#5effa9">PASS: <strong id="p-ok">0</strong></span>
+        <span style="color:#5effa9">200 OK: <strong id="p-ok">0</strong></span>
         <span style="color:#ff5e57">429 DROP: <strong id="p-drop">0</strong></span>
-        <span style="color:var(--accent)">TOKENS: <strong id="p-tok">12</strong></span>
+        <span style="color:var(--accent)">TOK: <strong id="p-tok">12/12</strong></span>
       </div>
     </div>
     <div class="sim-screen"><canvas id="sim"></canvas></div>
   </section>
 
-  <section class="patch-grid" id="rack"></section>
+  <section class="eurorack" id="rack"></section>
 </main>
 
 <script type="module">
@@ -82,26 +90,30 @@ import { OSS_REPOS, playTone } from "../shared/site-data.js";
 
 mountPitDock("oss", "../07/oss.html");
 
-document.getElementById("rack").innerHTML = OSS_REPOS.map(r => `
-  <a class="module" href="${r.href}" ${r.href.startsWith("http")?'target="_blank" rel="noopener"':''}>
+const HP = ["12HP · WIDE", "8HP · STD", "8HP · STD", "8HP · STD", "12HP · WIDE", "8HP · STD"];
+document.getElementById("rack").innerHTML = OSS_REPOS.map((r, i) => `
+  <a class="mod ${i === 0 || i === 4 ? 'wide' : 'std'}" href="${r.href}" ${r.href.startsWith("http")?'target="_blank" rel="noopener"':''}>
     <div>
-      <div class="screws"><span>MOD-${r.num} · ${r.lang}</span><span class="jack"></span></div>
+      <div class="screws"><span>MOD-${r.num} · ${HP[i]}</span><span class="jacks"><i class="jack"></i><i class="jack cyan"></i></span></div>
       <div class="k-ar" style="font-size:20px;color:var(--accent);margin-top:8px" lang="ar"><bdi dir="rtl">${r.ar}</bdi></div>
       <h2 class="mod-name">${r.name}</h2>
       <div class="mod-badge">${r.metric}</div>
       <p class="mod-desc" style="margin-top:10px">${r.desc}</p>
     </div>
-    <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;color:var(--accent);border-top:1px solid rgba(255,255,255,0.12);padding-top:10px">PATCH IN ↗</div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;color:var(--accent);border-top:1px solid rgba(255,255,255,0.12);padding-top:10px;display:flex;justify-content:space-between">
+      <span>${r.lang}</span><span>PATCH IN ↗</span>
+    </div>
   </a>`).join("");
 
-// Real-Time Interactive Token-Bucket Packet Visualizer
+// Real Anodized Hardware Token-Bucket Visualizer (Ingress Pipe + Metal Bucket Chamber + 200 OK Lane + 429 REJECT Chute!)
 const cv = document.getElementById("sim");
 const ctx = cv.getContext("2d");
-let W = 600, H = 190, tokens = 12, passed = 0, dropped = 0, pkts = [];
+let W = 620, H = 220, tokens = 12, rate = 3, passed = 0, dropped = 0, pkts = [], lastRefill = performance.now();
+
 function rs() {
   const r = cv.parentElement.getBoundingClientRect();
   const d = Math.min(window.devicePixelRatio || 1, 2);
-  W = Math.max(240, r.width); H = Math.max(160, r.height);
+  W = Math.max(240, r.width); H = Math.max(180, r.height);
   cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
 }
 new ResizeObserver(rs).observe(cv.parentElement); rs();
@@ -109,40 +121,76 @@ new ResizeObserver(rs).observe(cv.parentElement); rs();
 function firePacket() {
   const ok = tokens >= 1;
   if (ok) { tokens--; passed++; } else { dropped++; }
-  pkts.push({ x: 20, y: 30 + Math.random() * (H - 60), vx: 5.5 + Math.random() * 2.5, ok, hit: false });
+  pkts.push({ x: 18, y: H * 0.36 + (Math.random() - 0.5) * 24, vx: 5.2 + Math.random() * 1.8, vy: 0, ok, past: false });
 }
-setInterval(() => { if (tokens < 12) tokens++; firePacket(); }, 340);
+setInterval(firePacket, 380);
 
-function drawSim() {
-  ctx.fillStyle = "#070709"; ctx.fillRect(0, 0, W, H);
-  // Gate line in center
-  const gx = W * 0.48;
-  ctx.strokeStyle = "#ffb800"; ctx.lineWidth = 2; ctx.setLineDash([5, 5]);
-  ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); ctx.setLineDash([]);
-
-  // Token slots bar
-  for (let i = 0; i < 12; i++) {
-    ctx.fillStyle = i < tokens ? "#ffb800" : "rgba(255,255,255,0.1)";
-    ctx.fillRect(gx - 28, H - 14 - i * 13, 14, 9);
+function drawSim(now) {
+  if (now - lastRefill >= 1000 / rate) {
+    lastRefill = now;
+    if (tokens < 12) tokens++;
   }
 
-  pkts = pkts.filter(p => p.x < W + 20 && p.y < H + 30);
+  ctx.fillStyle = "#070709"; ctx.fillRect(0, 0, W, H);
+  // Technical schematic grid
+  ctx.strokeStyle = "rgba(255,184,0,0.06)"; ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  const bx = W * 0.43, bw = 82, by = 32, bh = H - 56;
+  // INGRESS pipe (left) -> BUCKET CHAMBER -> 200 OK lane (right top) & 429 DROP chute (right bottom)
+  ctx.fillStyle = "rgba(255,255,255,0.04)";
+  ctx.fillRect(10, H * 0.24, bx - 16, H * 0.24);
+  ctx.fillStyle = "rgba(94,255,169,0.06)";
+  ctx.fillRect(bx + bw + 8, H * 0.16, W - (bx + bw + 18), H * 0.34);
+  ctx.fillStyle = "rgba(255,94,87,0.08)";
+  ctx.fillRect(bx + bw + 8, H * 0.58, W - (bx + bw + 18), H * 0.32);
+
+  // Labels
+  ctx.font = "700 9.5px 'IBM Plex Mono', monospace";
+  ctx.fillStyle = "#b8b2c4"; ctx.fillText("INGRESS →", 18, H * 0.20);
+  ctx.fillStyle = "#5effa9"; ctx.fillText("200 PASS ✓", bx + bw + 18, H * 0.25);
+  ctx.fillStyle = "#ff5e57"; ctx.fillText("429 REJECT ✕", bx + bw + 18, H * 0.68);
+  ctx.fillStyle = "#ffb800"; ctx.fillText("BUCKET", bx + 18, by - 8);
+
+  // Anodized Metal Bucket Chamber + 12 Illuminated Amber Token Bars
+  ctx.strokeStyle = "#ffb800"; ctx.lineWidth = 2;
+  ctx.strokeRect(bx, by, bw, bh);
+  const slotH = (bh - 14) / 12;
+  for (let i = 0; i < 12; i++) {
+    ctx.fillStyle = i < tokens ? "#ffb800" : "rgba(255,255,255,0.08)";
+    ctx.fillRect(bx + 8, by + bh - 8 - (i + 1) * slotH, bw - 16, Math.max(4, slotH - 3));
+  }
+
+  // Animate packets cleanly through Bucket -> 200 OK or bounced into 429 DROP chute!
+  pkts = pkts.filter(p => p.x < W + 16 && p.y < H + 20);
   pkts.forEach(p => {
     p.x += p.vx;
-    if (!p.ok && p.x >= gx - 6) { p.vx = -2.2; p.y += 5.5; }
-    ctx.fillStyle = p.ok ? "#5effa9" : "#ff5e57";
-    ctx.fillRect(p.x, p.y, 12, 6);
+    if (!p.past && p.x >= bx + bw * 0.5) {
+      p.past = true;
+      if (!p.ok) { p.vy = 2.8; p.vx = 3.6; }
+    }
+    if (!p.ok && p.past) {
+      p.y += p.vy; p.vy += 0.14;
+      if (p.y > H * 0.84) { p.y = H * 0.84; p.vy *= -0.4; }
+    }
+    ctx.fillStyle = !p.past ? "#f5f0e6" : (p.ok ? "#5effa9" : "#ff5e57");
+    ctx.fillRect(p.x, p.y, 13, 7);
   });
 
   document.getElementById("p-ok").textContent = passed;
   document.getElementById("p-drop").textContent = dropped;
-  document.getElementById("p-tok").textContent = tokens;
+  document.getElementById("p-tok").textContent = `${tokens}/12`;
   requestAnimationFrame(drawSim);
 }
 requestAnimationFrame(drawSim);
 
+document.getElementById("rate-rng").addEventListener("input", (e) => {
+  rate = +e.target.value;
+  document.getElementById("rate-lbl").textContent = `${rate} TOK / SEC`;
+});
 document.getElementById("burst-btn").addEventListener("click", () => {
-  for (let i = 0; i < 8; i++) setTimeout(firePacket, i * 35);
+  for (let i = 0; i < 10; i++) setTimeout(firePacket, i * 32);
   playTone(520, 0.14, "square", 0.04);
 });
 document.getElementById("refill-btn").addEventListener("click", () => { tokens = 12; playTone(392, 0.14, "triangle", 0.04); });

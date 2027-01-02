@@ -1,7 +1,7 @@
-// Edition 10 Floating Brutalist Pit-Board Navigation Dock
+// Edition 10 Floating Pit-Board Dock (Zero Right-Edge Clipping on iPhone 13 Pro Max!)
 export function mountPitDock(activeId = "home", siblingHref = "../07/index.html") {
   const ITEMS = [
-    { id: "home", lbl: "10 · Arena", href: "./index.html" },
+    { id: "home", lbl: '<span class="pit-prefix">10 · </span>Arena', href: "./index.html" },
     { id: "foods", lbl: "Foods", href: "./foods.html" },
     { id: "weight", lbl: "Weight", href: "./weight.html" },
     { id: "posts", lbl: "Posts", href: "./posts.html" },
@@ -17,6 +17,6 @@ export function mountPitDock(activeId = "home", siblingHref = "../07/index.html"
     ITEMS.map(it => `<a class="pit-link ${it.id === activeId ? "on" : ""}" href="${it.href}">${it.lbl}</a>`).join("") +
     `<span class="pit-sep"></span>` +
     `<a class="pit-link" href="../index.html">Hub</a>` +
-    `<a class="pit-link" style="color:var(--accent)" href="${siblingHref}">⇄ 07</a>`;
+    `<a class="pit-link" style="color:var(--accent)" href="${siblingHref}">⇄07</a>`;
   document.body.appendChild(nav);
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>mdht.me — Two Radically Different 3D & WebGL Websites (07 vs 10)</title>
+<title>mdht.me — Two Complete 3D & Kinetic WebGL Worlds (07 vs 10)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;700&family=Inter:wght@800;900&display=swap" rel="stylesheet">
@@ -14,54 +14,56 @@
     min-height: 100%; overflow-x: hidden; -webkit-font-smoothing: antialiased;
   }
 
-  /* FULL-BLEED 50/50 SPLIT PORTAL (NO GENERIC CARD LIST — DIRECT LIVE 3D VS WEBGL PORTAL!) */
-  .split {
-    min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr;
-  }
+  /* CLEAN 50/50 SPLIT PORTAL ON DESKTOP & EQUAL 50SVH / 50SVH ABOVE-THE-FOLD SPLIT ON MOBILE! */
+  .split { min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr; }
   .portal {
     position: relative; overflow: hidden; display: flex; flex-direction: column;
-    justify-content: space-between; padding: 26px 28px 28px; min-height: 100svh;
+    justify-content: space-between; padding: 26px 30px 30px; min-height: 100svh;
   }
-  .portal.left { border-right: 1px solid rgba(235, 193, 104, 0.28); }
+  .portal.left { border-right: 1px solid rgba(235, 193, 104, 0.30); }
   .portal.right { background: #0b22c9; }
   .portal canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+
+  /* Strong protective bottom gradient scrims so typography NEVER fights bright brass or vectors! */
   .portal .shade {
     position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: linear-gradient(180deg, rgba(5,5,7,0.62) 0%, transparent 38%, rgba(5,5,7,0.86) 100%);
+    background: linear-gradient(180deg, rgba(5,5,7,0.68) 0%, rgba(5,5,7,0.06) 30%, rgba(5,5,7,0.58) 62%, rgba(5,5,7,0.95) 100%);
   }
   .portal.right .shade {
-    background: linear-gradient(180deg, rgba(8,20,120,0.45) 0%, transparent 40%, rgba(8,14,68,0.88) 100%);
+    background: linear-gradient(180deg, rgba(7,16,96,0.60) 0%, rgba(7,16,96,0.05) 32%, rgba(7,16,96,0.65) 64%, rgba(7,14,72,0.95) 100%);
   }
   .portal > *:not(canvas):not(.shade) { position: relative; z-index: 5; }
 
-  .p-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .p-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; gap: 10px; }
   .p-top a { color: #ebc168; text-decoration: none; }
 
-  .p-ar { font-family: 'Amiri', serif; font-size: clamp(32px, 4vw, 54px); line-height: 1.45; }
-  .p-en-07 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(32px, 4vw, 56px); font-weight: 400; line-height: 0.98; }
+  .p-ar { font-family: 'Amiri', serif; font-size: clamp(28px, 3.8vw, 50px); line-height: 1.45; }
+  .p-en-07 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(30px, 3.8vw, 54px); font-weight: 400; line-height: 0.98; }
   .p-en-07 em { font-style: italic; color: #ebc168; }
-  .p-en-10 { font-family: 'Inter', sans-serif; font-weight: 900; font-size: clamp(30px, 3.8vw, 52px); letter-spacing: -0.045em; line-height: 0.94; text-transform: uppercase; }
-  .p-desc { font-family: 'Cormorant Garamond', serif; font-size: 19px; line-height: 1.42; margin-top: 10px; max-width: 520px; color: rgba(250,246,236,0.86); }
+  .p-en-10 { font-family: 'Inter', sans-serif; font-weight: 900; font-size: clamp(28px, 3.5vw, 50px); letter-spacing: -0.045em; line-height: 0.94; text-transform: uppercase; }
+  .p-spec { font-size: 10.5px; letter-spacing: 0.12em; color: rgba(250,246,236,0.78); margin-top: 12px; line-height: 1.65; max-width: 520px; }
 
-  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-  .pl {
-    text-decoration: none; color: #faf6ec; border: 1px solid rgba(255,255,255,0.28);
-    background: rgba(0,0,0,0.34); padding: 5px 9px; font-size: 9.5px; font-weight: 700;
-    letter-spacing: 0.12em; text-transform: uppercase;
-  }
-  .pl:hover { border-color: #ffe033; color: #ffe033; }
-
+  .cta-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
   .cta {
-    display: inline-block; margin-top: 16px; text-decoration: none;
+    display: inline-block; text-decoration: none;
     padding: 12px 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
   }
   .cta.gold { background: #ebc168; color: #050507; }
   .cta.acid { background: #ffe033; color: #0b1138; }
+  .sub-links { font-size: 10px; letter-spacing: 0.14em; color: rgba(250,246,236,0.7); }
+  .sub-links a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.28); padding-bottom: 1px; margin: 0 4px; }
+  .sub-links a:hover { color: #ffe033; border-color: #ffe033; }
 
-  @media (max-width: 920px) {
+  @media (max-width: 900px) {
     .split { grid-template-columns: 1fr; }
-    .portal { min-height: 88svh; padding: 18px 16px 24px; }
+    .portal { min-height: 50svh; padding: 14px 16px 18px; }
     .portal.left { border-right: none; border-bottom: 2px solid #ebc168; }
+    .p-ar { font-size: 24px; }
+    .p-en-07, .p-en-10 { font-size: 26px; }
+    .p-spec { font-size: 9.5px; margin-top: 6px; }
+    .cta-bar { margin-top: 10px; }
+    .cta { padding: 9px 14px; font-size: 10px; }
+    .sub-links { display: none; }
   }
 </style>
 </head>
@@ -77,17 +79,13 @@
     <div>
       <div class="p-ar" style="color:#ebc168" lang="ar"><bdi dir="rtl">المَرْصَدُ الحَيّ — مِقْيَاس</bdi></div>
       <h1 class="p-en-07">The Living <em>3D Observatory</em></h1>
-      <p class="p-desc">Zero top navbar, zero repeated layouts: 3D Brass Astrolabe, GLSL Liquid-Gold Meal Tank, 3D 48-Week Canyon Flythrough, Qalam Vellum Scrolls, 3D Al-Jazarī Gearwork, Muqarnas Caustics &amp; 3D Armillary Universe.</p>
-      <div class="pills">
-        <a class="pl" href="./07/index.html">3D Astrolabe</a>
-        <a class="pl" href="./07/foods.html">Liquid Tank</a>
-        <a class="pl" href="./07/weight.html">3D Canyon</a>
-        <a class="pl" href="./07/posts.html">Qalam Vellum</a>
-        <a class="pl" href="./07/oss.html">3D Gearwork</a>
-        <a class="pl" href="./07/hire.html">Muqarnas 3D</a>
-        <a class="pl" href="./07/about.html">Starfield</a>
+      <p class="p-spec">7 UNIQUE 3D WORLDS · BRASS ASTROLABE · LIQUID-GOLD VESSEL · 3D 48-WEEK CANYON · QALAM VELLUM · AL-JAZARĪ GEARWORK · MUQARNAS 3D · ARMILLARY UNIVERSE</p>
+      <div class="cta-bar">
+        <a class="cta gold" href="./07/index.html">Enter 07 Observatory →</a>
+        <div class="sub-links">
+          <a href="./07/foods.html">Foods</a><a href="./07/weight.html">Weight</a><a href="./07/posts.html">Posts</a><a href="./07/oss.html">OSS</a><a href="./07/hire.html">Hire</a><a href="./07/about.html">About</a>
+        </div>
       </div>
-      <a class="cta gold" href="./07/index.html">Enter 07 Observatory →</a>
     </div>
   </section>
 
@@ -96,22 +94,18 @@
     <div class="shade"></div>
     <div class="p-top">
       <span style="color:#ffe033">10 · BRUTALIST KINETIC MANṬIQ ENGINE</span>
-      <span style="color:#cedbff">7 UNIQUE PLAYGROUNDS</span>
+      <span style="color:#cedbff">7 PLAYGROUNDS</span>
     </div>
     <div>
       <div class="p-ar" style="color:#ffe033" lang="ar"><bdi dir="rtl">دِيوَانُ المُنَاظَرَةِ الحَرَكِيّ</bdi></div>
       <h2 class="p-en-10">BRUTALIST <span style="color:#ffe033">MANṬIQ</span> ENGINE.</h2>
-      <p class="p-desc">Pit-board dock &amp; zero templates: Glitch/Lock Shader Duel, Cairo Thermal Receipt + 2D Gravity Macro Jar, F1 48-Week Laser Race, Swiss Broadsheet + Live LLM Tokenizer, Hardware Rate-Limiter Rack, Objection Crusher &amp; Qiyās Logic Machine.</p>
-      <div class="pills">
-        <a class="pl" href="./10/index.html">Shader Duel</a>
-        <a class="pl" href="./10/foods.html">Physics Jar</a>
-        <a class="pl" href="./10/weight.html">F1 Race</a>
-        <a class="pl" href="./10/posts.html">LLM Tokenizer</a>
-        <a class="pl" href="./10/oss.html">Packet Rack</a>
-        <a class="pl" href="./10/hire.html">Crusher</a>
-        <a class="pl" href="./10/about.html">Qiyās Logic</a>
+      <p class="p-spec">7 UNIQUE PLAYGROUNDS · GIRIH SHADER DUEL · THERMAL RECEIPT + GRAVITY JAR · F1 LASER RACE · BROADSHEET + LLM TOKENIZER · EURORACK SIM · INVOICE PRESS · QIYĀS LOGIC</p>
+      <div class="cta-bar">
+        <a class="cta acid" href="./10/index.html">Enter 10 Engine →</a>
+        <div class="sub-links">
+          <a href="./10/foods.html">Foods</a><a href="./10/weight.html">Weight</a><a href="./10/posts.html">Posts</a><a href="./10/oss.html">OSS</a><a href="./10/hire.html">Hire</a><a href="./10/about.html">About</a>
+        </div>
       </div>
-      <a class="cta acid" href="./10/index.html">Enter 10 Engine →</a>
     </div>
   </section>
 </main>
@@ -120,7 +114,7 @@
 import { mountAstrolabe3D } from "./shared/three-worlds.js";
 import { mountShader } from "./shared/gl-shaders.js";
 
-mountAstrolabe3D(document.getElementById("cv07"), { bg: 0x050507, camZ: 8.6 });
+mountAstrolabe3D(document.getElementById("cv07"), { bg: 0x050507, camZ: 8.4, desktopY: 0.35, mobileY: 0.35 });
 mountShader(document.getElementById("cv10"), "kaleidoDisputation", { bg: "#0b22c9", accent: "#ffe033", ink: "#faf6ec", glitch: 0, mode: 0 });
 </script>
 </body>

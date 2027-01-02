@@ -1,5 +1,4 @@
-// Pure WebGL GPU Fragment Shader Engine (60fps, Zero Dependencies, preserveDrawingBuffer: true)
-// Powers real-time Muqarnas caustics, Liquid-Gold Metabolic Tank, Qalam Vellum, and Brutalist Disputation Shaders.
+// Razor-Sharp 60fps WebGL GPU Shader Engine (Zero Blurry Blobs · Crisp Anti-Aliased Sacred Geometry · preserveDrawingBuffer: true)
 
 const VERT = `
 attribute vec2 aPos;
@@ -11,7 +10,7 @@ void main() {
 `;
 
 const SHADERS = {
-  // 1. Raymarched / FBM-Warped 12-Fold Mamluk Muqarnas Golden Caustics Vault
+  // 1. Sharp Raymarched 12-Fold Mamluk Muqarnas Vault Light-Well (07/hire.html)
   muqarnasCaustics: `
     precision highp float;
     varying vec2 vUv;
@@ -24,74 +23,60 @@ const SHADERS = {
 
     mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
 
-    float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-
-    float starField(vec2 p, float n) {
+    float girihStar(vec2 p, float n) {
       float a = atan(p.y, p.x);
       float r = length(p);
       float seg = 6.2831853 / n;
-      float fa = mod(a + seg * 0.5, seg) - seg * 0.5;
-      vec2 q = vec2(cos(fa), abs(sin(fa))) * r;
-      float d1 = abs(q.x - 0.52);
-      float d2 = abs(dot(q, normalize(vec2(0.866, 0.5))) - 0.42);
-      float d3 = abs(r - 0.64);
-      return min(min(d1, d2), d3);
+      float fa = abs(mod(a + seg * 0.5, seg) - seg * 0.5);
+      vec2 q = vec2(cos(fa), sin(fa)) * r;
+      float d1 = abs(q.x - 0.54);
+      float d2 = abs(dot(q, normalize(vec2(0.866, 0.5))) - 0.44);
+      float d3 = abs(dot(q, normalize(vec2(0.5, 0.866))) - 0.34);
+      float d4 = abs(r - 0.68);
+      return min(min(d1, d2), min(d3, d4));
     }
 
     void main() {
+      float px = 1.5 / min(uRes.x, uRes.y);
       vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y);
-      vec2 m = (uMouse - 0.5) * 0.55;
-      vec2 p = uv - m * 0.35;
-
-      // Infinite vaulted tunnel depth projection (Muqarnas cupola looking straight up!)
-      float r = length(p) + 0.001;
-      float ang = atan(p.y, p.x);
+      vec2 m = (uMouse - 0.5) * 0.42;
+      vec2 p = uv - m * 0.28;
 
       vec3 col = uBg;
-      float acc = 0.0;
-      float ridge = 0.0;
-
       for (int i = 0; i < 6; i++) {
         float fi = float(i);
-        float z = fract(fi / 6.0 - uTime * 0.055);
-        float scale = mix(3.4, 0.38, z);
-        vec2 q = p * scale;
-        q = rot(uTime * 0.06 * (mod(fi, 2.0) > 0.5 ? 1.0 : -1.0) + fi * 0.2618) * q;
+        float z = fract(fi / 6.0 - uTime * 0.045);
+        float sc = mix(3.2, 0.42, z);
+        vec2 q = rot(uTime * 0.05 * (mod(fi, 2.0) > 0.5 ? 1.0 : -1.0) + fi * 0.2618) * (p * sc);
 
-        float d = starField(q, 12.0);
-        float line = smoothstep(0.022, 0.002, d);
-        float glow = 0.008 / (d + 0.015);
+        float d = girihStar(q, 12.0);
+        float sharp = smoothstep(px * sc * 1.9, px * sc * 0.3, d);
+        float halo = 0.0055 / (d + 0.012);
         float fade = sin(z * 3.14159);
+        float lit = 0.72 + 0.65 * exp(-length(uv - m) * 1.8);
 
-        // Specular lighting from cursor zenith
-        float light = 0.55 + 0.65 * exp(-length(uv - m) * 2.2);
-        col += uGold * (line * 0.52 + glow * 0.16) * fade * light;
-        col += uAccent * smoothstep(0.015, 0.001, abs(length(q) - 0.28)) * 0.25 * fade;
-        acc += glow * fade;
+        col += uGold * (sharp * 0.75 + halo * 0.14) * fade * lit;
+        col += uAccent * smoothstep(px * sc * 1.5, 0.0, abs(length(q) - 0.30)) * 0.35 * fade;
       }
 
-      // Golden zenith oculus + volumetric god-rays
-      float rays = pow(max(0.0, cos(ang * 12.0 + uTime * 0.25) * 0.5 + 0.5), 3.0);
-      float oculus = exp(-r * 3.6);
-      col += uGold * oculus * (0.42 + 0.35 * rays);
-      col += uAccent * exp(-length(uv - m) * 4.5) * 0.14;
-
-      // Subtle architectural vignette
-      col *= smoothstep(1.35, 0.28, length(uv));
+      float ang = atan(p.y, p.x);
+      float rays = pow(max(0.0, cos(ang * 12.0 + uTime * 0.2) * 0.5 + 0.5), 4.0);
+      col += uGold * exp(-length(p) * 3.2) * (0.45 + 0.45 * rays);
+      col *= smoothstep(1.38, 0.22, length(uv));
       gl_FragColor = vec4(col, 1.0);
     }
   `,
 
-  // 2. Interactive Liquid-Gold & Jade Metabolic Wave Vessel (07/foods.html)
+  // 2. Sculpted Molten-Gold & Obsidian Glass Metabolic Vessel (07/foods.html — Rests in lower 56% so top HUD is 100% legible!)
   liquidVessel: `
     precision highp float;
     varying vec2 vUv;
     uniform float uTime;
     uniform vec2 uRes;
     uniform vec2 uMouse;
-    uniform float uFill;     // 0.0..1.0 (kcal / 1700)
-    uniform float uProtein;  // 0.0..1.0 (protein / 150)
-    uniform float uWave;     // Impulse splash amplitude
+    uniform float uFill;     // Mapped strictly to 0.16..0.56 so upper sky stays deep obsidian!
+    uniform float uProtein;
+    uniform float uWave;
     uniform vec3 uBg;
     uniform vec3 uGold;
     uniform vec3 uAccent;
@@ -101,58 +86,62 @@ const SHADERS = {
       float aspect = uRes.x / max(1.0, uRes.y);
       vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
 
-      // Multi-harmonic fluid surface wave with cursor + splash impulse
       float dx = uv.x - uMouse.x;
-      float wave =
-        sin(uv.x * 7.5 + uTime * 2.1) * 0.018 +
-        cos(uv.x * 13.0 - uTime * 2.9) * 0.010 +
-        sin(dx * 18.0 - uTime * 6.5) * exp(-abs(dx) * 3.2) * (0.025 + uWave * 0.075);
+      float w1 = sin(uv.x * 8.5 + uTime * 2.2) * 0.015;
+      float w2 = cos(uv.x * 16.0 - uTime * 3.1) * 0.008;
+      float w3 = sin(dx * 22.0 - uTime * 7.0) * exp(-abs(dx) * 3.5) * (0.016 + uWave * 0.055);
+      float slope = cos(uv.x * 8.5 + uTime * 2.2) * 0.12 - sin(uv.x * 16.0 - uTime * 3.1) * 0.10;
 
-      float surface = clamp(uFill, 0.08, 0.94) + wave;
-      float below = smoothstep(surface + 0.008, surface - 0.008, uv.y);
-      float meniscus = exp(-abs(uv.y - surface) * 95.0);
+      float surface = clamp(uFill, 0.16, 0.56) + w1 + w2 + w3;
+      float below = smoothstep(surface + 0.004, surface - 0.004, uv.y);
 
-      // Background subtle sacred geometric lattice above the liquid
-      vec2 g = fract(p * 6.0) - 0.5;
-      float lattice = smoothstep(0.015, 0.0, abs(abs(g.x) + abs(g.y) - 0.38)) * 0.14;
-      vec3 sky = uBg + uGold * lattice * (0.5 + 0.5 * exp(-length(p - (uMouse - 0.5) * vec2(aspect, 1.0)) * 2.5));
+      // Deep dark architectural graduated glass vessel sky above the liquid (high contrast for hero typography!)
+      vec2 g = fract(p * 8.0) - 0.5;
+      float tick = smoothstep(0.010, 0.0, abs(abs(g.x) + abs(g.y) - 0.36)) * 0.09;
+      vec3 sky = uBg + uGold * tick;
+      // Subtle vertical glass cylinder edge Fresnel reflection
+      float edgeGlass = pow(abs(uv.x - 0.5) * 2.0, 5.0);
+      sky += uGold * edgeGlass * 0.14;
 
-      // Inside liquid: shimmering golden-jade caustic plasma streams
-      float c1 = sin(p.x * 9.0 + uTime * 1.4 + sin(p.y * 7.0 - uTime)) * 0.5 + 0.5;
-      float c2 = cos(p.x * 14.0 - p.y * 10.0 + uTime * 1.9) * 0.5 + 0.5;
-      float caust = pow(c1 * c2, 1.6);
+      // Molten 3D gold-jade refractive liquid with specular normal highlights (NOT flat yellow fog!)
+      float depth = clamp((surface - uv.y) / max(0.08, surface), 0.0, 1.0);
+      vec2 nrm = normalize(vec2(
+        sin(p.x * 14.0 + uTime * 1.7 + cos(p.y * 12.0 - uTime * 1.3)) * 0.45 + slope,
+        cos(p.y * 16.0 - uTime * 1.9 + sin(p.x * 10.0)) * 0.45
+      ));
+      float spec = pow(max(0.0, dot(nrm, normalize(vec2(0.45, 0.85)))), 6.0);
+      float caust = pow(0.5 + 0.5 * sin(p.x * 18.0 + nrm.x * 4.0 + uTime * 2.0), 4.0);
 
-      float depth = clamp((surface - uv.y) / max(0.1, surface), 0.0, 1.0);
-      vec3 deepCol = mix(uGold * 0.42, uAccent * 0.34, clamp(uProtein, 0.0, 1.0));
-      vec3 liq = mix(uGold * 0.85, deepCol, depth * 0.85);
-      liq += mix(uGold, uAccent, 0.45) * caust * 0.65;
+      vec3 deepMetal = mix(vec3(0.14, 0.10, 0.04), vec3(0.04, 0.16, 0.14), clamp(uProtein, 0.0, 1.0));
+      vec3 midMetal = mix(uGold * 0.62, uAccent * 0.52, clamp(uProtein * 0.55, 0.0, 0.6));
+      vec3 liq = mix(midMetal, deepMetal, pow(depth, 0.72));
+      liq += uGold * spec * 0.85 + mix(uGold, uAccent, 0.5) * caust * (1.0 - depth * 0.55) * 0.48;
+      liq += uGold * edgeGlass * 0.25;
 
-      // Rising micro-bubbles
-      for (int i = 0; i < 8; i++) {
+      // Crisp 3D effervescent bubbles rising toward meniscus
+      for (int i = 0; i < 10; i++) {
         float fi = float(i);
-        float bx = fract(sin(fi * 78.23) * 43758.5);
-        float by = fract(fi * 0.17 + uTime * (0.08 + mod(fi, 3.0) * 0.03));
-        float br = 0.008 + mod(fi, 3.0) * 0.004;
+        float bx = fract(sin(fi * 91.7) * 43758.5);
+        float by = fract(fi * 0.19 + uTime * (0.06 + mod(fi, 3.0) * 0.025));
+        float br = 0.0045 + mod(fi, 3.0) * 0.0025;
         float bd = length((uv - vec2(bx, by * surface)) * vec2(aspect, 1.0));
-        liq += uGold * smoothstep(br, br * 0.35, bd) * 0.35;
+        float rim = smoothstep(br, br * 0.62, bd) - smoothstep(br * 0.62, br * 0.25, bd);
+        liq += vec3(1.0, 0.94, 0.76) * rim * 0.7;
       }
 
-      // Over-cap warning ember tint when uFill > 0.92
-      float warn = smoothstep(0.90, 1.0, uFill);
-      liq = mix(liq, vec3(0.88, 0.25, 0.18), warn * 0.35);
+      // Razor-sharp bright meniscus lip + subtle 1700 kcal target hairline at y=0.56
+      float meniscus = exp(-abs(uv.y - surface) * 180.0);
+      float capLine = smoothstep(0.0025, 0.0, abs(uv.y - 0.56)) * 0.42;
 
       vec3 col = mix(sky, liq, below);
-      col += mix(uGold, vec3(1.0, 0.97, 0.88), 0.55) * meniscus * 1.35;
-
-      // Horizontal 1700 kcal target hairline
-      float capLine = smoothstep(0.003, 0.0, abs(uv.y - 0.92)) * 0.45;
+      col += mix(uGold, vec3(1.0, 0.96, 0.86), 0.65) * meniscus * 1.15;
       col += uGold * capLine;
 
       gl_FragColor = vec4(col, 1.0);
     }
   `,
 
-  // 3. Living Calligraphic Reed-Nib Obsidian Vellum (07/posts.html)
+  // 3. Living Calligraphic Qalam Vellum (07/posts.html — Elevated subtle calipers so header copy stays 100% readable)
   qalamVellum: `
     precision highp float;
     varying vec2 vUv;
@@ -164,94 +153,113 @@ const SHADERS = {
     uniform vec3 uAccent;
 
     void main() {
+      float px = 1.6 / min(uRes.x, uRes.y);
       vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y);
       vec2 m = (uMouse - 0.5) * vec2(uRes.x / min(uRes.x, uRes.y), uRes.y / min(uRes.x, uRes.y));
 
-      // Flowing calligraphic ink harmonic ribbons
-      float w1 = sin(uv.x * 3.8 + uTime * 0.55 + cos(uv.y * 2.4 - uTime * 0.3)) * 0.22;
-      float w2 = cos(uv.x * 5.2 - uTime * 0.42 + sin(uv.y * 3.1)) * 0.16;
-      float ribbon1 = exp(-abs(uv.y - w1) * 28.0);
-      float ribbon2 = exp(-abs(uv.y + 0.18 - w2) * 34.0);
+      // Subtle architectural diagonal ink streams shifted right of text column
+      float w1 = sin(uv.x * 3.2 + uTime * 0.45) * 0.16 - 0.22;
+      float ribbon = exp(-abs(uv.y - w1) * 42.0) * 0.18;
 
-      // Ibn Muqla Alif compass rings centered gently on cursor
+      // Crisp 1px Ibn Muqla cursor calipers (follows pointer cleanly!)
       float md = length(uv - m);
-      float ring1 = smoothstep(0.007, 0.001, abs(md - 0.22));
-      float ring2 = smoothstep(0.005, 0.001, abs(md - 0.34));
-      float diamond = smoothstep(0.006, 0.001, abs(abs(uv.x - m.x) + abs(uv.y - m.y) - 0.12));
+      float r1 = smoothstep(px * 1.8, 0.0, abs(md - 0.18));
+      float r2 = smoothstep(px * 1.4, 0.0, abs(md - 0.30));
+      float dia = smoothstep(px * 1.5, 0.0, abs(abs(uv.x - m.x) + abs(uv.y - m.y) - 0.10));
+      float crossHair = (smoothstep(px, 0.0, abs(uv.x - m.x)) + smoothstep(px, 0.0, abs(uv.y - m.y))) * exp(-md * 4.5);
 
       vec3 col = uBg;
-      col += uGold * (ribbon1 * 0.30 + ribbon2 * 0.14);
-      col += uAccent * exp(-md * 3.8) * 0.16;
-      col += uGold * (ring1 * 0.55 + ring2 * 0.24 + diamond * 0.45);
+      col += uGold * ribbon;
+      col += uGold * (r1 * 0.28 + r2 * 0.14 + dia * 0.26 + crossHair * 0.12);
+      col += uAccent * exp(-md * 5.0) * 0.08;
 
-      // Fine ruled manuscript lines
-      float rule = smoothstep(0.004, 0.0, abs(fract(uv.y * 7.0) - 0.5)) * 0.05;
+      // Fine horizontal manuscript ruling
+      float rule = smoothstep(px * 1.2, 0.0, abs(fract(uv.y * 8.0) - 0.5)) * 0.04;
       col += uGold * rule;
 
       gl_FragColor = vec4(col, 1.0);
     }
   `,
 
-  // 4. Brutalist Kinetic Sacred-Tessellation Morph Shader (10/index.html & Edition 10 Hero)
+  // 4. Razor-Sharp Kinetic Girih / Astrolabe Reticle Shader (10/index.html & Hub Right — ZERO Blurry Amoeba Blobs!)
   kaleidoDisputation: `
     precision highp float;
     varying vec2 vUv;
     uniform float uTime;
     uniform vec2 uRes;
     uniform vec2 uMouse;
-    uniform float uGlitch;   // 0.0 (Dalil harmonic lock) .. 1.0 (Man' tension fracture!)
-    uniform float uMode;     // 0..5 chapter symmetry shift
+    uniform float uGlitch;
+    uniform float uMode;
     uniform vec3 uBg;
     uniform vec3 uAccent;
     uniform vec3 uInk;
 
     mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
 
+    float segDist(vec2 p, vec2 a, vec2 b) {
+      vec2 pa = p - a, ba = b - a;
+      float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+      return length(pa - ba * h);
+    }
+
     void main() {
+      float px = 1.6 / min(uRes.x, uRes.y);
       vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y);
-      vec2 m = (uMouse - 0.5) * 0.6;
+      vec2 m = (uMouse - 0.5) * 0.35;
 
-      // Challenge (Man') horizontal shear fracture
-      float shear = sin(uv.y * 38.0 + uTime * 22.0) * uGlitch * 0.055;
-      vec2 p = uv + vec2(shear, 0.0) - m * 0.28;
+      // Crisp horizontal scan-shear only when Challenge (Man') is active!
+      float band = floor(uv.y * 26.0);
+      float shear = sin(band * 12.989 + uTime * 24.0) * uGlitch * 0.042;
+      vec2 p = uv + vec2(shear, 0.0) - vec2(0.22, -0.02) - m * 0.25;
 
-      // Sculptural Kufic / Girih folded space
-      float sym = 8.0 + floor(mod(uMode, 3.0)) * 2.0; // 8, 10, or 12-fold symmetry!
+      // 12-Fold Mathematical Girih Star Polygon Lattice (Razor-sharp 1px vector strokes!)
+      float sym = 12.0;
       float ang = atan(p.y, p.x);
       float rad = length(p);
       float seg = 6.2831853 / sym;
-      float fa = abs(mod(ang + uTime * 0.08 + uGlitch * 0.5, seg) - seg * 0.5);
+      float aRot = ang + uTime * 0.055 + uMode * 0.2618;
+      float fa = abs(mod(aRot + seg * 0.5, seg) - seg * 0.5);
       vec2 q = vec2(cos(fa), sin(fa)) * rad;
 
-      // Multi-scale kinetic relief bands
-      float bands = sin(q.x * 16.0 - uTime * 1.4) * cos(q.y * 16.0 + uTime * 1.1);
-      float iso = smoothstep(0.08, 0.01, abs(bands - 0.25));
-      float bevel = smoothstep(-0.3, 0.7, bands);
+      // Crisp mathematical Girih kite & star edges
+      float dEdge1 = segDist(q, vec2(0.20, 0.0), vec2(0.46, 0.12));
+      float dEdge2 = segDist(q, vec2(0.46, 0.12), vec2(0.72, 0.0));
+      float dEdge3 = segDist(q, vec2(0.32, 0.08), vec2(0.62, 0.16));
+      float dStar = min(dEdge1, min(dEdge2, dEdge3));
 
-      // Sharp geometric architectural spokes
-      float spoke = smoothstep(0.014, 0.002, abs(q.y - 0.16 * sin(q.x * 5.0 + uTime)));
-      float ring = smoothstep(0.012, 0.002, abs(fract(rad * 2.4 - uTime * 0.12) - 0.5));
+      // Precision concentric astrolabe degree rings + 72 radial vernier ticks
+      float rRing1 = abs(rad - 0.72);
+      float rRing2 = abs(rad - 0.48);
+      float rRing3 = abs(rad - 0.20);
+      float ticks = abs(mod(ang + uTime * 0.02, 6.2831853 / 72.0) - 3.1415926 / 72.0) * rad;
+      float tickMask = step(0.68, rad) * step(rad, 0.72);
+
+      // Infinite subtle background isometric grid
+      vec2 gp = rot(0.2618) * (uv * 7.0);
+      float bgGrid = min(abs(fract(gp.x) - 0.5), abs(fract(gp.y) - 0.5));
+
+      float lineStar = smoothstep(px * 1.9, px * 0.25, dStar);
+      float lineRings = smoothstep(px * 1.8, px * 0.25, min(rRing1, min(rRing2, rRing3)));
+      float lineTicks = smoothstep(px * 1.4, 0.0, ticks) * tickMask;
+      float lineGrid = smoothstep(px * 6.0, px * 1.0, bgGrid) * 0.12;
 
       vec3 col = uBg;
-      // Rich tonal sculptural embossing directly on the chapter color!
-      col = mix(col, mix(uBg, uInk, 0.10), bevel * 0.65);
-      col = mix(col, uAccent, (iso * 0.28 + spoke * 0.42 + ring * 0.22) * (0.45 + 0.55 * exp(-rad * 1.1)));
+      col = mix(col, uInk, lineGrid);
+      col = mix(col, uAccent, clamp(lineStar * 0.82 + lineRings * 0.55 + lineTicks * 0.65, 0.0, 1.0));
 
-      // Cursor spotlight flare
-      float spot = exp(-length(uv - m) * 2.6);
-      col += uAccent * spot * 0.16;
+      // Crisp inner star-center highlight
+      col += uAccent * exp(-rad * 5.0) * 0.14;
 
-      // Glitch tension edge flash
       if (uGlitch > 0.05) {
-        float scan = step(0.86, fract(uv.y * 24.0 + uTime * 9.0));
-        col = mix(col, uInk, scan * uGlitch * 0.18);
+        float glitchBar = step(0.91, fract(uv.y * 18.0 + uTime * 11.0));
+        col = mix(col, uInk, glitchBar * uGlitch * 0.22);
       }
 
       gl_FragColor = vec4(col, 1.0);
     }
   `,
 
-  // 5. F1 Telemetry Neon Lattice Horizon (10/weight.html)
+  // 5. Crisp 1px Anti-Aliased F1 Telemetry Horizon Grid (10/weight.html — ZERO Blurry Fog!)
   laserCircuit: `
     precision highp float;
     varying vec2 vUv;
@@ -264,25 +272,29 @@ const SHADERS = {
     uniform vec3 uGold;
 
     void main() {
+      float px = 1.5 / min(uRes.x, uRes.y);
       vec2 uv = vUv;
-      vec2 p = uv - vec2(0.5, 0.58);
-      float horizon = smoothstep(0.02, -0.02, p.y);
+      vec2 p = uv - vec2(0.5, 0.54);
+      float horizon = step(p.y, 0.0);
 
-      // Perspective ground grid rushing forward at telemetry speed
-      float z = 0.28 / max(0.03, -p.y);
+      // Sharp perspective ground telemetry grid
+      float z = 0.24 / max(0.015, -p.y);
       float x = p.x * z;
-      float gz = z + uTime * (1.8 + uSpeed * 3.5);
-      float gx = smoothstep(0.06, 0.0, abs(fract(x * 1.2) - 0.5));
-      float gl = smoothstep(0.06, 0.0, abs(fract(gz * 0.55) - 0.5));
-      float grid = max(gx, gl) * exp(-z * 0.14);
+      float gz = z + uTime * (1.2 + uSpeed * 2.8);
+
+      float fwX = max(0.008, z * 0.012);
+      float fwZ = max(0.008, z * 0.016);
+      float gx = smoothstep(fwX, 0.0, abs(fract(x * 1.1) - 0.5));
+      float gl = smoothstep(fwZ, 0.0, abs(fract(gz * 0.45) - 0.5));
+      float grid = max(gx, gl) * exp(-z * 0.18) * horizon;
 
       vec3 col = uBg;
-      col += uAccent * grid * horizon * 0.42;
-      // Glowing horizon meridian line
-      col += uGold * exp(-abs(p.y) * 60.0) * 0.65;
-      // Upper sky faint star-grid
-      float sky = smoothstep(0.01, 0.0, abs(fract((uv.x + uMouse.x * 0.05) * 14.0) - 0.5)) * (1.0 - horizon) * 0.08;
-      col += uAccent * sky;
+      col += uAccent * grid * 0.42;
+      col += uGold * smoothstep(px * 2.2, 0.0, abs(p.y)) * 0.55;
+
+      // Subtle upper radar reticle ticks
+      float rTick = smoothstep(px * 1.4, 0.0, abs(fract(uv.x * 16.0) - 0.5)) * (1.0 - horizon) * 0.06;
+      col += uAccent * rTick;
 
       gl_FragColor = vec4(col, 1.0);
     }
@@ -324,19 +336,19 @@ export function mountShader(canvas, shaderName = "muqarnasCaustics", opts = {}) 
     gold: hexToRgb(opts.gold || "#ebc168"),
     accent: hexToRgb(opts.accent || "#38c9a8"),
     ink: hexToRgb(opts.ink || "#f6f0e4"),
-    fill: opts.fill ?? 0.78,
+    fill: opts.fill ?? 0.48,
     protein: opts.protein ?? 0.92,
     wave: 0.0,
     glitch: opts.glitch ?? 0.0,
     mode: opts.mode ?? 0.0,
-    speed: opts.speed ?? 0.4,
+    speed: opts.speed ?? 0.35,
     mx: 0.5, my: 0.5, smx: 0.5, smy: 0.5
   };
 
   let alive = true, raf = 0;
   function resize() {
     const r = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.max(240, Math.round(r.width * dpr));
     const h = Math.max(180, Math.round(r.height * dpr));
     if (canvas.width !== w || canvas.height !== h) {

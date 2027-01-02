@@ -31,22 +31,24 @@
     position: fixed; left: 24px; right: 24px; bottom: 20px; z-index: 25;
     background: var(--glass-strong); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--line); padding: 16px 20px;
-    display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center;
+    max-width: calc(100vw - 48px); overflow: hidden;
   }
-  .ticks { display: flex; align-items: flex-end; gap: 5px; height: 48px; margin-top: 10px; overflow-x: auto; }
-  .tk { flex: 1; min-width: 8px; border: none; background: rgba(246,240,228,0.22); cursor: pointer; transition: background .15s; }
+  .ticks { display: flex; align-items: flex-end; gap: 4px; height: 46px; margin-top: 10px; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  .ticks::-webkit-scrollbar { display: none; }
+  .tk { flex: 1 0 6px; min-width: 6px; border: none; background: rgba(246,240,228,0.22); cursor: pointer; transition: background .15s; }
   .tk.down { background: rgba(56,201,168,0.62); }
   .tk.up { background: rgba(224,90,74,0.62); }
   .tk.on { background: var(--gold) !important; }
   .dock-btns { display: flex; flex-direction: column; gap: 8px; }
 
   @media (max-width: 760px) {
-    .top-readout { top: 62px; left: 14px; }
+    .top-readout { top: 62px; left: 14px; right: 14px; }
     .tr-val { font-size: 44px; }
     .legend-3d { display: none; }
-    .vernier-dock { left: 12px; right: 12px; bottom: 12px; grid-template-columns: 1fr; padding: 14px; gap: 12px; }
-    .dock-btns { flex-direction: row; }
-    .dock-btns .btn { flex: 1; padding: 9px 8px; font-size: 9.5px; }
+    .vernier-dock { left: 12px; right: 12px; bottom: 12px; max-width: calc(100vw - 24px); grid-template-columns: minmax(0, 1fr); padding: 14px; gap: 12px; }
+    .dock-btns { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 8px; }
+    .dock-btns .btn { width: 100%; padding: 9px 6px; font-size: 9px; letter-spacing: 0.08em; white-space: nowrap; }
   }
 </style>
 </head>
@@ -67,7 +69,7 @@
 </aside>
 
 <section class="vernier-dock">
-  <div>
+  <div style="min-width:0">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
       <span class="kicker">LASER SCANNER VERNIER · CLICK ANY CHECK-IN</span>
       <span style="font-size:10.5px;color:var(--ink)" id="step-lbl" dir="ltr">PEAK −41.3 KG · STEP −1.8 KG</span>
