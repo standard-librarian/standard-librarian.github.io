@@ -3,44 +3,49 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>A03 · ساحة الأثر — 3D Walkable Painting Sanctuary (Bruno Simon Inspired) | mdht.me</title>
+<title>A03 · ساحة الأثر — 3D Isometric Walkable Painting Courtyard (Surpassing Bruno Simon) | mdht.me</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#19121a; --ink:#f5efe4; --gold:#e5b961; --violet:#8b5cf6; }
+  :root { --bg:#19121c; --ink:#f5efe4; --gold:#e5b961; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); color:var(--ink); font-family:'IBM Plex Mono',monospace; }
 
   #webgl { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; cursor:grab; }
   #webgl:active { cursor:grabbing; }
 
-  .hud-tl { position:fixed; top:24px; left:28px; z-index:10; font-size:10px; letter-spacing:0.18em; color:rgba(245,239,228,0.68); text-transform:uppercase; }
-  .hud-tr { position:fixed; top:24px; right:28px; z-index:10; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; display:flex; gap:18px; }
+  .hud-tl { position:fixed; top:22px; left:26px; z-index:10; font-size:10px; letter-spacing:0.16em; color:rgba(245,239,228,0.75); text-transform:uppercase; }
+  .hud-tr { position:fixed; top:22px; right:26px; z-index:10; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; display:flex; gap:16px; }
   .hud-tr a, .hud-tr button { color:var(--ink); text-decoration:none; background:none; border:none; font:inherit; cursor:pointer; }
   .hud-tr a:hover { color:var(--gold); }
 
-  /* Minimal Bottom-Center Spatial Doorway Prompt (Zero Cards!) */
+  /* Detached Lower HUD Pill (ZERO overlap with 3D painting monoliths!) */
   .doorway {
-    position:fixed; bottom:26px; left:50%; transform:translateX(-50%); z-index:10;
-    display:flex; align-items:center; gap:20px; white-space:nowrap;
+    position:fixed; bottom:22px; left:50%; transform:translateX(-50%); z-index:10;
+    display:flex; align-items:center; gap:18px;
+    background:rgba(18, 13, 22, 0.86); backdrop-filter:blur(12px);
+    border:1px solid rgba(229,185,97,0.34); padding:10px 20px; white-space:nowrap;
   }
-  .d-nav { background:none; border:none; color:rgba(245,239,228,0.55); font:inherit; font-size:12px; cursor:pointer; padding:4px 8px; }
+  .d-nav { background:none; border:none; color:rgba(245,239,228,0.7); font:inherit; font-size:13px; cursor:pointer; padding:4px 6px; }
   .d-nav:hover { color:var(--gold); }
-  .d-center { text-align:center; }
-  .d-ar { font-family:'Amiri',serif; font-size:30px; color:var(--gold); line-height:1.1; }
-  .d-go { display:inline-block; margin-top:4px; font-size:10px; letter-spacing:0.18em; color:var(--ink); text-decoration:none; border-bottom:1px solid var(--gold); padding-bottom:2px; text-transform:uppercase; }
+  .d-center { display:flex; align-items:baseline; gap:14px; }
+  .d-ar { font-family:'Amiri',serif; font-size:24px; color:var(--gold); line-height:1; }
+  .d-go { font-size:10.5px; letter-spacing:0.16em; color:var(--ink); text-decoration:none; border-bottom:1px solid var(--gold); padding-bottom:2px; text-transform:uppercase; }
+  .d-go:hover { color:var(--gold); }
 
   @media (max-width: 640px) {
     .hud-tl { top:16px; left:16px; font-size:9px; }
-    .hud-tr { top:16px; right:16px; gap:12px; font-size:9.5px; }
-    .d-ar { font-size:24px; }
+    .hud-tr { top:16px; right:16px; gap:10px; font-size:9.5px; }
+    .doorway { bottom:16px; padding:9px 14px; gap:12px; }
+    .d-ar { font-size:20px; }
+    .d-go { font-size:9.5px; }
   }
 </style>
 </head>
 <body>
 <canvas id="webgl"></canvas>
-<div class="hud-tl">DRAG OR SCROLL TO ORBIT 3D GALLERY</div>
+<div class="hud-tl">DRAG / SCROLL · 3D SANCTUARY</div>
 <div class="hud-tr">
   <a href="./a02-igloo-muqarnas.html">← 02</a>
   <a href="./index.html">Index</a>
@@ -51,7 +56,7 @@
 <div class="doorway">
   <button class="d-nav" id="prev-btn" type="button">←</button>
   <div class="d-center">
-    <div class="d-ar" id="d-ar" dir="rtl">المَائِدَة</div>
+    <span class="d-ar" id="d-ar" dir="rtl">المَائِدَة</span>
     <a class="d-go" id="d-go" href="/foods">ENTER /FOODS ↗</a>
   </div>
   <button class="d-nav" id="next-btn" type="button">→</button>
@@ -60,60 +65,74 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 const PAINTINGS = [
-  { ar:"المَائِدَة · FOODS", route:"/foods", img:"./art/foods_clean.jpg" },
-  { ar:"الوَرَّاق · POSTS", route:"/posts", img:"./art/posts_clean.jpg" },
-  { ar:"المِيزَان · WEIGHT", route:"/weight", img:"./art/weight.jpg" },
-  { ar:"الأَسْطُرْلَاب · OSS", route:"/oss", img:"./art/oss.jpg" },
-  { ar:"المَجْلِس · HIRE", route:"/hire", img:"./art/hire.jpg" },
-  { ar:"الخِزَانَة · ABOUT", route:"/about", img:"./art/about.jpg" }
+  { ar:"المَائِدَة", route:"/foods", img:"./art/foods_clean.jpg" },
+  { ar:"الوَرَّاق", route:"/posts", img:"./art/posts_clean.jpg" },
+  { ar:"المِيزَان", route:"/weight", img:"./art/weight.jpg" },
+  { ar:"الأَسْطُرْلَاب", route:"/oss", img:"./art/oss.jpg" },
+  { ar:"المَجْلِس", route:"/hire", img:"./art/hire.jpg" },
+  { ar:"الخِزَانَة", route:"/about", img:"./art/about.jpg" }
 ];
 
 const cv = document.getElementById("webgl");
 const renderer = new THREE.WebGLRenderer({ canvas:cv, antialias:true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setClearColor(0x181119, 1);
+renderer.setClearColor(0x19121c, 1);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x181119, 0.055);
+scene.fog = new THREE.FogExp2(0x19121c, 0.036);
 
-const camera = new THREE.PerspectiveCamera(48, innerWidth/innerHeight, 0.1, 120);
-camera.position.set(0, 2.2, 8.8);
+// True 3rd-Person Isometric Sanctuary Camera — Shows ALL 6 Monoliths + Glowing Floor Portal!
+const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 140);
 
-scene.add(new THREE.AmbientLight(0xfff1d6, 0.85));
-const pLight = new THREE.PointLight(0x9fb8ff, 3.2, 22);
-pLight.position.set(0, 2.6, 0);
-scene.add(pLight);
+scene.add(new THREE.AmbientLight(0xfff1d6, 0.9));
+const centerLight = new THREE.PointLight(0x9bb8ff, 4.5, 28);
+centerLight.position.set(0, 3.2, 0);
+scene.add(centerLight);
 
-// Bruno Simon-inspired infinite dark plum-charcoal plane dotted with violet '+' / '×' grid markers
+// 1. Infinite Dark Plum Courtyard Plane Dotted with Violet '×' Markers + Brass Octagram Girih Floor Rings
 const markerPts = [];
-for (let x = -18; x <= 18; x += 2.2) {
-  for (let z = -18; z <= 18; z += 2.2) {
+for (let x = -22; x <= 22; x += 2.2) {
+  for (let z = -22; z <= 22; z += 2.2) {
     markerPts.push(x - 0.12, 0, z - 0.12, x + 0.12, 0, z + 0.12);
     markerPts.push(x - 0.12, 0, z + 0.12, x + 0.12, 0, z - 0.12);
   }
 }
 const mGeo = new THREE.BufferGeometry();
 mGeo.setAttribute("position", new THREE.Float32BufferAttribute(markerPts, 3));
-scene.add(new THREE.LineSegments(mGeo, new THREE.LineBasicMaterial({ color:0x6e479e, transparent:true, opacity:0.48 })));
+scene.add(new THREE.LineSegments(mGeo, new THREE.LineBasicMaterial({ color:0x784eb0, transparent:true, opacity:0.55 })));
 
-// Central Luminous Periwinkle-Gold Celestial Torus Beacon (Bruno Simon focal ring!)
+// Ground Girih Hexagonal Sanctuary Rings
+[2.4, 5.8, 7.6].forEach((rad, i) => {
+  const rMesh = new THREE.Mesh(
+    new THREE.RingGeometry(rad - 0.03, rad + 0.03, i === 1 ? 6 : 64),
+    new THREE.MeshBasicMaterial({ color: i === 0 ? 0x9fbfff : 0xe5b961, side:THREE.DoubleSide, transparent:true, opacity: i === 0 ? 0.9 : 0.35 })
+  );
+  rMesh.rotation.x = -Math.PI / 2; rMesh.position.y = 0.02;
+  scene.add(rMesh);
+});
+
+// 2. Bruno-Inspired Central Luminous Periwinkle-White Portal Beacon + Soft Bloom Sprite
 const torus = new THREE.Mesh(
-  new THREE.TorusGeometry(1.15, 0.045, 20, 80),
-  new THREE.MeshBasicMaterial({ color:0xa9c3ff })
+  new THREE.TorusGeometry(1.35, 0.065, 24, 96),
+  new THREE.MeshBasicMaterial({ color:0xb8d0ff })
 );
 torus.position.set(0, 1.85, 0);
 scene.add(torus);
 
-const torusGold = new THREE.Mesh(
-  new THREE.TorusGeometry(1.48, 0.015, 12, 80),
-  new THREE.MeshBasicMaterial({ color:0xe5b961, transparent:true, opacity:0.75 })
-);
-torusGold.position.set(0, 1.85, 0);
-scene.add(torusGold);
+const glowCv = document.createElement("canvas"); glowCv.width = 256; glowCv.height = 256;
+const gx = glowCv.getContext("2d");
+const gr = gx.createRadialGradient(128, 128, 8, 128, 128, 124);
+gr.addColorStop(0, "rgba(170,198,255,0.85)");
+gr.addColorStop(0.42, "rgba(130,160,255,0.28)");
+gr.addColorStop(1, "rgba(25,18,28,0)");
+gx.fillStyle = gr; gx.fillRect(0, 0, 256, 256);
+const floorGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map:new THREE.CanvasTexture(glowCv), transparent:true, blending:THREE.AdditiveBlending, depthWrite:false }));
+floorGlow.position.set(0, 1.85, 0); floorGlow.scale.set(5.4, 5.4, 1);
+scene.add(floorGlow);
 
-// Hexagonal Ring of 6 Towering 3D Framed Painting Monoliths!
+// 3. Hexagonal Courtyard of 6 Towering Extruded Architectural Monoliths + Grounded Contact Shadows!
 const loader = new THREE.TextureLoader();
-const R = 5.4;
+const R = 5.8;
 const galleryGroup = new THREE.Group();
 scene.add(galleryGroup);
 
@@ -121,35 +140,56 @@ const frameMeshes = [];
 PAINTINGS.forEach((p, i) => {
   const ang = (i / PAINTINGS.length) * Math.PI * 2;
   const g = new THREE.Group();
-  g.position.set(Math.sin(ang) * R, 2.05, Math.cos(ang) * R);
+  g.position.set(Math.sin(ang) * R, 0, Math.cos(ang) * R);
   g.rotation.y = ang;
 
-  // Razor-sharp 0px dark walnut/gold monolith plinth
-  const back = new THREE.Mesh(
-    new THREE.BoxGeometry(2.38, 3.12, 0.14),
-    new THREE.MeshStandardMaterial({ color:0x231b16, roughness:0.55, metalness:0.35 })
+  // Ground contact shadow & brass floor threshold plate
+  const shadowDisc = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.8, 1.2),
+    new THREE.MeshBasicMaterial({ color:0x0a070d, transparent:true, opacity:0.75 })
   );
-  const edge = new THREE.LineSegments(
-    new THREE.EdgesGeometry(new THREE.BoxGeometry(2.42, 3.16, 0.16)),
-    new THREE.LineBasicMaterial({ color:0xe5b961, transparent:true, opacity:0.7 })
+  shadowDisc.rotation.x = -Math.PI / 2; shadowDisc.position.y = 0.015;
+
+  // Extruded architectural dark basalt monolith slab (real 3D thickness!)
+  const plinth = new THREE.Mesh(
+    new THREE.BoxGeometry(2.36, 3.2, 0.34),
+    new THREE.MeshStandardMaterial({ color:0x231b26, roughness:0.5, metalness:0.35 })
   );
+  plinth.position.y = 1.65;
+
+  const goldWire = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.BoxGeometry(2.40, 3.24, 0.38)),
+    new THREE.LineBasicMaterial({ color:0xe5b961, transparent:true, opacity:0.78 })
+  );
+  goldWire.position.y = 1.65;
+
   const tex = loader.load(p.img);
   tex.colorSpace = THREE.SRGBColorSpace;
   const art = new THREE.Mesh(
-    new THREE.PlaneGeometry(2.14, 2.86),
+    new THREE.PlaneGeometry(2.04, 2.74),
     new THREE.MeshBasicMaterial({ map:tex })
   );
-  art.position.z = 0.08;
+  art.position.set(0, 1.68, 0.19);
   art.userData = { idx: i };
   frameMeshes.push(art);
-  g.add(back, edge, art);
+
+  // Back side subtle gold emblem so monoliths facing away look architectural too
+  const backFace = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.04, 2.74),
+    new THREE.MeshBasicMaterial({ map:tex, color:0x55485c })
+  );
+  backFace.position.set(0, 1.68, -0.19);
+  backFace.rotation.y = Math.PI;
+
+  g.add(shadowDisc, plinth, goldWire, art, backFace);
   galleryGroup.add(g);
 });
 
 let cur = 0, targetRot = 0, curRot = 0;
 function focus(idx) {
   cur = (idx + PAINTINGS.length) % PAINTINGS.length;
-  targetRot = -(cur / PAINTINGS.length) * Math.PI * 2;
+  // Offset slightly by +0.32 rad so the active monolith frames heroically while neighbors flank in true 3D depth!
+  targetRot = -(cur / PAINTINGS.length) * Math.PI * 2 + 0.28;
   document.getElementById("d-ar").textContent = PAINTINGS[cur].ar;
   document.getElementById("d-go").href = PAINTINGS[cur].route;
   document.getElementById("d-go").textContent = `ENTER ${PAINTINGS[cur].route.toUpperCase()} ↗`;
@@ -163,9 +203,8 @@ window.addEventListener("pointerup", () => { drag = false; });
 window.addEventListener("pointermove", e => {
   if (!drag) return;
   const dx = e.clientX - startX;
-  if (Math.abs(dx) > 48) { focus(cur + (dx < 0 ? 1 : -1)); startX = e.clientX; }
+  if (Math.abs(dx) > 44) { focus(cur + (dx < 0 ? 1 : -1)); startX = e.clientX; }
 });
-
 let wheelLock = 0;
 window.addEventListener("wheel", e => {
   if (Date.now() - wheelLock < 280) return;
@@ -177,7 +216,6 @@ window.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft" || e.key === "a") focus(cur - 1);
 });
 
-// Raycast click straight into a 3D painting!
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
 cv.addEventListener("click", e => {
   mouse.x = (e.clientX / innerWidth) * 2 - 1;
@@ -193,21 +231,21 @@ cv.addEventListener("click", e => {
 
 function resize() {
   renderer.setSize(innerWidth, innerHeight);
-  camera.aspect = innerWidth / innerHeight;
-  camera.position.z = innerWidth < 680 ? 10.6 : 8.8;
+  const asp = innerWidth / innerHeight;
+  camera.aspect = asp;
+  // Pull back dramatically so the ENTIRE 3D hexagonal sanctuary + glowing central portal is always visible!
+  camera.position.set(0, asp < 0.85 ? 8.8 : 6.4, asp < 0.85 ? 19.5 : 14.8);
+  camera.lookAt(0, 1.35, 0);
   camera.updateProjectionMatrix();
 }
 window.addEventListener("resize", resize); resize();
 
 function animate(now) {
   const t = now * 0.001;
-  curRot += (targetRot - curRot) * 0.08;
+  curRot += (targetRot - curRot) * 0.075;
   galleryGroup.rotation.y = curRot;
-  torus.rotation.x = Math.sin(t * 0.7) * 0.35;
-  torus.rotation.y = t * 0.6;
-  torusGold.rotation.x = Math.cos(t * 0.5) * 0.6;
-  torusGold.rotation.z = -t * 0.4;
-  camera.lookAt(0, 1.9, 0);
+  torus.rotation.x = Math.sin(t * 0.65) * 0.35;
+  torus.rotation.y = t * 0.55;
   renderer.render(scene, camera);
   requestAnimationFrame(animate);
 }

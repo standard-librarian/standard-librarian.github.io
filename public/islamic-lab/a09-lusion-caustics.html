@@ -3,51 +3,63 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>A09 · نور المشربية — GLSL Caustic Mashrabiya Sun Shader (Lusion / Homunculus Inspired) | mdht.me</title>
+<title>A09 · نور المشربية — Luminous Cairo Solar Mashrabiya Shader (Surpassing Homunculus / Lusion) | mdht.me</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0d0907; --ink:#f8f1e4; --gold:#f2be63; }
+  :root { --bg:#0d0907; --ink:#fbf5e9; --gold:#f5c86b; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); color:var(--ink); font-family:'IBM Plex Mono',monospace; }
+  html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); color:var(--ink); font-family:'IBM Plex Mono',monospace; -webkit-font-smoothing:antialiased; }
 
   #shader { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; }
 
-  .hud-tl { position:fixed; top:24px; left:28px; z-index:20; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(248,241,228,0.75); }
-  .hud-tr { position:fixed; top:24px; right:28px; z-index:20; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; display:flex; gap:16px; }
+  /* Strong Atmospheric Top & Bottom Scrims — Guarantee >7:1 Legibility Over Sunlit Stone! */
+  .scrim-top, .scrim-bot { position:fixed; left:0; right:0; z-index:5; pointer-events:none; }
+  .scrim-top { top:0; height:96px; background:linear-gradient(180deg, rgba(12,8,5,0.84) 0%, rgba(12,8,5,0.35) 60%, transparent 100%); }
+  .scrim-bot { bottom:0; height:290px; background:linear-gradient(0deg, rgba(10,7,4,0.92) 0%, rgba(10,7,4,0.62) 55%, transparent 100%); }
+
+  .hud-tl { position:fixed; top:22px; left:26px; z-index:20; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(251,245,233,0.86); }
+  .hud-tr { position:fixed; top:22px; right:26px; z-index:20; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; display:flex; gap:14px; }
   .hud-tr a, .hud-tr button { color:var(--ink); text-decoration:none; background:none; border:none; font:inherit; cursor:pointer; }
+  .hud-tr a:hover { color:var(--gold); }
 
-  /* Sculptural Center-Left Bilingual Callout Floating Over Living GLSL Caustic Oil Paint */
+  /* Left-Aligned Sculptural Lockup Over Deep Bottom Scrim (Zero Contrast Failure!) */
   .hero-over {
-    position:fixed; left:34px; bottom:94px; z-index:15; max-width:540px;
+    position:fixed; left:30px; bottom:84px; z-index:15; max-width:540px; text-align:left;
   }
-  .ho-ar { font-family:'Amiri',serif; font-size:clamp(40px, 6.4vw, 86px); color:var(--gold); line-height:1.05; font-weight:400; }
-  .ho-en { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(22px, 2.8vw, 34px); font-style:italic; margin-top:4px; }
-  .ho-go { display:inline-block; margin-top:16px; color:#fff; text-decoration:none; font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; border-bottom:1px solid var(--gold); padding-bottom:4px; }
+  .ho-ar { font-family:'Amiri',serif; font-size:clamp(38px, 6vw, 80px); color:var(--gold); line-height:1.06; font-weight:400; text-align:left; }
+  .ho-en { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(22px, 2.8vw, 34px); font-style:italic; color:var(--ink); margin-top:4px; }
+  .ho-go { display:inline-block; margin-top:14px; color:var(--gold); text-decoration:none; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; border-bottom:1px solid var(--gold); padding-bottom:4px; }
+  .ho-go:hover { color:#fff; border-color:#fff; }
 
-  /* Bottom Hairline Solar Angle Scrubber + 6 Room Switcher */
   .bot-bar {
-    position:fixed; bottom:22px; left:28px; right:28px; z-index:20;
+    position:fixed; bottom:20px; left:30px; right:30px; z-index:20;
     display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
   }
   .solar-grp, .room-grp { display:flex; gap:14px; align-items:center; }
-  .s-btn { background:none; border:none; color:rgba(248,241,228,0.58); font:inherit; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; cursor:pointer; padding-bottom:3px; }
-  .s-btn:hover, .s-btn.on { color:var(--gold); border-bottom:1px solid var(--gold); }
+  .s-btn { background:none; border:none; color:rgba(251,245,233,0.72); font:inherit; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; cursor:pointer; padding-bottom:3px; }
+  .s-btn:hover, .s-btn.on { color:var(--gold); border-bottom:1.5px solid var(--gold); }
 
   @media (max-width: 720px) {
-    .hud-tl { top:16px; left:16px; font-size:9px; }
+    .hud-tl { top:16px; left:16px; font-size:9px; letter-spacing:0.12em; }
+    .hud-tl .desk-only { display:none; }
     .hud-tr { top:16px; right:16px; gap:10px; font-size:9.5px; }
     .hero-over { left:16px; right:16px; bottom:108px; }
-    .bot-bar { bottom:16px; left:16px; right:16px; gap:10px; }
-    .solar-grp, .room-grp { gap:10px; }
-    .s-btn { font-size:9.5px; }
+    .ho-ar { font-size:38px; }
+    .ho-en { font-size:21px; }
+    .bot-bar { bottom:16px; left:16px; right:16px; flex-direction:column; align-items:flex-start; gap:12px; }
+    .solar-grp, .room-grp { gap:12px; }
+    .s-btn { font-size:10px; }
   }
 </style>
 </head>
 <body>
 <canvas id="shader"></canvas>
-<div class="hud-tl">GLSL CAUSTIC MASHRABIYA · CAIRO SOLAR OPTICS</div>
+<div class="scrim-top"></div>
+<div class="scrim-bot"></div>
+
+<div class="hud-tl">MASHRABIYA · SOLAR<span class="desk-only"> · CAIRO GLSL CAUSTICS</span></div>
 <div class="hud-tr">
   <a href="./a08-active-jawhar.html">← 08</a>
   <a href="./index.html">Index</a>
@@ -56,7 +68,7 @@
 </div>
 
 <section class="hero-over">
-  <div class="ho-ar" id="ho-ar" dir="rtl">الخِزَانَة</div>
+  <div class="ho-ar" id="ho-ar">الخِزَانَة</div>
   <div class="ho-en" id="ho-en">Al-Khizānah · Sunlight Through Cedar</div>
   <a class="ho-go" id="ho-go" href="/about">Step Inside /about ↗</a>
 </section>
@@ -68,11 +80,11 @@
 
 <script>
 const PRAYERS = [
-  { name:"Fajr", angle:0.45, tint:[0.48, 0.64, 0.96] },
-  { name:"Dhuhr", angle:1.45, tint:[1.00, 0.92, 0.72] },
-  { name:"Asr", angle:0.92, tint:[0.98, 0.72, 0.36] },
-  { name:"Maghrib", angle:0.52, tint:[0.94, 0.42, 0.28] },
-  { name:"Isha", angle:1.15, tint:[0.38, 0.48, 0.84] }
+  { name:"Fajr", angle:0.55, tint:[0.56, 0.72, 1.00] },
+  { name:"Dhuhr", angle:1.38, tint:[1.00, 0.94, 0.78] },
+  { name:"Asr", angle:0.86, tint:[1.00, 0.80, 0.44] },
+  { name:"Maghrib", angle:0.48, tint:[0.98, 0.52, 0.34] },
+  { name:"Isha", angle:1.12, tint:[0.44, 0.56, 0.90] }
 ];
 const ROOMS = [
   { id:"01", ar:"الخِزَانَة", en:"Al-Khizānah · Sunlight Through Cedar", route:"/about", img:"./art/about.jpg" },
@@ -96,43 +108,34 @@ uniform vec2 uMouse;
 uniform float uAngle;
 uniform vec3 uTint;
 
-// Procedural 8-fold Islamic Mashrabiya lattice + animated caustic sunbeams
-float mashrabiya(vec2 p){
-  vec2 g = fract(p * 7.5) - 0.5;
-  float d1 = abs(g.x) + abs(g.y);
-  float d2 = max(abs(g.x), abs(g.y));
-  float star = min(d1, d2 * 1.414);
-  return smoothstep(0.28, 0.36, star);
-}
-
+// Soft Penumbra Volumetric Solar Shafts (ZERO dark star decals!)
 void main(){
   vec2 uv = vUv;
-  // Cover aspect fit for 3:4 portrait painting
   float imgAsp = 0.72, scrAsp = uRes.x / uRes.y;
   vec2 cov = uv;
   if (scrAsp > imgAsp) { cov.y = (uv.y - 0.5) * (imgAsp / scrAsp) + 0.5; }
   else { cov.x = (uv.x - 0.5) * (scrAsp / imgAsp) + 0.5; }
 
-  // Fluid silk displacement around pointer
+  // Gentle fluid heat-shimmer silk distortion near cursor
   float dist = distance(uv, uMouse);
-  vec2 flow = vec2(
-    sin(uv.y * 9.0 + uTime * 1.1),
-    cos(uv.x * 9.0 - uTime * 0.9)
-  ) * 0.008 * exp(-dist * 2.4);
+  vec2 flow = vec2(sin(uv.y * 10.0 + uTime * 1.1), cos(uv.x * 10.0 - uTime * 0.9)) * 0.006 * exp(-dist * 2.6);
 
+  // Preserve FULL uncorrupted museum painting luminance!
   vec3 art = texture2D(uTex, clamp(cov + flow, 0.01, 0.99)).rgb;
 
-  // Rotated Mashrabiya shadow lattice & diagonal volumetric sun shafts
+  // Softly blurred directional Mashrabiya diagonal sunbeams streaming from top-right window
   float c = cos(uAngle), s = sin(uAngle);
-  vec2 rp = mat2(c, -s, s, c) * ((uv - 0.5) * vec2(scrAsp, 1.0));
-  float lattice = mashrabiya(rp + vec2(uTime * 0.015, 0.0));
-  float shafts = 0.5 + 0.5 * sin(rp.x * 16.0 + sin(rp.y * 4.0 + uTime * 0.6));
-  float beam = pow(shafts, 2.2) * lattice * smoothstep(1.2, 0.0, distance(uv, vec2(0.78, 0.12)));
+  vec2 rp = mat2(c, -s, s, c) * ((uv - vec2(0.75, 0.05)) * vec2(scrAsp, 1.0));
+  float ray1 = pow(0.5 + 0.5 * sin(rp.x * 14.0 + sin(rp.y * 3.0 + uTime * 0.45)), 3.2);
+  float ray2 = pow(0.5 + 0.5 * sin(rp.x * 26.0 - uTime * 0.3), 4.0) * 0.5;
+  // Soft diamond lattice penumbra inside the beam ONLY (never darkens the painting!)
+  float penumbra = 0.65 + 0.35 * sin(rp.x * 32.0) * sin(rp.y * 32.0);
+  float falloff = smoothstep(1.35, 0.05, distance(uv, vec2(0.78, 0.08)));
+  float beam = (ray1 + ray2) * penumbra * falloff;
 
-  // Atmospheric vignette & warm caustic bloom
-  vec3 col = art * (0.42 + 0.58 * lattice * 0.85) + uTint * beam * 0.52;
-  float vig = smoothstep(1.15, 0.25, distance(uv, vec2(0.55, 0.45)));
-  col *= (0.45 + 0.55 * vig);
+  // Screen-blend additive warm solar shafts onto the untouched painting
+  vec3 sun = uTint * beam * 0.34;
+  vec3 col = 1.0 - (1.0 - art) * (1.0 - sun);
   gl_FragColor = vec4(col, 1.0);
 }`;
 

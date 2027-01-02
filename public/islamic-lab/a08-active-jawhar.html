@@ -3,64 +3,73 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>A08 · الجوهر الفرد — 6,000-Atom Ashʿarī 3D Portal (Active Theory Inspired) | mdht.me</title>
+<title>A08 · الجوهر الفرد — 6,000-Atom Volumetric 3D Kalām Portal (Surpassing Active Theory) | mdht.me</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#040406; --ink:#f2ece0; --muted:#787482; --gold:#e5b961; --jade:#32c4a0; }
+  :root { --bg:#040406; --ink:#f2ece0; --muted:#9e99aa; --gold:#e8be65; --jade:#32c9a2; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); color:var(--ink); font-family:'IBM Plex Mono',monospace; }
 
   #webgl { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; }
 
-  .hud-tl { position:fixed; top:24px; left:28px; z-index:20; font-size:10px; letter-spacing:0.18em; color:var(--muted); text-transform:uppercase; }
-  .hud-tr { position:fixed; top:24px; right:28px; z-index:20; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; display:flex; gap:16px; }
+  /* Soft Top & Bottom HUD Safe-Zone Vignettes — ZERO Particle Collision Over Text! */
+  .safe-top, .safe-bot { position:fixed; left:0; right:0; z-index:8; pointer-events:none; }
+  .safe-top { top:0; height:84px; background:linear-gradient(180deg, rgba(4,4,6,0.94), transparent); }
+  .safe-bot { bottom:0; height:104px; background:linear-gradient(0deg, rgba(4,4,6,0.96) 35%, transparent); }
+
+  .hud-tl { position:fixed; top:22px; left:26px; z-index:20; font-size:10px; letter-spacing:0.16em; color:var(--muted); text-transform:uppercase; }
+  .hud-tr { position:fixed; top:22px; right:26px; z-index:20; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; display:flex; gap:14px; }
   .hud-tr a, .hud-tr button { color:var(--ink); text-decoration:none; background:none; border:none; font:inherit; cursor:pointer; }
   .hud-tr a:hover { color:var(--gold); }
 
-  /* Centered Active-Theory Hatched Circular Kalām Portal */
+  /* Centered Active-Theory Hatched Circular Kalām Portal with High-Legibility Radial Scrim */
   .portal-wrap {
     position:fixed; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; pointer-events:none;
   }
   .portal {
-    position:relative; width:min(248px, 60vw); height:min(248px, 60vw);
+    position:relative; width:min(230px, 52vw); height:min(230px, 52vw);
     display:flex; align-items:center; justify-content:center; pointer-events:auto; cursor:pointer;
   }
   .portal-ring { position:absolute; inset:-18px; width:calc(100% + 36px); height:calc(100% + 36px); animation:spin 32s linear infinite; }
   @keyframes spin { to { transform:rotate(360deg); } }
   .portal-lens {
     width:100%; height:100%; border-radius:50%; overflow:hidden; position:relative;
-    border:1px solid rgba(229,185,97,0.45);
+    border:1px solid rgba(232,190,101,0.55); box-shadow:0 0 42px rgba(50,201,162,0.16);
   }
-  .portal-lens img { width:100%; height:100%; object-fit:cover; display:block; opacity:0.86; transition:transform .7s cubic-bezier(.16,1,.3,1), opacity .35s; }
-  .portal:hover .portal-lens img { transform:scale(1.08); opacity:1; }
+  .portal-lens img { width:100%; height:100%; object-fit:cover; display:block; opacity:0.82; transition:transform .7s cubic-bezier(.16,1,.3,1); }
+  .portal:hover .portal-lens img { transform:scale(1.08); }
   .portal-code {
     position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    background:radial-gradient(circle, rgba(4,4,6,0.22), rgba(4,4,6,0.68));
+    background:radial-gradient(circle, rgba(4,4,8,0.78) 0%, rgba(4,4,8,0.48) 55%, rgba(4,4,8,0.22) 100%);
     text-align:center;
   }
-  .pc-slash { font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-size:28px; color:#fff; }
+  .pc-slash { font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-size:26px; color:#fff; }
   .pc-ar { font-family:'Amiri',serif; font-size:28px; color:var(--gold); line-height:1.15; margin-top:2px; }
 
-  .hud-bl { position:fixed; bottom:24px; left:28px; z-index:20; font-size:10px; letter-spacing:0.16em; color:var(--muted); text-transform:uppercase; }
-  .hud-bl strong { color:var(--jade); font-weight:400; }
+  .hud-bl { position:fixed; bottom:24px; left:26px; z-index:20; font-size:10.5px; letter-spacing:0.15em; color:var(--muted); text-transform:uppercase; }
+  .hud-bl strong { color:var(--jade); font-weight:500; }
 
-  .hud-br { position:fixed; bottom:22px; right:28px; z-index:20; display:flex; gap:14px; align-items:center; }
-  .p-btn { background:none; border:none; border-bottom:1px solid rgba(229,185,97,0.4); color:var(--ink); font:inherit; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; padding-bottom:2px; cursor:pointer; text-decoration:none; }
+  .hud-br { position:fixed; bottom:22px; right:26px; z-index:20; display:flex; gap:18px; align-items:center; }
+  .p-btn { background:none; border:none; border-bottom:1px solid rgba(232,190,101,0.55); color:var(--ink); font:inherit; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; padding-bottom:2px; cursor:pointer; text-decoration:none; }
   .p-btn:hover { color:var(--gold); border-color:var(--gold); }
 
   @media (max-width: 640px) {
     .hud-tl { top:16px; left:16px; font-size:9px; }
+    .hud-tl .desk-only { display:none; }
     .hud-tr { top:16px; right:16px; gap:10px; font-size:9.5px; }
-    .hud-bl { bottom:54px; left:16px; font-size:9px; }
+    .hud-bl { bottom:54px; left:16px; font-size:9.5px; }
     .hud-br { bottom:18px; left:16px; right:16px; justify-content:space-between; }
   }
 </style>
 </head>
 <body>
 <canvas id="webgl"></canvas>
-<div class="hud-tl">AL-JAWHAR AL-FARD · 6,000 GPU ATOMS</div>
+<div class="safe-top"></div>
+<div class="safe-bot"></div>
+
+<div class="hud-tl">AL-JAWHAR<span class="desk-only"> AL-FARD · 6,000 VOLUMETRIC ATOMS</span></div>
 <div class="hud-tr">
   <a href="./a07-obys-aperture.html">← 07</a>
   <a href="./index.html">Index</a>
@@ -71,8 +80,8 @@
 <div class="portal-wrap">
   <div class="portal" id="portal" title="Click to pulse & cycle instant">
     <svg class="portal-ring" viewBox="0 0 280 280" fill="none">
-      <circle cx="140" cy="140" r="134" stroke="rgba(229,185,97,0.65)" stroke-width="1.2" stroke-dasharray="2 6"/>
-      <circle cx="140" cy="140" r="122" stroke="rgba(255,255,255,0.22)" stroke-width="0.8" stroke-dasharray="14 10"/>
+      <circle cx="140" cy="140" r="134" stroke="rgba(232,190,101,0.72)" stroke-width="1.2" stroke-dasharray="2 6"/>
+      <circle cx="140" cy="140" r="122" stroke="rgba(50,201,162,0.34)" stroke-width="0.9" stroke-dasharray="14 10"/>
     </svg>
     <div class="portal-lens">
       <img id="p-img" src="./art/weight.jpg" alt="" />
@@ -107,82 +116,113 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setClearColor(0x040406, 1);
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.1, 100);
-camera.position.z = 7.2;
+const camera = new THREE.PerspectiveCamera(48, innerWidth/innerHeight, 0.1, 100);
 
 const N = 6000;
 const pos = new Float32Array(N * 3);
 const target = new Float32Array(N * 3);
 const col = new Float32Array(N * 3);
+const sizes = new Float32Array(N);
 
 function computeShape(mode) {
   for (let i = 0; i < N; i++) {
     const u = (i / N) * Math.PI * 2;
     const v = ((i * 1.6180339) % 1) * Math.PI * 2;
+    const layer = (i % 7) / 7;
     let x = 0, y = 0, z = 0;
-    if (mode === 0) { // Sacred 12-Fold Octagram Torus
-      const R = 3.1 + Math.cos(u * 12) * 0.48;
-      const r = 0.65;
+    if (mode === 0) { // True 3D Volumetric Spherical Curl-Torus (NOT flat 2D cookie cutter!)
+      const R = 2.65 + Math.cos(u * 8 + layer * 3.14) * 0.45;
+      const r = 0.85 + Math.sin(v * 3) * 0.35;
       x = (R + r * Math.cos(v)) * Math.cos(u);
       y = (R + r * Math.cos(v)) * Math.sin(u);
-      z = r * Math.sin(v) * 1.6;
-    } else if (mode === 1) { // Spherical Astrolabe Shell
+      z = r * Math.sin(v) * 2.2 + Math.sin(u * 4) * 0.65;
+    } else if (mode === 1) { // Spherical Celestial Shell
       const phi = Math.acos(1 - 2 * ((i + 0.5) / N));
       const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      const R = 3.4;
+      const R = 2.8 + (i % 5) * 0.14;
       x = R * Math.sin(phi) * Math.cos(theta);
       y = R * Math.sin(phi) * Math.sin(theta);
       z = R * Math.cos(phi);
-    } else if (mode === 2) { // Muqarnas Conical Helix
-      const r = 1.6 + (i / N) * 2.6;
-      const a = i * 0.12;
-      x = Math.cos(a) * r; y = ((i / N) - 0.5) * 4.4; z = Math.sin(a) * r;
-    } else if (mode === 3) { // Double Astrolabe Gimbal Rings
-      const ring = i % 3;
-      const a = u * 9;
-      const R = 2.6 + ring * 0.55;
-      if (ring === 0) { x = Math.cos(a)*R; y = Math.sin(a)*R; z = (Math.random()-0.5)*0.25; }
-      else if (ring === 1) { x = Math.cos(a)*R; z = Math.sin(a)*R; y = (Math.random()-0.5)*0.25; }
-      else { y = Math.cos(a)*R; z = Math.sin(a)*R; x = (Math.random()-0.5)*0.25; }
+    } else if (mode === 2) { // Volumetric Muqarnas Vortex
+      const r = 1.5 + (i / N) * 2.1;
+      const a = i * 0.13;
+      x = Math.cos(a) * r; y = ((i / N) - 0.5) * 3.8; z = Math.sin(a) * r;
+    } else if (mode === 3) { // 3D Orthogonal Astrolabe Gimbals
+      const ring = i % 3, a = u * 11, R = 2.3 + ring * 0.42;
+      const spread = (Math.random() - 0.5) * 0.32;
+      if (ring === 0) { x = Math.cos(a)*R; y = Math.sin(a)*R; z = spread; }
+      else if (ring === 1) { x = Math.cos(a)*R; z = Math.sin(a)*R; y = spread; }
+      else { y = Math.cos(a)*R; z = Math.sin(a)*R; x = spread; }
     } else if (mode === 4) { // Hyperbolic Kalām Saddle
-      const r = 1.7 + (i % 100) / 100 * 2.8;
-      x = Math.cos(u * 5) * r; y = Math.sin(u * 5) * r; z = Math.cos(u * 10) * 1.4;
-    } else { // Spiral Star Galaxy
-      const arm = i % 4;
-      const r = 1.5 + (i / N) * 3.4;
-      const a = r * 1.4 + arm * (Math.PI / 2);
-      x = Math.cos(a) * r; y = Math.sin(a) * r; z = (Math.random() - 0.5) * 0.9;
+      const r = 1.5 + (i % 100) / 100 * 2.2;
+      x = Math.cos(u * 5) * r; y = Math.sin(u * 5) * r; z = Math.cos(u * 10) * 1.6;
+    } else { // 3D Spiral Nebulae
+      const arm = i % 4, r = 1.4 + (i / N) * 2.6, a = r * 1.5 + arm * (Math.PI / 2);
+      x = Math.cos(a) * r; y = Math.sin(a) * r; z = (Math.random() - 0.5) * 1.8;
     }
     target[i*3] = x; target[i*3+1] = y; target[i*3+2] = z;
   }
 }
 
 for (let i = 0; i < N; i++) {
-  pos[i*3] = (Math.random()-0.5)*10; pos[i*3+1] = (Math.random()-0.5)*10; pos[i*3+2] = (Math.random()-0.5)*10;
-  const gold = i % 3 !== 0;
-  col[i*3] = gold ? 0.90 : 0.22;
-  col[i*3+1] = gold ? 0.72 : 0.78;
-  col[i*3+2] = gold ? 0.38 : 0.65;
+  pos[i*3] = (Math.random()-0.5)*9; pos[i*3+1] = (Math.random()-0.5)*9; pos[i*3+2] = (Math.random()-0.5)*9;
+  const k = i % 3;
+  // Emerald -> Gold -> Cyan radiant temperature gradient
+  if (k === 0) { col[i*3]=0.94; col[i*3+1]=0.76; col[i*3+2]=0.38; }
+  else if (k === 1) { col[i*3]=0.16; col[i*3+1]=0.82; col[i*3+2]=0.62; }
+  else { col[i*3]=0.36; col[i*3+1]=0.76; col[i*3+2]=0.96; }
+  sizes[i] = 10.0 + (i % 7) * 4.5;
 }
 computeShape(0);
 
 const geo = new THREE.BufferGeometry();
 geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
-const mat = new THREE.PointsMaterial({ size:0.036, vertexColors:true, transparent:true, opacity:0.85, blending:THREE.AdditiveBlending, depthWrite:false });
+geo.setAttribute("aColor", new THREE.BufferAttribute(col, 3));
+geo.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
+
+// True Volumetric Custom GLSL Bokeh ShaderMaterial (Perspective-Scaled Soft Gaussian Glow + Z-Depth Attenuation!)
+const mat = new THREE.ShaderMaterial({
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  uniforms: { uDpr: { value: Math.min(devicePixelRatio, 2) } },
+  vertexShader: `
+    attribute vec3 aColor;
+    attribute float aSize;
+    uniform float uDpr;
+    varying vec3 vColor;
+    varying float vAlpha;
+    void main(){
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      gl_Position = projectionMatrix * mv;
+      float depth = max(1.0, -mv.z);
+      gl_PointSize = clamp((aSize * uDpr) / depth * 2.2, 1.5, 22.0);
+      vColor = aColor;
+      vAlpha = clamp(1.35 - depth * 0.085, 0.14, 0.92);
+    }
+  `,
+  fragmentShader: `
+    varying vec3 vColor;
+    varying float vAlpha;
+    void main(){
+      vec2 c = gl_PointCoord - 0.5;
+      float glow = exp(-dot(c, c) * 18.0);
+      if (glow < 0.02) discard;
+      gl_FragColor = vec4(vColor * (0.85 + glow * 0.5), glow * vAlpha);
+    }
+  `
+});
+
 const cloud = new THREE.Points(geo, mat);
 scene.add(cloud);
 
-let cur = 0, inst = 1, burst = 0, mx = 0, my = 0;
+let cur = 0, inst = 1, mx = 0, my = 0;
 function trigger(idx) {
   cur = (idx + STATES.length) % STATES.length;
-  inst++; burst = 1;
+  inst++;
   const s = STATES[cur];
   computeShape(s.mode);
-  // Instant Ash'ari scatter burst
-  for (let i = 0; i < N; i++) {
-    pos[i*3] *= 1.38; pos[i*3+1] *= 1.38; pos[i*3+2] *= 1.38;
-  }
+  for (let i = 0; i < N; i++) { pos[i*3]*=1.35; pos[i*3+1]*=1.35; pos[i*3+2]*=1.35; }
   document.getElementById("inst").textContent = "#" + String(inst).padStart(4, "0");
   document.getElementById("p-num").textContent = `/0${cur+1}`;
   document.getElementById("p-ar").textContent = s.ar;
@@ -202,16 +242,22 @@ window.addEventListener("wheel", e => {
   trigger(cur + (e.deltaY > 0 ? 1 : -1));
 }, { passive:true });
 
-function resize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); }
+function resize() {
+  renderer.setSize(innerWidth, innerHeight);
+  const asp = innerWidth / innerHeight;
+  camera.aspect = asp;
+  camera.position.z = asp < 0.85 ? 11.4 : 7.6;
+  camera.updateProjectionMatrix();
+}
 window.addEventListener("resize", resize); resize();
 
 function loop(now) {
-  const t = now * 0.0004;
+  const t = now * 0.00042;
   const arr = geo.attributes.position.array;
   for (let i = 0; i < N * 3; i++) arr[i] += (target[i] - arr[i]) * 0.065;
   geo.attributes.position.needsUpdate = true;
-  cloud.rotation.y = t * 0.55 + mx * 0.4;
-  cloud.rotation.x = Math.sin(t) * 0.25 + my * 0.25;
+  cloud.rotation.y = t * 0.55 + mx * 0.35;
+  cloud.rotation.x = Math.sin(t) * 0.25 + my * 0.2;
   renderer.render(scene, camera);
   requestAnimationFrame(loop);
 }

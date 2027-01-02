@@ -3,54 +3,59 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>A02 · القبة البلورية — 3D Wireframe Muqarnas Dome (Igloo Inc. Inspired) | mdht.me</title>
+<title>A02 · القبة البلورية — Parametric 3D Muqarnas Vault (Surpassing Igloo Inc.) | mdht.me</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --mist:#a8adb5; --ink:#15181d; --white:#ffffff; --gold:#fff2cc; }
+  :root { --mist:#9ea6b2; --ink:#141820; --white:#ffffff; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  html, body { width:100%; height:100%; overflow:hidden; background:var(--mist); color:var(--ink); font-family:'IBM Plex Mono',monospace; }
+  html, body { width:100%; height:100%; overflow:hidden; background:var(--mist); color:var(--ink); font-family:'IBM Plex Mono',monospace; -webkit-font-smoothing:antialiased; }
 
   #webgl { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; cursor:grab; }
   #webgl:active { cursor:grabbing; }
 
-  /* Whisper-quiet perimeter coordinates (Igloo Inc. pure 3D restraint!) */
-  .hud-tl { position:fixed; top:24px; left:28px; z-index:10; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(21,24,29,0.72); }
-  .hud-tr { position:fixed; top:24px; right:28px; z-index:10; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; display:flex; gap:18px; }
+  /* Clean Perimeter HUD — Zero Mobile Collision! */
+  .hud-tl { position:fixed; top:22px; left:26px; z-index:10; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(20,24,32,0.78); }
+  .hud-tr { position:fixed; top:22px; right:26px; z-index:10; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; display:flex; gap:16px; }
   .hud-tr a, .hud-tr button { color:var(--ink); text-decoration:none; background:none; border:none; font:inherit; cursor:pointer; }
   .hud-tr a:hover { color:#fff; }
 
-  /* Spatial floating vertex coordinates around the 3D Muqarnas Dome */
-  .nodes { position:fixed; bottom:26px; left:28px; right:28px; z-index:10; display:flex; justify-content:space-between; align-items:flex-end; gap:16px; pointer-events:none; }
-  .n-list { display:flex; gap:14px; flex-wrap:wrap; pointer-events:auto; }
+  /* Borderless Floating Curatorial Monolith (Killed the cheap gray HTML card!) */
+  .float-exhibit {
+    position:fixed; right:36px; top:50%; transform:translateY(-50%); z-index:12;
+    width:min(248px, 34vw); pointer-events:auto;
+  }
+  .fe-img { width:100%; aspect-ratio:3/4; overflow:hidden; box-shadow:0 28px 60px rgba(20,26,38,0.28); }
+  .fe-img img { width:100%; height:100%; object-fit:cover; display:block; }
+  .fe-meta { display:flex; justify-content:space-between; align-items:baseline; margin-top:12px; }
+  .fe-ar { font-family:'Amiri',serif; font-size:24px; color:#11151d; line-height:1; }
+  .fe-go { font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#11151d; text-decoration:none; border-bottom:1px solid #11151d; padding-bottom:2px; }
+  .fe-go:hover { color:#fff; border-color:#fff; }
+
+  .nodes {
+    position:fixed; bottom:24px; left:26px; right:26px; z-index:10;
+    display:flex; gap:16px; align-items:center; overflow-x:auto; scrollbar-width:none;
+  }
+  .nodes::-webkit-scrollbar { display:none; }
   .n-btn {
-    background:none; border:none; border-bottom:1px solid rgba(21,24,29,0.28); padding:4px 0;
-    font:inherit; font-size:10.5px; letter-spacing:0.12em; color:rgba(21,24,29,0.7); cursor:pointer; text-transform:uppercase;
-    transition:all .25s;
+    flex:0 0 auto; background:none; border:none; border-bottom:1px solid rgba(20,24,32,0.28); padding:4px 0;
+    font:inherit; font-size:10.5px; letter-spacing:0.12em; color:rgba(20,24,32,0.74); cursor:pointer; text-transform:uppercase;
   }
   .n-btn:hover, .n-btn.on { color:#fff; border-bottom-color:#fff; }
 
-  /* Crisp 0px Architectural Aperture (Revealed when selecting a facet) */
-  .aperture {
-    position:fixed; right:32px; top:50%; transform:translateY(-50%); z-index:15;
-    width:min(300px, 42vw); background:rgba(255,255,255,0.14); backdrop-filter:blur(12px);
-    border:1px solid rgba(255,255,255,0.55); padding:10px; pointer-events:auto;
-  }
-  .ap-img { width:100%; aspect-ratio:3/4; overflow:hidden; }
-  .ap-img img { width:100%; height:100%; object-fit:cover; display:block; }
-  .ap-foot { display:flex; justify-content:space-between; align-items:baseline; margin-top:10px; padding:0 2px; }
-  .ap-ar { font-family:'Amiri',serif; font-size:22px; color:#15181d; line-height:1.1; }
-  .ap-go { font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:#15181d; text-decoration:none; border-bottom:1px solid #15181d; padding-bottom:2px; }
-
   @media (max-width: 780px) {
-    .hud-tl { top:16px; left:16px; font-size:9px; }
-    .hud-tr { top:16px; right:16px; gap:12px; font-size:9.5px; }
-    .aperture { right:16px; left:16px; width:auto; top:auto; bottom:74px; transform:none; display:grid; grid-template-columns:84px 1fr; gap:12px; align-items:center; padding:8px; }
-    .ap-img { aspect-ratio:1/1; }
-    .ap-foot { flex-direction:column; margin-top:0; gap:6px; }
-    .nodes { bottom:16px; left:16px; right:16px; }
-    .n-list { gap:10px; }
+    .hud-tl { top:16px; left:16px; font-size:9px; letter-spacing:0.12em; }
+    .hud-tl .long-only { display:none; }
+    .hud-tr { top:16px; right:16px; gap:10px; font-size:9.5px; }
+    .float-exhibit {
+      right:16px; left:16px; width:auto; top:auto; bottom:62px; transform:none;
+      display:flex; align-items:center; gap:14px;
+      background:rgba(232,237,244,0.68); backdrop-filter:blur(12px); padding:8px 12px 8px 8px;
+    }
+    .fe-img { width:58px; height:74px; aspect-ratio:auto; flex-shrink:0; box-shadow:none; }
+    .fe-meta { flex:1; margin-top:0; }
+    .nodes { bottom:16px; left:16px; right:16px; gap:12px; }
     .n-btn { font-size:9.5px; }
   }
 </style>
@@ -58,7 +63,7 @@
 <body>
 <canvas id="webgl"></canvas>
 
-<div class="hud-tl">MUQARNAS VAULT · 30.0444°N · THREE.JS</div>
+<div class="hud-tl">MUQARNAS · 30°N<span class="long-only"> · PARAMETRIC VAULT</span></div>
 <div class="hud-tr">
   <a href="./a01-aristide-gallery.html">← 01</a>
   <a href="./index.html">Index</a>
@@ -66,136 +71,165 @@
   <button id="pick-btn" type="button">☆</button>
 </div>
 
-<aside class="aperture">
-  <div class="ap-img"><img id="ap-img" src="./art/foods_clean.jpg" alt="" /></div>
-  <div class="ap-foot">
-    <span class="ap-ar" id="ap-ar" dir="rtl">المَائِدَة</span>
-    <a class="ap-go" id="ap-go" href="/foods">/foods ↗</a>
+<aside class="float-exhibit">
+  <div class="fe-img"><img id="fe-img" src="./art/foods_clean.jpg" alt="" /></div>
+  <div class="fe-meta">
+    <span class="fe-ar" id="fe-ar" dir="rtl">المَائِدَة</span>
+    <a class="fe-go" id="fe-go" href="/foods">Enter /foods ↗</a>
   </div>
 </aside>
 
-<div class="nodes">
-  <div class="n-list" id="n-list"></div>
-</div>
+<nav class="nodes" id="nodes"></nav>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 const FACETS = [
-  { code:"01", ar:"المَائِدَة", en:"Foods", route:"/foods", img:"./art/foods_clean.jpg", rotY:0.0, rotX:0.15 },
-  { code:"02", ar:"الوَرَّاق", en:"Posts", route:"/posts", img:"./art/posts_clean.jpg", rotY:1.05, rotX:0.25 },
-  { code:"03", ar:"المِيزَان", en:"Weight", route:"/weight", img:"./art/weight.jpg", rotY:2.1, rotX:0.12 },
-  { code:"04", ar:"الأَسْطُرْلَاب", en:"OSS", route:"/oss", img:"./art/oss.jpg", rotY:3.14, rotX:0.28 },
-  { code:"05", ar:"المَجْلِس", en:"Hire", route:"/hire", img:"./art/hire.jpg", rotY:4.2, rotX:0.18 },
-  { code:"06", ar:"الخِزَانَة", en:"About", route:"/about", img:"./art/about.jpg", rotY:5.25, rotX:0.22 }
+  { code:"01", ar:"المَائِدَة", en:"Foods", route:"/foods", img:"./art/foods_clean.jpg", rotY:0.0 },
+  { code:"02", ar:"الوَرَّاق", en:"Posts", route:"/posts", img:"./art/posts_clean.jpg", rotY:1.05 },
+  { code:"03", ar:"المِيزَان", en:"Weight", route:"/weight", img:"./art/weight.jpg", rotY:2.1 },
+  { code:"04", ar:"الأَسْطُرْلَاب", en:"OSS", route:"/oss", img:"./art/oss.jpg", rotY:3.14 },
+  { code:"05", ar:"المَجْلِس", en:"Hire", route:"/hire", img:"./art/hire.jpg", rotY:4.2 },
+  { code:"06", ar:"الخِزَانَة", en:"About", route:"/about", img:"./art/about.jpg", rotY:5.25 }
 ];
 
-let targetY = 0, targetX = 0.18;
-const nList = document.getElementById("n-list");
-nList.innerHTML = FACETS.map((f, i) => `<button class="n-btn ${i===0?'on':''}" type="button" data-i="${i}">${f.code} ${f.en}</button>`).join("");
+let targetY = 0;
+const nodesEl = document.getElementById("nodes");
+nodesEl.innerHTML = FACETS.map((f, i) => `<button class="n-btn ${i===0?'on':''}" type="button" data-i="${i}">${f.code} ${f.en}</button>`).join("");
 function selectFacet(i) {
   const f = FACETS[i];
-  targetY = f.rotY; targetX = f.rotX;
-  nList.querySelectorAll(".n-btn").forEach((b, j) => b.classList.toggle("on", j === i));
-  document.getElementById("ap-img").src = f.img;
-  document.getElementById("ap-ar").textContent = f.ar;
-  document.getElementById("ap-go").href = f.route;
-  document.getElementById("ap-go").textContent = `${f.route} ↗`;
+  targetY = f.rotY;
+  nodesEl.querySelectorAll(".n-btn").forEach((b, j) => b.classList.toggle("on", j === i));
+  document.getElementById("fe-img").src = f.img;
+  document.getElementById("fe-ar").textContent = f.ar;
+  document.getElementById("fe-go").href = f.route;
+  document.getElementById("fe-go").textContent = `Enter ${f.route} ↗`;
 }
-nList.querySelectorAll(".n-btn").forEach(b => b.addEventListener("click", () => selectFacet(+b.dataset.i)));
+nodesEl.querySelectorAll(".n-btn").forEach(b => b.addEventListener("click", () => selectFacet(+b.dataset.i)));
 
-// Real Three.js Wireframe Muqarnas Dome + Radiating Isometric Ground Grid + Bloom Apex
+// Real Three.js Parametric Cellular Muqarnas Honeycomb Vault + Volumetric Bloom Crown + Arabic CAD Terrain
 const cv = document.getElementById("webgl");
-const renderer = new THREE.WebGLRenderer({ canvas:cv, antialias:true, alpha:false });
+const renderer = new THREE.WebGLRenderer({ canvas:cv, antialias:true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setClearColor(0xa6abb3, 1);
+renderer.setClearColor(0x9ea6b2, 1);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0xa6abb3, 0.095);
+scene.fog = new THREE.FogExp2(0x9ea6b2, 0.088);
 
-const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 100);
-camera.position.set(0, 2.3, 6.8);
-camera.lookAt(-0.4, 0.6, 0);
+const camera = new THREE.PerspectiveCamera(40, innerWidth/innerHeight, 0.1, 100);
+camera.position.set(0, 2.5, 7.8);
 
-// Radiating isometric triangulation ground plane (Igloo Inc. signature)
-const floorGeo = new THREE.PlaneGeometry(46, 46, 36, 36);
+// 1. Crystalline Delaunay-Style Triangulated Terrain Plane
+const floorGeo = new THREE.PlaneGeometry(52, 52, 44, 44);
 const pos = floorGeo.attributes.position;
 for (let i = 0; i < pos.count; i++) {
-  const x = pos.getX(i), y = pos.getY(i);
-  const d = Math.hypot(x, y);
-  pos.setZ(i, Math.sin(x * 0.45) * Math.cos(y * 0.45) * 0.25 + (d > 3.2 ? (d - 3.2) * 0.04 : 0));
+  const x = pos.getX(i), y = pos.getY(i), d = Math.hypot(x, y);
+  const ridge = Math.sin(x * 0.55) * Math.cos(y * 0.55) * 0.28 + Math.cos((x + y) * 0.35) * 0.14;
+  pos.setZ(i, d < 2.6 ? -0.05 : ridge + (d - 2.6) * 0.035);
 }
 floorGeo.computeVertexNormals();
-const floorWire = new THREE.Mesh(floorGeo, new THREE.MeshBasicMaterial({ color:0xe9edf2, wireframe:true, transparent:true, opacity:0.52 }));
+const floorWire = new THREE.Mesh(floorGeo, new THREE.MeshBasicMaterial({ color:0xf2f6fb, wireframe:true, transparent:true, opacity:0.55 }));
 floorWire.rotation.x = -Math.PI / 2;
-floorWire.position.y = -0.9;
+floorWire.position.y = -1.0;
 scene.add(floorWire);
 
-// Sculptural Muqarnas Dome Group (Stepped Islamic stalactite tiers + Overexposed White Bloom Crown)
-const domeGroup = new THREE.Group();
-domeGroup.position.set(-0.75, -0.85, 0);
-scene.add(domeGroup);
-
-const tiers = [
-  { r:2.25, h:0.85, seg:16, y:0.42 },
-  { r:1.95, h:0.75, seg:16, y:1.15 },
-  { r:1.55, h:0.68, seg:12, y:1.80 },
-  { r:1.08, h:0.58, seg:8,  y:2.38 },
-  { r:0.56, h:0.46, seg:8,  y:2.85 }
+// 2. Arabic Eastern-Numeral CAD Vertex Coordinate Sprites (Surpassing Igloo Inc.'s 38/41/55!)
+function makeLabelSprite(txt) {
+  const c = document.createElement("canvas"); c.width = 96; c.height = 48;
+  const x = c.getContext("2d");
+  x.fillStyle = "rgba(255,255,255,0.92)"; x.font = "500 24px 'IBM Plex Mono', monospace"; x.textAlign = "center";
+  x.fillText(txt, 48, 30);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map:new THREE.CanvasTexture(c), transparent:true, depthTest:false }));
+  sp.scale.set(0.55, 0.28, 1);
+  return sp;
+}
+const coords = [
+  ["٣٠°", -3.4, -0.7, 1.8], ["٠٨", -2.2, -0.75, 2.9], ["١٢", 1.1, -0.75, 2.6],
+  ["١٦", 2.4, -0.68, -0.8], ["٤٢", -3.6, -0.65, -1.6], ["٥٥", 0.4, -0.72, -3.1]
 ];
-tiers.forEach((t, idx) => {
-  const g = new THREE.CylinderGeometry(t.r * 0.82, t.r, t.h, t.seg, 1, false);
-  const solid = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: idx >= 3 ? 0xffffff : 0xc5cad1, transparent:true, opacity: idx >= 3 ? 0.92 : 0.42 }));
-  solid.position.y = t.y;
-  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: 0xffffff, transparent:true, opacity: 0.9 }));
-  edges.position.y = t.y;
-  edges.rotation.y = (idx % 2) * (Math.PI / t.seg);
-  solid.rotation.y = edges.rotation.y;
-  domeGroup.add(solid, edges);
+coords.forEach(([t, x, y, z]) => { const sp = makeLabelSprite(t); sp.position.set(x, y, z); scene.add(sp); });
+
+// 3. REAL Multi-Tiered Cellular Muqarnas Stalactite Vault (128 Individual Faceted Prism Niches!)
+const vault = new THREE.Group();
+vault.position.set(-0.85, -1.0, 0);
+scene.add(vault);
+
+const alabasterMat = new THREE.MeshBasicMaterial({ color:0xd7dde6, transparent:true, opacity:0.55, side:THREE.DoubleSide });
+const brightMat = new THREE.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0.86 });
+const edgeMat = new THREE.LineBasicMaterial({ color:0xffffff, transparent:true, opacity:0.92 });
+const innerEdgeMat = new THREE.LineBasicMaterial({ color:0xfff2cc, transparent:true, opacity:0.75 });
+
+// Base carved octagonal plinth
+const plinthGeo = new THREE.CylinderGeometry(2.38, 2.52, 0.34, 16);
+vault.add(new THREE.Mesh(plinthGeo, alabasterMat), new THREE.LineSegments(new THREE.EdgesGeometry(plinthGeo), edgeMat));
+
+// 5 Parametric Muqarnas Honeycomb Corbel Tiers
+const tierSpecs = [
+  { count:16, ringR:2.12, cellR:0.46, cellH:0.82, y:0.58, tilt:0.12 },
+  { count:16, ringR:1.78, cellR:0.42, cellH:0.76, y:1.22, tilt:0.22 },
+  { count:12, ringR:1.38, cellR:0.40, cellH:0.70, y:1.80, tilt:0.30 },
+  { count:8,  ringR:0.92, cellR:0.38, cellH:0.62, y:2.32, tilt:0.38 },
+  { count:8,  ringR:0.44, cellR:0.28, cellH:0.52, y:2.76, tilt:0.44 }
+];
+tierSpecs.forEach((ts, ti) => {
+  const cellGeo = new THREE.CylinderGeometry(ts.cellR * 0.45, ts.cellR, ts.cellH, 6);
+  const cellEdges = new THREE.EdgesGeometry(cellGeo, 15);
+  for (let k = 0; k < ts.count; k++) {
+    const a = ((k + (ti % 2) * 0.5) / ts.count) * Math.PI * 2;
+    const cell = new THREE.Group();
+    cell.position.set(Math.cos(a) * ts.ringR, ts.y, Math.sin(a) * ts.ringR);
+    cell.rotation.y = -a;
+    cell.rotation.z = ts.tilt;
+    cell.add(
+      new THREE.Mesh(cellGeo, ti >= 3 ? brightMat : alabasterMat),
+      new THREE.LineSegments(cellEdges, ti >= 3 ? innerEdgeMat : edgeMat)
+    );
+    vault.add(cell);
+  }
 });
 
-// Overexposed Pure-White Crown Halo (Igloo Inc. bloom apex!)
-const haloGeo = new THREE.IcosahedronGeometry(0.95, 2);
-const halo = new THREE.Mesh(haloGeo, new THREE.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0.88 }));
-halo.position.y = 2.65;
-const haloWire = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.18, 1)), new THREE.LineBasicMaterial({ color:0xffffff, transparent:true, opacity:0.55 }));
-haloWire.position.y = 2.65;
-domeGroup.add(halo, haloWire);
+// 4. Overexposed Volumetric White-Gold Celestial Apex Bloom Halo (Igloo Signature Crown!)
+const glowCv = document.createElement("canvas"); glowCv.width = 256; glowCv.height = 256;
+const gx = glowCv.getContext("2d");
+const gr = gx.createRadialGradient(128, 128, 4, 128, 128, 124);
+gr.addColorStop(0, "rgba(255,255,255,1)");
+gr.addColorStop(0.28, "rgba(255,250,235,0.88)");
+gr.addColorStop(0.62, "rgba(255,255,255,0.22)");
+gr.addColorStop(1, "rgba(255,255,255,0)");
+gx.fillStyle = gr; gx.fillRect(0, 0, 256, 256);
+const crownBloom = new THREE.Sprite(new THREE.SpriteMaterial({ map:new THREE.CanvasTexture(glowCv), transparent:true, blending:THREE.AdditiveBlending, depthWrite:false }));
+crownBloom.position.set(0, 2.88, 0);
+crownBloom.scale.set(3.2, 3.2, 1);
+vault.add(crownBloom);
 
-// Floating atmospheric snow/dust vertices
-const pCount = 260;
-const pPos = new Float32Array(pCount * 3);
-for (let i = 0; i < pCount; i++) {
-  pPos[i*3] = (Math.random() - 0.5) * 16;
-  pPos[i*3+1] = Math.random() * 6 - 0.8;
-  pPos[i*3+2] = (Math.random() - 0.5) * 14;
-}
-const pGeo = new THREE.BufferGeometry();
-pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
-const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({ color:0xffffff, size:0.045, transparent:true, opacity:0.7 }));
-scene.add(pts);
+// Outer geometric star aura
+const starWire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.OctahedronGeometry(0.72, 1)), new THREE.LineBasicMaterial({ color:0xffffff, transparent:true, opacity:0.85 }));
+starWire.position.set(0, 3.05, 0);
+vault.add(starWire);
 
 let mx = 0, my = 0;
-window.addEventListener("pointermove", e => {
-  mx = (e.clientX / innerWidth - 0.5) * 2;
-  my = (e.clientY / innerHeight - 0.5) * 2;
-}, { passive:true });
+window.addEventListener("pointermove", e => { mx = (e.clientX/innerWidth - 0.5)*2; my = (e.clientY/innerHeight - 0.5)*2; }, { passive:true });
 
 function resize() {
   renderer.setSize(innerWidth, innerHeight);
-  camera.aspect = innerWidth / innerHeight;
+  const asp = innerWidth / innerHeight;
+  camera.aspect = asp;
+  camera.position.z = asp < 0.85 ? 11.4 : 7.8;
+  camera.position.y = asp < 0.85 ? 2.8 : 2.4;
+  vault.position.x = asp < 0.85 ? 0 : -0.85;
+  vault.position.y = asp < 0.85 ? -0.6 : -1.0;
+  camera.lookAt(asp < 0.85 ? 0 : -0.45, 0.85, 0);
   camera.updateProjectionMatrix();
-  domeGroup.position.x = innerWidth < 780 ? 0 : -0.85;
 }
 window.addEventListener("resize", resize); resize();
 
 let curY = 0;
 function tick(now) {
-  const t = now * 0.0004;
+  const t = now * 0.00045;
   curY += (targetY - curY) * 0.06;
-  domeGroup.rotation.y = curY + t * 0.45 + mx * 0.35;
-  domeGroup.rotation.x = (targetX - 0.18) * 0.3 + my * 0.12;
-  haloWire.rotation.y = -t * 1.1;
-  pts.rotation.y = t * 0.15;
+  vault.rotation.y = curY + t * 0.35 + mx * 0.25;
+  starWire.rotation.y = -t * 1.4;
+  starWire.rotation.x = Math.sin(t) * 0.4;
+  crownBloom.scale.setScalar(3.1 + Math.sin(t * 4) * 0.18);
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
 }

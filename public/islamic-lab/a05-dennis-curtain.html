@@ -3,93 +3,102 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>A05 · معرض الجهات — Sculptural Marquee & Magnetic Trail (Dennis Snellenberg Inspired) | mdht.me</title>
+<title>A05 · معرض الجهات — Arched Parallax Portal & Velocity Marquee (Surpassing Dennis Snellenberg) | mdht.me</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --stone:#93918a; --ink:#17181a; --white:#f6f4ee; --gold:#e0b762; }
+  :root { --stone:#8d9194; --ink:#17181a; --white:#ffffff; --gold:#f0c975; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  html, body { background:var(--stone); color:var(--white); font-family:'Inter',-apple-system,sans-serif; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+  html, body { background:var(--stone); color:var(--white); font-family:'Plus Jakarta Sans',-apple-system,sans-serif; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
 
-  /* Full-Bleed 100vh Studio Curtain (Dennis Snellenberg Architectural Geometry!) */
-  .hero { position:relative; width:100%; height:100vh; overflow:hidden; background:var(--stone); }
+  .hero { position:relative; width:100%; height:100vh; overflow:hidden; background:radial-gradient(circle at 50% 42%, #9ea2a5, #7d8185 75%); }
 
-  /* Top Bare Perimeter Text HUD (Zero Navbar!) */
+  /* Clean Top Perimeter HUD */
   .top-hud {
     position:absolute; top:0; left:0; right:0; z-index:20; padding:26px 34px;
-    display:flex; justify-content:space-between; align-items:center; font-size:13px;
+    display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:500;
   }
   .top-hud a, .top-hud button { color:var(--white); text-decoration:none; background:none; border:none; font:inherit; cursor:pointer; }
-  .top-nav { display:flex; gap:26px; }
-  .top-nav a:hover { opacity:0.65; }
+  .top-nav { display:flex; gap:24px; align-items:center; }
+  .top-nav a:hover { opacity:0.7; }
 
-  /* Central Sculptural Masterpiece Rising Behind the Colossal Marquee */
-  .center-art {
+  /* Pointed Mamluk Islamic Arch Silhouette Portal with Live 2.5D Cursor Parallax (Beats static PNG cutout!) */
+  .arch-portal {
     position:absolute; bottom:0; left:50%; transform:translateX(-50%); z-index:2;
-    height:88vh; aspect-ratio:3/4; overflow:hidden;
+    height:88vh; width:min(540px, 78vw);
+    border-radius:300px 300px 0 0; overflow:hidden;
+    box-shadow:0 30px 90px rgba(20,22,26,0.34), inset 0 0 0 1px rgba(255,255,255,0.22);
   }
-  .center-art img { width:100%; height:100%; object-fit:cover; display:block; filter:contrast(1.04); }
+  .arch-portal img {
+    width:108%; height:108%; margin:-4% 0 0 -4%; object-fit:cover; display:block;
+    will-change:transform; transition:transform .25s ease-out;
+  }
+  /* Bottom subtle scrim inside hero so giant white marquee is 100% razor-sharp over courtyard tiles */
+  .hero::after {
+    content:""; position:absolute; left:0; right:0; bottom:0; height:32vh; z-index:6; pointer-events:none;
+    background:linear-gradient(180deg, transparent, rgba(20,22,26,0.52));
+  }
 
-  /* Mid-Left Bleeding Charcoal Location Tab (Dennis Snellenberg signature!) */
+  /* Mid-Left Bleeding Charcoal Location Capsule (Visible on BOTH Desktop & Mobile!) */
   .loc-tab {
-    position:absolute; left:0; top:43%; z-index:10;
-    background:#1c1d20; color:var(--white); padding:14px 16px 14px 28px;
-    border-radius:0 999px 999px 0; display:flex; align-items:center; gap:18px;
+    position:absolute; left:0; top:42%; z-index:12;
+    background:#1c1d20; color:var(--white); padding:13px 16px 13px 26px;
+    border-radius:0 999px 999px 0; display:flex; align-items:center; gap:16px;
   }
   .loc-txt { font-size:13px; line-height:1.35; }
   .globe { width:44px; height:44px; border-radius:50%; background:#3c3e44; display:flex; align-items:center; justify-content:center; }
-  .globe svg { width:26px; height:26px; animation:spin 14s linear infinite; }
+  .globe svg { width:24px; height:24px; animation:spin 14s linear infinite; }
   @keyframes spin { to { transform:rotate(360deg); } }
 
-  /* Mid-Right Role Lockup + Lone Diagonal Arrow */
-  .role { position:absolute; right:7vw; top:38%; z-index:10; }
-  .role-arrow { font-size:22px; margin-bottom:26px; display:block; }
-  .role-ar { font-family:'Amiri',serif; font-size:30px; line-height:1.25; }
-  .role-en { font-size:24px; font-weight:400; line-height:1.25; margin-top:4px; }
+  /* Mid-Right Role Lockup */
+  .role { position:absolute; right:6vw; top:38%; z-index:12; }
+  .role-arrow { font-size:22px; margin-bottom:18px; display:block; }
+  .role-ar { font-family:'Amiri',serif; font-size:32px; line-height:1.2; color:var(--white); }
+  .role-en { font-size:22px; font-weight:500; line-height:1.28; margin-top:4px; color:rgba(255,255,255,0.95); }
 
-  /* Colossal 17vh Edge-Bleeding Bilingual Marquee Overlapping Portrait */
-  .marquee-wrap { position:absolute; bottom:2vh; left:0; width:100%; overflow:hidden; z-index:8; pointer-events:none; }
+  /* Crisp Architectural Grotesk Marquee — ZERO double dashes, ZERO clipping! */
+  .marquee-wrap { position:absolute; bottom:3vh; left:0; width:100%; overflow:hidden; z-index:10; pointer-events:none; }
   .marquee {
     display:flex; white-space:nowrap; will-change:transform;
-    font-family:'Cormorant Garamond',Georgia,serif; font-size:16.5vh; line-height:0.95; font-weight:400; color:var(--white);
+    font-family:'Plus Jakarta Sans',sans-serif; font-size:15vh; line-height:0.95; font-weight:500; letter-spacing:-0.035em; color:var(--white);
   }
-  .marquee span { padding-right:4vw; }
-  .marquee .ar-m { font-family:'Amiri',serif; font-size:14.5vh; }
+  .marquee span { padding-right:3.5vw; }
+  .marquee .ar-m { font-family:'Amiri',serif; font-size:14.5vh; font-weight:400; letter-spacing:0; }
 
-  /* Section 2: Stark Full-Width Sculptural Gallery Index with Magnetic Painting Preview */
-  .index-sec { background:#f5f2eb; color:var(--ink); padding:14vh 6vw 16vh; position:relative; }
-  .idx-head { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#6b675f; padding-bottom:24px; border-bottom:1px solid rgba(23,24,26,0.16); }
+  /* Section 2: Sculptural Full-Width Index with Magnetic Floating Painting Preview */
+  .index-sec { background:#f5f2eb; color:var(--ink); padding:13vh 6vw 15vh; position:relative; }
+  .idx-head { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#6b675f; padding-bottom:22px; border-bottom:1px solid rgba(23,24,26,0.16); }
   .idx-row {
     display:flex; justify-content:space-between; align-items:baseline; gap:20px;
-    padding:34px 0; border-bottom:1px solid rgba(23,24,26,0.16);
+    padding:32px 0; border-bottom:1px solid rgba(23,24,26,0.16);
     text-decoration:none; color:var(--ink); transition:opacity .25s, padding .35s cubic-bezier(.16,1,.3,1);
   }
   .idx-list:hover .idx-row { opacity:0.32; }
   .idx-list .idx-row:hover { opacity:1; padding-left:18px; padding-right:18px; }
-  .ir-en { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(34px, 5vw, 68px); font-weight:400; line-height:1; }
+  .ir-en { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(34px, 5vw, 68px); font-weight:500; line-height:1; }
   .ir-ar { font-family:'Amiri',serif; font-size:clamp(26px, 3.4vw, 44px); color:#7d5b1a; }
-  .ir-meta { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.12em; color:#6b675f; text-transform:uppercase; }
+  .ir-meta { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.12em; color:#5e5a52; text-transform:uppercase; }
 
-  .mag-card {
-    position:fixed; top:0; left:0; width:280px; height:360px; pointer-events:none; z-index:40;
-    overflow:hidden; opacity:0; transition:opacity .25s;
-  }
+  .mag-card { position:fixed; top:0; left:0; width:270px; height:350px; pointer-events:none; z-index:40; overflow:hidden; opacity:0; transition:opacity .25s; }
   .mag-card.show { opacity:1; }
   .mag-card img { width:100%; height:100%; object-fit:cover; display:block; }
 
   @media (max-width: 820px) {
-    .top-hud { padding:16px 18px; font-size:11px; }
+    .top-hud { padding:16px 16px; font-size:11px; }
+    .top-nav .desk-only { display:none; }
     .top-nav { gap:12px; }
-    .loc-tab { display:none; }
-    .role { right:auto; left:18px; top:14vh; }
-    .role-arrow { margin-bottom:8px; }
+    .arch-portal { width:84vw; height:76vh; border-radius:220px 220px 0 0; }
+    .role { right:auto; left:18px; top:11vh; }
+    .role-arrow { display:none; }
     .role-ar { font-size:24px; }
-    .role-en { font-size:18px; }
-    .center-art { height:68vh; }
-    .marquee { font-size:11vh; }
-    .marquee .ar-m { font-size:10vh; }
-    .idx-row { flex-direction:column; gap:6px; padding:24px 0; }
+    .role-en { font-size:16px; }
+    .loc-tab { top:auto; bottom:17vh; padding:8px 12px 8px 16px; gap:10px; }
+    .loc-txt { font-size:11px; }
+    .globe { width:32px; height:32px; }
+    .marquee { font-size:13.5vw; }
+    .marquee .ar-m { font-size:13vw; }
+    .idx-row { flex-direction:column; gap:6px; padding:22px 0; }
     .mag-card { display:none; }
   }
 </style>
@@ -97,23 +106,24 @@
 <body>
 <section class="hero">
   <div class="top-hud">
-    <a href="./index.html">© Medhat Mohammed</a>
+    <a href="./index.html">© Medhat</a>
     <nav class="top-nav">
-      <a href="/foods">Foods</a>
-      <a href="/posts">Posts</a>
-      <a href="/weight">Weight</a>
+      <a class="desk-only" href="/foods">Foods</a>
+      <a class="desk-only" href="/posts">Posts</a>
+      <a class="desk-only" href="/weight">Weight</a>
       <a href="./a04-freight-void.html">←04</a>
+      <a href="./index.html">Index</a>
       <a href="./a06-locomotive-optic.html">06→</a>
       <button id="pick-btn" type="button">☆</button>
     </nav>
   </div>
 
-  <div class="center-art"><img src="./art/hire.jpg" alt="Al-Majlis Cairo Archway" /></div>
+  <div class="arch-portal"><img id="arch-img" src="./art/hire.jpg" alt="Al-Majlis Mamluk Arch" /></div>
 
   <div class="loc-tab">
-    <div class="loc-txt">Located in<br/>Cairo, Egypt</div>
+    <div class="loc-txt">Cairo, Egypt<br/>30°02'N</div>
     <div class="globe">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#f6f4ee" stroke-width="1.2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.3">
         <circle cx="12" cy="12" r="9"/>
         <ellipse cx="12" cy="12" rx="4.2" ry="9"/>
         <line x1="3" y1="12" x2="21" y2="12"/>
@@ -123,14 +133,14 @@
 
   <div class="role">
     <span class="role-arrow">↘</span>
-    <div class="role-ar" dir="rtl">مهندسٌ ومُعماريُّ أنظمة</div>
+    <div class="role-ar" dir="rtl">مُهندس ومُعماري أنظمة</div>
     <div class="role-en">Systems Architect<br/>& Living Archive</div>
   </div>
 
   <div class="marquee-wrap">
     <div class="marquee" id="mq">
-      <span>Medhat Mohammed —</span><span class="ar-m" dir="rtl">معرض مدحت —</span>
-      <span>Medhat Mohammed —</span><span class="ar-m" dir="rtl">معرض مدحت —</span>
+      <span>Medhat Mohammed</span><span>—</span><span class="ar-m" dir="rtl">معرض مدحت</span><span>—</span>
+      <span>Medhat Mohammed</span><span>—</span><span class="ar-m" dir="rtl">معرض مدحت</span><span>—</span>
     </div>
   </div>
 </section>
@@ -150,8 +160,7 @@
 <div class="mag-card" id="mc"><img id="mc-img" src="./art/foods_clean.jpg" alt="" /></div>
 
 <script>
-// Smooth velocity-reactive infinite marquee (Dennis Snellenberg physics)
-const mq = document.getElementById("mq");
+const mq = document.getElementById("mq"), archImg = document.getElementById("arch-img");
 let x = 0, dir = -1, boost = 0, lastY = scrollY;
 window.addEventListener("scroll", () => {
   const dy = scrollY - lastY; lastY = scrollY;
@@ -160,7 +169,12 @@ window.addEventListener("scroll", () => {
 
 const mc = document.getElementById("mc"), mcImg = document.getElementById("mc-img");
 let mx = innerWidth/2, my = innerHeight/2, cx = mx, cy = my;
-window.addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; }, { passive:true });
+window.addEventListener("pointermove", e => {
+  mx = e.clientX; my = e.clientY;
+  const px = (mx / innerWidth - 0.5) * -18;
+  const py = (my / innerHeight - 0.5) * -14;
+  archImg.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+}, { passive:true });
 
 document.querySelectorAll(".idx-row").forEach(r => {
   r.addEventListener("pointerenter", () => { mcImg.src = r.dataset.img; mc.classList.add("show"); });
@@ -168,7 +182,7 @@ document.querySelectorAll(".idx-row").forEach(r => {
 });
 
 (function loop(){
-  x += (1.1 + boost) * dir;
+  x += (1.15 + boost) * dir;
   boost *= 0.92;
   const half = mq.scrollWidth / 2 || 1000;
   if (x <= -half) x += half;
