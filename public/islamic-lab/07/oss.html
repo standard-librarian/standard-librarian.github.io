@@ -9,7 +9,7 @@
 <body>
 <div class="swiss-grid"></div>
 <nav class="ob-nav">
-  <a class="ob-brand" href="./index.html"><span class="ob-brand-ar" dir="rtl">مقياس</span><span>07 · MDHT.ME</span></a>
+  <a class="ob-brand" href="./index.html"><span class="ob-brand-ar" lang="ar"><bdi dir="rtl">مقياس</bdi></span><span>07 · MDHT.ME</span></a>
   <div class="ob-links">
     <a href="./index.html">Home</a>
     <a href="./foods.html">Foods</a>
@@ -19,14 +19,14 @@
     <a href="./hire.html">Hire</a>
     <a href="./about.html">About</a>
   </div>
-  <a class="ob-switch" href="../10/oss.html">⇄ Edition 10</a>
+  <a class="ob-switch" href="../10/oss.html">⇄ 10</a>
 </nav>
 
 <main class="page-wrap">
   <header class="ob-hero">
     <div>
       <div class="ob-kicker">PLATE 01 · AL-ASṬURLĀB · OPEN-SOURCE AUTOMATA</div>
-      <div class="ob-ar" dir="rtl">الأَسْطُرْلَابُ وَصِنَاعَةُ الحِيَل</div>
+      <div class="ob-ar" lang="ar"><bdi dir="rtl">الأَسْطُرْلَابُ وَصِنَاعَةُ الحِيَل</bdi></div>
       <h1 class="ob-h1">Open-Source <em>Machines</em></h1>
       <p class="ob-lead">Deterministic Go binaries, custom OAuth 2.0 PKCE MCP servers, and self-hosted infrastructure built to erase cloud sprawl and brittle glue code.</p>
     </div>
@@ -37,13 +37,13 @@
     <div class="stat-cell"><div class="st-k">CLOUD REDUCTION</div><div class="st-v gold">30×</div><div class="st-sub">AWS TRANSFER → SFTPGO</div></div>
     <div class="stat-cell"><div class="st-k">MCP TOOLING</div><div class="st-v jade">48 Tools</div><div class="st-sub">O16G ACROSS 8 IDES</div></div>
     <div class="stat-cell"><div class="st-k">AGENT ENGINE</div><div class="st-v">10 States</div><div class="st-sub">DETERMINISTIC GO FSM</div></div>
-    <div class="stat-cell"><div class="st-k">GITHUB HANDLE</div><div class="st-v" style="font-size:26px;padding-top:8px">standard-librarian</div><div class="st-sub">OPEN REPOSITORIES</div></div>
+    <div class="stat-cell"><div class="st-k">GITHUB HANDLE</div><div class="st-v" style="font-size:24px;padding-top:10px">standard-librarian</div><div class="st-sub">OPEN REPOSITORIES</div></div>
   </section>
 
   <section id="oss-list"></section>
 
-  <div style="margin-top:40px;display:flex;gap:14px;flex-wrap:wrap">
-    <a class="ob-btn solid" href="https://github.com/standard-librarian" target="_blank" rel="noopener">GitHub Profile ↗</a>
+  <div class="cta-group" style="margin-top:36px">
+    <a class="ob-btn solid cta-primary" href="https://github.com/standard-librarian" target="_blank" rel="noopener">GitHub Profile ↗</a>
     <a class="ob-btn" href="/oss">Live PR &amp; Repo Feed ↗</a>
   </div>
 </main>
@@ -58,15 +58,15 @@
 import { mountArt } from "../shared/art-engine.js";
 import { OSS_REPOS } from "../shared/site-data.js";
 
-mountArt(document.getElementById("art"), "astrolabe");
+mountArt(document.getElementById("art"), "astrolabe", { transparent: true });
 
 document.getElementById("oss-list").innerHTML = OSS_REPOS.map(r => `
   <a class="ed-row" href="${r.href}" ${r.href.startsWith("http")?'target="_blank" rel="noopener"':''}>
     <span class="ed-num">${r.num}</span>
     <div>
-      <span class="ed-title-ar" dir="rtl">${r.ar}</span>
+      <span class="ed-title-ar" lang="ar"><bdi dir="rtl">${r.ar}</bdi></span>
       <span class="ed-title-en">${r.name}</span>
-      <div style="font-size:10px;color:var(--dim);margin-top:4px">${r.lang}</div>
+      <div style="font-size:10.5px;color:var(--dim);margin-top:5px">${r.lang}</div>
     </div>
     <p class="ed-desc">${r.desc}</p>
     <span class="ed-meta">${r.metric} ↗</span>

@@ -6,13 +6,12 @@
 <title>10 · الأسطرلاب — Open-Source Automata & MCP | mdht.me</title>
 <link rel="stylesheet" href="./lando.css" />
 <style>
-  :root { --bg:#100f14; --ink:#f5efe2; --muted:#beb8cb; --accent:#f2be54; --accent-ink:#100f14; --stroke:rgba(242,190,84,0.16); }
+  :root { --bg:#100f14; --ink:#f5efe2; --muted:#c5bfd2; --accent:#f2be54; --accent-ink:#100f14; }
 </style>
 </head>
 <body>
-<div class="ln-watermark"><span>AL-ASTURLAB</span></div>
 <nav class="ln-nav">
-  <a class="ln-brand" href="./index.html"><span class="ln-brand-ar" dir="rtl">المناظرة</span><span>10 · MDHT.ME</span></a>
+  <a class="ln-brand" href="./index.html"><span class="ln-brand-ar" lang="ar"><bdi dir="rtl">المناظرة</bdi></span><span>10 · MDHT.ME</span></a>
   <div class="ln-links">
     <a href="./index.html">Home</a>
     <a href="./foods.html">Foods</a>
@@ -22,14 +21,14 @@
     <a href="./hire.html">Hire</a>
     <a href="./about.html">About</a>
   </div>
-  <a class="ln-switch" href="../07/oss.html">⇄ Edition 07</a>
+  <a class="ln-switch" href="../07/oss.html">⇄ 07</a>
 </nav>
 
 <main class="ln-wrap">
   <header class="ln-hero">
     <div>
       <div class="ln-tags"><span class="ln-kicker">CHAPTER 05 · AL-ASṬURLĀB</span><span class="ln-badge">48-TOOL MCP</span></div>
-      <div class="ln-ar" dir="rtl">أَجْوَدُ الآلَاتِ أَبْسَطُهَا وَجْهًا</div>
+      <div class="ln-ar" lang="ar"><bdi dir="rtl">أَجْوَدُ الآلَاتِ أَبْسَطُهَا وَجْهًا</bdi></div>
       <h1 class="ln-h1">Al-Asṭurlāb · <span class="hl">Open-Source Automata</span></h1>
       <p class="ln-lead">Self-hosted Go infrastructure, versioned HTTP contract middleware, PHP+Go messaging sidecars, and OAuth 2.0 PKCE MCP servers built for deterministic production speed.</p>
     </div>
@@ -40,13 +39,13 @@
     <div class="ln-st"><div class="ln-stk">CLOUD COST</div><div class="ln-stv">30×</div><div class="ln-sts">AWS → SFTPGO</div></div>
     <div class="ln-st"><div class="ln-stk">MCP TOOLS</div><div class="ln-stv">48</div><div class="ln-sts">O16G ACROSS 8 IDES</div></div>
     <div class="ln-st"><div class="ln-stk">AI AGENT FSM</div><div class="ln-stv">10 States</div><div class="ln-sts">ZERO HALLUCINATIONS</div></div>
-    <div class="ln-st"><div class="ln-stk">REPOS</div><div class="ln-stv" style="font-size:26px;padding-top:8px">standard-librarian</div><div class="ln-sts">GITHUB.COM</div></div>
+    <div class="ln-st"><div class="ln-stk">REPOS</div><div class="ln-stv" style="font-size:24px;padding-top:10px">standard-librarian</div><div class="ln-sts">GITHUB.COM</div></div>
   </section>
 
   <section id="oss-list"></section>
 
-  <div style="margin-top:36px;display:flex;gap:12px;flex-wrap:wrap">
-    <a class="ln-btn solid" href="https://github.com/standard-librarian" target="_blank" rel="noopener">GitHub Profile ↗</a>
+  <div class="cta-group" style="margin-top:36px">
+    <a class="ln-btn solid cta-primary" href="https://github.com/standard-librarian" target="_blank" rel="noopener">GitHub Profile ↗</a>
     <a class="ln-btn" href="/oss">Live PR &amp; Repo Feed ↗</a>
   </div>
 </main>
@@ -61,15 +60,15 @@
 import { mountArt } from "../shared/art-engine.js";
 import { OSS_REPOS } from "../shared/site-data.js";
 
-mountArt(document.getElementById("art"), "astrolabe", { palette: { bg:"#09080c", gold:"#f2be54", accent:"#4cd3e0" } });
+mountArt(document.getElementById("art"), "astrolabe", { transparent: true, gold: "#f2be54", accent: "#4cd3e0" });
 
 document.getElementById("oss-list").innerHTML = OSS_REPOS.map(r => `
   <a class="ln-row" href="${r.href}" ${r.href.startsWith("http")?'target="_blank" rel="noopener"':''}>
     <span class="ln-num">${r.num}</span>
     <div>
-      <span class="ln-rar" dir="rtl">${r.ar}</span>
+      <span class="ln-rar" lang="ar"><bdi dir="rtl">${r.ar}</bdi></span>
       <span class="ln-ren">${r.name}</span>
-      <div style="font-size:10px;color:var(--muted);margin-top:4px">${r.lang}</div>
+      <div style="font-size:10.5px;color:var(--muted);margin-top:5px">${r.lang}</div>
     </div>
     <p class="ln-rdesc">${r.desc}</p>
     <span class="ln-rmeta">${r.metric} ↗</span>

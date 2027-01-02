@@ -6,18 +6,17 @@
 <title>07 · الميزان — Shift-Invariant Weight Balance | mdht.me</title>
 <link rel="stylesheet" href="./obys.css" />
 <style>
-  .chart-frame { border:1px solid var(--line); padding:24px; background:var(--surface); margin-bottom:28px; }
-  .chart-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
-  svg#traj { width:100%; height:260px; display:block; overflow:visible; }
+  .chart-frame { border:1px solid var(--line); padding:20px 22px; background:var(--surface); margin-bottom:24px; }
+  .chart-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+  svg#traj { width:100%; height:220px; display:block; overflow:visible; }
 
-  /* Tactile OP-1 Vernier Scrubber */
-  .vernier-box { border:1px solid var(--line); padding:24px; background:var(--surface); display:grid; grid-template-columns:1fr auto; gap:20px; align-items:center; }
-  .v-readout { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(38px, 5vw, 60px); color:var(--jade); line-height:1; }
+  .vernier-box { border:1px solid var(--line); padding:22px; background:var(--surface); display:grid; grid-template-columns:1fr auto; gap:20px; align-items:center; }
+  .v-readout { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(36px, 4.8vw, 56px); color:var(--jade); line-height:1; }
   .v-meta { font-size:11px; color:var(--muted); margin-top:6px; letter-spacing:0.12em; }
-  .ticks-row { display:flex; align-items:flex-end; gap:6px; height:64px; margin-top:18px; cursor:ew-resize; overflow-x:auto; padding-bottom:4px; }
-  .vt { flex:1; min-width:8px; background:rgba(245,239,227,0.22); transition:background .15s, height .15s; border:none; padding:0; cursor:pointer; }
-  .vt.down { background:rgba(56,201,168,0.55); }
-  .vt.up { background:rgba(224,90,74,0.55); }
+  .ticks-row { display:flex; align-items:flex-end; gap:6px; height:60px; margin-top:16px; cursor:ew-resize; overflow-x:auto; padding-bottom:4px; }
+  .vt { flex:1; min-width:8px; background:rgba(246,240,228,0.22); transition:background .15s, height .15s; border:none; padding:0; cursor:pointer; }
+  .vt.down { background:rgba(56,201,168,0.58); }
+  .vt.up { background:rgba(224,90,74,0.58); }
   .vt.on { background:var(--gold) !important; }
 
   @media (max-width: 720px) { .vernier-box { grid-template-columns:1fr; } }
@@ -26,7 +25,7 @@
 <body>
 <div class="swiss-grid"></div>
 <nav class="ob-nav">
-  <a class="ob-brand" href="./index.html"><span class="ob-brand-ar" dir="rtl">مقياس</span><span>07 · MDHT.ME</span></a>
+  <a class="ob-brand" href="./index.html"><span class="ob-brand-ar" lang="ar"><bdi dir="rtl">مقياس</bdi></span><span>07 · MDHT.ME</span></a>
   <div class="ob-links">
     <a href="./index.html">Home</a>
     <a href="./foods.html">Foods</a>
@@ -36,14 +35,14 @@
     <a href="./hire.html">Hire</a>
     <a href="./about.html">About</a>
   </div>
-  <a class="ob-switch" href="../10/weight.html">⇄ Edition 10</a>
+  <a class="ob-switch" href="../10/weight.html">⇄ 10</a>
 </nav>
 
 <main class="page-wrap">
   <header class="ob-hero">
     <div>
       <div class="ob-kicker">PLATE 03 · SHIFT-INVARIANT PROGRESS ONLY</div>
-      <div class="ob-ar" dir="rtl">المِيزَانُ وَالثَّبَاتُ عَلَى الأَسَابِيع</div>
+      <div class="ob-ar" lang="ar"><bdi dir="rtl">المِيزَانُ وَالثَّبَاتُ عَلَى الأَسَابِيع</bdi></div>
       <h1 class="ob-h1">48 Weeks of <em>Delta</em></h1>
       <p class="ob-lead">Only relative change from Day 0 is ever published — zero absolute numbers, verifiable weekly slope, tactile Vernier scrubber, and Web Audio sonification.</p>
     </div>
@@ -62,7 +61,7 @@
       <span class="ob-kicker">LIVE /API/WEIGHTS TRAJECTORY · Δ KG FROM DAY 0</span>
       <span style="font-size:10.5px;color:var(--muted)" id="c-meta">35 CHECK-INS · 48 WEEKS</span>
     </div>
-    <svg id="traj" viewBox="0 0 900 260" preserveAspectRatio="none"></svg>
+    <svg id="traj" viewBox="0 0 900 220" preserveAspectRatio="none"></svg>
   </section>
 
   <section class="vernier-box">
@@ -89,7 +88,7 @@
 import { mountArt } from "../shared/art-engine.js";
 import { loadWeights, playTone, playWeightSonification } from "../shared/site-data.js";
 
-mountArt(document.getElementById("art"), "mizan");
+mountArt(document.getElementById("art"), "mizan", { transparent: true });
 
 const w = await loadWeights();
 const pts = w.points || [];
@@ -99,27 +98,26 @@ document.getElementById("s-ratio").textContent = `${w.vs_avg_ratio}×`;
 document.getElementById("s-win").textContent = `${w.win_pct}%`;
 document.getElementById("c-meta").textContent = `${w.count || pts.length} CHECK-INS · ${w.total_weeks} WEEKS`;
 
-// Render clean shift-invariant SVG trajectory + Avg Dieter dashed curve
 const minY = Math.min(-45, ...pts.map(p => p.delta_kg || 0)) - 3;
 const mapX = (i) => 20 + (i / Math.max(1, pts.length - 1)) * 860;
-const mapY = (v) => 18 + (v / minY) * 224;
+const mapY = (v) => 16 + (v / minY) * 188;
 
 const lineD = pts.map((p, i) => `${i===0?'M':'L'}${mapX(i).toFixed(1)},${mapY(p.delta_kg || 0).toFixed(1)}`).join(" ");
-const areaD = `${lineD} L${mapX(pts.length-1).toFixed(1)},18 L20,18 Z`;
+const areaD = `${lineD} L${mapX(pts.length-1).toFixed(1)},16 L20,16 Z`;
 const avgY = mapY(w.avg_dieter_end_delta_kg || -11.5);
 
 document.getElementById("traj").innerHTML = `
-  <line x1="20" y1="18" x2="880" y2="18" stroke="rgba(245,239,227,0.22)" stroke-width="1"/>
-  <path d="M20,18 Q450,${(18 + avgY)*0.58} 880,${avgY.toFixed(1)}" fill="none" stroke="rgba(235,193,104,0.45)" stroke-dasharray="4 5" stroke-width="1.4"/>
+  <line x1="20" y1="16" x2="880" y2="16" stroke="rgba(246,240,228,0.22)" stroke-width="1"/>
+  <path d="M20,16 Q450,${(16 + avgY)*0.58} 880,${avgY.toFixed(1)}" fill="none" stroke="rgba(235,193,104,0.52)" stroke-dasharray="4 5" stroke-width="1.4"/>
   <text x="876" y="${(avgY - 6).toFixed(1)}" text-anchor="end" fill="#ebc168" font-size="10" font-family="IBM Plex Mono">AVG DIETER (${w.avg_dieter_end_delta_kg} kg)</text>
-  <path d="${areaD}" fill="rgba(56,201,168,0.12)"/>
+  <path d="${areaD}" fill="rgba(56,201,168,0.13)"/>
   <path d="${lineD}" fill="none" stroke="#38c9a8" stroke-width="2.4"/>
   <circle id="active-dot" cx="${mapX(pts.length-1).toFixed(1)}" cy="${mapY(pts[pts.length-1]?.delta_kg || 0).toFixed(1)}" r="5" fill="#ebc168"/>
 `;
 
 const ticksEl = document.getElementById("v-ticks");
 ticksEl.innerHTML = pts.map((p, i) => {
-  const h = Math.max(18, Math.min(60, Math.round(16 + Math.abs(p.delta_kg || 0) * 1.05)));
+  const h = Math.max(16, Math.min(56, Math.round(14 + Math.abs(p.delta_kg || 0) * 0.98)));
   const cls = (p.step_kg || 0) <= 0 ? "down" : "up";
   return `<button class="vt ${cls} ${i===pts.length-1?'on':''}" style="height:${h}px" type="button" data-i="${i}" aria-label="Week ${p.wk}"></button>`;
 }).join("");

@@ -1,15 +1,15 @@
-/* Edition 10 — Lando Norris SOTY × Ādāb al-Baḥth Color-Blocked Kinetic System (Zero AI Images, Bold Chapter Palettes) */
+/* Edition 10 — Lando Norris SOTY × Ādāb al-Baḥth Color-Blocked System (Zero Box-in-Box, Zero Tashkil Collisions, Distinct Chapter Worlds) */
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@800;900&display=swap');
 
 :root {
-  --bg: #0a1c4d;
+  --bg: #08122b;
   --surface: rgba(0, 0, 0, 0.22);
   --ink: #f7f2e8;
-  --muted: #c8d5f2;
+  --muted: #cdd9f4;
   --accent: #f7bd38;
-  --accent-ink: #0a1228;
-  --line: rgba(255, 255, 255, 0.20);
-  --stroke: rgba(247, 189, 56, 0.18);
+  --accent-ink: #08122b;
+  --line: rgba(255, 255, 255, 0.22);
+  --stroke: rgba(247, 189, 56, 0.16);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -19,103 +19,98 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Sticky Color-Matched Editorial Nav */
+/* Unified Global Navigation Across ALL 7 Pages (Zero Home/Subpage Schizophrenia!) */
 .ln-nav {
   position: sticky; top: 0; z-index: 40;
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
   padding: 15px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
-  font-size: 10.5px; letter-spacing: 0.15em; text-transform: uppercase;
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
 }
 .ln-brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 600; white-space: nowrap; }
 .ln-brand-ar { font-family: 'Amiri', serif; font-size: 20px; letter-spacing: 0; color: var(--accent); font-weight: 700; }
 .ln-links { display: flex; gap: 18px; align-items: center; overflow-x: auto; scrollbar-width: none; }
 .ln-links::-webkit-scrollbar { display: none; }
-.ln-links a { color: var(--muted); text-decoration: none; padding-bottom: 2px; border-bottom: 2px solid transparent; white-space: nowrap; }
+.ln-links a { color: var(--muted); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
 .ln-links a:hover, .ln-links a.on { color: var(--accent); border-bottom-color: var(--accent); }
 .ln-switch { background: var(--accent); color: var(--accent-ink); text-decoration: none; padding: 5px 10px; font-weight: 600; font-size: 10px; white-space: nowrap; }
 
-.ln-wrap { position: relative; z-index: 2; max-width: 1320px; margin: 0 auto; padding: 48px 28px 110px; }
+.ln-wrap { position: relative; z-index: 2; max-width: 1320px; margin: 0 auto; padding: 40px 28px 84px; }
 
-/* Colossal Outlined Background Chapter Display */
-.ln-watermark {
-  position: fixed; bottom: -2.2vh; left: 0; right: 0; z-index: 0; display: flex; justify-content: center;
-  pointer-events: none; overflow: hidden;
-}
-.ln-watermark span {
-  font-family: 'Inter', sans-serif; font-weight: 900; font-size: clamp(78px, 16vw, 240px);
-  letter-spacing: -0.055em; line-height: 0.82; text-transform: uppercase; white-space: nowrap;
-  color: transparent; -webkit-text-stroke: 1.4px var(--stroke);
-}
-
-/* Bold Asymmetric 60/40 Manifesto Hero + Live Generative Art Plate */
+/* Hero — Generous 24px Vertical Clearance Above Arabic Tashkil (ZERO Eyebrow Pill Collisions!) */
 .ln-hero {
-  display: grid; grid-template-columns: 1.22fr 0.78fr; gap: 44px; align-items: center;
-  padding-bottom: 44px; border-bottom: 1px solid var(--line); margin-bottom: 44px;
+  display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center;
+  padding-bottom: 36px; border-bottom: 1px solid var(--line); margin-bottom: 36px;
 }
 .ln-tags { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .ln-kicker { font-size: 11px; letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; font-weight: 600; }
 .ln-badge { background: var(--accent); color: var(--accent-ink); padding: 3px 9px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
-.ln-ar { font-family: 'Amiri', serif; font-size: clamp(34px, 4.5vw, 62px); line-height: 1.18; font-weight: 700; margin-top: 10px; }
-.ln-h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(28px, 3.6vw, 48px); font-weight: 600; line-height: 1.12; margin-top: 8px; }
-.ln-h1 .hl { color: var(--accent); }
-.ln-lead { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; line-height: 1.5; color: var(--muted); margin-top: 14px; max-width: 600px; }
-
-.ln-plate {
-  width: 100%; max-width: 390px; justify-self: end; aspect-ratio: 3 / 3.6; position: relative; padding: 8px;
-  border: 1px solid var(--accent);
+.ln-ar {
+  font-family: 'Amiri', serif; font-size: clamp(32px, 4.3vw, 58px);
+  line-height: 1.58; font-weight: 700; margin-top: 24px; margin-bottom: 6px; text-align: left;
 }
-.ln-plate::before, .ln-plate::after { content: ""; position: absolute; width: 16px; height: 16px; border-color: var(--accent); border-style: solid; pointer-events: none; }
-.ln-plate::before { top: -3px; left: -3px; border-width: 2px 0 0 2px; }
-.ln-plate::after { bottom: -3px; right: -3px; border-width: 0 2px 2px 0; }
+.ln-h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(28px, 3.5vw, 48px); font-weight: 600; line-height: 1.1; }
+.ln-h1 .hl { color: var(--accent); }
+.ln-lead { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20.5px; line-height: 1.5; color: var(--muted); margin-top: 14px; max-width: 600px; }
+
+/* BORDERLESS NATIVE ARTWORK STAGE (Killed the Dark Box-in-a-Box Picture Frame!) */
+.ln-plate {
+  width: 100%; max-width: 380px; justify-self: end; aspect-ratio: 1 / 1.05; position: relative;
+  background: transparent;
+}
 .ln-plate canvas { width: 100%; height: 100%; display: block; }
 
-.ln-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); background: var(--surface); margin-bottom: 40px; }
-.ln-st { padding: 20px 18px; border-right: 1px solid var(--line); }
+.ln-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); background: var(--surface); margin-bottom: 34px; }
+.ln-st { padding: 18px 18px; border-right: 1px solid var(--line); }
 .ln-st:last-child { border-right: none; }
 .ln-stk { font-size: 10px; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
 .ln-stv { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; color: var(--accent); line-height: 1.05; margin-top: 6px; }
 .ln-sts { font-size: 10px; color: var(--muted); margin-top: 5px; }
 
+/* Clean Stacked Editorial Rows (Zero RTL/LTR Column Collision!) */
 .ln-row {
-  display: grid; grid-template-columns: 52px 1.2fr 1.35fr auto; gap: 20px; align-items: baseline;
+  display: grid; grid-template-columns: 48px 1.15fr 1.35fr auto; gap: 24px; align-items: baseline;
   padding: 24px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink);
 }
 .ln-row:hover { border-bottom-color: var(--accent); }
-.ln-num { font-size: 11px; color: var(--accent); font-weight: 600; }
-.ln-rar { font-family: 'Amiri', serif; font-size: 22px; color: var(--accent); display: block; }
-.ln-ren { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 600; line-height: 1.1; }
+.ln-num { font-size: 11px; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ln-rar { font-family: 'Amiri', serif; font-size: 21px; color: var(--accent); display: block; line-height: 1.55; margin-bottom: 4px; text-align: left; }
+.ln-ren { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 27px; font-weight: 600; line-height: 1.12; display: block; }
 .ln-rdesc { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; line-height: 1.48; color: var(--muted); }
 .ln-rmeta { font-size: 10.5px; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; white-space: nowrap; }
 
 .ln-btn {
   display: inline-block; border: 1.5px solid var(--accent); color: var(--accent); background: none;
   padding: 10px 18px; font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
-  text-transform: uppercase; text-decoration: none; cursor: pointer;
+  text-transform: uppercase; text-decoration: none; cursor: pointer; text-align: center;
 }
 .ln-btn.solid, .ln-btn:hover { background: var(--accent); color: var(--accent-ink); }
+.cta-group { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
 
 .ln-foot {
   position: relative; z-index: 2; border-top: 1px solid var(--line);
   padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
-  font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+  font-size: 10.5px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);
 }
 .ln-foot a { color: var(--accent); text-decoration: none; }
 
 @media (max-width: 900px) {
-  .ln-hero { grid-template-columns: 1fr; gap: 24px; }
-  .ln-plate { justify-self: start; max-width: 280px; aspect-ratio: 1/1; }
+  .ln-hero { grid-template-columns: 1fr; gap: 20px; }
+  /* Centered full-width mobile art stage (Zero left-hung 25% right gap!) */
+  .ln-plate { justify-self: center; width: 100%; max-width: 310px; aspect-ratio: 1 / 1; margin: 0 auto; }
   .ln-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ln-st:nth-child(2) { border-right: none; }
   .ln-st:nth-child(1), .ln-st:nth-child(2) { border-bottom: 1px solid var(--line); }
-  .ln-row { grid-template-columns: 36px 1fr; gap: 8px 12px; }
-  .ln-rdesc, .ln-rmeta { grid-column: 2; }
-  .ln-watermark { display: none; }
+  .ln-row { grid-template-columns: 1fr; gap: 8px; padding: 20px 0; }
 }
 @media (max-width: 640px) {
   .ln-nav { padding: 12px 14px; flex-wrap: wrap; gap: 8px; }
-  .ln-links { order: 3; width: 100%; border-top: 1px solid var(--line); padding-top: 8px; gap: 14px; font-size: 10px; }
-  .ln-wrap { padding: 28px 16px 64px; }
+  .ln-links { order: 3; width: 100%; border-top: 1px solid var(--line); padding-top: 8px; gap: 14px; font-size: 10.5px; }
+  .ln-links a { min-height: 32px; display: inline-flex; align-items: center; }
+  .ln-wrap { padding: 26px 16px 56px; }
+  .ln-ar { font-size: 28px; margin-top: 20px; }
+  .cta-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cta-group .cta-primary { grid-column: 1 / -1; }
   .ln-foot { padding: 18px 16px; font-size: 9.5px; }
 }

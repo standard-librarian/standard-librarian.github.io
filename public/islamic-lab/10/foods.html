@@ -6,22 +6,22 @@
 <title>10 · المائدة — Foods & Daily Sustenance | mdht.me</title>
 <link rel="stylesheet" href="./lando.css" />
 <style>
-  :root { --bg:#7a1f17; --ink:#fbf6eb; --muted:#f5cfc5; --accent:#fbd97b; --accent-ink:#2a0a06; --stroke:rgba(251,217,123,0.18); }
+  :root { --bg:#7a1f17; --ink:#fbf6eb; --muted:#f5cfc5; --accent:#fbd97b; --accent-ink:#2a0a06; }
   .day-tabs { display:flex; gap:10px; overflow-x:auto; padding-bottom:14px; margin-bottom:24px; border-bottom:1px solid var(--line); scrollbar-width:none; }
-  .d-tab { flex:0 0 auto; background:none; border:1px solid var(--line); color:var(--muted); padding:7px 12px; font:inherit; font-size:10.5px; cursor:pointer; }
+  .day-tabs::-webkit-scrollbar { display:none; }
+  .d-tab { flex:0 0 auto; background:none; border:1px solid var(--line); color:var(--muted); padding:8px 13px; font:inherit; font-size:10.5px; cursor:pointer; font-variant-numeric:tabular-nums; }
   .d-tab.on, .d-tab:hover { border-color:var(--accent); color:var(--accent); }
   .grid-2 { display:grid; grid-template-columns:1.25fr 0.75fr; gap:36px; align-items:start; }
-  .meal-row { display:grid; grid-template-columns:68px 1fr auto; gap:16px; padding:18px 0; border-bottom:1px solid var(--line); align-items:baseline; }
+  .meal-row { display:grid; grid-template-columns:64px 1fr auto; gap:16px; padding:18px 0; border-bottom:1px solid var(--line); align-items:baseline; }
   .panel { border:1px solid var(--accent); padding:24px; background:var(--surface); }
-  .bar-track { height:5px; background:rgba(255,255,255,0.15); margin:6px 0 16px; }
+  .bar-track { height:5px; background:rgba(255,255,255,0.16); margin:6px 0 16px; }
   .bar-fill { height:100%; background:var(--accent); transition:width .4s ease; }
   @media (max-width: 860px) { .grid-2 { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
-<div class="ln-watermark"><span>AL-MAIDAH</span></div>
 <nav class="ln-nav">
-  <a class="ln-brand" href="./index.html"><span class="ln-brand-ar" dir="rtl">المناظرة</span><span>10 · MDHT.ME</span></a>
+  <a class="ln-brand" href="./index.html"><span class="ln-brand-ar" lang="ar"><bdi dir="rtl">المناظرة</bdi></span><span>10 · MDHT.ME</span></a>
   <div class="ln-links">
     <a href="./index.html">Home</a>
     <a class="on" href="./foods.html">Foods</a>
@@ -31,16 +31,16 @@
     <a href="./hire.html">Hire</a>
     <a href="./about.html">About</a>
   </div>
-  <a class="ln-switch" href="../07/foods.html">⇄ Edition 07</a>
+  <a class="ln-switch" href="../07/foods.html">⇄ 07</a>
 </nav>
 
 <main class="ln-wrap">
   <header class="ln-hero">
     <div>
       <div class="ln-tags"><span class="ln-kicker">CHAPTER 03 · LIVE /API/DAYS</span><span class="ln-badge">1,700 KCAL CAP</span></div>
-      <div class="ln-ar" dir="rtl">قُوتٌ مَوْزُونٌ يُصَفِّي الذِّهْن</div>
+      <div class="ln-ar" lang="ar"><bdi dir="rtl">قُوتٌ مَوْزُونٌ يُصَفِّي الذِّهْن</bdi></div>
       <h1 class="ln-h1">Al-Māʾidah · <span class="hl">Daily Sustenance</span></h1>
-      <p class="ln-lead">High-protein Cairo nutrition discipline: zero liquid calories, one-tap Gemini Base64URL ingestion, and a generative 12-fold Shamsa macro mandala.</p>
+      <p class="ln-lead">High-protein Cairo nutrition discipline: zero liquid calories, one-tap Gemini Base64URL ingestion, and a generative 24-petal Shamsa macro mandala.</p>
     </div>
     <div class="ln-plate"><canvas id="art"></canvas></div>
   </header>
@@ -62,9 +62,10 @@
       <div class="bar-track"><div class="bar-fill" id="b-cal" style="width:95%"></div></div>
       <div style="font-size:10.5px;display:flex;justify-content:space-between"><span>PROTEIN FLOOR</span><span id="p-pro">100%</span></div>
       <div class="bar-track"><div class="bar-fill" id="b-pro" style="width:100%"></div></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
-        <button class="ln-btn solid" id="play-btn" type="button">▶ Play Macro Synth</button>
+      <div class="cta-group" style="margin-top:18px">
+        <button class="ln-btn solid cta-primary" id="play-btn" type="button">▶ Play Macro Synth</button>
         <a class="ln-btn" href="/days/ingest">Ingest Meal ↗</a>
+        <a class="ln-btn" href="/foods">Live /foods ↗</a>
       </div>
     </aside>
   </section>
@@ -80,7 +81,7 @@
 import { mountArt } from "../shared/art-engine.js";
 import { loadFoods, playTone } from "../shared/site-data.js";
 
-mountArt(document.getElementById("art"), "maidah", { palette: { bg:"#56140e", gold:"#fbd97b", accent:"#6ef0ba" } });
+mountArt(document.getElementById("art"), "maidah", { transparent: true, gold: "#fbd97b", accent: "#6ef0ba" });
 
 const data = await loadFoods();
 const days = (data.days || []).slice(0, 7);
@@ -102,16 +103,16 @@ function renderDay(idx) {
   const items = d.items || [];
   document.getElementById("meals").innerHTML = items.map(it => `
     <div class="meal-row">
-      <div style="font-size:11px;color:var(--accent)">${it.time || "—"}</div>
+      <div style="font-size:11px;color:var(--accent);font-variant-numeric:tabular-nums">${it.time || "—"}</div>
       <div>
         <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600">${it.title}</div>
-        ${it.note ? `<div style="font-size:11px;color:var(--muted);margin-top:3px">${it.note}</div>` : ""}
+        ${it.note ? `<div style="font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45">${it.note}</div>` : ""}
       </div>
-      <div style="text-align:right;font-size:11.5px;white-space:nowrap" dir="ltr">${it.calories||0} kcal<div style="color:var(--accent)">${it.protein_g||0}g P</div></div>
+      <div style="text-align:right;font-size:11.5px;white-space:nowrap;font-variant-numeric:tabular-nums" dir="ltr">${Math.round(it.calories || 0).toLocaleString()} kcal<div style="color:var(--accent)">${it.protein_g || 0}g P</div></div>
     </div>`).join("");
 }
 
-document.getElementById("day-tabs").innerHTML = days.map((d, i) => `<button class="d-tab ${i===0?'on':''}" type="button" data-i="${i}">${d.date} · ${Math.round(d.total_calories||0)} kcal</button>`).join("");
+document.getElementById("day-tabs").innerHTML = days.map((d, i) => `<button class="d-tab ${i===0?'on':''}" type="button" data-i="${i}">${d.date} · ${Math.round(d.total_calories || 0).toLocaleString()} kcal</button>`).join("");
 document.querySelectorAll(".d-tab").forEach(b => b.addEventListener("click", () => renderDay(+b.dataset.i)));
 renderDay(0);
 

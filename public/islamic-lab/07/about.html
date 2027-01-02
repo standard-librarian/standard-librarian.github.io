@@ -7,18 +7,19 @@
 <link rel="stylesheet" href="./obys.css" />
 <style>
   .pillar-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); border-top:1px solid var(--line); }
-  .pillar { padding:28px 24px; border-bottom:1px solid var(--line); border-right:1px solid var(--line); }
+  .pillar { padding:34px 26px 28px; border-bottom:1px solid var(--line); border-right:1px solid var(--line); }
   .pillar:nth-child(2n) { border-right:none; }
+  .pillar .ed-title-ar { margin-top: 18px; line-height: 1.6; }
   .p-items { list-style:none; margin-top:14px; display:flex; flex-direction:column; gap:8px; font-family:'Cormorant Garamond',Georgia,serif; font-size:21px; color:var(--muted); }
   .p-items li::before { content:"✦ "; color:var(--gold); font-size:13px; }
-  .colophon { margin-top:40px; border:1px solid var(--line); padding:26px; background:var(--surface); }
-  @media (max-width: 820px) { .pillar-grid { grid-template-columns:1fr; } .pillar { border-right:none; padding:22px 0; } }
+  .colophon { margin-top:36px; border:1px solid var(--line); padding:26px; background:var(--surface); }
+  @media (max-width: 820px) { .pillar-grid { grid-template-columns:1fr; } .pillar { border-right:none; padding:28px 0 24px; } }
 </style>
 </head>
 <body>
 <div class="swiss-grid"></div>
 <nav class="ob-nav">
-  <a class="ob-brand" href="./index.html"><span class="ob-brand-ar" dir="rtl">مقياس</span><span>07 · MDHT.ME</span></a>
+  <a class="ob-brand" href="./index.html"><span class="ob-brand-ar" lang="ar"><bdi dir="rtl">مقياس</bdi></span><span>07 · MDHT.ME</span></a>
   <div class="ob-links">
     <a href="./index.html">Home</a>
     <a href="./foods.html">Foods</a>
@@ -28,14 +29,14 @@
     <a href="./hire.html">Hire</a>
     <a class="on" href="./about.html">About</a>
   </div>
-  <a class="ob-switch" href="../10/about.html">⇄ Edition 10</a>
+  <a class="ob-switch" href="../10/about.html">⇄ 10</a>
 </nav>
 
 <main class="page-wrap">
   <header class="ob-hero">
     <div>
       <div class="ob-kicker">PLATE 06 · AL-KHIZĀNAH · CAIRO (UTC+2)</div>
-      <div class="ob-ar" dir="rtl">الخِزَانَةُ وَالسِّيرَةُ الذَّاتِيَّة</div>
+      <div class="ob-ar" lang="ar"><bdi dir="rtl">الخِزَانَةُ وَالسِّيرَةُ الذَّاتِيَّة</bdi></div>
       <h1 class="ob-h1">Medhat <em>Mohammed</em></h1>
       <p class="ob-lead">Expect writing and systems that wander across Go backends, category theory, Isagoge &amp; Kalām, weight-loss telemetry, books, and poetry. If it doesn’t fit a standard “tech blog” mold — good. That’s the point.</p>
     </div>
@@ -49,8 +50,8 @@
     <p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;line-height:1.55;color:var(--ink);margin-top:12px">
       Independent consulting sprints in Go microservices, production AI agents &amp; custom MCP servers, developer APIs, and self-hosted Keycloak/SFTPGo infra — leading Cairo-based delivery for GCC &amp; global teams.
     </p>
-    <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
-      <a class="ob-btn solid" href="./hire.html">Work Together →</a>
+    <div class="cta-group">
+      <a class="ob-btn solid cta-primary" href="./hire.html">Work Together →</a>
       <a class="ob-btn" href="/now">/now ↗</a>
       <a class="ob-btn" href="/resume">/resume ↗</a>
     </div>
@@ -67,12 +68,12 @@
 import { mountArt } from "../shared/art-engine.js";
 import { IDENTITY_PILLARS } from "../shared/site-data.js";
 
-mountArt(document.getElementById("art"), "khizanah");
+mountArt(document.getElementById("art"), "khizanah", { transparent: true });
 
 document.getElementById("pillars").innerHTML = IDENTITY_PILLARS.map(p => `
   <article class="pillar">
     <div class="ob-kicker">PILLAR ${p.code}</div>
-    <span class="ed-title-ar" dir="rtl" style="margin-top:6px">${p.ar}</span>
+    <span class="ed-title-ar" lang="ar"><bdi dir="rtl">${p.ar}</bdi></span>
     <h2 class="ed-title-en">${p.en}</h2>
     <ul class="p-items">${p.items.map(it => `<li>${it}</li>`).join("")}</ul>
   </article>`).join("");

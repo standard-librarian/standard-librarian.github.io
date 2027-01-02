@@ -8,70 +8,86 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#08080a; --ink:#f5efe3; --muted:#aba295; --gold:#ebc168; --line:rgba(245,239,227,0.16); }
+  :root { --bg:#070709; --ink:#f5efe3; --muted:#b8b0a2; --gold:#ebc168; --line:rgba(245,239,227,0.16); }
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Mono',monospace; min-height:100%; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
 
-  .top { padding:20px 28px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase; }
+  .top { padding:16px 28px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase; }
   .top a { color:var(--gold); text-decoration:none; }
+  .mob-jump { display:none; gap:10px; }
 
-  .wrap { max-width:1360px; margin:0 auto; padding:42px 28px 72px; }
-  .head { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; padding-bottom:28px; border-bottom:1px solid var(--line); margin-bottom:36px; flex-wrap:wrap; }
-  h1 { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(36px, 5.2vw, 72px); font-weight:400; line-height:0.96; }
+  .wrap { max-width:1360px; margin:0 auto; padding:24px 28px 44px; }
+  .head { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; padding-bottom:18px; border-bottom:1px solid var(--line); margin-bottom:24px; flex-wrap:wrap; }
+  h1 { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(30px, 4.2vw, 56px); font-weight:400; line-height:0.98; }
   h1 em { font-style:italic; color:var(--gold); }
-  .sub { font-size:10.5px; letter-spacing:0.14em; color:var(--muted); text-transform:uppercase; line-height:1.8; text-align:right; }
+  .sub { font-size:10px; letter-spacing:0.14em; color:var(--muted); text-transform:uppercase; line-height:1.75; text-align:right; }
 
-  .duo { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:28px; }
-  .ed { border:1px solid var(--line); background:#0c0c0f; display:flex; flex-direction:column; }
-  .ed.ten { background:#0a1c4d; border-color:rgba(247,189,56,0.45); }
+  .duo { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:24px; }
+  .ed { border:1px solid var(--line); background:#0b0b0e; display:flex; flex-direction:column; }
+  .ed.ten { background:#0a1c4d; border-color:rgba(247,189,56,0.48); }
 
-  .preview { width:100%; aspect-ratio:16 / 10; border-bottom:1px solid var(--line); position:relative; overflow:hidden; }
+  /* Tighter 16:8.6 ratio so BOTH Launch CTAs sit 100% ABOVE THE 900px DESKTOP FOLD! */
+  .preview { width:100%; aspect-ratio:16 / 8.6; border-bottom:1px solid var(--line); position:relative; overflow:hidden; }
   .preview canvas { width:100%; height:100%; display:block; }
 
-  .body { padding:26px 26px 28px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; flex:1; }
-  .kicker { font-size:10.5px; letter-spacing:0.18em; color:var(--gold); text-transform:uppercase; }
-  .ar { font-family:'Amiri',serif; font-size:32px; color:var(--gold); line-height:1.2; margin-top:4px; }
-  .en { font-family:'Cormorant Garamond',Georgia,serif; font-size:30px; font-weight:500; line-height:1.1; }
-  .desc { font-family:'Cormorant Garamond',Georgia,serif; font-size:19px; color:#d2cabd; line-height:1.48; margin-top:8px; }
+  .body { padding:22px 24px 24px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; flex:1; }
+  .kicker { font-size:10px; letter-spacing:0.18em; color:var(--gold); text-transform:uppercase; }
+  /* Generous clearance so Arabic tashkil NEVER touches kicker! */
+  .ar { font-family:'Amiri',serif; font-size:30px; color:var(--gold); line-height:1.5; margin-top:12px; text-align:left; }
+  .en { font-family:'Cormorant Garamond',Georgia,serif; font-size:28px; font-weight:500; line-height:1.12; margin-top:2px; }
+  .desc { font-family:'Cormorant Garamond',Georgia,serif; font-size:18px; color:#d8d0c4; line-height:1.45; margin-top:6px; }
 
-  .pages { display:flex; flex-wrap:wrap; gap:8px; padding-top:14px; border-top:1px solid var(--line); }
-  .p-link { text-decoration:none; color:var(--ink); border:1px solid var(--line); padding:6px 10px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; }
+  .pages { display:flex; flex-wrap:wrap; gap:7px; padding-top:12px; border-top:1px solid var(--line); }
+  .p-link { text-decoration:none; color:var(--ink); border:1px solid var(--line); padding:5px 9px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; }
   .p-link:hover { border-color:var(--gold); color:var(--gold); }
 
   .enter {
-    display:block; text-align:center; text-decoration:none; background:var(--gold); color:#08080a;
-    padding:13px 16px; font-size:11px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase;
+    display:block; text-align:center; text-decoration:none; background:var(--gold); color:#070709;
+    padding:12px 16px; font-size:11px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase;
   }
   .enter:hover { filter:brightness(1.08); }
 
   @media (max-width: 900px) { .duo { grid-template-columns:1fr; } .sub { text-align:left; } }
-  @media (max-width: 600px) { .top { padding:14px 16px; font-size:9.5px; } .wrap { padding:24px 16px 56px; } .body { padding:18px; } }
+  @media (max-width: 640px) {
+    .top { padding:12px 16px; font-size:9.5px; }
+    .mob-jump { display:flex; margin-bottom:14px; }
+    .mob-jump a { flex:1; text-align:center; border:1px solid var(--gold); color:var(--gold); text-decoration:none; padding:8px 10px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; }
+    .wrap { padding:18px 16px 48px; }
+    .body { padding:18px; }
+    .ar { font-size:26px; margin-top:14px; }
+    .en { font-size:24px; }
+  }
 </style>
 </head>
 <body>
 <header class="top">
-  <span>MDHT.ME · FINALISTS 07 &amp; 10</span>
+  <span>MDHT.ME · TWO COMPLETE 7-PAGE WEBSITES</span>
   <a href="/">← Live Site</a>
 </header>
 
 <main class="wrap">
+  <div class="mob-jump">
+    <a href="#ed-07">07 · Obys Edition ↓</a>
+    <a href="#ed-10">10 · Lando Edition ↓</a>
+  </div>
+
   <header class="head">
-    <h1>Two Complete <em>7-Page</em><br/>Generative Websites.</h1>
+    <h1>Two Complete <em>7-Page</em> Generative Websites.</h1>
     <div class="sub">
-      ALL AI IMAGES REMOVED · 100% PROCEDURAL 60FPS ART<br/>
-      LIVE /API/DAYS &amp; /API/WEIGHTS · ZERO ABSOLUTE WEIGHTS
+      ZERO AI IMAGES · 100% PROCEDURAL 60FPS SACRED GEOMETRY<br/>
+      LIVE /API/DAYS &amp; /API/WEIGHTS · PRIVACY-LOCKED
     </div>
   </header>
 
   <section class="duo">
-    <article class="ed">
+    <article class="ed" id="ed-07">
       <div class="preview"><canvas id="cv-07"></canvas></div>
       <div class="body">
         <div>
-          <div class="kicker">FINALIST 07 · OBYS AGENCY × IBN MUQLA</div>
-          <div class="ar" dir="rtl">مِقْيَاسُ ابْنِ مُقْلَة</div>
+          <div class="kicker">EDITION 07 · OBYS AGENCY × IBN MUQLA</div>
+          <div class="ar">مِقْيَاسُ ابْنِ مُقْلَة</div>
           <h2 class="en">Pitch-Black Proportional Aperture</h2>
-          <p class="desc">Monochrome `#050506` Swiss hairline architecture, 14vh edge numerals, and 6 real-time generative sacred-geometry installations across all 7 live pages.</p>
+          <p class="desc">Monochrome obsidian Swiss hairline architecture, crisp lining numerals, and 6 real-time generative horological &amp; sacred-geometry installations across all 7 live pages.</p>
         </div>
         <div>
           <div class="pages">
@@ -83,19 +99,19 @@
             <a class="p-link" href="./07/hire.html">Hire</a>
             <a class="p-link" href="./07/about.html">About</a>
           </div>
-          <a class="enter" href="./07/index.html" style="margin-top:16px">Launch Full Site 07 →</a>
+          <a class="enter" href="./07/index.html" style="margin-top:14px">Launch Full Site 07 →</a>
         </div>
       </div>
     </article>
 
-    <article class="ed ten">
+    <article class="ed ten" id="ed-10">
       <div class="preview"><canvas id="cv-10"></canvas></div>
       <div class="body">
         <div>
-          <div class="kicker">FINALIST 10 · LANDO NORRIS × ĀDĀB AL-BAḤTH</div>
-          <div class="ar" dir="rtl">دِيوَانُ المُنَاظَرَة</div>
+          <div class="kicker">EDITION 10 · LANDO NORRIS × ĀDĀB AL-BAḤTH</div>
+          <div class="ar">دِيوَانُ المُنَاظَرَة</div>
           <h2 class="en">Color-Blocked Editorial Disputation</h2>
-          <p class="desc">Bold per-chapter color worlds (Lapis, Emerald, Cinnabar, Limestone, Obsidian), playable Challenge/Proof dialectics, and 6 live procedural architectural plates.</p>
+          <p class="desc">Six distinct architectural color worlds (Sapphire, Lapis, Emerald, Cinnabar, Limestone, Plum), playable Challenge/Proof dialectics, and borderless procedural art.</p>
         </div>
         <div>
           <div class="pages">
@@ -107,7 +123,7 @@
             <a class="p-link" href="./10/hire.html">Hire</a>
             <a class="p-link" href="./10/about.html">About</a>
           </div>
-          <a class="enter" href="./10/index.html" style="margin-top:16px">Launch Full Site 10 →</a>
+          <a class="enter" href="./10/index.html" style="margin-top:14px">Launch Full Site 10 →</a>
         </div>
       </div>
     </article>
@@ -117,7 +133,7 @@
 <script type="module">
 import { mountArt } from "./shared/art-engine.js";
 mountArt(document.getElementById("cv-07"), "astrolabe", { palette: { bg:"#050506", gold:"#ebc168" } });
-mountArt(document.getElementById("cv-10"), "majlis", { palette: { bg:"#071438", gold:"#f7bd38" } });
+mountArt(document.getElementById("cv-10"), "majlis", { palette: { transparent:true, gold:"#f7bd38" } });
 </script>
 </body>
 </html>
