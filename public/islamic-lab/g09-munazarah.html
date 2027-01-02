@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>G09 · مجلس المناظرة — Classical Disputation Arena (Ādāb al-Baḥth) | mdht.me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--velvet:#110d16;--surf:#191421;--gold:#e6b450;--em:#38a574;--ruby:#d94452;--ink:#f4efe6;--muted:#a89db2;--line:rgba(230,180,80,.24);--serif:"Cormorant Garamond",serif;--ar:"Amiri",serif;--mono:"JetBrains Mono",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--velvet);color:var(--ink);font-family:var(--serif);max-width:100%;overflow-x:clip}
+body{background-image:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(230,180,80,.13),transparent 70%)}
+a{color:inherit;text-decoration:none}
+.ex-bar{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px clamp(14px,4vw,40px);background:rgba(17,13,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.ex-brand{display:flex;align-items:center;gap:10px}
+.ex-num{font:600 11px var(--mono);padding:3px 8px;border:1px solid var(--gold);color:var(--gold)}
+.ex-title{font-family:var(--ar);font-size:21px;color:var(--gold)}
+.ex-nav{display:flex;gap:7px;flex-wrap:wrap}
+.ex-btn{font:500 11px var(--mono);padding:6px 10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer}
+.ex-btn:hover,.ex-btn.on{background:var(--gold);color:#110d16;border-color:var(--gold)}
+
+.wrap{max-width:1160px;width:92%;margin:32px auto 72px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 24px}
+.tab{padding:9px 14px;border:1px solid var(--line);background:var(--surf);color:var(--muted);font:500 11.5px var(--mono);cursor:pointer}
+.tab.on,.tab:hover{border-color:var(--gold);color:var(--gold);background:rgba(230,180,80,.12)}
+
+.arena{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+.majlis-card{background:var(--surf);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;gap:16px}
+.role-tag{display:inline-flex;align-items:center;gap:8px;font:600 10.5px var(--mono);letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.dawa{font-size:clamp(1.6rem,3vw,2.35rem);font-weight:600;line-height:1.12;margin:0}
+.dawa-ar{font-family:var(--ar);font-size:1.5rem;color:var(--gold);margin:0}
+
+.moves{display:flex;gap:10px;flex-wrap:wrap}
+.mv{padding:10px 15px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:600 11.5px var(--mono);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.mv .ar{font-family:var(--ar);font-size:16px}
+.mv.m-obj:hover,.mv.m-obj.on{border-color:var(--ruby);background:rgba(217,68,82,.16);color:#fca5a5}
+.mv.m-prf:hover,.mv.m-prf.on{border-color:var(--em);background:rgba(56,165,116,.18);color:#6ee7b7}
+.mv.m-con:hover,.mv.m-con.on{border-color:var(--gold);background:var(--gold);color:#110d16}
+
+.dial-box{padding:16px;background:rgba(0,0,0,.32);border-left:3px solid var(--gold);font-size:1.08rem;line-height:1.6;min-height:108px}
+.art-panel{background:var(--surf);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px}
+.art-panel img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--gold);display:block}
+.enter-btn{display:block;text-align:center;padding:12px;background:var(--gold);color:#110d16;font:700 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:880px){.arena{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="ex-bar">
+  <div class="ex-brand"><span class="ex-num">G09 / 10</span><span class="ex-title" lang="ar" dir="rtl">مجلس المناظرة</span></div>
+  <nav class="ex-nav">
+    <a class="ex-btn" href="/islamic-lab/">All 10</a>
+    <a class="ex-btn" href="/islamic-lab/g08-kufic.html">← G08</a>
+    <a class="ex-btn" href="/islamic-lab/g10-astrolabe.html">G10 →</a>
+    <button type="button" class="ex-btn" id="pk-btn" onclick="togglePick()">★ Pick G09</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div style="font:500 11px var(--mono);color:var(--gold);letter-spacing:.16em">ĀDĀB AL-BAḤTH WA-L-MUNĀẒARAH (آداب البحث والمناظرة) · PLAYABLE DIALECTICAL PORTFOLIO</div>
+  <h1 style="margin:6px 0 0;font-size:clamp(2rem,4.4vw,3.5rem);font-weight:600">Challenge the Thesis. Inspect the Proof.</h1>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="arena">
+    <section class="majlis-card">
+      <div class="role-tag"><span>الدعوى · THESIS (AL-MUʿALLIL)</span></div>
+      <p class="dawa-ar" id="d-ar" lang="ar" dir="rtl"></p>
+      <h2 class="dawa" id="d-en"></h2>
+
+      <div class="moves">
+        <button type="button" class="mv m-obj" id="b-obj" onclick="step('obj')"><span class="ar" lang="ar" dir="rtl">مَنْع</span> Challenge (Manʿ)</button>
+        <button type="button" class="mv m-prf" id="b-prf" onclick="step('prf')"><span class="ar" lang="ar" dir="rtl">دَلِيل</span> Proof (Dalīl)</button>
+        <button type="button" class="mv m-con" id="b-con" onclick="step('con')"><span class="ar" lang="ar" dir="rtl">تَسْلِيم</span> Concede &amp; Enter</button>
+      </div>
+
+      <div class="dial-box" id="dial-out"></div>
+    </section>
+
+    <aside class="art-panel">
+      <img id="a-img" src="/islamic-lab/art/oss.jpg" alt="" />
+      <div id="a-meta" style="font:500 10.5px var(--mono);color:var(--gold)"></div>
+      <a class="enter-btn" id="a-go" href="/oss">Inspect Live Artifact →</a>
+    </aside>
+  </div>
+</main>
+
+<script>
+const THESES = [
+  {tab:"I · AWS vs Go",ar:"بَينَ الفاتورةِ الباهظةِ والصنعةِ الخالصة",en:"One self-hosted Go binary beats AWS Transfer Family by 95%.",href:"/oss",img:"/islamic-lab/art/oss.jpg",meta:"EXHIBIT: SFTPGO-MANAGER · /OSS",
+    obj:"Objection (Manʿ): Surely managed AWS services save operational headaches and justify $0.30/hr per endpoint plus transfer fees?",
+    prf:"Proof (Dalīl): At 3 endpoints and 5 TB/mo, AWS costs $857/mo ($10,284/yr). Self-hosted sftpgo-manager runs as one audited Go binary for ~$42/mo — saving $9,780/yr with full multi-tenant RBAC.",
+    con:"Concession (Taslīm): Q.E.D. Enter /oss to inspect sftpgo-manager, shapeshifter, and the 7-tool MCP server."},
+  {tab:"II · Discipline",ar:"التَّدَرُّجُ الثابتُ يغلبُ الحمياتِ العابرة",en:"48 weeks of measured relative progress beats every crash diet.",href:"/weight",img:"/islamic-lab/art/weight.jpg",meta:"EXHIBIT: AL-MĪZĀN · −37.2 KG · /WEIGHT",
+    obj:"Objection (Manʿ): Why hide absolute weight numbers if you are tracking progress publicly?",
+    prf:"Proof (Dalīl): Shift-invariant relative delta (−37.2 kg across 35 check-ins, 3.2× the clinical avg dieter) proves sustained discipline without sacrificing personal privacy.",
+    con:"Concession (Taslīm): Enter /weight to scrub all 48 weeks on the OP-1 Vernier ruler."},
+  {tab:"III · Fuel",ar:"القوتُ الموزونُ قِوامُ الذهن",en:"Logging meals with zero friction beats relying on willpower.",href:"/foods",img:"/islamic-lab/art/foods.jpg",meta:"EXHIBIT: AL-MĀʾIDAH · 154G P · /FOODS",
+    obj:"Objection (Manʿ): Doesn't tracking every meal become tedious within a week?",
+    prf:"Proof (Dalīl): One message to Gemini generates a hash-encoded Base64URL link straight into /days/ingest — powering a 7-day Sankey flow and a playable Web Audio Macro Sequencer.",
+    con:"Concession (Taslīm): Enter /foods to play today's macros as a pentatonic synth."},
+  {tab:"IV · Writing",ar:"التصوّرُ قبلَ التصديق",en:"Interactive visual explainers teach systems 10× faster than walls of prose.",href:"/posts",img:"/islamic-lab/art/posts.jpg",meta:"EXHIBIT: AL-WARRĀQ · /POSTS",
+    obj:"Objection (Manʿ): Can't an engineer just read the official docs?",
+    prf:"Proof (Dalīl): Watching a token-bucket rate limiter or an LLM context window fill live collapses hours of abstract reading into two minutes of intuition.",
+    con:"Concession (Taslīm): Enter /posts to read the interactive notes."},
+  {tab:"V · Consulting",ar:"الصنعةُ المُتقَنةُ تُغني عن الوكالات",en:"One senior Go + AI engineer ships faster than a 6-person agency.",href:"/hire",img:"/islamic-lab/art/hire.jpg",meta:"EXHIBIT: AL-MAJLIS · /HIRE",
+    obj:"Objection (Manʿ): What if scope is unclear before committing to a sprint?",
+    prf:"Proof (Dalīl): Start with a 3-day fixed architecture audit & PoC PR ($750–$1,200), then execute a 2-week production Go/MCP sprint with zero handoff loss.",
+    con:"Concession (Taslīm): Enter /hire to send a 20-second project brief."}
+];
+let cur=0;
+function load(i){
+  cur=i; const t=THESES[i];
+  document.querySelectorAll(".tab").forEach((b,idx)=>b.classList.toggle("on",idx===i));
+  document.getElementById("d-ar").textContent=t.ar; document.getElementById("d-en").textContent=t.en;
+  document.getElementById("a-img").src=t.img; document.getElementById("a-meta").textContent=t.meta;
+  document.getElementById("a-go").href=t.href; document.getElementById("a-go").textContent="Enter "+t.href+" →";
+  step("prf");
+}
+function step(m){
+  const t=THESES[cur];
+  ["obj","prf","con"].forEach(k=>document.getElementById("b-"+k).classList.toggle("on",k===m));
+  const box=document.getElementById("dial-out");
+  box.style.borderLeftColor=m==="obj"?"#d94452":m==="prf"?"#38a574":"#e6b450";
+  box.textContent=t[m];
+}
+const tb=document.getElementById("tabs");
+THESES.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.className="tab";b.textContent=t.tab;b.onclick=()=>load(i);tb.appendChild(b);});
+load(0);
+const PK="mdht_islamic_picks_v1";
+function getPicks(){return new Set(JSON.parse(localStorage.getItem(PK)||"[]"));}
+function syncPick(){const on=getPicks().has("G09");const b=document.getElementById("pk-btn");b.classList.toggle("on",on);b.textContent=on?"★ Picked G09":"★ Pick G09";}
+function togglePick(){const s=getPicks();if(s.has("G09"))s.delete("G09");else s.add("G09");localStorage.setItem(PK,JSON.stringify([...s]));syncPick();}
+syncPick();
+</script>
+</body>
+</html>

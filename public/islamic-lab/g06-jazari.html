@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>G06 · صناعة الحيل — Al-Jazari 1206 Mechanical Sanctuary | mdht.me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--vel:#eae0cc;--vel2:#dfd1b6;--verd:#215f58;--brass:#b7872a;--verm:#b03028;--ink:#18140f;--muted:#5a4d3c;--serif:"Cormorant Garamond",serif;--ar:"Amiri",serif;--mono:"JetBrains Mono",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--vel);color:var(--ink);font-family:var(--serif);max-width:100%;overflow-x:clip}
+body{background-image:linear-gradient(rgba(24,20,15,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(24,20,15,.04) 1px,transparent 1px);background-size:32px 32px}
+a{color:inherit;text-decoration:none}
+.ex-bar{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px clamp(14px,4vw,40px);background:rgba(234,224,204,.94);backdrop-filter:blur(10px);border-bottom:2px solid var(--verd)}
+.ex-brand{display:flex;align-items:center;gap:10px}
+.ex-num{font:600 11px var(--mono);padding:3px 8px;background:var(--verd);color:var(--vel)}
+.ex-title{font-family:var(--ar);font-size:21px;color:var(--verd)}
+.ex-nav{display:flex;gap:7px;flex-wrap:wrap}
+.ex-btn{font:500 11px var(--mono);padding:6px 10px;border:1px solid rgba(33,95,88,.4);background:rgba(255,255,255,.35);color:var(--verd);cursor:pointer}
+.ex-btn:hover,.ex-btn.on{background:var(--verd);color:var(--vel)}
+
+.wrap{max-width:1180px;width:92%;margin:28px auto 72px}
+.machine-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center}
+.clock-panel{background:#f3ebd9;border:2px solid var(--verd);padding:20px;box-shadow:0 20px 50px rgba(24,20,15,.14);text-align:center}
+#gear-cv{width:100%;max-width:440px;height:320px;display:block;margin:0 auto}
+.crank-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.crank-btn{padding:8px 13px;border:1.5px solid var(--ink);background:var(--vel2);color:var(--ink);font:600 11px var(--mono);cursor:pointer}
+.crank-btn:hover,.crank-btn.on{background:var(--verm);color:#fff;border-color:var(--verm)}
+
+.shutter-card{background:#f7f1e3;border:2px solid var(--brass);padding:22px;display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:center;box-shadow:0 20px 44px rgba(24,20,15,.12)}
+.shutter-card img{width:100%;aspect-ratio:3/4;object-fit:cover;border:2px solid var(--verd);display:block}
+.spec-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.spec-box{background:rgba(255,255,255,.45);border:1px solid rgba(33,95,88,.35);padding:12px;font-family:var(--mono)}
+.spec-box span{display:block;font-size:10px;color:var(--muted)}
+.spec-box strong{font-size:15px;color:var(--verd)}
+@media(max-width:900px){.machine-grid{grid-template-columns:1fr}.shutter-card{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="ex-bar">
+  <div class="ex-brand"><span class="ex-num">G06 / 10</span><span class="ex-title" lang="ar" dir="rtl">صناعة الحيل — الجزري</span></div>
+  <nav class="ex-nav">
+    <a class="ex-btn" href="/islamic-lab/">All 10</a>
+    <a class="ex-btn" href="/islamic-lab/g05-mashrabiya.html">← G05</a>
+    <a class="ex-btn" href="/islamic-lab/g07-madrasa.html">G07 →</a>
+    <button type="button" class="ex-btn" id="pk-btn" onclick="togglePick()">★ Pick G06</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div style="margin-bottom:22px">
+    <div style="font:600 10.5px var(--mono);color:var(--verm);letter-spacing:.16em">BADĪʿ AL-ZAMĀN AL-JAZARĪ (1206 CE) · KINETIC WATER-CLOCK SANCTUARY</div>
+    <h1 style="margin:6px 0;font-size:clamp(2rem,4.4vw,3.6rem);line-height:.98;font-weight:700">Engineered Equilibrium. Turn the Escapement.</h1>
+  </div>
+
+  <div class="machine-grid">
+    <section class="clock-panel">
+      <canvas id="gear-cv" width="440" height="320"></canvas>
+      <div class="crank-row" id="cams"></div>
+    </section>
+
+    <section>
+      <div class="shutter-card">
+        <img id="j-img" src="/islamic-lab/art/oss.jpg" alt="" />
+        <div>
+          <div id="j-fig" style="font:600 10px var(--mono);color:var(--verm);letter-spacing:.14em"></div>
+          <div id="j-ar" lang="ar" dir="rtl" style="font-family:var(--ar);font-size:1.7rem;color:var(--verd);margin:4px 0 0"></div>
+          <h2 id="j-title" style="margin:0 0 8px;font-size:1.6rem"></h2>
+          <p id="j-desc" style="margin:0 0 14px;font-size:1.03rem;line-height:1.55;color:var(--muted)"></p>
+          <a id="j-go" href="/oss" class="crank-btn on" style="display:inline-block">Open Mechanism →</a>
+        </div>
+      </div>
+
+      <div class="spec-bar">
+        <div class="spec-box"><span>COUNTERWEIGHT</span><strong>−37.2 kg Δ</strong></div>
+        <div class="spec-box"><span>WATER VESSEL</span><strong>3.5L / Day</strong></div>
+        <div class="spec-box"><span>CLOUD FRICTION</span><strong>−95% AWS</strong></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const CAMS = [
+  {lbl:"I · OSS",fig:"FIG. I · ESCAPEMENT GEAR",ar:"الأسطرلاب والترس",title:"Go Systems & MCP",href:"/oss",img:"/islamic-lab/art/oss.jpg",desc:"Precision-machined Go binaries replacing bloated AWS Transfer infrastructure by 95%."},
+  {lbl:"II · Foods",fig:"FIG. II · VESSEL MEASURE",ar:"المائدة والمكيال",title:"Nutrition & Macro Synth",href:"/foods",img:"/islamic-lab/art/foods.jpg",desc:"Calibrated 1,620 kcal avg and 154g protein logged daily with musical sonification."},
+  {lbl:"III · Balance",fig:"FIG. III · COUNTERWEIGHT",ar:"الميزان والعدل",title:"Relative Progress (−37.2 kg)",href:"/weight",img:"/islamic-lab/art/weight.jpg",desc:"48 weeks of shift-invariant equilibrium measured purely in relative change."},
+  {lbl:"IV · Writing",fig:"FIG. IV · SCRIBE AUTOMATON",ar:"الورّاق والقلم",title:"Interactive Explainers",href:"/posts",img:"/islamic-lab/art/posts.jpg",desc:"Visual essays inspecting how Claude Code, LLMs, and rate limiters actually tick."},
+  {lbl:"V · Hire",fig:"FIG. V · PATRON GATE",ar:"المجلس والعقد",title:"Architecture Sprints",href:"/hire",img:"/islamic-lab/art/hire.jpg",desc:"Commission deterministic AI agents, custom MCP servers, or Go backends."}
+];
+let idx=0, ang=0, targetAng=0;
+function tickSound(){try{const C=AudioContext||webkitAudioContext;const c=new C(),o=c.createOscillator(),g=c.createGain();o.type="square";o.frequency.value=620;g.gain.setValueAtTime(.04,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.03);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.035);setTimeout(()=>c.close(),120);}catch{}}
+function setCam(i){
+  idx=i; targetAng+=Math.PI/3; tickSound();
+  const c=CAMS[i];
+  document.getElementById("j-img").src=c.img; document.getElementById("j-fig").textContent=c.fig;
+  document.getElementById("j-ar").textContent=c.ar; document.getElementById("j-title").textContent=c.title;
+  document.getElementById("j-desc").textContent=c.desc; document.getElementById("j-go").href=c.href;
+  document.getElementById("j-go").textContent="Open "+c.href+" →";
+  document.querySelectorAll(".crank-btn[data-i]").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));
+}
+const cams=document.getElementById("cams");
+CAMS.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.className="crank-btn";b.dataset.i=i;b.textContent=c.lbl;b.onclick=()=>setCam(i);cams.appendChild(b);});
+const cv=document.getElementById("gear-cv"),ctx=cv.getContext("2d");
+function drawGear(cx,cy,r,teeth,rot,col){
+  ctx.save(); ctx.translate(cx,cy); ctx.rotate(rot); ctx.strokeStyle=col; ctx.lineWidth=2;
+  ctx.beginPath();
+  for(let i=0;i<teeth*2;i++){
+    const a=(i/(teeth*2))*Math.PI*2, rad=i%2?r+9:r-2;
+    const x=Math.cos(a)*rad, y=Math.sin(a)*rad;
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  }
+  ctx.closePath(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0,0,r*.55,0,6.28); ctx.stroke();
+  for(let k=0;k<4;k++){ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(k*1.57)*r*.55,Math.sin(k*1.57)*r*.55);ctx.stroke();}
+  ctx.restore();
+}
+setCam(0);
+(function loop(){
+  ang+=(targetAng-ang)*0.08 + 0.004;
+  ctx.clearRect(0,0,440,320);
+  // Drafting compass arcs
+  ctx.strokeStyle="rgba(176,48,40,.22)"; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.arc(170,155,112,0,6.28); ctx.stroke(); ctx.setLineDash([]);
+  drawGear(170,155,78,16,ang,"#b7872a");
+  drawGear(302,115,48,10,-ang*1.6,"#215f58");
+  drawGear(298,232,42,9,ang*1.8,"#b03028");
+  ctx.fillStyle="#18140f"; ctx.font="600 10px monospace";
+  ctx.fillText("FIG. 1206 · WATER-CLOCK ESCAPEMENT",18,24);
+  ctx.fillText("Δ −37.2 KG · 154G P",308,304);
+  requestAnimationFrame(loop);
+})();
+const PK="mdht_islamic_picks_v1";
+function getPicks(){return new Set(JSON.parse(localStorage.getItem(PK)||"[]"));}
+function syncPick(){const on=getPicks().has("G06");const b=document.getElementById("pk-btn");b.classList.toggle("on",on);b.textContent=on?"★ Picked G06":"★ Pick G06";}
+function togglePick(){const s=getPicks();if(s.has("G06"))s.delete("G06");else s.add("G06");localStorage.setItem(PK,JSON.stringify([...s]));syncPick();}
+syncPick();
+</script>
+</body>
+</html>

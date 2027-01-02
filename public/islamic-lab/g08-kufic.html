@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>G08 · ديوان الخط الهندسي — Square Kufic & Ibn Muqla Grid | mdht.me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{--cer:#f8f5ee;--turq:#0a666e;--cobalt:#142b6e;--terra:#b54e2e;--ink:#13181a;--muted:#5b6266;--line:rgba(19,24,26,.14);--sans:"Space Grotesk",sans-serif;--ar:"Amiri",serif;--mono:"JetBrains Mono",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cer);color:var(--ink);font-family:var(--sans);max-width:100%;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.ex-bar{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px clamp(14px,4vw,40px);background:rgba(248,245,238,.94);backdrop-filter:blur(10px);border-bottom:2px solid var(--cobalt)}
+.ex-brand{display:flex;align-items:center;gap:10px}
+.ex-num{font:600 11px var(--mono);padding:3px 8px;background:var(--cobalt);color:#fff}
+.ex-title{font-family:var(--ar);font-size:21px;color:var(--turq)}
+.ex-nav{display:flex;gap:7px;flex-wrap:wrap}
+.ex-btn{font:500 11px var(--mono);padding:6px 10px;border:1px solid var(--cobalt);background:transparent;color:var(--cobalt);cursor:pointer}
+.ex-btn:hover,.ex-btn.on{background:var(--turq);color:#fff;border-color:var(--turq)}
+
+.wrap{max-width:1200px;width:92%;margin:30px auto 72px}
+.hero-kufic{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;margin-bottom:34px;padding-bottom:26px;border-bottom:2px solid var(--ink)}
+.k-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tile-card{background:#fff;border:2px solid var(--ink);position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.tile-card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--cobalt)}
+.tile-stage{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--cer);display:grid;place-items:center}
+.tile-stage svg{width:84%;height:84%;transition:opacity .4s,transform .4s;position:relative;z-index:2}
+.tile-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .45s,transform .55s;z-index:1}
+.tile-card:hover .tile-stage img{opacity:1;transform:scale(1)}
+.tile-card:hover .tile-stage svg{opacity:.14;transform:scale(.94)}
+.tile-foot{padding:14px 16px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff}
+.tile-ar{font-family:var(--ar);font-size:1.4rem;font-weight:700;color:var(--turq);line-height:1}
+.tile-en{font:700 .92rem var(--sans)}
+.tile-sub{font:500 10px var(--mono);color:var(--muted)}
+@media(max-width:900px){.hero-kufic{grid-template-columns:1fr}.k-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.k-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="ex-bar">
+  <div class="ex-brand"><span class="ex-num">G08 / 10</span><span class="ex-title" lang="ar" dir="rtl">ديوان الخط الهندسي — الكوفي المربع</span></div>
+  <nav class="ex-nav">
+    <a class="ex-btn" href="/islamic-lab/">All 10</a>
+    <a class="ex-btn" href="/islamic-lab/g07-madrasa.html">← G07</a>
+    <a class="ex-btn" href="/islamic-lab/g09-munazarah.html">G09 →</a>
+    <button type="button" class="ex-btn" id="pk-btn" onclick="togglePick()">★ Pick G08</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero-kufic">
+    <div>
+      <div style="font:600 11px var(--mono);color:var(--terra);letter-spacing:.16em">IBN MUQLA PROPORTIONAL PEN (الخط المنسوب) · SQUARE KUFIC CERAMICS</div>
+      <h1 style="margin:8px 0 12px;font-size:clamp(2.2rem,4.6vw,3.8rem);letter-spacing:-.04em;line-height:.96">Where Typography Becomes Ceramic Architecture.</h1>
+      <p style="margin:0;color:var(--muted);font-size:1rem;line-height:1.6">Every letter is governed by the diamond dot (النقطة) and the circle (الدائرة). Hover any Seljuk ceramic Square Kufic labyrinth below to unveil the painting hidden behind the glaze and enter that room.</p>
+    </div>
+    <div style="background:#fff;border:2px solid var(--ink);padding:16px;text-align:center">
+      <svg viewBox="0 0 220 150" style="width:100%;height:140px">
+        <circle cx="110" cy="75" r="56" fill="none" stroke="#0a666e" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <line x1="110" y1="19" x2="110" y2="131" stroke="#142b6e" stroke-width="6"/>
+        <g fill="#b54e2e">
+          <rect x="68" y="34" width="12" height="12" transform="rotate(45 74 40)"/>
+          <rect x="68" y="54" width="12" height="12" transform="rotate(45 74 60)"/>
+          <rect x="68" y="74" width="12" height="12" transform="rotate(45 74 80)"/>
+          <rect x="68" y="94" width="12" height="12" transform="rotate(45 74 100)"/>
+        </g>
+        <text x="148" y="78" fill="#13181a" font-size="10" font-family="monospace">ALIF = 7 NUQAT</text>
+      </svg>
+      <div style="font:600 10px var(--mono);color:var(--cobalt)">PROPORTIONAL CANON · MDHT.ME</div>
+    </div>
+  </section>
+
+  <section class="k-grid" id="kgrid"></section>
+</main>
+
+<script>
+const TILES = [
+  {ar:"قُوت",en:"Foods & Macro Synth",sub:"1,620 kcal · 154g P",href:"/foods",img:"/islamic-lab/art/foods.jpg",c1:"#0a666e",c2:"#b54e2e",seed:1},
+  {ar:"بَيَان",en:"Writing & Explainers",sub:"AI · Systems Notes",href:"/posts",img:"/islamic-lab/art/posts.jpg",c1:"#142b6e",c2:"#0a666e",seed:2},
+  {ar:"مِيزَان",en:"Relative Balance",sub:"−37.2 kg · 48 wks",href:"/weight",img:"/islamic-lab/art/weight.jpg",c1:"#b54e2e",c2:"#142b6e",seed:3},
+  {ar:"صَنْعَة",en:"Go Systems & MCP",sub:"SFTPGo −95% AWS",href:"/oss",img:"/islamic-lab/art/oss.jpg",c1:"#0a666e",c2:"#142b6e",seed:4},
+  {ar:"مَجْلِس",en:"Hire & Consulting",sub:"2-Week Cairo Sprints",href:"/hire",img:"/islamic-lab/art/hire.jpg",c1:"#142b6e",c2:"#b54e2e",seed:5},
+  {ar:"خِزَانَة",en:"About & Logic Shelf",sub:"Isagoge · Borges",href:"/about",img:"/islamic-lab/art/about.jpg",c1:"#b54e2e",c2:"#0a666e",seed:6}
+];
+function makeKuficSvg(c1,c2,seed){
+  // Authentic 9x9 symmetrical Square Kufic maze pattern
+  let rects="";
+  for(let r=0;r<9;r++)for(let c=0;c<9;c++){
+    const mr=Math.min(r,8-r), mc=Math.min(c,8-c);
+    const on = (mr===0||mc===0) || (mr===2&&mc>=2) || (mc===2&&mr>=2&&(mr+seed)%2===0) || (mr===4&&mc===4) || ((mr+mc+seed)%3===0 && mr>0 && mc>0);
+    if(on){
+      const col = (mr===4&&mc===4)||(mr===2&&mc===2) ? c2 : c1;
+      rects += `<rect x="${c*10+1}" y="${r*10+1}" width="8.5" height="8.5" fill="${col}"/>`;
+    }
+  }
+  return `<svg viewBox="0 0 90 90" aria-hidden="true">${rects}</svg>`;
+}
+const kg=document.getElementById("kgrid");
+TILES.forEach(t=>{
+  const a=document.createElement("a"); a.className="tile-card"; a.href=t.href;
+  a.innerHTML=`<div class="tile-stage"><img src="${t.img}" alt="${t.en}" loading="lazy"/>${makeKuficSvg(t.c1,t.c2,t.seed)}</div>
+    <div class="tile-foot"><div><div class="tile-en">${t.en}</div><div class="tile-sub">${t.sub}</div></div><div class="tile-ar" lang="ar" dir="rtl">${t.ar}</div></div>`;
+  kg.appendChild(a);
+});
+const PK="mdht_islamic_picks_v1";
+function getPicks(){return new Set(JSON.parse(localStorage.getItem(PK)||"[]"));}
+function syncPick(){const on=getPicks().has("G08");const b=document.getElementById("pk-btn");b.classList.toggle("on",on);b.textContent=on?"★ Picked G08":"★ Pick G08";}
+function togglePick(){const s=getPicks();if(s.has("G08"))s.delete("G08");else s.add("G08");localStorage.setItem(PK,JSON.stringify([...s]));syncPick();}
+syncPick();
+</script>
+</body>
+</html>

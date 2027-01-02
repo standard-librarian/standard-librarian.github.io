@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>mdht.me — 10 Islamic Art, Kalām & Manṭiq Website Designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#120f0c;--surf:#1b1612;--gold:#d4ab59;--ink:#f5efe4;--muted:#a99d8b;--line:rgba(212,171,89,.24);--serif:"Cormorant Garamond",serif;--ar:"Amiri",serif;--mono:"JetBrains Mono",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);max-width:100%;overflow-x:clip}
+body{background-image:radial-gradient(ellipse 75% 36% at 50% 0%,rgba(212,171,89,.13),transparent 70%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;width:93%;margin:0 auto;padding:34px 0 110px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.hd-ar{font-family:var(--ar);font-size:1.7rem;color:var(--gold);margin:0 0 4px}
+.hd h1{margin:0;font-size:clamp(2.1rem,4.5vw,3.7rem);font-weight:600;line-height:.98}
+.hd p{margin:10px 0 0;color:var(--muted);font-size:1.08rem;max-width:68ch;line-height:1.55}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:var(--surf);border:1px solid var(--line);display:grid;grid-template-columns:155px minmax(0,1fr);overflow:hidden;transition:transform .28s,border-color .28s,box-shadow .28s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 22px 50px rgba(0,0,0,.48)}
+.card.picked{border-color:#4ade80;box-shadow:0 0 0 1px rgba(74,222,128,.4)}
+.art-col{position:relative;background:#0d0a08;min-height:210px}
+.art-col img{width:100%;height:100%;object-fit:cover;display:block}
+.swatches{position:absolute;bottom:8px;left:8px;display:flex;gap:4px}
+.swatches i{width:14px;height:14px;border:1px solid rgba(255,255,255,.55);display:block}
+.body{padding:18px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.code{font:600 10.5px var(--mono);color:var(--gold);letter-spacing:.12em}
+.pill{font:500 10px var(--mono);padding:2px 7px;border:1px solid var(--line);color:var(--muted)}
+.ar{font-family:var(--ar);font-size:1.45rem;color:var(--gold);line-height:1.1;margin:0}
+.title{margin:0;font-size:1.38rem;font-weight:700;line-height:1.15}
+.desc{margin:0;font-size:.98rem;color:var(--muted);line-height:1.5}
+.motion{font:400 10.5px/1.45 var(--mono);color:#d7cbb7;padding-top:8px;border-top:1px solid rgba(255,255,255,.07)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.btn-open{padding:8px 13px;background:var(--gold);color:#120f0c;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.btn-open:hover{background:#f5efe4}
+.btn-pk{padding:8px 12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 11px var(--mono);cursor:pointer}
+.card.picked .btn-pk{background:#4ade80;border-color:#4ade80;color:#06140b}
+
+.dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;background:rgba(18,15,12,.95);backdrop-filter:blur(12px);border:1px solid var(--gold);padding:8px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 46px rgba(0,0,0,.75);white-space:nowrap}
+.dock-btn{padding:6px 12px;background:var(--gold);color:#120f0c;border:0;font:700 11px var(--mono);cursor:pointer}
+.toast{position:fixed;top:16px;right:16px;z-index:80;background:#102216;border:1px solid #4ade80;color:#4ade80;padding:8px 14px;font:600 11.5px var(--mono);display:none}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.card{grid-template-columns:1fr}.art-col{aspect-ratio:16/10;min-height:0}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+  <header class="hd">
+    <div>
+      <p class="hd-ar" lang="ar" dir="rtl">معرض التصاميم العشرة — الفن الإسلامي وعلم الكلام والمنطق</p>
+      <h1>Ten Distinct Worlds for mdht.me</h1>
+      <p>Designed from scratch around Arabic Islamic art, Kalām cosmology, and classical Manṭiq — featuring 6 newly commissioned museum paintings. Click <b>Open Full Prototype</b> on any of the 10 designs to experience its full-screen layout, motion, and live portals into /foods, /posts, /weight (−37.2 kg), /oss, /hire, and /about.</p>
+    </div>
+    <a href="/" style="font:500 11px var(--mono);border:1px solid var(--line);padding:8px 12px">← Current mdht.me</a>
+  </header>
+
+  <main class="grid" id="grid"></main>
+</div>
+
+<div class="dock">
+  <span style="font:500 11.5px var(--mono)">Picked: <b id="pc" style="color:var(--gold)">0</b> / 10</span>
+  <button type="button" class="dock-btn" onclick="copyPicks()">Copy My Picks</button>
+</div>
+
+<script>
+const CONCEPTS = [
+  {id:"G01",href:"/islamic-lab/g01-gallery.html",ar:"رواق الصُّوَر",title:"The Living Islamic Art Gallery",pill:"Your Core Idea · Museum",img:"/islamic-lab/art/foods.jpg",sw:["#f4efe6","#221811","#b68d40"],
+    desc:"Warm Cairo travertine museum hung with 6 bespoke framed paintings — the banquet opens /foods, the scribe opens /posts, the balance opens /weight.",
+    motion:"Pointer ceiling spotlight · 3D frame elevation · Hijaz Web Audio oud chimes · Curatorial archway zoom modal"},
+  {id:"G02",href:"/islamic-lab/g02-hashiyah.html",ar:"حاشية على متن الحياة",title:"Concentric Ḥāshiyah Manuscript Folio",pill:"Scholarship · Gloss",img:"/islamic-lab/art/posts.jpg",sw:["#efe6d4","#183157","#a8241c"],
+    desc:"Core Matn in the center surrounded by unfolding Sharḥ commentary and outer Ḥāshiyah margins — click any red rubricated phrase to unfold.",
+    motion:"Rotating gold Shamsa medallion · Rubricated ink focus · Synchronized 3-column manuscript reveal"},
+  {id:"G03",href:"/islamic-lab/g03-jawhar.html",ar:"الجوهر الفرد",title:"Atomistic Kalām — Continuous Re-Creation",pill:"Ashʿarī Kalām",img:"/islamic-lab/art/oss.jpg",sw:["#060812","#e8c16a","#3cd4b8"],
+    desc:"220 luminous indivisible atoms (الجوهر الفرد) dissolve and instantaneously re-assemble into sacred geometry at every moment (الآن).",
+    motion:"Live 60fps particle re-creation physics · Instant counter · Geometric symmetry morphing"},
+  {id:"G04",href:"/islamic-lab/g04-porphyry.html",ar:"شجرة فرفوريوس",title:"Porphyry's Tree & Five Universals",pill:"Manṭiq · Isagoge",img:"/islamic-lab/art/about.jpg",sw:["#0a241c","#cfa54d","#f7f3e9"],
+    desc:"Navigate mdht.me strictly by Aristotelian Genus & Differentia (الجنس والفصل) — live-building the Complete Definition (الحد التام).",
+    motion:"Branching Manṭiq tree · Live definition synthesizer · Emerald/Ivory illuminated specimen card"},
+  {id:"G05",href:"/islamic-lab/g05-mashrabiya.html",ar:"المشربية والنور",title:"Cairo Mashrabiya Sunlight Theatre",pill:"Privacy + Light",img:"/islamic-lab/art/hire.jpg",sw:["#1a110b","#f3c469","#f2ebe0"],
+    desc:"Carved cedarwood alcoves illuminated by live Cairo sunlight filtering through Mashrabiya latticework — honoring veiled privacy on /weight.",
+    motion:"5-Prayer Cairo solar angle scrubber · Live volumetric lattice ray-cast canvas · Pointed-arch hover glow"},
+  {id:"G06",href:"/islamic-lab/g06-jazari.html",ar:"صناعة الحيل",title:"Al-Jazari 1206 Mechanical Sanctuary",pill:"Automata · Brass",img:"/islamic-lab/art/oss.jpg",sw:["#eae0cc","#215f58","#b03028"],
+    desc:"Illuminated mechanical water-clock & brass gear train inspired by Al-Jazari — turning the escapement opens each engineered room.",
+    motion:"Interlocking animated brass gear canvas · Mechanical escapement audio ticks · Drafting compass arcs"},
+  {id:"G07",href:"/islamic-lab/g07-madrasa.html",ar:"الصحن والإيوان",title:"Four-Iwān Mamluk Madrasa Courtyard",pill:"Cairo Architecture",img:"/islamic-lab/art/hire.jpg",sw:["#efe8db","#9f492a","#187376"],
+    desc:"Sultan Hassan architectural plan: stand at the rippling turquoise fountain and enter North (OSS), East (Posts), South (Foods/Weight), or West (Hire).",
+    motion:"Ablaq striped masonry arches · Live rippling octagonal fountain canvas · Spatial chamber preview"},
+  {id:"G08",href:"/islamic-lab/g08-kufic.html",ar:"ديوان الخط الهندسي",title:"Square Kufic & Ibn Muqla Ceramic Grid",pill:"Geometric Calligraphy",img:"/islamic-lab/art/weight.jpg",sw:["#f8f5ee","#0a666e","#142b6e"],
+    desc:"Seljuk ceramic Square Kufic labyrinths paired with Ibn Muqla's proportional Alif/Nuqṭah canon — hover any tile maze to unveil the painting beneath.",
+    motion:"Procedural 9×9 Square Kufic SVG mazes · Glaze-to-painting veil crossfade · Crisp ceramic offset elevation"},
+  {id:"G09",href:"/islamic-lab/g09-munazarah.html",ar:"مجلس المناظرة",title:"Classical Disputation Majlis (Munāẓarah)",pill:"Dialectical Logic",img:"/islamic-lab/art/posts.jpg",sw:["#110d16","#e6b450","#38a574"],
+    desc:"Playable Ādāb al-Baḥth arena: challenge Medhat's theses with Manʿ (منع), inspect the Dalīl (دليل), and concede (تسليم) straight into the live artifact.",
+    motion:"Interactive Thesis → Objection → Proof → Concession state machine · Candlelit velvet atmosphere"},
+  {id:"G10",href:"/islamic-lab/g10-astrolabe.html",ar:"قبة الفلك والأسطرلاب",title:"Celestial Brass Astrolabe & Star Dome",pill:"Astronomy · Geometry",img:"/islamic-lab/art/weight.jpg",sw:["#060916","#dfb45e","#22b8a6"],
+    desc:"Rotate an engraved brass planispheric Astrolabe Rete across 6 celestial houses — aligning each azimuth with orbital artwork and harmonics.",
+    motion:"Smooth damped brass Rete rotation canvas · Muqarnas altitude arcs · Celestial pentatonic chimes"}
+];
+
+const PK="mdht_islamic_picks_v1";
+const picks=new Set(JSON.parse(localStorage.getItem(PK)||"[]"));
+const grid=document.getElementById("grid");
+
+function render(){
+  grid.innerHTML="";
+  CONCEPTS.forEach(c=>{
+    const on=picks.has(c.id);
+    const el=document.createElement("article"); el.className="card"+(on?" picked":"");
+    el.innerHTML=`<a class="art-col" href="${c.href}"><img src="${c.img}" alt="${c.title}" loading="lazy"/><div class="swatches">${c.sw.map(x=>`<i style="background:${x}"></i>`).join("")}</div></a>
+      <div class="body">
+        <div class="top"><span class="code">${c.id}</span><span class="pill">${c.pill}</span></div>
+        <div class="ar" lang="ar" dir="rtl">${c.ar}</div>
+        <h2 class="title">${c.title}</h2>
+        <p class="desc">${c.desc}</p>
+        <div class="motion">✦ ${c.motion}</div>
+        <div class="acts">
+          <a class="btn-open" href="${c.href}">Open Full Prototype →</a>
+          <button type="button" class="btn-pk" onclick="togglePick('${c.id}')">${on?"★ Picked":"★ Pick"}</button>
+        </div>
+      </div>`;
+    grid.appendChild(el);
+  });
+  document.getElementById("pc").textContent=picks.size;
+}
+window.togglePick=(id)=>{if(picks.has(id))picks.delete(id);else picks.add(id);localStorage.setItem(PK,JSON.stringify([...picks]));render();};
+window.copyPicks=()=>{
+  const list=[...picks].sort().map(id=>{const c=CONCEPTS.find(x=>x.id===id);return c?`${c.id} — ${c.title} (${c.ar})`:id;});
+  const txt=list.length?`Islamic Art & Kalām Picks (${list.length}):\n`+list.join("\n"):"No picks yet — click ★ Pick on your favorite designs!";
+  const done=()=>{const t=document.getElementById("toast");t.textContent="Copied "+list.length+" picks!";t.style.display="block";setTimeout(()=>t.style.display="none",2000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>{const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();done();});}
+};
+render();
+</script>
+</body>
+</html>

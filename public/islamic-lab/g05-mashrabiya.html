@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>G05 · المشربية والنور — Cairo Mashrabiya Sunlight Theatre | mdht.me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--cedar:#1a110b;--gold:#f3c469;--marble:#f2ebe0;--ink:#f4ede2;--muted:#b9a896;--line:rgba(243,196,105,.24);--serif:"Cormorant Garamond",serif;--ar:"Amiri",serif;--mono:"JetBrains Mono",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cedar);color:var(--ink);font-family:var(--serif);max-width:100%;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+#sun-cv{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.85}
+.shell{position:relative;z-index:2}
+.ex-bar{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px clamp(14px,4vw,40px);background:rgba(26,17,11,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.ex-brand{display:flex;align-items:center;gap:10px}
+.ex-num{font:600 11px var(--mono);padding:3px 8px;border:1px solid var(--gold);color:var(--gold)}
+.ex-title{font-family:var(--ar);font-size:21px}
+.ex-nav{display:flex;gap:7px;flex-wrap:wrap}
+.ex-btn{font:500 11px var(--mono);padding:6px 10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer}
+.ex-btn:hover,.ex-btn.on{background:var(--gold);color:#1a110b;border-color:var(--gold)}
+
+.stage{max-width:1180px;width:92%;margin:34px auto 72px}
+.top-head{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:end;margin-bottom:32px}
+.sun-ctl{background:rgba(26,17,11,.82);border:1px solid var(--line);padding:16px}
+.prayers{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.p-btn{font:500 11px var(--mono);padding:6px 10px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.p-btn.on,.p-btn:hover{background:var(--gold);color:#1a110b;border-color:var(--gold)}
+
+/* 6 Carved Pointed-Arch Alcoves (Taqat) */
+.alcoves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.alcove{display:flex;flex-direction:column;background:rgba(22,14,9,.86);border:1px solid var(--line);border-radius:140px 140px 6px 6px;padding:18px 18px 20px;text-align:center;transition:transform .35s,border-color .35s,box-shadow .35s;overflow:hidden}
+.alcove:hover{transform:translateY(-7px);border-color:var(--gold);box-shadow:0 24px 54px rgba(0,0,0,.55),0 0 36px rgba(243,196,105,.18)}
+.alcove-art{aspect-ratio:4/4.3;border-radius:120px 120px 4px 4px;overflow:hidden;border:1px solid rgba(243,196,105,.4);margin-bottom:14px;position:relative}
+.alcove-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.alcove:hover .alcove-art img{transform:scale(1.06)}
+.alcove-ar{font-family:var(--ar);font-size:1.45rem;color:var(--gold);line-height:1.1}
+.alcove-en{font-size:1.12rem;font-weight:600;margin:3px 0}
+.alcove-sub{font:400 10.5px var(--mono);color:var(--muted)}
+@media(max-width:900px){.top-head{grid-template-columns:1fr}.alcoves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.alcoves{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="sun-cv"></canvas>
+<div class="shell">
+  <header class="ex-bar">
+    <div class="ex-brand"><span class="ex-num">G05 / 10</span><span class="ex-title" lang="ar" dir="rtl">المشربية والنور</span></div>
+    <nav class="ex-nav">
+      <a class="ex-btn" href="/islamic-lab/">All 10</a>
+      <a class="ex-btn" href="/islamic-lab/g04-porphyry.html">← G04</a>
+      <a class="ex-btn" href="/islamic-lab/g06-jazari.html">G06 →</a>
+      <button type="button" class="ex-btn" id="pk-btn" onclick="togglePick()">★ Pick G05</button>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <section class="top-head">
+      <div>
+        <div style="font-family:var(--ar);font-size:1.6rem;color:var(--gold)" lang="ar" dir="rtl">سِتْرٌ مَعَ وُضُوح — نُورُ القَاهِرَة</div>
+        <h1 style="margin:4px 0 10px;font-size:clamp(2.2rem,4.8vw,4rem);line-height:.98;font-weight:600">Filtered Cairo Light.<br/>Six Carved Alcoves.</h1>
+        <p style="margin:0;color:var(--muted);font-size:1.08rem;line-height:1.55;max-width:52ch">The Cairene Mashrabiya lets you see the whole street while keeping what is private veiled — the exact spirit of sharing −37.2 kg progress without absolute numbers.</p>
+      </div>
+      <div class="sun-ctl">
+        <div style="display:flex;justify-content:space-between;font:500 10.5px var(--mono);color:var(--gold)">
+          <span>CAIRO SOLAR ANGLE</span><span id="sun-lbl">ASR · GOLDEN HOUR</span>
+        </div>
+        <div class="prayers">
+          <button type="button" class="p-btn" onclick="setSun(0,'FAJR · DAWN TEA',this)">الفجر Fajr</button>
+          <button type="button" class="p-btn" onclick="setSun(1,'DHUHR · HIGH NOON',this)">الظهر Dhuhr</button>
+          <button type="button" class="p-btn on" onclick="setSun(2,'ASR · GOLDEN HOUR',this)">العصر Asr</button>
+          <button type="button" class="p-btn" onclick="setSun(3,'MAGHRIB · AMBER DUSK',this)">المغرب Maghrib</button>
+          <button type="button" class="p-btn" onclick="setSun(4,'ISHA · LANTERN NIGHT',this)">العشاء Isha</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="alcoves">
+      <a class="alcove" href="/foods"><div class="alcove-art"><img src="/islamic-lab/art/foods.jpg" alt="Foods"/></div><div class="alcove-ar" lang="ar" dir="rtl">المائدة</div><div class="alcove-en">Foods &amp; Macro Synth</div><div class="alcove-sub">1,620 kcal avg · 154g P →</div></a>
+      <a class="alcove" href="/posts"><div class="alcove-art"><img src="/islamic-lab/art/posts.jpg" alt="Writing"/></div><div class="alcove-ar" lang="ar" dir="rtl">الورّاق</div><div class="alcove-en">Writing &amp; Explainers</div><div class="alcove-sub">AI · Systems · Visuals →</div></a>
+      <a class="alcove" href="/weight"><div class="alcove-art"><img src="/islamic-lab/art/weight.jpg" alt="Weight"/></div><div class="alcove-ar" lang="ar" dir="rtl">الميزان</div><div class="alcove-en">Veiled Balance (−37.2 kg)</div><div class="alcove-sub">Relative only · 48 wks →</div></a>
+      <a class="alcove" href="/oss"><div class="alcove-art"><img src="/islamic-lab/art/oss.jpg" alt="OSS"/></div><div class="alcove-ar" lang="ar" dir="rtl">الأسطرلاب</div><div class="alcove-en">Go Systems &amp; MCP</div><div class="alcove-sub">SFTPGo −95% · 7 Tools →</div></a>
+      <a class="alcove" href="/hire"><div class="alcove-art"><img src="/islamic-lab/art/hire.jpg" alt="Hire"/></div><div class="alcove-ar" lang="ar" dir="rtl">المجلس</div><div class="alcove-en">Hire &amp; Consulting</div><div class="alcove-sub">2-week Cairo sprints →</div></a>
+      <a class="alcove" href="/about"><div class="alcove-art"><img src="/islamic-lab/art/about.jpg" alt="About"/></div><div class="alcove-ar" lang="ar" dir="rtl">الخزانة</div><div class="alcove-en">About &amp; Logic Shelf</div><div class="alcove-sub">Isagoge · Borges · /now →</div></a>
+    </section>
+  </main>
+</div>
+
+<script>
+const MODES=[
+  {bg:"#111524",ray:"rgba(147,197,253,.14)",lat:"rgba(147,197,253,.14)",ax:.15},
+  {bg:"#1f160d",ray:"rgba(254,243,199,.18)",lat:"rgba(243,196,105,.18)",ax:.5},
+  {bg:"#1a110b",ray:"rgba(243,196,105,.22)",lat:"rgba(243,196,105,.18)",ax:.78},
+  {bg:"#231012",ray:"rgba(251,146,60,.22)",lat:"rgba(251,146,60,.16)",ax:.92},
+  {bg:"#0b0d16",ray:"rgba(232,193,106,.12)",lat:"rgba(232,193,106,.12)",ax:.5}
+];
+let mode=MODES[2], mx=.5, my=.3, t=0;
+function setSun(i,lbl,btn){
+  mode=MODES[i]; document.body.style.background=mode.bg;
+  document.getElementById("sun-lbl").textContent=lbl;
+  document.querySelectorAll(".p-btn").forEach(b=>b.classList.toggle("on",b===btn));
+}
+const cv=document.getElementById("sun-cv"),ctx=cv.getContext("2d");
+function res(){cv.width=innerWidth;cv.height=innerHeight;} res(); addEventListener("resize",res);
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight;},{passive:true});
+(function draw(){
+  t+=0.01; ctx.clearRect(0,0,cv.width,cv.height);
+  const sx=cv.width*(mode.ax*0.7+mx*0.3), sy=cv.height*0.12;
+  const g=ctx.createRadialGradient(sx,sy,20,sx,sy,Math.max(cv.width,cv.height)*0.85);
+  g.addColorStop(0,mode.ray); g.addColorStop(1,"transparent");
+  ctx.fillStyle=g; ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.strokeStyle=mode.lat; ctx.lineWidth=1;
+  const sp=74;
+  for(let y=36;y<cv.height;y+=sp)for(let x=36;x<cv.width;x+=sp){
+    const d=Math.hypot(x-sx,y-sy), inf=Math.max(0,1-d/460);
+    ctx.save(); ctx.translate(x,y); ctx.rotate(inf*0.5+Math.sin(t+(x+y)*0.005)*0.05);
+    const sz=16+inf*6; ctx.strokeRect(-sz,-sz,sz*2,sz*2); ctx.rotate(Math.PI/4); ctx.strokeRect(-sz,-sz,sz*2,sz*2); ctx.restore();
+  }
+  requestAnimationFrame(draw);
+})();
+const PK="mdht_islamic_picks_v1";
+function getPicks(){return new Set(JSON.parse(localStorage.getItem(PK)||"[]"));}
+function syncPick(){const on=getPicks().has("G05");const b=document.getElementById("pk-btn");b.classList.toggle("on",on);b.textContent=on?"★ Picked G05":"★ Pick G05";}
+function togglePick(){const s=getPicks();if(s.has("G05"))s.delete("G05");else s.add("G05");localStorage.setItem(PK,JSON.stringify([...s]));syncPick();}
+syncPick();
+</script>
+</body>
+</html>
