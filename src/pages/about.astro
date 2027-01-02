@@ -1,25 +1,53 @@
 ---
 import BaseLayout from "@/src/layouts/BaseLayout.astro";
+import MdhtPortrait from "@/src/components/svelte/MdhtPortrait.svelte";
 import AboutInteractiveMap from "@/src/components/svelte/AboutInteractiveMap.svelte";
 import LibrarySpines from "@/src/components/svelte/LibrarySpines.svelte";
+import MermaidHydrator from "@/src/components/svelte/MermaidHydrator.svelte";
+import { getPageBySlug } from "@/lib/pages";
+import { renderMarkdownToHtml } from "@/lib/markdown";
 
 Astro.response.headers.set("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
+
+const page = getPageBySlug("about");
+if (!page) {
+  return Astro.redirect("/404");
+}
+
+const hasHero = /<MdhtHero\s*\/>/.test(page.content);
+const contentWithoutHero = page.content.replace(/<MdhtHero\s*\/>/g, "").trim();
+const rendered = await renderMarkdownToHtml(contentWithoutHero);
 ---
 
 <BaseLayout
-  world="plum"
   title="About"
-  description="About Medhat Mohammed — Go backend systems, AI agents, math, and books."
+  description="About Medhat Mohammed — backend systems, AI agents, math, and books."
 >
-  <AboutInteractiveMap client:load />
+  <section class="section">
+    <div class="container">
+      <div class="reveal">
+        <h1 class="section-title">{page.title}</h1>
+        {hasHero && (
+          <div class="mdht-hero">
+            <div class="mdht-hero-text">
+              <p class="mdx-p">
+                I&apos;m <span style="color: var(--ink); font-weight: 600;">Mdht</span>. I build software, think about math, read old books, and occasionally write things worth reading. My interests don&apos;t fit neatly into one box — which is probably why I have a blog instead of a LinkedIn summary.
+              </p>
+              <p class="mdx-p">
+                By day I work on <span class="txt-green">backend systems and developer platforms</span>, mostly in Go. By night (and honestly also by day) I fall down rabbit holes: <span class="txt-amber">category theory</span>, <span class="txt-purple">classical Islamic logic texts</span>, array languages, and <span class="txt-blue">AI agents that actually work</span>. This blog is the place where all of that leaks out.
+              </p>
+            </div>
+            <MdhtPortrait client:visible />
+          </div>
+        )}
 
-  <section class="k-wrap" style="padding-top: 6px;">
-    <div style="border: 2px solid var(--line); background: var(--surface); padding: 22px;">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;flex-wrap:wrap;gap:8px">
-        <span class="k-kicker">BOOKSHELF · CLICK ANY SPINE</span>
-        <a href="/now" style="font-size:10.5px;font-weight:700;color:var(--accent);text-decoration:none">/now →</a>
+        <AboutInteractiveMap client:visible />
+
+        <div set:html={rendered.html} />
+        {rendered.hasMermaid && <MermaidHydrator client:idle />}
+
+        <LibrarySpines client:visible />
       </div>
-      <LibrarySpines client:visible />
     </div>
   </section>
 </BaseLayout>

@@ -1,73 +1,212 @@
 ---
+import "@/src/styles/resume.css";
 import BaseLayout from "@/src/layouts/BaseLayout.astro";
-import HirePressBuilder from "@/src/components/svelte/HirePressBuilder.svelte";
+import HireInteractiveProof from "@/src/components/svelte/HireInteractiveProof.svelte";
+import HireScopeCost from "@/src/components/svelte/HireScopeCost.svelte";
 
 Astro.response.headers.set("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
 
 const offers = [
   {
-    num: "01",
     name: "Production AI Agents & Custom MCP Servers",
-    price: "$2,000 – $5,000 / 2-wk sprint",
-    minUsd: 2000,
-    maxUsd: 5000,
-    summary: "Deterministic Go state machines and OAuth 2.0 PKCE MCP servers connecting your docs, DBs & tools into Claude Code and Cursor.",
+    price: "$2,000 – $5,000 / 2-week sprint",
+    color: "#60a5fa",
+    summary:
+      "Turn fragile LLM demos into deterministic production systems, or connect your internal docs, databases, and Slack to Claude Code, Cursor, and Windsurf via custom OAuth 2.0 PKCE MCP servers.",
     deliverables: [
-      "Deterministic state-machine orchestration + structured extraction",
-      "Hand-rolled JSON-RPC 2.0 MCP servers with OAuth 2.0 PKCE",
-      "PostgreSQL + pgvector / Qdrant hybrid search & Arabic/English NLP",
+      "Deterministic state-machine orchestration + structured JSON extraction (zero hallucinated IDs)",
+      "Hand-rolled JSON-RPC 2.0 MCP servers with OAuth 2.0 PKCE & scoped tool permissions",
+      "PostgreSQL + pgvector / Qdrant hybrid search, WebSockets/SSE, Whisper STT/TTS & Arabic/English NLP",
     ],
-    shipped: "Shipped 4Sale's 10-state Go AI Listing Agent & o16g (48-tool MCP across 8 IDEs).",
+    proof: "Built 4Sale's AI Listing Agent (10-state Go machine) & o16g (48-tool MCP server across 8 IDEs).",
   },
   {
-    num: "02",
     name: "Go Microservices, Payments & Developer Platforms",
-    price: "$3,500 – $6,000 / mo · $55–$85/hr",
-    minUsd: 3500,
-    maxUsd: 6000,
-    summary: "High-throughput backend architecture for scaling marketplaces, fintechs, and SaaS teams hitting monolith or queue bottlenecks.",
+    price: "$3,500 – $6,000 / mo retainer · or $55–$85/hr",
+    color: "#4ade80",
+    summary:
+      "High-throughput backend architecture for scaling marketplaces, fintechs, and SaaS platforms hitting monolith or messaging bottlenecks.",
     deliverables: [
-      "Clean/Hexagonal Go services (Echo, Gin, Postgres, Redis) + Testcontainers",
-      "Public developer APIs: API keys, bulk ingestion & HMAC webhooks",
-      "Stripe, KNet, Mada payments & Kafka / RabbitMQ Super Streams",
+      "Clean/Hexagonal Go services (Echo, Gin, PostgreSQL, Redis) with Godog BDD + Testcontainers",
+      "Public developer APIs: API keys, bulk ingestion endpoints, HMAC-signed webhooks & usage analytics",
+      "Payment gateways (Stripe, KNet, Mada), wallets, subscriptions & Kafka / RabbitMQ Super Streams Sagas",
     ],
-    shipped: "Built 4Sale's Developer Platform, Cashier/Kafka Saga & shapeshifter.",
+    proof: "Shipped 4Sale's Developer Platform, Cashier/Kafka Saga & open-sourced shapeshifter + rabbitmq-super-stream.",
   },
   {
-    num: "03",
-    name: "Cloud Cost Reduction & Centralized Auth",
+    name: "Cloud Cost Reduction & Centralized Auth (Keycloak / SFTP / K8s)",
     price: "$1,500 – $4,000 fixed scope",
-    minUsd: 1500,
-    maxUsd: 4000,
-    summary: "Replace painful AWS managed-service bills with audited self-hosted Go infrastructure and unified Keycloak SSO/RBAC.",
+    color: "#fbbf24",
+    summary:
+      "Replace painful AWS managed-service bills with audited, self-hosted Go infrastructure and consolidate fragmented admin logins into unified SSO/RBAC.",
     deliverables: [
-      "Self-hosted SFTPGo + MinIO eliminating AWS Transfer ($0.30/GB)",
-      "Centralized Keycloak SSO, RBAC, MFA across multi-panel admin consoles",
-      "Docker & Kubernetes CI/CD hardening + Java Spring Boot modernization",
+      "Self-hosted SFTPGo + MinIO replacements eliminating AWS Transfer Family ($0.30/GB) fees",
+      "Centralized Keycloak SSO, RBAC, MFA & unified multi-panel admin consoles",
+      "Docker, Kubernetes CI/CD hardening & Java Spring Boot microservice modernization",
     ],
-    shipped: "Open-sourced sftpgo-manager (30× cheaper) & unified 6+ internal admin panels.",
+    proof: "Open-sourced sftpgo-manager (replaced AWS Transfer Family) & unified SSO across 6+ internal panels.",
   },
   {
-    num: "04",
-    name: "3-Day Architecture Audit & Spike",
+    name: "3-Day Architecture Audit & Implementation Spike",
     price: "$750 – $1,200 fixed",
-    minUsd: 750,
-    maxUsd: 1200,
-    summary: "Fast, low-risk starting point when scope is unclear or production is stalling — diagnosis, working PoC PR, and fixed execution quote.",
+    color: "#c084fc",
+    summary:
+      "A fast, low-risk starting point when scope is unclear or a production system is stalling. You get a concrete diagnosis, working proof-of-concept, and a fixed quote for full execution.",
     deliverables: [
-      "Deep codebase, SQL query, messaging & auth security audit",
+      "Deep codebase, database query, messaging & security/auth audit",
       "Prioritized remediation roadmap with exact effort estimates",
-      "Working PoC PR or critical hotfix merged straight into your repo",
+      "Working PoC PR or critical hotfix merged into your repository",
     ],
-    shipped: "Fastest way to de-risk a build or unblock a stalled sprint.",
+    proof: "Fastest way to de-risk a build or unblock a stalled engineering sprint.",
+  },
+];
+
+const proofLinks = [
+  {
+    name: "sftpgo-manager",
+    color: "#4ade80",
+    desc: "Self-hosted multi-tenant SFTP replacing AWS Transfer Family ($0.30/GB eliminated).",
+    href: "https://github.com/standard-librarian/sftpgo-manager",
+  },
+  {
+    name: "shapeshifter",
+    color: "#60a5fa",
+    desc: "Versioned JSON HTTP contract middleware for Go (Echo, Gin, Chi, Fiber).",
+    href: "https://github.com/standard-librarian/shapeshifter",
+  },
+  {
+    name: "rabbitmq-super-stream",
+    color: "#fbbf24",
+    desc: "PHP + embedded Go sidecar on Packagist for zero-downtime legacy migrations.",
+    href: "https://github.com/standard-librarian/rabbitmq-super-stream",
+  },
+  {
+    name: "context-engineer",
+    color: "#c084fc",
+    desc: "AI-native organizational knowledge graph & local semantic search.",
+    href: "https://github.com/standard-librarian/context-engineer",
   },
 ];
 ---
 
 <BaseLayout
-  world="yellow"
   title="Hire Me — Backend & AI Systems Consulting"
-  description="Senior Backend & AI Systems Engineer (Go, Distributed Systems, Custom MCP Servers, Cloud Infra). Available for fixed-scope sprints & contracts."
+  description="Independent Backend & AI Systems Engineer (Go, Distributed Systems, Custom MCP Servers, Production AI Agents, Cloud Infra). Available for fixed-scope sprints & remote contracts."
 >
-  <HirePressBuilder offers={offers} client:load />
+  <section class="section">
+    <div class="container" style="max-width: 900px;">
+      <div class="reveal">
+        <div style="margin-bottom: 40px;">
+          <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
+            <span
+              class="tag"
+              style="border-color: rgba(74, 222, 128, 0.45); color: #4ade80; background: rgba(74, 222, 128, 0.08);"
+            >
+              ● Available for Q1/Q2 Sprints &amp; Retainers
+            </span>
+            <span class="tag" style="color: #60a5fa;">Cairo (UTC+2) · EU / GCC / US Overlap</span>
+          </div>
+          <h1 class="hero-title" style="font-size: clamp(2.1rem, 4.4vw, 3.2rem); margin-bottom: 14px;">
+            Ship <span class="txt-green">deterministic Go backends</span> &amp; <span class="txt-blue">production AI agents</span>.
+          </h1>
+          <p class="hero-lead" style="max-width: 68ch; margin-bottom: 22px;">
+            Senior backend &amp; AI systems engineer. Fixed-scope 2-week sprints, custom OAuth MCP servers,
+            high-throughput Go microservices, and cloud cost reductions with working code in production.
+          </p>
+          <div class="hero-cta">
+            <a class="btn primary" href="mailto:mdht.muhd@gmail.com?subject=Consulting%20%2F%20Project%20Inquiry">
+              mdht.muhd@gmail.com
+            </a>
+            <a
+              class="btn ghost"
+              href="https://wa.me/201032123841?text=Hi%20Medhat%2C%20I%27d%20like%20to%20discuss%20a%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+              style="border-color: rgba(74, 222, 128, 0.35); color: #86efac;"
+            >
+              WhatsApp Direct
+            </a>
+            <a class="btn ghost" href="/resume">View Full Resume</a>
+          </div>
+        </div>
+
+        <HireScopeCost client:load />
+
+        <HireInteractiveProof client:visible />
+
+        <div style="margin-bottom: 56px;">
+          <h2 class="section-title">How We Can Work Together</h2>
+          <div style="display: grid; gap: 18px;">
+            {offers.map((offer) => (
+              <div class="spotlight-card" style="background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 24px 26px;">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px;">
+                  <h3 style="margin: 0; font-size: 1.15rem; font-weight: 600;">{offer.name}</h3>
+                  <span class="tag" style={`color: ${offer.color}; border-color: ${offer.color}44; font-family: var(--font-mono);`}>
+                    {offer.price}
+                  </span>
+                </div>
+                <p style="margin: 0 0 14px; color: var(--muted); font-size: 0.96rem;">{offer.summary}</p>
+                <ul class="resume-bullets" style="margin-bottom: 14px;">
+                  {offer.deliverables.map((d) => (
+                    <li class="resume-bullet">{d}</li>
+                  ))}
+                </ul>
+                <div style="font-size: 0.86rem; color: var(--muted);">
+                  <strong style="color: var(--ink);">Proven in production:</strong> {offer.proof}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div style="margin-bottom: 56px;">
+          <h2 class="section-title">Public Engineering Proof</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+            {proofLinks.map((item) => (
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="spotlight-card"
+                style="display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px;"
+              >
+                <div style={`font-weight: 600; margin-bottom: 6px; color: ${item.color};`}>{item.name} ↗</div>
+                <div style="font-size: 0.88rem; color: var(--muted);">{item.desc}</div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div style="background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 24px 26px; margin-bottom: 48px;">
+          <h2 style="margin: 0 0 8px; font-size: 1.2rem;">Need a Full Product Team (Mobile + Web + Backend)?</h2>
+          <p style="margin: 0 0 14px; color: var(--muted); font-size: 0.95rem;">
+            For GCC &amp; global startups launching turnkey marketplaces, booking platforms,
+            telehealth, or fintech MVPs, I also collaborate with a senior Cairo-based product
+            delivery squad covering <strong style="color: #60a5fa;">Native iOS (Swift 6)</strong>,
+            <strong style="color: #4ade80;">Android (Kotlin/Compose)</strong>, <strong style="color: #fbbf24;">Next.js</strong>,
+            <strong style="color: #c084fc;">Go/Temporal/Spring Boot</strong>, and GCC payment &amp; regulatory compliance
+            (Mada, Apple Pay, KNet, PDPL/SDAIA).
+          </p>
+          <a class="btn primary" href="mailto:mdht.muhd@gmail.com?subject=Full-Squad%20Product%20Build%20Inquiry">
+            Request Squad Capabilities Deck
+          </a>
+        </div>
+
+        <div style="border-top: 1px solid var(--line); padding-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;">
+          <div>
+            <div style="font-weight: 600; font-size: 1.05rem;">Have a repo, spec, or bottleneck?</div>
+            <div style="color: var(--muted); font-size: 0.92rem;">
+              Send a short note — I reply within 12 hours with concrete technical thoughts.
+            </div>
+          </div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a class="btn primary" href="mailto:mdht.muhd@gmail.com">mdht.muhd@gmail.com</a>
+            <a class="btn ghost" href="https://www.linkedin.com/in/mdht-mohd/" target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

@@ -1,24 +1,96 @@
 ---
 import BaseLayout from "@/src/layouts/BaseLayout.astro";
-import PostsBroadsheet from "@/src/components/svelte/PostsBroadsheet.svelte";
+import TokenInspector from "@/src/components/svelte/TokenInspector.svelte";
 import { getPostSummaries } from "@/lib/posts";
 
 Astro.response.headers.set("Cache-Control", "public, s-maxage=300, stale-while-revalidate=3600");
 
 const allPosts = await getPostSummaries();
 const allTags = Array.from(new Set(allPosts.flatMap((p) => p.tags))).sort();
-const activeTag = Astro.url.searchParams.get("tag") || "";
+const activeTag = Astro.url.searchParams.get("tag") || undefined;
+const posts = activeTag ? allPosts.filter((p) => p.tags.includes(activeTag)) : allPosts;
 ---
 
 <BaseLayout
-  world="limestone"
   title="Posts"
   description="Technical essays and interactive explainers on Go, AI systems, math, and distributed infra."
 >
-  <PostsBroadsheet
-    allPosts={allPosts}
-    allTags={allTags}
-    initialTag={activeTag}
-    client:load
-  />
+  <section class="section">
+    <div class="container">
+      <div class="reveal">
+        <h1 class="section-title">All posts</h1>
+        <div class="posts-layout">
+          <aside class="posts-sidebar">
+            <button
+              type="button"
+              class="sidebar-toggle"
+              aria-expanded="false"
+              onclick="var p=this.nextElementSibling;var open=p.classList.toggle('sidebar-tags-panel--closed');this.setAttribute('aria-expanded',String(!open));this.lastElementChild.textContent=open?'▾':'▴';"
+            >
+              <span>Topics{activeTag ? ` (#${activeTag})` : ""}</span>
+              <span>▾</span>
+            </button>
+            <div class="sidebar-tags-panel sidebar-tags-panel--closed">
+              <p class="sidebar-heading">Topics</p>
+              <div class="sidebar-tags">
+                <a href="/posts" class={`sidebar-tag${!activeTag ? " active" : ""}`}>All</a>
+                {allTags.map((tag) => (
+                  <a
+                    href={`/posts?tag=${tag}`}
+                    class={`sidebar-tag${activeTag === tag ? " active" : ""}`}
+                    style={activeTag === tag ? "color: #60a5fa;" : undefined}
+                  >
+                    #{tag}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="post-list">
+              {posts.length === 0 && (
+                <div style="padding: 24px 0; color: var(--muted);">
+                  No posts tagged <strong style="color: #60a5fa;">#{activeTag}</strong>.{" "}
+                  <a href="/posts" style="color: var(--ink); text-decoration: underline;">
+                    View all posts
+                  </a>
+                </div>
+              )}
+              {posts.map((post, idx) => (
+                <div class="post-list-item">
+                  <a class="post-list-item-link" href={`/posts/${post.slug}`}>
+                    <div class="post-list-item-header">
+                      <span class="post-list-title-wrap">
+                        <span class="post-list-idx">{String(idx + 1).padStart(2, "0")}</span>
+                        <span class="post-list-title">
+                          {post.title}
+                          <span class="post-list-arrow" aria-hidden="true">↗</span>
+                        </span>
+                      </span>
+                      <span class="post-list-date" style="font-family: var(--font-mono);">
+                        {new Date(post.date).toLocaleDateString("en-US", {
+                          month: "short",
+                          day: "numeric",
+                          year: "numeric",
+                        })}
+                      </span>
+                    </div>
+                    <p class="post-list-summary">{post.summary}</p>
+                  </a>
+                  <div class="tag-row">
+                    {post.tags.map((tag) => (
+                      <a href={`/posts?tag=${tag}`} class="tag">#{tag}</a>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <TokenInspector client:visible />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

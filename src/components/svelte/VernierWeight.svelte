@@ -23,6 +23,18 @@
   let ticksOn = $state(true);
   let playing = $state(false);
   let showAllRows = $state(false);
+  let targetPace = $state(0.8);
+
+  const projDelta12w = $derived(
+    Math.round(((summary.total_delta_kg ?? 0) - targetPace * 12) * 10) / 10
+  );
+  const projWeek12 = $derived(Math.round((summary.total_weeks ?? 48) + 12));
+  const dailyDeficitKcal = $derived(Math.round((targetPace * 7700) / 7));
+  const weeksToMinus50 = $derived.by(() => {
+    const rem = 50 - Math.abs(Math.min(0, summary.total_delta_kg ?? 0));
+    if (rem <= 0) return 0;
+    return Math.ceil(rem / Math.max(0.1, targetPace));
+  });
 
   let audio: VernierAudioEngine | null = null;
   let timer: ReturnType<typeof setInterval> | null = null;
@@ -270,6 +282,46 @@
     {/each}
   </section>
 
+  <section class="wv-proj" aria-label="Next 12-week relative pace projector">
+    <div class="wv-proj-head">
+      <div>
+        <span class="wv-proj-kicker">PACE SIMULATOR · RELATIVE Δ ONLY</span>
+        <h2 class="fl-section-title" style="margin: 2px 0 0;">Next 12-Week Trajectory</h2>
+      </div>
+      <div class="wv-proj-readouts">
+        <div>
+          <span class="wv-proj-lbl">WK {projWeek12} Δ</span>
+          <strong style="color: #4ade80;">{formatSignedKg(projDelta12w)}</strong>
+        </div>
+        <div>
+          <span class="wv-proj-lbl">DAILY DEFICIT</span>
+          <strong style="color: #fbbf24;">−{dailyDeficitKcal.toLocaleString()} kcal/d</strong>
+        </div>
+        <div>
+          <span class="wv-proj-lbl">TO −50 KG</span>
+          <strong style="color: #60a5fa;">{weeksToMinus50 === 0 ? "Reached ✓" : `~${weeksToMinus50} wks`}</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="wv-proj-slider-row">
+      <label for="wv-pace-range">Target pace: <b style="color: #4ade80;">−{targetPace.toFixed(1)} kg / wk</b></label>
+      <input
+        id="wv-pace-range"
+        type="range"
+        min="0.2"
+        max="1.5"
+        step="0.1"
+        bind:value={targetPace}
+      />
+      <div class="wv-proj-presets">
+        <button type="button" class="fl-btn subtle" onclick={() => (targetPace = 0.5)}>Steady 0.5</button>
+        <button type="button" class="fl-btn subtle" onclick={() => (targetPace = 0.8)}>Current 0.8</button>
+        <button type="button" class="fl-btn subtle" onclick={() => (targetPace = 1.2)}>Cut 1.2</button>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="fl-section-head">
       <h2 class="fl-section-title">Check-in History</h2>
@@ -326,3 +378,68 @@
     </div>
   </section>
 </div>
+
+<style>
+  .wv-proj {
+    margin: 22px 0 32px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .wv-proj-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .wv-proj-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: #4ade80;
+  }
+  .wv-proj-readouts {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .wv-proj-readouts > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .wv-proj-lbl {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .wv-proj-readouts strong {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .wv-proj-slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wv-proj-slider-row label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .wv-proj-slider-row input[type="range"] {
+    width: 100%;
+    accent-color: #4ade80;
+    cursor: pointer;
+  }
+  .wv-proj-presets {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+</style>

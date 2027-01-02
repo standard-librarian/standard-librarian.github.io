@@ -1,6 +1,8 @@
 ---
+import "@/src/styles/food-log.css";
 import BaseLayout from "@/src/layouts/BaseLayout.astro";
 import CalibratedFoodJar from "@/src/components/svelte/CalibratedFoodJar.svelte";
+import FoodsHub from "@/src/components/svelte/FoodsHub.svelte";
 import { getLatestNDays, loadAllDailyFoods, todayCairoISO } from "@/lib/daily-food";
 
 Astro.response.headers.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=600");
@@ -9,17 +11,33 @@ const allDays = await loadAllDailyFoods();
 const today = todayCairoISO();
 const latestLogged = allDays[0]?.date ?? today;
 const anchor = latestLogged > today ? latestLogged : today;
+
 const latest7 = getLatestNDays(7, anchor);
+const latest8 = getLatestNDays(8, anchor);
+
+const tab = Astro.url.searchParams.get("tab") ?? Astro.url.searchParams.get("view") ?? undefined;
+const item = Astro.url.searchParams.get("item") ?? undefined;
+const isPantryDeepLink = Boolean(item || tab === "pantry" || tab === "gallery" || tab === "table");
 ---
 
 <BaseLayout
-  world="vermilion"
   title="Foods"
-  description="Calibrated macro glass jar, Cairo thermal kitchen receipt, and live 7-day nutrition logs."
+  description="Calibrated macro jar, 7-day average Meals → Macros Sankey, daily nutrition targets, and personal pantry."
 >
-  <CalibratedFoodJar
+  {!isPantryDeepLink && (
+    <CalibratedFoodJar
+      allDays={allDays}
+      latest7Dates={latest7.dates}
+      client:load
+    />
+  )}
+
+  <FoodsHub
     allDays={allDays}
     latest7Dates={latest7.dates}
-    client:load
+    latest8Dates={latest8.dates}
+    initialTab={tab}
+    initialItem={item}
+    client:visible
   />
 </BaseLayout>

@@ -8,7 +8,7 @@
  *   - mdht-api-v3    : public read-only JSON APIs -> SWR (~2ms + ETag/304)
  */
 
-const VERSION = "v19";
+const VERSION = "v20";
 const STATIC_CACHE = `mdht-static-${VERSION}`;
 const HTML_CACHE = `mdht-html-${VERSION}`;
 const API_CACHE = `mdht-api-${VERSION}`;

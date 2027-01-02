@@ -1,67 +1,315 @@
 ---
 import BaseLayout from "@/src/layouts/BaseLayout.astro";
-import HomeKineticStage from "@/src/components/svelte/HomeKineticStage.svelte";
+import McpQuickCopy from "@/src/components/svelte/McpQuickCopy.svelte";
 import { getPostSummaries } from "@/lib/posts";
-import { buildPublicWeightProgress, loadMergedWeights } from "@/lib/weights";
 import { loadAllDailyFoods } from "@/lib/daily-food";
+import { buildPublicWeightProgress, loadMergedWeights } from "@/lib/weights";
 
-Astro.response.headers.set("Cache-Control", "public, s-maxage=120, stale-while-revalidate=1200");
+Astro.response.headers.set("Cache-Control", "public, s-maxage=120, stale-while-revalidate=600");
 
-const [allPosts, weightEntries, allDays] = await Promise.all([
+const [allPosts, allDays, weightEntries] = await Promise.all([
   getPostSummaries(),
-  loadMergedWeights().catch(() => []),
   loadAllDailyFoods().catch(() => []),
+  loadMergedWeights().catch(() => []),
 ]);
 
-const weightSummary = weightEntries.length > 0 ? buildPublicWeightProgress(weightEntries) : null;
-const weightDeltaLabel = weightSummary
+const posts = allPosts.slice(0, 4);
+const latestDay = allDays[0] ?? null;
+const todayKcal = latestDay ? Math.round(latestDay.total_calories ?? 0) : 0;
+const todayProt = latestDay ? Math.round(latestDay.total_protein ?? 0) : 0;
+const todayCap = 1700;
+
+// Strictly shift-invariant relative progress ONLY (zero absolute weight values)
+const weightSummary =
+  weightEntries.length > 0 ? buildPublicWeightProgress(weightEntries) : null;
+const weightDelta = weightSummary
   ? `${weightSummary.total_delta_kg > 0 ? "+" : "−"}${Math.abs(weightSummary.total_delta_kg).toFixed(1)} kg`
   : "−37.2 kg";
 const weightWeeks = weightSummary ? Math.round(weightSummary.total_weeks) : 48;
 
-const latestDay = allDays[0];
-const todayKcal = Math.round(latestDay?.total_calories ?? 1620);
-const todayProtein = Math.round(latestDay?.total_protein ?? 154);
-const todayDate = latestDay?.date ?? "";
-
 const featuredSystems = [
   {
     name: "sftpgo-manager",
-    tag: "Go · 30× Cost Cut",
-    desc: "Self-hosted multi-tenant SFTP replacing AWS Transfer Family ($0.30/GB eliminated).",
+    tag: "Go · Cloud Savings",
+    color: "#4ade80",
+    desc: "Self-hosted multi-tenant SFTP replacing AWS Transfer Family ($0.30/hr + $0.04/GB eliminated).",
     href: "https://github.com/standard-librarian/sftpgo-manager",
   },
   {
     name: "shapeshifter",
     tag: "Go · HTTP Contracts",
+    color: "#60a5fa",
     desc: "Versioned JSON HTTP contract middleware for Echo, Gin, Chi, and Fiber.",
     href: "https://github.com/standard-librarian/shapeshifter",
   },
   {
     name: "rabbitmq-super-stream",
     tag: "PHP + Go Sidecar",
+    color: "#fbbf24",
     desc: "Zero-downtime RabbitMQ Super Streams bridge published on Packagist.",
     href: "https://github.com/standard-librarian/rabbitmq-super-stream",
   },
   {
     name: "context-engineer",
-    tag: "AI · MCP",
+    tag: "AI · Knowledge Graph",
+    color: "#c084fc",
     desc: "Local-first organizational knowledge graph and hybrid semantic search.",
     href: "https://github.com/standard-librarian/context-engineer",
   },
 ];
 ---
 
-<BaseLayout world="cobalt">
-  <HomeKineticStage
-    posts={allPosts.slice(0, 4)}
-    totalPostCount={allPosts.length}
-    systems={featuredSystems}
-    weightDeltaLabel={weightDeltaLabel}
-    weightWeeks={weightWeeks}
-    todayKcal={todayKcal}
-    todayProtein={todayProtein}
-    todayDate={todayDate}
-    client:load
-  />
+<BaseLayout>
+  <section class="hero">
+    <div class="container reveal">
+      <div class="hero-split">
+        <div>
+          <a
+            href="/hire"
+            class="tag"
+            style="display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px; border-color: rgba(74, 222, 128, 0.42); color: #4ade80; background: rgba(74, 222, 128, 0.08);"
+          >
+            ● Available for Go &amp; AI/MCP Sprints →
+          </a>
+          <h1 class="hero-title">Mdht</h1>
+          <p class="hero-lead">
+            Senior backend &amp; AI systems engineer. I build <span class="txt-green">Go backends</span>,
+            <span class="txt-blue">custom MCP servers</span>, and
+            <span class="txt-purple">interactive explainers</span> about what I learn.
+          </p>
+          <div class="hero-cta">
+            <a class="btn primary" href="/posts">Read the notes</a>
+            <a
+              class="btn ghost"
+              href="/hire"
+              style="border-color: rgba(74, 222, 128, 0.35); color: #86efac;"
+            >
+              Hire / Consulting
+            </a>
+            <a class="btn ghost" href="/oss">Open Source</a>
+          </div>
+          <McpQuickCopy client:idle />
+        </div>
+
+        <aside class="live-index" aria-label="Live site index">
+          <div class="li-head">
+            <span class="li-kicker">LIVE INDEX</span>
+            <span class="li-loc"><i class="li-dot"></i> CAIRO · UTC+2</span>
+          </div>
+
+          <a class="li-row" href="/foods">
+            <div class="li-left">
+              <span class="li-key" style="color: #fbbf24;">FOODS</span>
+              <span class="li-sub">Calibrated macro jar · 7-day log</span>
+            </div>
+            <div class="li-right">
+              <span class="li-val" style="color: #fbbf24;">{todayKcal.toLocaleString()}</span>
+              <span class="li-unit">/ {todayCap} kcal · <b style="color: #4ade80;">{todayProt}g P</b></span>
+            </div>
+          </a>
+
+          <a class="li-row" href="/weight">
+            <div class="li-left">
+              <span class="li-key" style="color: #4ade80;">WEIGHT</span>
+              <span class="li-sub">Vernier scrubber · relative delta</span>
+            </div>
+            <div class="li-right">
+              <span class="li-val" style="color: #4ade80;">{weightDelta}</span>
+              <span class="li-unit">{weightWeeks} wks</span>
+            </div>
+          </a>
+
+          <a class="li-row" href="/posts">
+            <div class="li-left">
+              <span class="li-key" style="color: #60a5fa;">POSTS</span>
+              <span class="li-sub">Essays &amp; LLM token inspector</span>
+            </div>
+            <div class="li-right">
+              <span class="li-val" style="color: #60a5fa;">{allPosts.length}</span>
+              <span class="li-unit">published →</span>
+            </div>
+          </a>
+
+          <a class="li-row" href="/oss">
+            <div class="li-left">
+              <span class="li-key" style="color: #c084fc;">OSS</span>
+              <span class="li-sub">GitHub PRs · rate-limiter lab</span>
+            </div>
+            <div class="li-right">
+              <span class="li-val" style="color: #c084fc;">Go · MCP</span>
+              <span class="li-unit">open lab →</span>
+            </div>
+          </a>
+
+          <a class="li-row" href="/hire">
+            <div class="li-left">
+              <span class="li-key" style="color: #38bdf8;">HIRE</span>
+              <span class="li-sub">Fixed-scope sprints · cost calc</span>
+            </div>
+            <div class="li-right">
+              <span class="li-val" style="color: #4ade80;">Open</span>
+              <span class="li-unit">estimate →</span>
+            </div>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="reveal delay-1">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 18px;">
+          <h2 class="section-title" style="margin: 0;">Writing</h2>
+          <a href="/posts" style="font-size: 0.86rem; color: #60a5fa;">All {allPosts.length} posts →</a>
+        </div>
+        <div class="post-list">
+          {posts.map((post, idx) => (
+            <div class="post-list-item">
+              <a class="post-list-item-link" href={`/posts/${post.slug}`}>
+                <div class="post-list-item-header">
+                  <span class="post-list-title-wrap">
+                    <span class="post-list-idx">{String(idx + 1).padStart(2, "0")}</span>
+                    <span class="post-list-title">
+                      {post.title}
+                      <span class="post-list-arrow" aria-hidden="true">↗</span>
+                    </span>
+                  </span>
+                  <span class="post-list-date" style="font-family: var(--font-mono);">
+                    {new Date(post.date).toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                    })}
+                  </span>
+                </div>
+                <p class="post-list-summary">{post.summary}</p>
+              </a>
+              <div class="tag-row">
+                {post.tags.map((tag) => (
+                  <a href={`/posts?tag=${tag}`} class="tag">#{tag}</a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="reveal delay-1" style="margin-top: 64px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px 14px; flex-wrap: wrap; margin-bottom: 18px;">
+          <h2 class="section-title" style="margin: 0;">Selected Systems &amp; OSS</h2>
+          <a href="/oss" style="font-size: 0.86rem; color: #c084fc; white-space: nowrap;">GitHub activity →</a>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;">
+          {featuredSystems.map((item) => (
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="spotlight-card"
+              style="display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; transition: border-color 0.15s ease;"
+            >
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+                <span style="font-weight: 600; color: var(--ink);">{item.name} ↗</span>
+                <span style={`font-size: 0.72rem; font-family: var(--font-mono); color: ${item.color};`}>
+                  {item.tag}
+                </span>
+              </div>
+              <p style="margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.55;">
+                {item.desc}
+              </p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .live-index {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .li-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.02);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+  }
+  .li-kicker {
+    color: var(--muted);
+  }
+  .li-loc {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #4ade80;
+  }
+  .li-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.75);
+  }
+  .li-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    transition: background 0.14s ease;
+  }
+  .li-row:last-child {
+    border-bottom: none;
+  }
+  .li-row:hover {
+    background: rgba(255, 255, 255, 0.035);
+  }
+  .li-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .li-key {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .li-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .li-right {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+  .li-val {
+    display: block;
+    font-size: 0.96rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .li-unit {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+</style>
