@@ -24,8 +24,15 @@ html, body {
 .swiss-grid {
   position: fixed; inset: 0; pointer-events: none; z-index: 0;
   background-image:
+    linear-gradient(90deg, transparent 24.9%, rgba(246, 240, 228, 0.045) 25%, transparent 25.1%, transparent 74.9%, rgba(246, 240, 228, 0.045) 75%, transparent 75.1%);
+}
+.swiss-grid.home-grid {
+  background-image:
     linear-gradient(90deg, transparent 24.9%, var(--grid) 25%, transparent 25.1%, transparent 74.9%, var(--grid) 75%, transparent 75.1%),
-    linear-gradient(0deg, transparent 49.9%, rgba(246,240,228,0.07) 50%, transparent 50.1%);
+    linear-gradient(0deg, transparent 49.9%, rgba(246, 240, 228, 0.07) 50%, transparent 50.1%);
+}
+@media (max-width: 900px) {
+  .swiss-grid.home-grid { background-image: linear-gradient(90deg, transparent 49.9%, rgba(246, 240, 228, 0.05) 50%, transparent 50.1%); }
 }
 
 /* Unified Global Navigation Bar Across ALL 7 Pages (Including Home!) */

@@ -302,31 +302,32 @@ export function mountArt(canvas, kind = "astrolabe", opts = {}) {
     prepStage("rgba(56, 201, 168, 0.20)");
     const cx = W * 0.5, cy = H * 0.47, R = Math.min(W, H) * 0.39;
 
-    // 1. Dedicated Lower Graduated Trajectory Arc (NEVER cuts behind the pan chains!)
-    const arcY = cy + R * 0.78;
+    // 1. Dedicated Lower Graduated Trajectory Arc (Generous clearance cleanly BELOW the pedestal plinth!)
+    const arcCy = cy - R * 0.02;
     ctx.strokeStyle = palette.goldSoft; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.arc(cx, cy - R * 0.12, R * 0.96, Math.PI * 0.22, Math.PI * 0.78); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, arcCy, R * 0.96, Math.PI * 0.24, Math.PI * 0.76); ctx.stroke();
     for (let i = 0; i <= 24; i++) {
-      const a = Math.PI * 0.22 + (i / 24) * (Math.PI * 0.56);
+      const a = Math.PI * 0.24 + (i / 24) * (Math.PI * 0.52);
       const maj = i % 6 === 0;
       ctx.beginPath();
-      ctx.moveTo(cx + Math.cos(a) * R * (maj ? 0.90 : 0.93), (cy - R * 0.12) + Math.sin(a) * R * (maj ? 0.90 : 0.93));
-      ctx.lineTo(cx + Math.cos(a) * R * 0.96, (cy - R * 0.12) + Math.sin(a) * R * 0.96);
+      ctx.moveTo(cx + Math.cos(a) * R * (maj ? 0.90 : 0.93), arcCy + Math.sin(a) * R * (maj ? 0.90 : 0.93));
+      ctx.lineTo(cx + Math.cos(a) * R * 0.96, arcCy + Math.sin(a) * R * 0.96);
       ctx.strokeStyle = i <= 19 ? palette.accent : palette.goldSoft;
       ctx.lineWidth = maj ? 1.3 : 0.75; ctx.stroke();
     }
     // Luminous progress arc showing −37.2 kg cumulative descent along the graduated scale!
-    ctx.beginPath(); ctx.arc(cx, cy - R * 0.12, R * 0.96, Math.PI * 0.22, Math.PI * 0.66);
+    ctx.beginPath(); ctx.arc(cx, arcCy, R * 0.96, Math.PI * 0.24, Math.PI * 0.66);
     ctx.strokeStyle = palette.accent; ctx.lineWidth = 2.6; ctx.stroke();
 
-    // 2. Sculpted Knife-Edge Pedestal Pillar + Calibrated Top Degree Protractor
-    const beamY = cy - R * 0.44;
+    // 2. Sculpted Knife-Edge Pedestal Pillar + Calibrated Top Degree Protractor (Elevated cleanly above arc!)
+    const beamY = cy - R * 0.48;
+    const plinthY = cy + R * 0.46;
     ctx.strokeStyle = palette.gold; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(cx, beamY - 26); ctx.lineTo(cx, cy + R * 0.58); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, beamY - 26); ctx.lineTo(cx, plinthY); ctx.stroke();
     // Stepped brass architectural plinth base
     ctx.beginPath();
-    ctx.moveTo(cx - R * 0.34, cy + R * 0.58); ctx.lineTo(cx + R * 0.34, cy + R * 0.58);
-    ctx.moveTo(cx - R * 0.22, cy + R * 0.52); ctx.lineTo(cx + R * 0.22, cy + R * 0.52);
+    ctx.moveTo(cx - R * 0.30, plinthY); ctx.lineTo(cx + R * 0.30, plinthY);
+    ctx.moveTo(cx - R * 0.19, plinthY - 7); ctx.lineTo(cx + R * 0.19, plinthY - 7);
     ctx.stroke();
 
     // Top graduated equilibrium dial
@@ -430,29 +431,45 @@ export function mountArt(canvas, kind = "astrolabe", opts = {}) {
       ctx.stroke();
     }
 
-    // Sculpted Hanging Mamluk Brass Mishkāt Mosque Lamp with Chain Links & Volumetric Glow
+    // Sculpted Architectural Hanging Mamluk Brass Mishkāt Mosque Lamp (Razor-Sharp Vector Linework + Subtle Halo)
     const lx = cx + (smx - 0.5) * 16 + Math.sin(t * 1.1) * 3.5;
     const ly = baseY - maxH * 0.52 + (smy - 0.5) * 8;
-    const glow = ctx.createRadialGradient(lx, ly, 2, lx, ly, 86 + Math.sin(t * 2.2) * 10);
-    glow.addColorStop(0, "rgba(255, 226, 138, 0.80)");
-    glow.addColorStop(0.4, "rgba(247, 189, 56, 0.20)");
+    const glow = ctx.createRadialGradient(lx, ly + 2, 2, lx, ly + 2, 74 + Math.sin(t * 2.2) * 8);
+    glow.addColorStop(0, "rgba(255, 224, 134, 0.52)");
+    glow.addColorStop(0.45, "rgba(247, 189, 56, 0.14)");
     glow.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(lx, ly, 96, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(lx, ly + 2, 82, 0, Math.PI * 2); ctx.fill();
 
-    // Brass suspension chain links
-    ctx.strokeStyle = palette.gold; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(cx, baseY - maxH); ctx.lineTo(lx, ly - 24); ctx.stroke();
-    // Three-part classic Mamluk mosque lamp silhouette (flared neck, bulbous body, foot)
+    // Brass suspension rod + 3 filigree hanger chains to lamp ears
+    ctx.strokeStyle = palette.gold; ctx.lineWidth = 1.25;
+    ctx.beginPath(); ctx.moveTo(cx, baseY - maxH); ctx.lineTo(lx, ly - 32); ctx.stroke();
+    ctx.beginPath(); ctx.arc(lx, ly - 32, 3, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = palette.goldSoft; ctx.lineWidth = 0.9;
     ctx.beginPath();
-    ctx.moveTo(lx - 9, ly - 22); ctx.lineTo(lx + 9, ly - 22);
-    ctx.lineTo(lx + 6, ly - 10);
-    ctx.quadraticCurveTo(lx + 18, ly + 2, lx + 8, ly + 18);
-    ctx.lineTo(lx + 11, ly + 24); ctx.lineTo(lx - 11, ly + 24);
-    ctx.lineTo(lx - 8, ly + 18);
-    ctx.quadraticCurveTo(lx - 18, ly + 2, lx - 6, ly - 10);
+    ctx.moveTo(lx, ly - 29); ctx.lineTo(lx - 13, ly + 2);
+    ctx.moveTo(lx, ly - 29); ctx.lineTo(lx + 13, ly + 2);
+    ctx.moveTo(lx, ly - 29); ctx.lineTo(lx, ly - 20);
+    ctx.stroke();
+
+    // Three-part classic Mamluk mosque lamp silhouette (crisp translucent glass + architectural brass collar & foot)
+    ctx.beginPath();
+    ctx.moveTo(lx - 10, ly - 20); ctx.lineTo(lx + 10, ly - 20);
+    ctx.lineTo(lx + 6, ly - 9);
+    ctx.quadraticCurveTo(lx + 16, ly + 3, lx + 7, ly + 17);
+    ctx.lineTo(lx + 10, ly + 23); ctx.lineTo(lx - 10, ly + 23);
+    ctx.lineTo(lx - 7, ly + 17);
+    ctx.quadraticCurveTo(lx - 16, ly + 3, lx - 6, ly - 9);
     ctx.closePath();
-    ctx.fillStyle = "rgba(255, 228, 148, 0.88)"; ctx.fill();
-    ctx.strokeStyle = palette.gold; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = "rgba(247, 189, 56, 0.24)"; ctx.fill();
+    ctx.strokeStyle = palette.gold; ctx.lineWidth = 1.6; ctx.stroke();
+    // Engraved neck collar, equatorial band, and bright inner flame wick
+    ctx.beginPath();
+    ctx.moveTo(lx - 6, ly - 9); ctx.lineTo(lx + 6, ly - 9);
+    ctx.moveTo(lx - 11.5, ly + 3); ctx.lineTo(lx + 11.5, ly + 3);
+    ctx.moveTo(lx - 7, ly + 17); ctx.lineTo(lx + 7, ly + 17);
+    ctx.strokeStyle = palette.gold; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(lx, ly + 2, 3.2, 5.2, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "#fff5d6"; ctx.fill();
   }
 
   // 6. AL-KHIZANAH (About) — 3D Armillary Celestial Knowledge Sphere (Ecliptic Rings, Starfield, Octagram Geodesics)

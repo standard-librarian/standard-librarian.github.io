@@ -28,7 +28,10 @@
     <a href="./hire.html">Hire</a>
     <a href="./about.html">About</a>
   </div>
-  <a class="ln-switch" href="../07/weight.html">⇄ 07</a>
+  <div style="display:flex;gap:8px;align-items:center">
+    <a class="ln-switch" href="../index.html" style="background:none;border:1px solid var(--line);color:var(--muted)">Hub</a>
+    <a class="ln-switch" href="../07/weight.html">⇄ 07</a>
+  </div>
 </nav>
 
 <main class="ln-wrap">
@@ -96,7 +99,7 @@ const avgY = mapY(w.avg_dieter_end_delta_kg || -11.5);
 document.getElementById("traj").innerHTML = `
   <line x1="20" y1="16" x2="880" y2="16" stroke="rgba(255,255,255,0.25)"/>
   <path d="M20,16 Q450,${(16+avgY)*0.58} 880,${avgY.toFixed(1)}" fill="none" stroke="rgba(251,217,123,0.58)" stroke-dasharray="4 5" stroke-width="1.5"/>
-  <text x="876" y="${(avgY-6).toFixed(1)}" text-anchor="end" fill="#fbd97b" font-size="10" font-family="IBM Plex Mono">AVG DIETER (${w.avg_dieter_end_delta_kg} kg)</text>
+  <text x="862" y="${(avgY-6).toFixed(1)}" text-anchor="end" fill="#fbd97b" font-size="10" font-family="IBM Plex Mono">AVG DIETER (${w.avg_dieter_end_delta_kg} kg)</text>
   <path d="${lineD} L${mapX(pts.length-1).toFixed(1)},16 L20,16 Z" fill="rgba(110,240,186,0.14)"/>
   <path d="${lineD}" fill="none" stroke="#6ef0ba" stroke-width="2.5"/>
   <circle id="adot" cx="${mapX(pts.length-1).toFixed(1)}" cy="${mapY(pts[pts.length-1]?.delta_kg||0).toFixed(1)}" r="5" fill="#fbd97b"/>

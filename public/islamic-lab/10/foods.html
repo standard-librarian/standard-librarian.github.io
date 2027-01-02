@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="./lando.css" />
 <style>
   :root { --bg:#7a1f17; --ink:#fbf6eb; --muted:#f5cfc5; --accent:#fbd97b; --accent-ink:#2a0a06; }
-  .day-tabs { display:flex; gap:10px; overflow-x:auto; padding-bottom:14px; margin-bottom:24px; border-bottom:1px solid var(--line); scrollbar-width:none; }
+  .day-tabs { display:flex; gap:10px; overflow-x:auto; padding-bottom:14px; padding-right:28px; margin-bottom:24px; border-bottom:1px solid var(--line); scrollbar-width:none; -webkit-mask-image:linear-gradient(to right,#000 92%,transparent 100%); mask-image:linear-gradient(to right,#000 92%,transparent 100%); }
   .day-tabs::-webkit-scrollbar { display:none; }
   .d-tab { flex:0 0 auto; background:none; border:1px solid var(--line); color:var(--muted); padding:8px 13px; font:inherit; font-size:10.5px; cursor:pointer; font-variant-numeric:tabular-nums; }
   .d-tab.on, .d-tab:hover { border-color:var(--accent); color:var(--accent); }
@@ -31,7 +31,10 @@
     <a href="./hire.html">Hire</a>
     <a href="./about.html">About</a>
   </div>
-  <a class="ln-switch" href="../07/foods.html">⇄ 07</a>
+  <div style="display:flex;gap:8px;align-items:center">
+    <a class="ln-switch" href="../index.html" style="background:none;border:1px solid var(--line);color:var(--muted)">Hub</a>
+    <a class="ln-switch" href="../07/foods.html">⇄ 07</a>
+  </div>
 </nav>
 
 <main class="ln-wrap">

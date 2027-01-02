@@ -95,7 +95,7 @@ export const HIRE_OFFERS = [
   },
   {
     num: "02",
-    ar: "خدماتُ Go ومنصَّاتُ المطورين",
+    ar: "خدماتُ Go ومنصَّاتُ المُطَوِّرِين",
     name: "Go Microservices, Payments & Developer Platforms",
     price: "$3,500 – $6,000 / mo retainer · $55–$85/hr",
     summary: "High-throughput backend architecture for scaling marketplaces, fintechs, and SaaS platforms hitting monolith or messaging bottlenecks.",
