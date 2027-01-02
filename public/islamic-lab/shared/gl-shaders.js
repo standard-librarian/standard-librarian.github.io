@@ -103,20 +103,22 @@ const SHADERS = {
       float edgeGlass = pow(abs(uv.x - 0.5) * 2.0, 5.0);
       sky += uGold * edgeGlass * 0.14;
 
-      // Molten 3D gold-jade refractive liquid with specular normal highlights (NOT flat yellow fog!)
+      // Silky 24K Molten-Gold Liquid Shader (Pure Warm Gold/Amber Palette — ZERO Olive Cast, ZERO Pinwheel Singularities!)
       float depth = clamp((surface - uv.y) / max(0.08, surface), 0.0, 1.0);
-      vec2 nrm = normalize(vec2(
-        sin(p.x * 14.0 + uTime * 1.7 + cos(p.y * 12.0 - uTime * 1.3)) * 0.45 + slope,
-        cos(p.y * 16.0 - uTime * 1.9 + sin(p.x * 10.0)) * 0.45
-      ));
-      float spec = pow(max(0.0, dot(nrm, normalize(vec2(0.45, 0.85)))), 6.0);
-      float caust = pow(0.5 + 0.5 * sin(p.x * 18.0 + nrm.x * 4.0 + uTime * 2.0), 4.0);
+      float f1 = sin(p.x * 7.5 + uTime * 1.45 + sin(p.y * 5.0 - uTime * 0.9) * 1.2);
+      float f2 = cos(p.x * 13.0 - p.y * 9.0 + uTime * 1.85) * 0.55;
+      float f3 = sin((p.x + p.y) * 19.0 - uTime * 2.4) * 0.28;
+      float ripple = (f1 + f2 + f3) * 0.5 + 0.5;
+      float sheen = smoothstep(0.62, 0.98, ripple);
+      float ribbon = pow(max(0.0, sin(p.x * 9.0 + f1 * 1.1 + uTime * 1.1) * 0.5 + 0.5), 4.0);
 
-      vec3 deepMetal = mix(vec3(0.14, 0.10, 0.04), vec3(0.04, 0.16, 0.14), clamp(uProtein, 0.0, 1.0));
-      vec3 midMetal = mix(uGold * 0.62, uAccent * 0.52, clamp(uProtein * 0.55, 0.0, 0.6));
-      vec3 liq = mix(midMetal, deepMetal, pow(depth, 0.72));
-      liq += uGold * spec * 0.85 + mix(uGold, uAccent, 0.5) * caust * (1.0 - depth * 0.55) * 0.48;
-      liq += uGold * edgeGlass * 0.25;
+      vec3 deepAmber = vec3(0.11, 0.06, 0.02);
+      vec3 richGold = vec3(0.62, 0.39, 0.08);
+      vec3 brightGold = vec3(0.98, 0.82, 0.42);
+      vec3 liq = mix(richGold, deepAmber, pow(depth, 0.78));
+      liq += brightGold * sheen * (1.0 - depth * 0.55) * 0.52;
+      liq += vec3(1.0, 0.90, 0.62) * ribbon * (1.0 - depth * 0.65) * 0.32;
+      liq += uGold * edgeGlass * 0.24;
 
       // Crisp 3D effervescent bubbles rising toward meniscus
       for (int i = 0; i < 10; i++) {

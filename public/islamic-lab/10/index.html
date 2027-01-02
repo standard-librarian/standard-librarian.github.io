@@ -11,7 +11,9 @@
   .shader-bg canvas { width: 100%; height: 100%; display: block; }
   .scrim {
     position: fixed; inset: 0; z-index: 2; pointer-events: none;
-    background: linear-gradient(90deg, rgba(0,0,0,0.42) 0%, transparent 56%, rgba(0,0,0,0.22) 100%);
+    background:
+      radial-gradient(circle at 22% 84%, rgba(0,0,0,0.48) 0%, transparent 55%),
+      linear-gradient(90deg, rgba(0,0,0,0.48) 0%, transparent 58%, rgba(0,0,0,0.20) 100%);
   }
 
   .marquee-band {

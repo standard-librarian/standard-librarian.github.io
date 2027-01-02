@@ -50,8 +50,8 @@
   }
   .cta.gold { background: #ebc168; color: #050507; }
   .cta.acid { background: #ffe033; color: #0b1138; }
-  .sub-links { font-size: 10px; letter-spacing: 0.14em; color: rgba(250,246,236,0.7); }
-  .sub-links a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.28); padding-bottom: 1px; margin: 0 4px; }
+  .sub-links { font-size: 10px; letter-spacing: 0.14em; color: rgba(250,246,236,0.92); }
+  .sub-links a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.42); padding-bottom: 2px; margin: 0 4px; }
   .sub-links a:hover { color: #ffe033; border-color: #ffe033; }
 
   @media (max-width: 900px) {
@@ -114,7 +114,7 @@
 import { mountAstrolabe3D } from "./shared/three-worlds.js";
 import { mountShader } from "./shared/gl-shaders.js";
 
-mountAstrolabe3D(document.getElementById("cv07"), { bg: 0x050507, camZ: 8.4, desktopY: 0.35, mobileY: 0.35 });
+mountAstrolabe3D(document.getElementById("cv07"), { bg: 0x050507, camZ: 8.8, desktopY: 0.25, mobileY: -0.10 });
 mountShader(document.getElementById("cv10"), "kaleidoDisputation", { bg: "#0b22c9", accent: "#ffe033", ink: "#faf6ec", glitch: 0, mode: 0 });
 </script>
 </body>

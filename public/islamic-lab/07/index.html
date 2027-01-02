@@ -117,7 +117,7 @@ const ROOMS = [
   { num:"06", name:"About", ar:"الخِزَانَة", en:"Al-Khizānah · <em>About</em>", meta:"3D ARMILLARY STARFIELD · GO · CATEGORY THEORY · KALĀM", href:"./about.html", freq:466.16 }
 ];
 
-const astro = mountAstrolabe3D(document.getElementById("gl"), { bg: 0x050507, camZ: 7.4 });
+const astro = mountAstrolabe3D(document.getElementById("gl"), { bg: 0x050507, camZ: 8.15, desktopY: -0.14 });
 const rail = document.getElementById("rail");
 rail.innerHTML = ROOMS.map((r, i) => `<button class="rr-btn ${i===0?'on':''}" type="button" data-i="${i}"><span class="rr-n">${r.num}</span><span>${r.name}</span></button>`).join("");
 

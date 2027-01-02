@@ -197,8 +197,8 @@ export function mountAstrolabe3D(canvas, opts = {}) {
     const asp = w / h;
     camera.aspect = asp;
     // Portrait auto-fit so the full 3D astrolabe sits cleanly ABOVE mobile bottom HUD with ZERO cropping!
-    camera.position.z = asp < 1 ? baseZ * Math.max(1.12, 0.96 / asp) : baseZ;
-    root.position.y = asp < 1 ? (opts.mobileY ?? 1.15) : (opts.desktopY ?? 0.0);
+    camera.position.z = asp < 1 ? baseZ * Math.max(1.16, 0.98 / asp) : baseZ;
+    root.position.y = asp < 1 ? (opts.mobileY ?? 1.05) : (opts.desktopY ?? -0.10);
     camera.updateProjectionMatrix();
   }
   const ro = new ResizeObserver(resize);
@@ -268,13 +268,13 @@ export function mountTerrain3D(canvas, points = [], avgEnd = -11.5) {
   const span = 10.2;
   const maxAbs = Math.max(44, ...pts.map(p => Math.abs(p.delta_kg || 0)));
 
-  // Custom GLSL Topographic Contour Shader Material (ZERO pitch-black silhouette — luminous teal height contours!)
+  // Custom GLSL Illuminated Topographic Isoline Terrain (ZERO dark black cutout — dense glowing emerald contours!)
   const contourMat = new THREE.ShaderMaterial({
     uniforms: {
-      uLow: { value: new THREE.Color(0x0a1c20) },
-      uHigh: { value: new THREE.Color(0x164a46) },
-      uLine: { value: new THREE.Color(0x38c9a8) },
-      uGold: { value: new THREE.Color(0xebc168) }
+      uLow: { value: new THREE.Color(0x0b2c2a) },
+      uHigh: { value: new THREE.Color(0x1f6e64) },
+      uLine: { value: new THREE.Color(0x5effa9) },
+      uGold: { value: new THREE.Color(0xf7bd38) }
     },
     vertexShader: `
       varying vec3 vPos;
@@ -291,13 +291,13 @@ export function mountTerrain3D(canvas, points = [], avgEnd = -11.5) {
       uniform vec3 uLow, uHigh, uLine, uGold;
       void main() {
         float h = clamp((vPos.y + 2.2) / 4.2, 0.0, 1.0);
-        float lit = 0.45 + 0.55 * max(0.0, dot(vNrm, normalize(vec3(0.4, 0.8, 0.6))));
+        float lit = 0.62 + 0.48 * max(0.0, dot(vNrm, normalize(vec3(0.35, 0.85, 0.65))));
         vec3 col = mix(uLow, uHigh, h) * lit;
-        // Glowing horizontal topographic elevation contour bands!
-        float contour = smoothstep(0.06, 0.0, abs(fract(vPos.y * 2.4) - 0.5));
-        float gridX = smoothstep(0.04, 0.0, abs(fract(vPos.x * 1.1) - 0.5)) * 0.28;
-        col += uLine * (contour * 0.68 + gridX);
-        col += uGold * smoothstep(0.75, 1.0, h) * 0.22;
+        // Dense smooth glowing elevation contour isolines across every sculpted slope!
+        float contour = smoothstep(0.09, 0.0, abs(fract(vPos.y * 4.2) - 0.5));
+        float major = smoothstep(0.11, 0.0, abs(fract(vPos.y * 1.4) - 0.5));
+        col += uLine * (contour * 0.52 + major * 0.45);
+        col += uGold * smoothstep(0.72, 1.0, h) * 0.28;
         gl_FragColor = vec4(col, 1.0);
       }
     `
@@ -322,53 +322,42 @@ export function mountTerrain3D(canvas, points = [], avgEnd = -11.5) {
   );
   root.add(wall);
 
-  // Glowing Emerald Crest Tube + Architectural Vertical Struts along YOUR Ridge
+  // Glowing Emerald Crest Tube along YOUR Ridge
   const crest = new THREE.Mesh(
-    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ridgePts), 96, 0.065, 10, false),
-    new THREE.MeshStandardMaterial({ color: 0x5effa9, emissive: 0x25c998, emissiveIntensity: 2.0 })
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ridgePts), 96, 0.068, 10, false),
+    new THREE.MeshStandardMaterial({ color: 0x5effa9, emissive: 0x28d19e, emissiveIntensity: 2.2 })
   );
   root.add(crest);
 
-  // Second Translucent Glowing Amber Wall + Crest for AVERAGE DIETER (−11.5 kg) placed visibly IN FRONT/SIDE!
-  const avgShape = new THREE.Shape();
-  avgShape.moveTo(-span / 2, -2.2);
+  // Sleek Glowing Amber Tube ONLY for Average Dieter (−11.5 kg) — ZERO thick beige foreground slab!
   const avgPts = [];
   for (let i = 0; i <= 24; i++) {
     const f = i / 24, x = -span / 2 + f * span;
     const h = -2.0 + ((Math.abs(avgEnd) * Math.sin(f * Math.PI * 0.58)) / maxAbs) * 4.0;
-    avgShape.lineTo(x, h);
-    avgPts.push(new THREE.Vector3(x, h, 1.95));
+    avgPts.push(new THREE.Vector3(x, h, 1.35));
   }
-  avgShape.lineTo(span / 2, -2.2); avgShape.closePath();
-  const avgWall = new THREE.Mesh(
-    new THREE.ShapeGeometry(avgShape),
-    new THREE.MeshBasicMaterial({ color: 0xebc168, transparent: true, opacity: 0.16, side: THREE.DoubleSide })
-  );
-  avgWall.position.z = 1.95;
-  root.add(avgWall);
-
   const avgTube = new THREE.Mesh(
-    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(avgPts), 48, 0.055, 8, false),
-    new THREE.MeshStandardMaterial({ color: 0xf7bd38, emissive: 0xd4961a, emissiveIntensity: 1.8 })
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(avgPts), 48, 0.052, 8, false),
+    new THREE.MeshStandardMaterial({ color: 0xf7bd38, emissive: 0xd99b1a, emissiveIntensity: 2.0 })
   );
   root.add(avgTube);
 
-  // Clean Vertical Laser Hairline Needle + Glowing Beacon Orb (NO ugly beige square slab!)
+  // Sleek Glowing Beacon Orb + Halo Ring right on active check-in (ZERO stray vertical spike!)
   const scanner = new THREE.Group();
-  const laserRod = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.018, 0.018, 4.4, 8),
-    new THREE.MeshBasicMaterial({ color: 0xf7bd38, transparent: true, opacity: 0.85 })
-  );
-  laserRod.position.z = 0.42;
   const beacon = new THREE.Mesh(
-    new THREE.SphereGeometry(0.15, 16, 16),
-    new THREE.MeshStandardMaterial({ color: 0xf7bd38, emissive: 0xf7bd38, emissiveIntensity: 2.4 })
+    new THREE.SphereGeometry(0.16, 16, 16),
+    new THREE.MeshStandardMaterial({ color: 0xf7bd38, emissive: 0xf7bd38, emissiveIntensity: 2.5 })
   );
   beacon.position.z = 0.42;
-  scanner.add(laserRod, beacon);
+  const beaconRing = new THREE.Mesh(
+    new THREE.TorusGeometry(0.32, 0.025, 10, 32),
+    new THREE.MeshBasicMaterial({ color: 0x5effa9, transparent: true, opacity: 0.85 })
+  );
+  beaconRing.position.z = 0.42;
+  scanner.add(beacon, beaconRing);
   root.add(scanner);
 
-  const state = { mx: 0, my: 0, rotX: 0.06, rotY: -0.22, velX: 0, velY: 0, targetScanX: span / 2, targetScanY: ridgePts[ridgePts.length - 1]?.y || 1.2, flyT: -1 };
+  const state = { mx: 0, my: 0, rotX: 0.08, rotY: -0.18, velX: 0, velY: 0, targetScanX: span / 2, targetScanY: ridgePts[ridgePts.length - 1]?.y || 1.2, flyT: -1 };
   const detach = attachDragOrbit(canvas, state);
 
   function resize() {
@@ -377,8 +366,11 @@ export function mountTerrain3D(canvas, points = [], avgEnd = -11.5) {
     renderer.setSize(w, h, false);
     const asp = w / h;
     camera.aspect = asp;
-    camera.position.z = asp < 1 ? 10.2 * Math.max(1.25, 0.92 / asp) : 9.8;
-    root.position.y = asp < 1 ? 0.35 : -0.1;
+    // Frame 3D canyon cleanly in the CENTER on mobile — ZERO collision with WK 48 top header & ZERO middle void!
+    camera.position.z = asp < 1 ? 15.2 * Math.max(1.12, 0.72 / asp) : 9.8;
+    camera.position.y = asp < 1 ? 3.2 : 3.8;
+    root.position.y = asp < 1 ? -0.65 : -0.15;
+    camera.lookAt(0, asp < 1 ? -0.55 : -0.2, 0);
     camera.updateProjectionMatrix();
   }
   const ro = new ResizeObserver(resize);
@@ -406,6 +398,8 @@ export function mountTerrain3D(canvas, points = [], avgEnd = -11.5) {
 
     scanner.position.x += (state.targetScanX - scanner.position.x) * 0.14;
     beacon.position.y += (state.targetScanY - beacon.position.y) * 0.14;
+    beaconRing.position.y = beacon.position.y;
+    beaconRing.rotation.z += 0.03;
     renderer.render(scene, camera);
     raf = requestAnimationFrame(loop);
   }
@@ -500,7 +494,7 @@ export function mountAutomata3D(canvas, count = 6) {
     renderer.setSize(w, h, false);
     const asp = w / h;
     camera.aspect = asp;
-    camera.position.z = asp < 1.05 ? 9.2 * Math.max(1.18, 1.08 / asp) : 8.6;
+    camera.position.z = asp < 1.05 ? 9.4 * Math.max(1.20, 1.10 / asp) : 9.6;
     root.position.y = asp < 1 ? 0.35 : 0;
     camera.updateProjectionMatrix();
   }
@@ -607,9 +601,10 @@ export function mountConstellation3D(canvas) {
     renderer.setSize(w, h, false);
     const asp = w / h;
     camera.aspect = asp;
-    // Pull camera back & elevate armillary cleanly BETWEEN top clock & bottom dossier card on mobile!
-    camera.position.z = asp < 1 ? 9.4 * Math.max(1.22, 0.96 / asp) : 8.4;
-    root.position.y = asp < 1 ? 1.35 : 0.15;
+    // Pull camera back & elevate armillary cleanly BETWEEN top clock & bottom dossier card on mobile, and nudge up-right on desktop away from bottom-left card!
+    camera.position.z = asp < 1 ? 9.4 * Math.max(1.22, 0.96 / asp) : 8.8;
+    root.position.x = asp < 1 ? 0 : 0.85;
+    root.position.y = asp < 1 ? 1.35 : 0.38;
     camera.updateProjectionMatrix();
   }
   const ro = new ResizeObserver(resize);

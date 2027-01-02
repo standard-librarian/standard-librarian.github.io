@@ -146,19 +146,27 @@ function fitText(str, maxW, font) {
   return s + "…";
 }
 
+function cleanMealName(raw) {
+  return String(raw || "Meal").replace(/\s*\([^)]*\)/g, "").trim() || String(raw || "Meal");
+}
+
 const COLORS = ["#ffe066", "#5effa9", "#f8f2e4", "#ff8d7a", "#66e2f2"];
 function spawnBlock(title, kcal, prot, idx = 0) {
+  const narrow = W < 440;
   const kStr = `${Math.round(kcal || 0)} KCAL · ${Math.round(prot || 0)}G P`;
-  ctx.font = "900 13px 'Inter', sans-serif";
-  const minW = Math.max(176, Math.ceil(ctx.measureText(kStr).width) + 26);
-  const bw = Math.min(W - 70, Math.max(minW, 165 + (kcal || 100) * 0.14));
-  const bh = Math.max(58, Math.min(82, 54 + (kcal || 100) * 0.055));
+  ctx.font = narrow ? "900 11.5px 'Inter', sans-serif" : "900 13px 'Inter', sans-serif";
+  const minW = Math.max(narrow ? 140 : 176, Math.ceil(ctx.measureText(kStr).width) + 22);
+  const maxW = Math.max(minW, W - 76);
+  const bw = Math.min(maxW, Math.max(minW, (narrow ? 140 : 165) + (kcal || 100) * 0.11));
+  const bh = narrow ? 46 : Math.max(54, Math.min(72, 52 + (kcal || 100) * 0.04));
+  // Spawn strictly INSIDE the glass jar body (NEVER above y=0!)
+  const startY = Math.min(H - bh - 40, 88 + (idx % 4) * (bh + 8));
   blocks.push({
-    x: 42 + Math.random() * Math.max(20, W - bw - 84),
-    y: 70 + idx * -72,
-    vx: (Math.random() - 0.5) * 3.5, vy: 1.5,
+    x: 34 + Math.random() * Math.max(12, W - bw - 68),
+    y: startY,
+    vx: (Math.random() - 0.5) * 3.0, vy: 0.8,
     w: bw, h: bh,
-    title: String(title || "Meal"),
+    title: cleanMealName(title),
     kStr,
     col: COLORS[blocks.length % COLORS.length]
   });
@@ -206,13 +214,14 @@ function stepPhysics() {
   ctx.fillStyle = "#120707"; ctx.fillRect(0, 0, W, H);
   drawJarFrame();
 
-  const minX = 30, maxX = W - 30, floorY = H - 22;
+  const minX = 30, maxX = W - 30, topCeil = 66, floorY = H - 22;
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
     if (b !== drag) {
       b.vy += 0.44; b.x += b.vx; b.y += b.vy; b.vx *= 0.99;
       if (b.x < minX) { b.x = minX; b.vx = Math.abs(b.vx) * 0.6; }
       if (b.x + b.w > maxX) { b.x = maxX - b.w; b.vx = -Math.abs(b.vx) * 0.6; }
+      if (b.y < topCeil) { b.y = topCeil; b.vy = Math.abs(b.vy) * 0.3; }
       if (b.y + b.h > floorY) { b.y = floorY - b.h; b.vy = -Math.abs(b.vy) * 0.42; b.vx *= 0.86; }
     }
     for (let j = i + 1; j < blocks.length; j++) {
@@ -239,15 +248,16 @@ function stepPhysics() {
     ctx.strokeRect(b.x, b.y, b.w, b.h);
 
     ctx.fillStyle = "#120707";
-    const tFont = "700 10.5px 'IBM Plex Mono', monospace";
-    const fitTitle = fitText(b.title.toUpperCase(), b.w - 20, tFont);
+    const narrow = W < 440;
+    const tFont = narrow ? "700 9.5px 'IBM Plex Mono', monospace" : "700 10.5px 'IBM Plex Mono', monospace";
+    const fitTitle = fitText(b.title.toUpperCase(), b.w - 18, tFont);
     ctx.font = tFont;
-    ctx.fillText(fitTitle, b.x + 10, b.y + 22);
+    ctx.fillText(fitTitle, b.x + 9, b.y + (narrow ? 18 : 22));
 
-    const kFont = "900 13.5px 'Inter', sans-serif";
-    const fitK = fitText(b.kStr, b.w - 20, kFont);
+    const kFont = narrow ? "900 11.5px 'Inter', sans-serif" : "900 13.5px 'Inter', sans-serif";
+    const fitK = fitText(b.kStr, b.w - 18, kFont);
     ctx.font = kFont;
-    ctx.fillText(fitK, b.x + 10, b.y + b.h - 13);
+    ctx.fillText(fitK, b.x + 9, b.y + b.h - (narrow ? 10 : 13));
   }
   requestAnimationFrame(stepPhysics);
 }

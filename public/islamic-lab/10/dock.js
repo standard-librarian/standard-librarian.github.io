@@ -17,6 +17,6 @@ export function mountPitDock(activeId = "home", siblingHref = "../07/index.html"
     ITEMS.map(it => `<a class="pit-link ${it.id === activeId ? "on" : ""}" href="${it.href}">${it.lbl}</a>`).join("") +
     `<span class="pit-sep"></span>` +
     `<a class="pit-link" href="../index.html">Hub</a>` +
-    `<a class="pit-link" style="color:var(--accent)" href="${siblingHref}">⇄07</a>`;
+    `<a class="pit-link" style="color:#ffe033" href="${siblingHref}">⇄07</a>`;
   document.body.appendChild(nav);
 }
