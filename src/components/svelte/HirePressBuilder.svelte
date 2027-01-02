@@ -213,7 +213,8 @@
   @media (max-width: 960px) {
     .hi-wrap { padding: 16px 14px 16px; }
     .builder-grid { grid-template-columns: 1fr; }
-    .press-card { box-shadow: 5px 5px 0 var(--ink); }
+    .press-card { box-shadow: 5px 5px 0 var(--ink); padding: 16px; }
+    .pk-head { flex-direction: column; gap: 3px; }
     .mf-row { grid-template-columns: 1fr; gap: 8px; }
     .mf-price { text-align: left; max-width: none; }
   }

@@ -174,7 +174,7 @@
             float rings = smoothstep(px*1.8, px*0.25, min(abs(rad-0.74), min(abs(rad-0.48), abs(rad-0.18))));
             float ticks = smoothstep(px*1.4, 0.0, abs(mod(ang, 6.2831853/72.0)-3.14159/72.0)*rad) * step(0.70, rad)*step(rad, 0.74);
 
-            float alpha = clamp(star*0.42 + rings*0.30 + ticks*0.35, 0.0, 0.75);
+            float alpha = clamp(star*0.24 + rings*0.18 + ticks*0.22, 0.0, 0.45);
             vec3 gold = vec3(1.0, 0.88, 0.20);
             gl_FragColor = vec4(gold, alpha);
           }

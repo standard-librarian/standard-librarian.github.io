@@ -32,7 +32,20 @@
     simulated?: boolean;
   }
 
-  let activeMeals = $state<SimMeal[]>([]);
+  function mapDayToSim(d: DailyFoodLog | undefined): SimMeal[] {
+    if (!d) return [];
+    return (d.items || []).map((it: DailyMealItem, i: number) => ({
+      uid: `${d.date}-${i}-${it.id || i}`,
+      time: it.time || "—",
+      title: it.title,
+      calories: Math.round(it.calories || 0),
+      protein_g: Math.round(it.protein_g || 0),
+      note: it.note || "",
+    }));
+  }
+
+  // Synchronously initialize from SSR data so 0ms first-paint shows real live meals & totals (never 0 kcal!)
+  let activeMeals = $state<SimMeal[]>(mapDayToSim(allDays[0]));
   let currentDay = $derived(days[activeDayIdx] ?? days[0]);
   let totalKcal = $derived(Math.round(activeMeals.reduce((s, m) => s + (m.calories || 0), 0)));
   let totalProt = $derived(Math.round(activeMeals.reduce((s, m) => s + (m.protein_g || 0), 0)));
@@ -102,14 +115,7 @@
     activeDayIdx = idx;
     const d = days[idx];
     if (!d) return;
-    const mapped: SimMeal[] = (d.items || []).map((it: DailyMealItem, i: number) => ({
-      uid: `${d.date}-${i}-${it.id || i}`,
-      time: it.time || "—",
-      title: it.title,
-      calories: Math.round(it.calories || 0),
-      protein_g: Math.round(it.protein_g || 0),
-      note: it.note || "",
-    }));
+    const mapped = mapDayToSim(d);
     activeMeals = mapped;
     blocks = mapped.map((m, i) => makeBlock(m, i, false));
   }
@@ -209,7 +215,6 @@
   );
 
   onMount(() => {
-    loadDay(0);
     const cv = canvasEl;
     if (!cv) return;
     const ctx = cv.getContext("2d");
@@ -220,7 +225,7 @@
       if (!r) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = Math.max(280, r.width);
-      H = Math.max(420, r.height);
+      H = Math.max(360, r.height);
       cv.width = Math.round(W * dpr);
       cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -228,6 +233,11 @@
     const ro = new ResizeObserver(resize);
     if (cv.parentElement) ro.observe(cv.parentElement);
     resize();
+
+    // Seed blocks & fill immediately at full target values after real canvas W/H is known!
+    animFillKcal = totalKcal;
+    animFillProt = totalProt;
+    blocks = activeMeals.map((m, i) => makeBlock(m, i, false));
 
     const fitText = (str: string, maxW: number, font: string) => {
       ctx.font = font;
@@ -451,16 +461,17 @@
       ctx.textAlign = "center";
       ctx.fillText(`${Math.round(animFillProt)}g`, pX + pW / 2, jarTop - 16);
       ctx.fillText("PROT", pX + pW / 2, jarTop - 6);
-      if (!narrow) {
-        ctx.textAlign = "left";
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText("150g", pX + pW + 6, goalY + 3);
-      }
+      // Always label 150g protein floor clearly on BOTH desktop and mobile!
+      ctx.textAlign = narrow ? "center" : "left";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 8.5px 'JetBrains Mono', monospace";
+      ctx.fillText("150g", narrow ? pX + pW / 2 : pX + pW + 6, narrow ? goalY - 5 : goalY + 3);
       ctx.textAlign = "left";
 
       raf = requestAnimationFrame(render);
     };
-    raf = requestAnimationFrame(render);
+    // Paint frame 1 synchronously immediately on mount!
+    render(performance.now());
 
     const onDown = (e: PointerEvent) => {
       const r = cv.getBoundingClientRect();
@@ -681,7 +692,11 @@
   .f-mob-tabs { display: none; gap: 8px; }
   .f-mob-tabs button { flex: 1; }
 
-  .f-days { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .f-days {
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; padding-right: 28px;
+    -webkit-mask-image: linear-gradient(to right, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 92%, transparent 100%);
+  }
   .f-days::-webkit-scrollbar { display: none; }
   .fd-pill {
     flex: 0 0 auto; background: rgba(0,0,0,0.28); border: 1.5px solid var(--line); color: var(--ink);
@@ -745,7 +760,7 @@
     .f-grid { grid-template-columns: 1fr; }
     .f-grid.view-jar .rc-col { display: none; }
     .f-grid.view-receipt .jar-col { display: none; }
-    .jar-box { height: 460px; }
+    .jar-box { height: 390px; }
     .rb-bars { gap: 5px; }
     .rb-col { padding: 8px 2px; }
     .rb-val, .rb-dt { font-size: 8.5px; }

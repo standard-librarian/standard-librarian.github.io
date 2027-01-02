@@ -2,7 +2,6 @@
 import "@/src/styles/post-article.css";
 import BaseLayout from "@/src/layouts/BaseLayout.astro";
 import PostEnhancements from "@/src/components/svelte/PostEnhancements.svelte";
-import PostTickToc from "@/src/components/svelte/PostTickToc.svelte";
 import MermaidHydrator from "@/src/components/svelte/MermaidHydrator.svelte";
 import { getPostBySlug, getPostSummaries } from "@/lib/posts";
 import { renderMarkdownToHtml } from "@/lib/markdown";
@@ -51,14 +50,18 @@ const tocHeadings = Array.from(
 ---
 
 <BaseLayout
+  world="limestone"
   title={post.title}
   description={post.summary}
   noIndex={post.isUnlisted}
 >
-  <PostTickToc initialHeadings={tocHeadings} client:load />
-
   <section class="post-shell">
-    <div class="container" style="max-width: 780px;">
+    <div class="container" style="max-width: 820px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">
+        <a href="/posts" style="color:var(--accent);text-decoration:none;">← All Posts</a>
+        <span style="color:var(--muted);">AL-WARRĀQ PRESS</span>
+      </div>
+
       <header class="post-header reveal">
         <p class="post-meta">
           {new Date(post.date).toLocaleDateString("en-US", {
@@ -75,6 +78,19 @@ const tocHeadings = Array.from(
           ))}
         </div>
       </header>
+
+      {tocHeadings.length >= 2 && (
+        <nav aria-label="Table of contents" class="e10-toc">
+          <div class="e10-toc-head">CONTENTS · {tocHeadings.length} SECTIONS</div>
+          <div class="e10-toc-list">
+            {tocHeadings.map((h, i) => (
+              <a href={`#${h.id}`} class="e10-toc-link">
+                <span>{String(i + 1).padStart(2, "0")}</span> {h.text}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
 
       <PostEnhancements
         slug={post.slug}

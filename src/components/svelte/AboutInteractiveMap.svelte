@@ -48,8 +48,18 @@
     },
   ];
 
+  function formatCairoNow(): string {
+    try {
+      return new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", hour12: false,
+      }).format(new Date());
+    } catch {
+      return "UTC+2";
+    }
+  }
+
   let activeId = $state("cairo");
-  let cairoTime = $state("--:--");
+  let cairoTime = $state(formatCairoNow());
 
   const active = $derived(NODES.find((n) => n.id === activeId) ?? NODES[5]);
 
@@ -71,15 +81,8 @@
   });
 
   onMount(() => {
-    const tick = () => {
-      try {
-        cairoTime = new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", hour12: false,
-        }).format(new Date());
-      } catch {}
-    };
-    tick();
-    const t = setInterval(tick, 30000);
+    cairoTime = formatCairoNow();
+    const t = setInterval(() => { cairoTime = formatCairoNow(); }, 30000);
     return () => clearInterval(t);
   });
 </script>
@@ -102,7 +105,7 @@
     <!-- Left: Interactive Connected Interests Constellation (Click Any Node!) -->
     <div class="map-box">
       <div class="k-kicker">INTERACTIVE INTEREST MAP · CLICK ANY NODE TO EXPLORE</div>
-      <svg class="map-svg" viewBox="0 0 680 285" role="img" aria-label="Connected interests map">
+      <svg class="map-svg" viewBox="40 20 600 250" role="img" aria-label="Connected interests map">
         {#each edges() as e}
           <line
             x1={e.a.x} y1={e.a.y} x2={e.b.x} y2={e.b.y}
@@ -122,7 +125,7 @@
           >
             <circle cx={n.x} cy={n.y} r={on ? 32 : 22} fill={on ? "rgba(255,179,107,0.22)" : "rgba(14,3,22,0.88)"} stroke={n.col} stroke-width={on ? 3 : 1.8} />
             <circle cx={n.x} cy={n.y} r="5" fill={n.col} />
-            <text x={n.x} y={n.y + (on ? 48 : 38)} text-anchor="middle" fill={on ? "#ffb36b" : "#fbf4ff"} font-size="11" font-weight="700" font-family="JetBrains Mono">
+            <text x={n.x} y={n.y + (on ? 49 : 39)} text-anchor="middle" fill={on ? "#ffb36b" : "#fbf4ff"} font-size="13.5" font-weight="700" font-family="JetBrains Mono">
               {n.label}
             </text>
           </g>

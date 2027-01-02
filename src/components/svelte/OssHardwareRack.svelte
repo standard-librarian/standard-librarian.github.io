@@ -82,7 +82,13 @@
     let windowStart = performance.now();
     let slidingStamps: number[] = [];
     let lastRefill = performance.now();
-    let pkts: { x: number; y: number; vx: number; vy: number; ok: boolean; past: boolean }[] = [];
+    let pkts: { x: number; y: number; vx: number; vy: number; ok: boolean; past: boolean }[] = [
+      { x: 60, y: 78, vx: 5.5, vy: 0, ok: true, past: false },
+      { x: 165, y: 86, vx: 5.8, vy: 0, ok: true, past: false },
+      { x: 390, y: 68, vx: 5.6, vy: 0, ok: true, past: true },
+      { x: 470, y: 82, vx: 5.4, vy: 0, ok: true, past: true },
+      { x: 430, y: 152, vx: 3.6, vy: 1.4, ok: false, past: true },
+    ];
 
     const rs = () => {
       const r = cv.parentElement?.getBoundingClientRect();
@@ -191,7 +197,8 @@
 
       raf = requestAnimationFrame(draw);
     };
-    raf = requestAnimationFrame(draw);
+    // Paint frame 1 synchronously immediately on mount!
+    draw(performance.now());
 
     return () => {
       alive = false;

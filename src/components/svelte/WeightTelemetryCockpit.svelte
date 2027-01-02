@@ -7,16 +7,13 @@
   let { summary }: { summary: WeightProgressSummary } = $props();
 
   const pts = $derived(summary.points || []);
-  let activeIdx = $state(0);
+  // Initialize synchronously on the latest check-in (Wk 48) so SSR & Desktop never flash Wk 0!
+  let activeIdx = $state(Math.max(0, (summary.points?.length ?? 1) - 1));
   let racing = $state(false);
   let projectedRate = $state(0.7); // kg/wk pace simulator!
   let showAllHistory = $state(false);
   let svgEl: SVGSVGElement | undefined;
   let glCanvas: HTMLCanvasElement | undefined;
-
-  $effect(() => {
-    activeIdx = Math.max(0, pts.length - 1);
-  });
 
   const activePoint = $derived(pts[activeIdx] ?? pts[pts.length - 1]);
   const activeAvg = $derived(
@@ -30,13 +27,13 @@
   const proj12Delta = $derived(Math.round((summary.total_delta_kg - projectedRate * 12) * 10) / 10);
   const dailyDeficitKcal = $derived(Math.round((projectedRate * 7700) / 7));
 
-  // Chart Geometry (Wk 0 -> Wk total + 12 projected weeks!)
+  // Chart Geometry (Wk 0 -> Wk total + 12 projected weeks, generous right padding so Y labels never clip!)
   const W = 940;
   const H = 260;
-  const padL = 24;
-  const padR = 54;
+  const padL = 20;
+  const padR = 72;
   const padT = 18;
-  const padB = 26;
+  const padB = 34;
   const maxWk = $derived(Math.max(48, summary.total_weeks) + 12);
   const minY = $derived(Math.min(-52, proj12Delta - 4, summary.peak_delta_kg - 6));
 
@@ -228,7 +225,7 @@
       {#each [0, -10, -20, -30, -40, -50] as v}
         {#if v >= minY}
           <line x1={padL} y1={yOf(v)} x2={W - padR} y2={yOf(v)} stroke={v === 0 ? "rgba(255,255,255,0.28)" : "rgba(94,255,169,0.12)"} stroke-dasharray={v === 0 ? undefined : "4 4"} />
-          <text x={W - padR + 8} y={yOf(v) + 4} fill="#a6dfc5" font-size="10" font-family="JetBrains Mono">{v === 0 ? "0" : v}</text>
+          <text x={W - 8} y={yOf(v) + 4} text-anchor="end" fill="#a6dfc5" font-size="11" font-weight="700" font-family="JetBrains Mono">{v === 0 ? "0" : v}</text>
         {/if}
       {/each}
 
@@ -239,7 +236,18 @@
       {#if projPath}
         <path d={projPath} fill="none" stroke="#66e2f2" stroke-width="2.4" stroke-dasharray="5 4" />
         <circle cx={xOf((lastPt?.wk ?? 48) + 12)} cy={yOf(proj12Delta)} r="5" fill="#66e2f2" />
-        <text x={xOf((lastPt?.wk ?? 48) + 12) - 8} y={yOf(proj12Delta) - 10} text-anchor="end" fill="#66e2f2" font-size="10.5" font-weight="700" font-family="JetBrains Mono">
+        <text
+          x={xOf((lastPt?.wk ?? 48) + 12)}
+          y={Math.min(H - 8, yOf(proj12Delta) + 20)}
+          text-anchor="end"
+          fill="#66e2f2"
+          stroke="#04241a"
+          stroke-width="4"
+          paint-order="stroke"
+          font-size="11"
+          font-weight="700"
+          font-family="JetBrains Mono"
+        >
           +12wk: {proj12Delta} kg
         </text>
       {/if}
