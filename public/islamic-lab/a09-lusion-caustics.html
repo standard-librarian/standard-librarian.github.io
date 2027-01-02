@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>A09 · نور المشربية — GLSL Caustic Mashrabiya Sun Shader (Lusion / Homunculus Inspired) | mdht.me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0d0907; --ink:#f8f1e4; --gold:#f2be63; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); color:var(--ink); font-family:'IBM Plex Mono',monospace; }
+
+  #shader { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; }
+
+  .hud-tl { position:fixed; top:24px; left:28px; z-index:20; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(248,241,228,0.75); }
+  .hud-tr { position:fixed; top:24px; right:28px; z-index:20; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; display:flex; gap:16px; }
+  .hud-tr a, .hud-tr button { color:var(--ink); text-decoration:none; background:none; border:none; font:inherit; cursor:pointer; }
+
+  /* Sculptural Center-Left Bilingual Callout Floating Over Living GLSL Caustic Oil Paint */
+  .hero-over {
+    position:fixed; left:34px; bottom:94px; z-index:15; max-width:540px;
+  }
+  .ho-ar { font-family:'Amiri',serif; font-size:clamp(40px, 6.4vw, 86px); color:var(--gold); line-height:1.05; font-weight:400; }
+  .ho-en { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(22px, 2.8vw, 34px); font-style:italic; margin-top:4px; }
+  .ho-go { display:inline-block; margin-top:16px; color:#fff; text-decoration:none; font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; border-bottom:1px solid var(--gold); padding-bottom:4px; }
+
+  /* Bottom Hairline Solar Angle Scrubber + 6 Room Switcher */
+  .bot-bar {
+    position:fixed; bottom:22px; left:28px; right:28px; z-index:20;
+    display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .solar-grp, .room-grp { display:flex; gap:14px; align-items:center; }
+  .s-btn { background:none; border:none; color:rgba(248,241,228,0.58); font:inherit; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; cursor:pointer; padding-bottom:3px; }
+  .s-btn:hover, .s-btn.on { color:var(--gold); border-bottom:1px solid var(--gold); }
+
+  @media (max-width: 720px) {
+    .hud-tl { top:16px; left:16px; font-size:9px; }
+    .hud-tr { top:16px; right:16px; gap:10px; font-size:9.5px; }
+    .hero-over { left:16px; right:16px; bottom:108px; }
+    .bot-bar { bottom:16px; left:16px; right:16px; gap:10px; }
+    .solar-grp, .room-grp { gap:10px; }
+    .s-btn { font-size:9.5px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="shader"></canvas>
+<div class="hud-tl">GLSL CAUSTIC MASHRABIYA · CAIRO SOLAR OPTICS</div>
+<div class="hud-tr">
+  <a href="./a08-active-jawhar.html">← 08</a>
+  <a href="./index.html">Index</a>
+  <a href="./a10-lando-munazarah.html">10 →</a>
+  <button id="pick-btn" type="button">☆</button>
+</div>
+
+<section class="hero-over">
+  <div class="ho-ar" id="ho-ar" dir="rtl">الخِزَانَة</div>
+  <div class="ho-en" id="ho-en">Al-Khizānah · Sunlight Through Cedar</div>
+  <a class="ho-go" id="ho-go" href="/about">Step Inside /about ↗</a>
+</section>
+
+<footer class="bot-bar">
+  <div class="solar-grp" id="solar-grp"></div>
+  <div class="room-grp" id="room-grp"></div>
+</footer>
+
+<script>
+const PRAYERS = [
+  { name:"Fajr", angle:0.45, tint:[0.48, 0.64, 0.96] },
+  { name:"Dhuhr", angle:1.45, tint:[1.00, 0.92, 0.72] },
+  { name:"Asr", angle:0.92, tint:[0.98, 0.72, 0.36] },
+  { name:"Maghrib", angle:0.52, tint:[0.94, 0.42, 0.28] },
+  { name:"Isha", angle:1.15, tint:[0.38, 0.48, 0.84] }
+];
+const ROOMS = [
+  { id:"01", ar:"الخِزَانَة", en:"Al-Khizānah · Sunlight Through Cedar", route:"/about", img:"./art/about.jpg" },
+  { id:"02", ar:"المَائِدَة", en:"Al-Māʾidah · Daily Sustenance", route:"/foods", img:"./art/foods_clean.jpg" },
+  { id:"03", ar:"الوَرَّاق", en:"Al-Warrāq · Essays & Notes", route:"/posts", img:"./art/posts_clean.jpg" },
+  { id:"04", ar:"المِيزَان", en:"Al-Mīzān · −37.2 kg Balance", route:"/weight", img:"./art/weight.jpg" },
+  { id:"05", ar:"الأَسْطُرْلَاب", en:"Al-Asṭurlāb · 7-Tool MCP", route:"/oss", img:"./art/oss.jpg" },
+  { id:"06", ar:"المَجْلِس", en:"Al-Majlis · Advisory", route:"/hire", img:"./art/hire.jpg" }
+];
+
+const cv = document.getElementById("shader");
+const gl = cv.getContext("webgl", { antialias:true });
+const vs = `attribute vec2 p; varying vec2 vUv; void main(){ vUv = vec2(p.x*0.5+0.5, 0.5-p.y*0.5); gl_Position = vec4(p,0.0,1.0); }`;
+const fs = `
+precision mediump float;
+varying vec2 vUv;
+uniform sampler2D uTex;
+uniform float uTime;
+uniform vec2 uRes;
+uniform vec2 uMouse;
+uniform float uAngle;
+uniform vec3 uTint;
+
+// Procedural 8-fold Islamic Mashrabiya lattice + animated caustic sunbeams
+float mashrabiya(vec2 p){
+  vec2 g = fract(p * 7.5) - 0.5;
+  float d1 = abs(g.x) + abs(g.y);
+  float d2 = max(abs(g.x), abs(g.y));
+  float star = min(d1, d2 * 1.414);
+  return smoothstep(0.28, 0.36, star);
+}
+
+void main(){
+  vec2 uv = vUv;
+  // Cover aspect fit for 3:4 portrait painting
+  float imgAsp = 0.72, scrAsp = uRes.x / uRes.y;
+  vec2 cov = uv;
+  if (scrAsp > imgAsp) { cov.y = (uv.y - 0.5) * (imgAsp / scrAsp) + 0.5; }
+  else { cov.x = (uv.x - 0.5) * (scrAsp / imgAsp) + 0.5; }
+
+  // Fluid silk displacement around pointer
+  float dist = distance(uv, uMouse);
+  vec2 flow = vec2(
+    sin(uv.y * 9.0 + uTime * 1.1),
+    cos(uv.x * 9.0 - uTime * 0.9)
+  ) * 0.008 * exp(-dist * 2.4);
+
+  vec3 art = texture2D(uTex, clamp(cov + flow, 0.01, 0.99)).rgb;
+
+  // Rotated Mashrabiya shadow lattice & diagonal volumetric sun shafts
+  float c = cos(uAngle), s = sin(uAngle);
+  vec2 rp = mat2(c, -s, s, c) * ((uv - 0.5) * vec2(scrAsp, 1.0));
+  float lattice = mashrabiya(rp + vec2(uTime * 0.015, 0.0));
+  float shafts = 0.5 + 0.5 * sin(rp.x * 16.0 + sin(rp.y * 4.0 + uTime * 0.6));
+  float beam = pow(shafts, 2.2) * lattice * smoothstep(1.2, 0.0, distance(uv, vec2(0.78, 0.12)));
+
+  // Atmospheric vignette & warm caustic bloom
+  vec3 col = art * (0.42 + 0.58 * lattice * 0.85) + uTint * beam * 0.52;
+  float vig = smoothstep(1.15, 0.25, distance(uv, vec2(0.55, 0.45)));
+  col *= (0.45 + 0.55 * vig);
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+function mk(t, s){ const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; }
+const pr = gl.createProgram();
+gl.attachShader(pr, mk(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, fs));
+gl.linkProgram(pr); gl.useProgram(pr);
+
+const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+const uTime = gl.getUniformLocation(pr, "uTime");
+const uRes = gl.getUniformLocation(pr, "uRes");
+const uMouse = gl.getUniformLocation(pr, "uMouse");
+const uAngle = gl.getUniformLocation(pr, "uAngle");
+const uTint = gl.getUniformLocation(pr, "uTint");
+
+const tex = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, tex);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+
+let pIdx = 2, rIdx = 0, mx = 0.5, my = 0.5;
+const imgs = ROOMS.map((r, i) => {
+  const im = new Image(); im.crossOrigin = "anonymous";
+  im.onload = () => { if (i === rIdx) { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); } };
+  im.src = r.img; return im;
+});
+
+const sg = document.getElementById("solar-grp");
+sg.innerHTML = PRAYERS.map((p, i) => `<button class="s-btn ${i===2?'on':''}" type="button" data-p="${i}">${p.name}</button>`).join("");
+const rg = document.getElementById("room-grp");
+rg.innerHTML = ROOMS.map((r, i) => `<button class="s-btn ${i===0?'on':''}" type="button" data-r="${i}">${r.id}</button>`).join("");
+
+sg.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
+  pIdx = +btn.dataset.p;
+  sg.querySelectorAll("button").forEach((x, i) => x.classList.toggle("on", i === pIdx));
+}));
+rg.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
+  rIdx = +btn.dataset.r;
+  const r = ROOMS[rIdx];
+  if (imgs[rIdx].complete) { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imgs[rIdx]); }
+  rg.querySelectorAll("button").forEach((x, i) => x.classList.toggle("on", i === rIdx));
+  document.getElementById("ho-ar").textContent = r.ar;
+  document.getElementById("ho-en").textContent = r.en;
+  document.getElementById("ho-go").href = r.route;
+  document.getElementById("ho-go").textContent = `Step Inside ${r.route} ↗`;
+}));
+
+window.addEventListener("pointermove", e => { mx = e.clientX/innerWidth; my = e.clientY/innerHeight; }, { passive:true });
+function resize() {
+  const dpr = Math.min(devicePixelRatio, 2);
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  gl.viewport(0, 0, cv.width, cv.height);
+}
+window.addEventListener("resize", resize); resize();
+
+let curAng = PRAYERS[2].angle, curTint = [...PRAYERS[2].tint];
+function loop(now) {
+  const target = PRAYERS[pIdx];
+  curAng += (target.angle - curAng) * 0.06;
+  for (let k = 0; k < 3; k++) curTint[k] += (target.tint[k] - curTint[k]) * 0.06;
+  gl.uniform1f(uTime, now * 0.001);
+  gl.uniform2f(uRes, cv.width, cv.height);
+  gl.uniform2f(uMouse, mx, my);
+  gl.uniform1f(uAngle, curAng);
+  gl.uniform3fv(uTint, curTint);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+const KEY = "mdht_awwwards_islamic_picks_v1", ID = "A09", pb = document.getElementById("pick-btn");
+const sync = () => { const on = JSON.parse(localStorage.getItem(KEY) || "[]").includes(ID); pb.textContent = on ? "★" : "☆"; };
+pb.addEventListener("click", () => { const s = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); s.has(ID) ? s.delete(ID) : s.add(ID); localStorage.setItem(KEY, JSON.stringify([...s])); sync(); });
+sync();
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>A02 · القبة البلورية — 3D Wireframe Muqarnas Dome (Igloo Inc. Inspired) | mdht.me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --mist:#a8adb5; --ink:#15181d; --white:#ffffff; --gold:#fff2cc; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:100%; height:100%; overflow:hidden; background:var(--mist); color:var(--ink); font-family:'IBM Plex Mono',monospace; }
+
+  #webgl { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; cursor:grab; }
+  #webgl:active { cursor:grabbing; }
+
+  /* Whisper-quiet perimeter coordinates (Igloo Inc. pure 3D restraint!) */
+  .hud-tl { position:fixed; top:24px; left:28px; z-index:10; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(21,24,29,0.72); }
+  .hud-tr { position:fixed; top:24px; right:28px; z-index:10; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; display:flex; gap:18px; }
+  .hud-tr a, .hud-tr button { color:var(--ink); text-decoration:none; background:none; border:none; font:inherit; cursor:pointer; }
+  .hud-tr a:hover { color:#fff; }
+
+  /* Spatial floating vertex coordinates around the 3D Muqarnas Dome */
+  .nodes { position:fixed; bottom:26px; left:28px; right:28px; z-index:10; display:flex; justify-content:space-between; align-items:flex-end; gap:16px; pointer-events:none; }
+  .n-list { display:flex; gap:14px; flex-wrap:wrap; pointer-events:auto; }
+  .n-btn {
+    background:none; border:none; border-bottom:1px solid rgba(21,24,29,0.28); padding:4px 0;
+    font:inherit; font-size:10.5px; letter-spacing:0.12em; color:rgba(21,24,29,0.7); cursor:pointer; text-transform:uppercase;
+    transition:all .25s;
+  }
+  .n-btn:hover, .n-btn.on { color:#fff; border-bottom-color:#fff; }
+
+  /* Crisp 0px Architectural Aperture (Revealed when selecting a facet) */
+  .aperture {
+    position:fixed; right:32px; top:50%; transform:translateY(-50%); z-index:15;
+    width:min(300px, 42vw); background:rgba(255,255,255,0.14); backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.55); padding:10px; pointer-events:auto;
+  }
+  .ap-img { width:100%; aspect-ratio:3/4; overflow:hidden; }
+  .ap-img img { width:100%; height:100%; object-fit:cover; display:block; }
+  .ap-foot { display:flex; justify-content:space-between; align-items:baseline; margin-top:10px; padding:0 2px; }
+  .ap-ar { font-family:'Amiri',serif; font-size:22px; color:#15181d; line-height:1.1; }
+  .ap-go { font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:#15181d; text-decoration:none; border-bottom:1px solid #15181d; padding-bottom:2px; }
+
+  @media (max-width: 780px) {
+    .hud-tl { top:16px; left:16px; font-size:9px; }
+    .hud-tr { top:16px; right:16px; gap:12px; font-size:9.5px; }
+    .aperture { right:16px; left:16px; width:auto; top:auto; bottom:74px; transform:none; display:grid; grid-template-columns:84px 1fr; gap:12px; align-items:center; padding:8px; }
+    .ap-img { aspect-ratio:1/1; }
+    .ap-foot { flex-direction:column; margin-top:0; gap:6px; }
+    .nodes { bottom:16px; left:16px; right:16px; }
+    .n-list { gap:10px; }
+    .n-btn { font-size:9.5px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="webgl"></canvas>
+
+<div class="hud-tl">MUQARNAS VAULT · 30.0444°N · THREE.JS</div>
+<div class="hud-tr">
+  <a href="./a01-aristide-gallery.html">← 01</a>
+  <a href="./index.html">Index</a>
+  <a href="./a03-bruno-sanctuary.html">03 →</a>
+  <button id="pick-btn" type="button">☆</button>
+</div>
+
+<aside class="aperture">
+  <div class="ap-img"><img id="ap-img" src="./art/foods_clean.jpg" alt="" /></div>
+  <div class="ap-foot">
+    <span class="ap-ar" id="ap-ar" dir="rtl">المَائِدَة</span>
+    <a class="ap-go" id="ap-go" href="/foods">/foods ↗</a>
+  </div>
+</aside>
+
+<div class="nodes">
+  <div class="n-list" id="n-list"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+const FACETS = [
+  { code:"01", ar:"المَائِدَة", en:"Foods", route:"/foods", img:"./art/foods_clean.jpg", rotY:0.0, rotX:0.15 },
+  { code:"02", ar:"الوَرَّاق", en:"Posts", route:"/posts", img:"./art/posts_clean.jpg", rotY:1.05, rotX:0.25 },
+  { code:"03", ar:"المِيزَان", en:"Weight", route:"/weight", img:"./art/weight.jpg", rotY:2.1, rotX:0.12 },
+  { code:"04", ar:"الأَسْطُرْلَاب", en:"OSS", route:"/oss", img:"./art/oss.jpg", rotY:3.14, rotX:0.28 },
+  { code:"05", ar:"المَجْلِس", en:"Hire", route:"/hire", img:"./art/hire.jpg", rotY:4.2, rotX:0.18 },
+  { code:"06", ar:"الخِزَانَة", en:"About", route:"/about", img:"./art/about.jpg", rotY:5.25, rotX:0.22 }
+];
+
+let targetY = 0, targetX = 0.18;
+const nList = document.getElementById("n-list");
+nList.innerHTML = FACETS.map((f, i) => `<button class="n-btn ${i===0?'on':''}" type="button" data-i="${i}">${f.code} ${f.en}</button>`).join("");
+function selectFacet(i) {
+  const f = FACETS[i];
+  targetY = f.rotY; targetX = f.rotX;
+  nList.querySelectorAll(".n-btn").forEach((b, j) => b.classList.toggle("on", j === i));
+  document.getElementById("ap-img").src = f.img;
+  document.getElementById("ap-ar").textContent = f.ar;
+  document.getElementById("ap-go").href = f.route;
+  document.getElementById("ap-go").textContent = `${f.route} ↗`;
+}
+nList.querySelectorAll(".n-btn").forEach(b => b.addEventListener("click", () => selectFacet(+b.dataset.i)));
+
+// Real Three.js Wireframe Muqarnas Dome + Radiating Isometric Ground Grid + Bloom Apex
+const cv = document.getElementById("webgl");
+const renderer = new THREE.WebGLRenderer({ canvas:cv, antialias:true, alpha:false });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0xa6abb3, 1);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0xa6abb3, 0.095);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 100);
+camera.position.set(0, 2.3, 6.8);
+camera.lookAt(-0.4, 0.6, 0);
+
+// Radiating isometric triangulation ground plane (Igloo Inc. signature)
+const floorGeo = new THREE.PlaneGeometry(46, 46, 36, 36);
+const pos = floorGeo.attributes.position;
+for (let i = 0; i < pos.count; i++) {
+  const x = pos.getX(i), y = pos.getY(i);
+  const d = Math.hypot(x, y);
+  pos.setZ(i, Math.sin(x * 0.45) * Math.cos(y * 0.45) * 0.25 + (d > 3.2 ? (d - 3.2) * 0.04 : 0));
+}
+floorGeo.computeVertexNormals();
+const floorWire = new THREE.Mesh(floorGeo, new THREE.MeshBasicMaterial({ color:0xe9edf2, wireframe:true, transparent:true, opacity:0.52 }));
+floorWire.rotation.x = -Math.PI / 2;
+floorWire.position.y = -0.9;
+scene.add(floorWire);
+
+// Sculptural Muqarnas Dome Group (Stepped Islamic stalactite tiers + Overexposed White Bloom Crown)
+const domeGroup = new THREE.Group();
+domeGroup.position.set(-0.75, -0.85, 0);
+scene.add(domeGroup);
+
+const tiers = [
+  { r:2.25, h:0.85, seg:16, y:0.42 },
+  { r:1.95, h:0.75, seg:16, y:1.15 },
+  { r:1.55, h:0.68, seg:12, y:1.80 },
+  { r:1.08, h:0.58, seg:8,  y:2.38 },
+  { r:0.56, h:0.46, seg:8,  y:2.85 }
+];
+tiers.forEach((t, idx) => {
+  const g = new THREE.CylinderGeometry(t.r * 0.82, t.r, t.h, t.seg, 1, false);
+  const solid = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: idx >= 3 ? 0xffffff : 0xc5cad1, transparent:true, opacity: idx >= 3 ? 0.92 : 0.42 }));
+  solid.position.y = t.y;
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: 0xffffff, transparent:true, opacity: 0.9 }));
+  edges.position.y = t.y;
+  edges.rotation.y = (idx % 2) * (Math.PI / t.seg);
+  solid.rotation.y = edges.rotation.y;
+  domeGroup.add(solid, edges);
+});
+
+// Overexposed Pure-White Crown Halo (Igloo Inc. bloom apex!)
+const haloGeo = new THREE.IcosahedronGeometry(0.95, 2);
+const halo = new THREE.Mesh(haloGeo, new THREE.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0.88 }));
+halo.position.y = 2.65;
+const haloWire = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.18, 1)), new THREE.LineBasicMaterial({ color:0xffffff, transparent:true, opacity:0.55 }));
+haloWire.position.y = 2.65;
+domeGroup.add(halo, haloWire);
+
+// Floating atmospheric snow/dust vertices
+const pCount = 260;
+const pPos = new Float32Array(pCount * 3);
+for (let i = 0; i < pCount; i++) {
+  pPos[i*3] = (Math.random() - 0.5) * 16;
+  pPos[i*3+1] = Math.random() * 6 - 0.8;
+  pPos[i*3+2] = (Math.random() - 0.5) * 14;
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({ color:0xffffff, size:0.045, transparent:true, opacity:0.7 }));
+scene.add(pts);
+
+let mx = 0, my = 0;
+window.addEventListener("pointermove", e => {
+  mx = (e.clientX / innerWidth - 0.5) * 2;
+  my = (e.clientY / innerHeight - 0.5) * 2;
+}, { passive:true });
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  domeGroup.position.x = innerWidth < 780 ? 0 : -0.85;
+}
+window.addEventListener("resize", resize); resize();
+
+let curY = 0;
+function tick(now) {
+  const t = now * 0.0004;
+  curY += (targetY - curY) * 0.06;
+  domeGroup.rotation.y = curY + t * 0.45 + mx * 0.35;
+  domeGroup.rotation.x = (targetX - 0.18) * 0.3 + my * 0.12;
+  haloWire.rotation.y = -t * 1.1;
+  pts.rotation.y = t * 0.15;
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+const KEY = "mdht_awwwards_islamic_picks_v1", ID = "A02", pb = document.getElementById("pick-btn");
+const sync = () => { const on = JSON.parse(localStorage.getItem(KEY) || "[]").includes(ID); pb.textContent = on ? "★" : "☆"; };
+pb.addEventListener("click", () => { const s = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); s.has(ID) ? s.delete(ID) : s.add(ID); localStorage.setItem(KEY, JSON.stringify([...s])); sync(); });
+sync();
+</script>
+</body>
+</html>

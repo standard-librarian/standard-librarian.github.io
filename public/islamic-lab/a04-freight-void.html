@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>A04 · متحف الفراغ — Asymmetric Museum-White Void Wall (Studio Freight Inspired) | mdht.me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --wall:#f7f5f0; --ink:#141311; --muted:#7b766d; --gold:#9a7225; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:var(--wall); color:var(--ink); width:100%; min-height:100vh; font-family:'IBM Plex Mono',monospace; overflow-x:hidden; }
+
+  /* Ultra-Thin Perimeter Text Line (Studio Freight 100% Restraint — Zero Buttons!) */
+  .perim-top {
+    position:fixed; top:0; left:0; right:0; z-index:20;
+    padding:18px 28px; display:flex; justify-content:space-between; align-items:center;
+    font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase;
+  }
+  .perim-top a, .perim-top button { color:var(--ink); text-decoration:none; background:none; border:none; font:inherit; cursor:pointer; }
+  .perim-top a:hover { color:var(--gold); }
+  .perim-mid { display:flex; gap:18px; }
+
+  .perim-bot {
+    position:fixed; bottom:0; left:0; right:0; z-index:20;
+    padding:16px 28px; display:flex; justify-content:space-between; align-items:center;
+    font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted);
+    pointer-events:none;
+  }
+  .perim-bot a { color:var(--muted); text-decoration:none; pointer-events:auto; }
+
+  /* Sparse 5-Column Asymmetric Museum Wall with Intentional Empty Void Cells! */
+  .wall {
+    min-height:100vh; width:100%; padding:64px 28px 56px;
+    display:grid; grid-template-columns:repeat(5, minmax(0, 1fr));
+    grid-template-rows:repeat(3, 1fr); gap:22px; align-items:center;
+    position:relative;
+  }
+
+  /* Centered Editorial Axis Slicing Across Exact Vertical Midline (Studio Freight Signature!) */
+  .axis {
+    grid-column:2 / 5; grid-row:2; text-align:center; z-index:10; pointer-events:none;
+    padding:16px;
+  }
+  .axis-ar { font-family:'Amiri',serif; font-size:clamp(30px, 4vw, 54px); font-weight:400; line-height:1.15; color:var(--ink); transition:opacity .22s; }
+  .axis-en { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(18px, 2vw, 26px); font-style:italic; color:var(--muted); margin-top:4px; }
+  .axis-stat { font-size:10px; letter-spacing:0.18em; color:var(--gold); margin-top:8px; text-transform:uppercase; min-height:14px; }
+
+  /* Uncaptioned 0px-Radius Paintings Floating Amid Intentional Emptiness */
+  .tile {
+    display:block; aspect-ratio:4 / 5; overflow:hidden; background:#eae5da;
+    transition:opacity .35s ease, transform .55s cubic-bezier(.16,1,.3,1);
+    text-decoration:none;
+  }
+  .tile img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .7s cubic-bezier(.16,1,.3,1); }
+  .wall.dimmed .tile { opacity:0.2; }
+  .wall.dimmed .tile:hover { opacity:1; transform:scale(1.03); }
+  .tile:hover img { transform:scale(1.05); }
+
+  /* Exact Asymmetric Stagger (6 paintings across 15 cells = 60% sacred void!) */
+  .t1 { grid-column:1; grid-row:1; }
+  .t2 { grid-column:3; grid-row:1; }
+  .t3 { grid-column:5; grid-row:1; }
+  .t4 { grid-column:1; grid-row:2; }
+  .t5 { grid-column:5; grid-row:2; }
+  .t6 { grid-column:2; grid-row:3; }
+  .t7 { grid-column:4; grid-row:3; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; background:none; }
+  .void-sigil { font-family:'Amiri',serif; font-size:20px; color:var(--muted); text-align:center; line-height:1.7; }
+
+  @media (max-width: 820px) {
+    .perim-top { padding:14px 16px; font-size:9.5px; }
+    .perim-mid { display:none; }
+    .perim-bot { padding:12px 16px; font-size:9px; }
+    .wall { grid-template-columns:repeat(2, minmax(0, 1fr)); grid-template-rows:auto; gap:14px; padding:58px 16px 54px; }
+    .axis { grid-column:1 / -1; grid-row:2; padding:18px 8px; }
+    .t1 { grid-column:1; grid-row:1; }
+    .t2 { grid-column:2; grid-row:1; }
+    .t3 { grid-column:1; grid-row:3; }
+    .t4 { grid-column:2; grid-row:3; }
+    .t5 { grid-column:1; grid-row:4; }
+    .t6 { grid-column:2; grid-row:4; }
+    .t7 { display:none; }
+  }
+</style>
+</head>
+<body>
+<nav class="perim-top">
+  <a href="./index.html">✦ MDHT.ME</a>
+  <div class="perim-mid">
+    <a href="/foods">Foods,</a>
+    <a href="/posts">Posts,</a>
+    <a href="/weight">Weight,</a>
+    <a href="/oss">OSS,</a>
+    <a href="/hire">Hire</a>
+  </div>
+  <div style="display:flex;gap:14px">
+    <a href="./a03-bruno-sanctuary.html">← 03</a>
+    <a href="./index.html">Index</a>
+    <a href="./a05-dennis-curtain.html">05 →</a>
+    <button id="pick-btn" type="button">☆</button>
+  </div>
+</nav>
+
+<main class="wall" id="wall">
+  <a class="tile t1" href="/foods" data-ar="المَائِدَة" data-en="Foods & Daily Sustenance" data-st="/FOODS · 1,620 KCAL · 154G PROTEIN"><img src="./art/foods_clean.jpg" alt="Al-Maidah" /></a>
+  <a class="tile t2" href="/posts" data-ar="الوَرَّاق" data-en="Essays & Engineering Notes" data-st="/POSTS · GO · SYSTEMS CRAFT"><img src="./art/posts_clean.jpg" alt="Al-Warraq" /></a>
+  <a class="tile t3" href="/weight" data-ar="المِيزَان" data-en="48-Week Shift-Invariant Balance" data-st="/WEIGHT · −37.2 KG · 48 WEEKS"><img src="./art/weight.jpg" alt="Al-Mizan" /></a>
+  <a class="tile t4" href="/oss" data-ar="الأَسْطُرْلَاب" data-en="Open-Source Automata" data-st="/OSS · 7-TOOL MCP · 30× LEANER"><img src="./art/oss.jpg" alt="Al-Asturlab" /></a>
+
+  <header class="axis">
+    <div class="axis-ar" id="ax-ar" dir="rtl">بَابُ كُلِّ فَنٍّ صُورَتُهُ</div>
+    <div class="axis-en" id="ax-en">Every Painting Is a Doorway</div>
+    <div class="axis-stat" id="ax-st">HOVER ANY WORK · CLICK TO ENTER</div>
+  </header>
+
+  <a class="tile t5" href="/hire" data-ar="المَجْلِس" data-en="Systems Advisory & Consulting" data-st="/HIRE · GO · TEMPORAL · AI/MCP"><img src="./art/hire.jpg" alt="Al-Majlis" /></a>
+  <a class="tile t6" href="/about" data-ar="الخِزَانَة" data-en="Scholar’s Library & Colophon" data-st="/ABOUT · CAIRO · STANDARD-LIBRARIAN"><img src="./art/about.jpg" alt="Al-Khizanah" /></a>
+  <div class="t7"><div class="void-sigil" dir="rtl">الفَرَاغُ جُزْءٌ مِنَ المَعْنَى</div></div>
+</main>
+
+<footer class="perim-bot">
+  <span>CAIRO · 30°N</span>
+  <span>MEDHAT MOHAMMED</span>
+  <span>©2027</span>
+</footer>
+
+<script>
+const wall = document.getElementById("wall");
+const axAr = document.getElementById("ax-ar"), axEn = document.getElementById("ax-en"), axSt = document.getElementById("ax-st");
+const DEF = { ar: axAr.textContent, en: axEn.textContent, st: axSt.textContent };
+
+document.querySelectorAll(".tile").forEach(t => {
+  t.addEventListener("pointerenter", () => {
+    wall.classList.add("dimmed");
+    axAr.textContent = t.dataset.ar;
+    axEn.textContent = t.dataset.en;
+    axSt.textContent = t.dataset.st;
+  });
+  t.addEventListener("pointerleave", () => {
+    wall.classList.remove("dimmed");
+    axAr.textContent = DEF.ar;
+    axEn.textContent = DEF.en;
+    axSt.textContent = DEF.st;
+  });
+});
+
+const KEY = "mdht_awwwards_islamic_picks_v1", ID = "A04", pb = document.getElementById("pick-btn");
+const sync = () => { const on = JSON.parse(localStorage.getItem(KEY) || "[]").includes(ID); pb.textContent = on ? "★" : "☆"; };
+pb.addEventListener("click", () => { const s = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); s.has(ID) ? s.delete(ID) : s.add(ID); localStorage.setItem(KEY, JSON.stringify([...s])); sync(); });
+sync();
+</script>
+</body>
+</html>

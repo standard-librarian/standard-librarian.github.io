@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>A01 · رواق السكون — The Quiet Slice Gallery (Aristide Benoist Inspired) | mdht.me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#121110; --ink:#ece6da; --muted:#787166; --gold:#cfa75a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:var(--bg); color:var(--ink); width:100%; height:100%; overflow:hidden; font-family:'IBM Plex Mono',monospace; -webkit-font-smoothing:antialiased; }
+
+  /* 4 Perimeter Micro-HUD Corners (Aristide Benoist 100% Pure Restraint — Zero Navbar!) */
+  .hud-tl { position:fixed; top:26px; left:32px; z-index:20; font-size:13px; letter-spacing:0.26em; text-transform:uppercase; font-weight:500; }
+  .hud-tr { position:fixed; top:28px; right:32px; z-index:20; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; display:flex; gap:18px; }
+  .hud-tr a, .hud-tr button { color:var(--ink); text-decoration:none; background:none; border:none; border-bottom:1px solid rgba(236,230,218,0.35); padding-bottom:2px; font:inherit; cursor:pointer; }
+  .hud-tr a:hover, .hud-tr button:hover { color:var(--gold); border-color:var(--gold); }
+
+  /* Top-Center Hairline Scrubber Ticks (Aristide signature) */
+  .ticks { position:fixed; top:26px; left:50%; transform:translateX(-50%); z-index:20; display:flex; gap:7px; align-items:center; }
+  .tick { width:1px; height:9px; background:#3a3630; transition:height .3s, background .3s; }
+  .tick.on { height:18px; background:var(--gold); }
+
+  .hud-bl { position:fixed; bottom:26px; left:32px; z-index:20; }
+  .active-ar { font-family:'Amiri',serif; font-size:clamp(30px, 4.2vw, 56px); line-height:1.1; color:var(--ink); font-weight:400; transition:opacity .25s; }
+  .active-meta { margin-top:6px; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); }
+  .active-meta strong { color:var(--gold); font-weight:400; }
+
+  .hud-br { position:fixed; bottom:26px; right:32px; z-index:20; text-align:right; display:flex; flex-direction:column; gap:5px; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; }
+  .hud-br a { color:var(--muted); text-decoration:none; }
+  .hud-br a:hover { color:var(--ink); }
+
+  /* Right-Offset Horizontal Slice Ribbon (Medhat's Paintings as Expanding Doorways!) */
+  .ribbon-wrap {
+    position:fixed; inset:0; display:flex; align-items:center; justify-content:flex-end;
+    padding-right:4vw; padding-left:28vw; z-index:10;
+  }
+  .ribbon { display:flex; align-items:center; gap:10px; height:44vh; width:100%; justify-content:flex-end; }
+  .slice {
+    position:relative; height:100%; flex:0 0 6.5vw; overflow:hidden; cursor:pointer;
+    background:#1a1816; transition:flex-basis .65s cubic-bezier(.16,1,.3,1), filter .5s ease;
+    filter:saturate(0.18) brightness(0.66) contrast(1.06);
+  }
+  .slice img { width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.08); transition:transform .8s cubic-bezier(.16,1,.3,1); }
+  .slice.active, .slice:hover { flex-basis:24vw; filter:saturate(1.04) brightness(1) contrast(1.02); }
+  .slice.active img, .slice:hover img { transform:scale(1); }
+
+  /* Full-Bleed Cinema Doorway Curtain on Click */
+  .curtain {
+    position:fixed; inset:0; z-index:50; background:#0d0c0a;
+    display:grid; grid-template-columns:1.05fr 0.95fr;
+    opacity:0; pointer-events:none; transition:opacity .45s cubic-bezier(.16,1,.3,1);
+  }
+  .curtain.open { opacity:1; pointer-events:auto; }
+  .c-img { width:100%; height:100%; overflow:hidden; }
+  .c-img img { width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.06); transition:transform 1s cubic-bezier(.16,1,.3,1); }
+  .curtain.open .c-img img { transform:scale(1); }
+  .c-body { padding:10vh 7vw; display:flex; flex-direction:column; justify-content:space-between; }
+  .c-close { align-self:flex-end; background:none; border:none; color:var(--muted); font:inherit; font-size:11px; letter-spacing:0.18em; cursor:pointer; text-transform:uppercase; }
+  .c-close:hover { color:var(--ink); }
+  .c-ar { font-family:'Amiri',serif; font-size:clamp(36px, 5vw, 68px); color:var(--gold); line-height:1.15; }
+  .c-en { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(22px, 2.8vw, 34px); font-style:italic; color:var(--ink); margin-top:6px; }
+  .c-epigraph { margin-top:24px; font-family:'Cormorant Garamond',Georgia,serif; font-size:19px; line-height:1.6; color:#aba292; max-width:440px; }
+  .c-go { display:inline-block; margin-top:28px; color:var(--gold); text-decoration:none; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; border-bottom:1px solid var(--gold); padding-bottom:4px; }
+
+  @media (max-width: 780px) {
+    .hud-tl { top:18px; left:18px; font-size:11px; }
+    .hud-tr { top:18px; right:18px; gap:12px; font-size:9.5px; }
+    .ticks { top:50px; gap:5px; }
+    .ribbon-wrap { padding:0 16px; justify-content:center; }
+    .ribbon { height:46vh; gap:6px; justify-content:center; }
+    .slice { flex:1 1 11%; }
+    .slice.active { flex:4.5 1 50%; }
+    .hud-bl { bottom:20px; left:18px; }
+    .hud-br { bottom:20px; right:18px; font-size:9px; }
+    .curtain { grid-template-columns:1fr; grid-template-rows:46vh 54vh; }
+    .c-body { padding:24px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="hud-tl">MEDHAT</div>
+<div class="ticks" id="ticks"></div>
+<div class="hud-tr">
+  <a href="./index.html">Index</a>
+  <a href="./a02-igloo-muqarnas.html">02 →</a>
+  <button id="pick-btn" type="button">☆</button>
+</div>
+
+<div class="ribbon-wrap">
+  <div class="ribbon" id="ribbon"></div>
+</div>
+
+<div class="hud-bl">
+  <div class="active-ar" id="a-ar" dir="rtl">المَائِدَة</div>
+  <div class="active-meta" id="a-meta"><strong>/FOODS</strong> · 1,620 KCAL · 154G PROTEIN</div>
+</div>
+
+<div class="hud-br">
+  <a href="/foods">Foods</a>
+  <a href="/posts">Posts</a>
+  <a href="/weight">Weight</a>
+</div>
+
+<div class="curtain" id="curtain">
+  <div class="c-img"><img id="c-img" src="./art/foods_clean.jpg" alt="" /></div>
+  <div class="c-body">
+    <button class="c-close" id="c-close" type="button">Close [Esc]</button>
+    <div>
+      <div class="c-ar" id="c-ar" dir="rtl"></div>
+      <div class="c-en" id="c-en"></div>
+      <p class="c-epigraph" id="c-ep"></p>
+      <a class="c-go" id="c-go" href="/foods">Step Inside /foods →</a>
+    </div>
+    <div style="font-size:10px;letter-spacing:0.16em;color:var(--muted)" id="c-stat"></div>
+  </div>
+</div>
+
+<script>
+const ROOMS = [
+  { ar:"المَائِدَة", en:"Al-Māʾidah — Sustenance", route:"/foods", stat:"/FOODS · 1,620 KCAL · 154G PROTEIN", ep:"“Moderation in nourishment is the first geometry of a clear mind.” — Ibn Miskawayh", img:"./art/foods_clean.jpg", freq:293.66 },
+  { ar:"الوَرَّاق", en:"Al-Warrāq — Field Notes", route:"/posts", stat:"/POSTS · GO · DISTRIBUTED SYSTEMS", ep:"“The ink of the scholar outlives the noise of the marketplace.”", img:"./art/posts_clean.jpg", freq:311.13 },
+  { ar:"المِيزَان", en:"Al-Mīzān — 48-Week Balance", route:"/weight", stat:"/WEIGHT · −37.2 KG · SHIFT-INVARIANT", ep:"“Measure only the change, never the ego; the scale remembers consistency.”", img:"./art/weight.jpg", freq:369.99 },
+  { ar:"الأَسْطُرْلَاب", en:"Al-Asṭurlāb — Open Source", route:"/oss", stat:"/OSS · 7-TOOL MCP · 30× LEANER", ep:"“Every refined instrument hides its complexity behind one calm dial.” — Al-Jazarī", img:"./art/oss.jpg", freq:392.00 },
+  { ar:"المَجْلِس", en:"Al-Majlis — Advisory", route:"/hire", stat:"/HIRE · CAIRO · ARCHITECTURE", ep:"“Enter the council with proof in hand and leave with the system simpler.”", img:"./art/hire.jpg", freq:440.00 },
+  { ar:"الخِزَانَة", en:"Al-Khizānah — Library", route:"/about", stat:"/ABOUT · STANDARD-LIBRARIAN", ep:"“A person is known by the shelves they return to at dawn.” — Al-Jāḥiẓ", img:"./art/about.jpg", freq:466.16 }
+];
+
+const ticksEl = document.getElementById("ticks");
+ticksEl.innerHTML = Array.from({length: 24}, (_, i) => `<span class="tick" data-t="${i}"></span>`).join("");
+
+const rib = document.getElementById("ribbon");
+rib.innerHTML = ROOMS.map((r, i) => `
+  <div class="slice ${i===0?'active':''}" data-i="${i}">
+    <img src="${r.img}" alt="${r.en}" />
+  </div>`).join("");
+
+let cur = 0, ac = null;
+function oud(freq) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = "triangle"; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.045, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.7);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.75);
+  } catch {}
+}
+
+function focus(idx, sound = false) {
+  cur = (idx + ROOMS.length) % ROOMS.length;
+  const r = ROOMS[cur];
+  if (sound) oud(r.freq);
+  rib.querySelectorAll(".slice").forEach((s, i) => s.classList.toggle("active", i === cur));
+  ticksEl.querySelectorAll(".tick").forEach((t, i) => t.classList.toggle("on", Math.floor(i / 4) === cur));
+  document.getElementById("a-ar").textContent = r.ar;
+  document.getElementById("a-meta").innerHTML = `<strong>${r.route.toUpperCase()}</strong> · ${r.stat.split(" · ").slice(1).join(" · ")}`;
+}
+
+function openRoom(idx) {
+  const r = ROOMS[idx];
+  oud(r.freq);
+  document.getElementById("c-img").src = r.img;
+  document.getElementById("c-ar").textContent = r.ar;
+  document.getElementById("c-en").textContent = r.en;
+  document.getElementById("c-ep").textContent = r.ep;
+  document.getElementById("c-stat").textContent = r.stat;
+  document.getElementById("c-go").href = r.route;
+  document.getElementById("c-go").textContent = `Step Inside ${r.route} →`;
+  document.getElementById("curtain").classList.add("open");
+}
+
+rib.querySelectorAll(".slice").forEach(s => {
+  s.addEventListener("pointerenter", () => focus(+s.dataset.i, false));
+  s.addEventListener("click", () => {
+    const i = +s.dataset.i;
+    if (i === cur) openRoom(i);
+    else focus(i, true);
+  });
+});
+
+let wheelLock = 0;
+window.addEventListener("wheel", (e) => {
+  if (Date.now() - wheelLock < 260) return;
+  wheelLock = Date.now();
+  focus(cur + (e.deltaY > 0 ? 1 : -1), false);
+}, { passive:true });
+
+document.getElementById("c-close").addEventListener("click", () => document.getElementById("curtain").classList.remove("open"));
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") document.getElementById("curtain").classList.remove("open");
+  if (e.key === "ArrowRight") focus(cur + 1, true);
+  if (e.key === "ArrowLeft") focus(cur - 1, true);
+});
+focus(0, false);
+
+const KEY = "mdht_awwwards_islamic_picks_v1", ID = "A01", pb = document.getElementById("pick-btn");
+const sync = () => { const on = JSON.parse(localStorage.getItem(KEY) || "[]").includes(ID); pb.textContent = on ? "★" : "☆"; pb.style.color = on ? "var(--gold)" : ""; };
+pb.addEventListener("click", () => { const s = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); s.has(ID) ? s.delete(ID) : s.add(ID); localStorage.setItem(KEY, JSON.stringify([...s])); sync(); });
+sync();
+</script>
+</body>
+</html>

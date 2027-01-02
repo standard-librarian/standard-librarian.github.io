@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>A03 · ساحة الأثر — 3D Walkable Painting Sanctuary (Bruno Simon Inspired) | mdht.me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#19121a; --ink:#f5efe4; --gold:#e5b961; --violet:#8b5cf6; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); color:var(--ink); font-family:'IBM Plex Mono',monospace; }
+
+  #webgl { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; cursor:grab; }
+  #webgl:active { cursor:grabbing; }
+
+  .hud-tl { position:fixed; top:24px; left:28px; z-index:10; font-size:10px; letter-spacing:0.18em; color:rgba(245,239,228,0.68); text-transform:uppercase; }
+  .hud-tr { position:fixed; top:24px; right:28px; z-index:10; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; display:flex; gap:18px; }
+  .hud-tr a, .hud-tr button { color:var(--ink); text-decoration:none; background:none; border:none; font:inherit; cursor:pointer; }
+  .hud-tr a:hover { color:var(--gold); }
+
+  /* Minimal Bottom-Center Spatial Doorway Prompt (Zero Cards!) */
+  .doorway {
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%); z-index:10;
+    display:flex; align-items:center; gap:20px; white-space:nowrap;
+  }
+  .d-nav { background:none; border:none; color:rgba(245,239,228,0.55); font:inherit; font-size:12px; cursor:pointer; padding:4px 8px; }
+  .d-nav:hover { color:var(--gold); }
+  .d-center { text-align:center; }
+  .d-ar { font-family:'Amiri',serif; font-size:30px; color:var(--gold); line-height:1.1; }
+  .d-go { display:inline-block; margin-top:4px; font-size:10px; letter-spacing:0.18em; color:var(--ink); text-decoration:none; border-bottom:1px solid var(--gold); padding-bottom:2px; text-transform:uppercase; }
+
+  @media (max-width: 640px) {
+    .hud-tl { top:16px; left:16px; font-size:9px; }
+    .hud-tr { top:16px; right:16px; gap:12px; font-size:9.5px; }
+    .d-ar { font-size:24px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="webgl"></canvas>
+<div class="hud-tl">DRAG OR SCROLL TO ORBIT 3D GALLERY</div>
+<div class="hud-tr">
+  <a href="./a02-igloo-muqarnas.html">← 02</a>
+  <a href="./index.html">Index</a>
+  <a href="./a04-freight-void.html">04 →</a>
+  <button id="pick-btn" type="button">☆</button>
+</div>
+
+<div class="doorway">
+  <button class="d-nav" id="prev-btn" type="button">←</button>
+  <div class="d-center">
+    <div class="d-ar" id="d-ar" dir="rtl">المَائِدَة</div>
+    <a class="d-go" id="d-go" href="/foods">ENTER /FOODS ↗</a>
+  </div>
+  <button class="d-nav" id="next-btn" type="button">→</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+const PAINTINGS = [
+  { ar:"المَائِدَة · FOODS", route:"/foods", img:"./art/foods_clean.jpg" },
+  { ar:"الوَرَّاق · POSTS", route:"/posts", img:"./art/posts_clean.jpg" },
+  { ar:"المِيزَان · WEIGHT", route:"/weight", img:"./art/weight.jpg" },
+  { ar:"الأَسْطُرْلَاب · OSS", route:"/oss", img:"./art/oss.jpg" },
+  { ar:"المَجْلِس · HIRE", route:"/hire", img:"./art/hire.jpg" },
+  { ar:"الخِزَانَة · ABOUT", route:"/about", img:"./art/about.jpg" }
+];
+
+const cv = document.getElementById("webgl");
+const renderer = new THREE.WebGLRenderer({ canvas:cv, antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x181119, 1);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x181119, 0.055);
+
+const camera = new THREE.PerspectiveCamera(48, innerWidth/innerHeight, 0.1, 120);
+camera.position.set(0, 2.2, 8.8);
+
+scene.add(new THREE.AmbientLight(0xfff1d6, 0.85));
+const pLight = new THREE.PointLight(0x9fb8ff, 3.2, 22);
+pLight.position.set(0, 2.6, 0);
+scene.add(pLight);
+
+// Bruno Simon-inspired infinite dark plum-charcoal plane dotted with violet '+' / '×' grid markers
+const markerPts = [];
+for (let x = -18; x <= 18; x += 2.2) {
+  for (let z = -18; z <= 18; z += 2.2) {
+    markerPts.push(x - 0.12, 0, z - 0.12, x + 0.12, 0, z + 0.12);
+    markerPts.push(x - 0.12, 0, z + 0.12, x + 0.12, 0, z - 0.12);
+  }
+}
+const mGeo = new THREE.BufferGeometry();
+mGeo.setAttribute("position", new THREE.Float32BufferAttribute(markerPts, 3));
+scene.add(new THREE.LineSegments(mGeo, new THREE.LineBasicMaterial({ color:0x6e479e, transparent:true, opacity:0.48 })));
+
+// Central Luminous Periwinkle-Gold Celestial Torus Beacon (Bruno Simon focal ring!)
+const torus = new THREE.Mesh(
+  new THREE.TorusGeometry(1.15, 0.045, 20, 80),
+  new THREE.MeshBasicMaterial({ color:0xa9c3ff })
+);
+torus.position.set(0, 1.85, 0);
+scene.add(torus);
+
+const torusGold = new THREE.Mesh(
+  new THREE.TorusGeometry(1.48, 0.015, 12, 80),
+  new THREE.MeshBasicMaterial({ color:0xe5b961, transparent:true, opacity:0.75 })
+);
+torusGold.position.set(0, 1.85, 0);
+scene.add(torusGold);
+
+// Hexagonal Ring of 6 Towering 3D Framed Painting Monoliths!
+const loader = new THREE.TextureLoader();
+const R = 5.4;
+const galleryGroup = new THREE.Group();
+scene.add(galleryGroup);
+
+const frameMeshes = [];
+PAINTINGS.forEach((p, i) => {
+  const ang = (i / PAINTINGS.length) * Math.PI * 2;
+  const g = new THREE.Group();
+  g.position.set(Math.sin(ang) * R, 2.05, Math.cos(ang) * R);
+  g.rotation.y = ang;
+
+  // Razor-sharp 0px dark walnut/gold monolith plinth
+  const back = new THREE.Mesh(
+    new THREE.BoxGeometry(2.38, 3.12, 0.14),
+    new THREE.MeshStandardMaterial({ color:0x231b16, roughness:0.55, metalness:0.35 })
+  );
+  const edge = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.BoxGeometry(2.42, 3.16, 0.16)),
+    new THREE.LineBasicMaterial({ color:0xe5b961, transparent:true, opacity:0.7 })
+  );
+  const tex = loader.load(p.img);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const art = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.14, 2.86),
+    new THREE.MeshBasicMaterial({ map:tex })
+  );
+  art.position.z = 0.08;
+  art.userData = { idx: i };
+  frameMeshes.push(art);
+  g.add(back, edge, art);
+  galleryGroup.add(g);
+});
+
+let cur = 0, targetRot = 0, curRot = 0;
+function focus(idx) {
+  cur = (idx + PAINTINGS.length) % PAINTINGS.length;
+  targetRot = -(cur / PAINTINGS.length) * Math.PI * 2;
+  document.getElementById("d-ar").textContent = PAINTINGS[cur].ar;
+  document.getElementById("d-go").href = PAINTINGS[cur].route;
+  document.getElementById("d-go").textContent = `ENTER ${PAINTINGS[cur].route.toUpperCase()} ↗`;
+}
+document.getElementById("prev-btn").addEventListener("click", () => focus(cur - 1));
+document.getElementById("next-btn").addEventListener("click", () => focus(cur + 1));
+
+let drag = false, startX = 0;
+cv.addEventListener("pointerdown", e => { drag = true; startX = e.clientX; });
+window.addEventListener("pointerup", () => { drag = false; });
+window.addEventListener("pointermove", e => {
+  if (!drag) return;
+  const dx = e.clientX - startX;
+  if (Math.abs(dx) > 48) { focus(cur + (dx < 0 ? 1 : -1)); startX = e.clientX; }
+});
+
+let wheelLock = 0;
+window.addEventListener("wheel", e => {
+  if (Date.now() - wheelLock < 280) return;
+  wheelLock = Date.now();
+  focus(cur + (e.deltaY > 0 ? 1 : -1));
+}, { passive:true });
+window.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "d") focus(cur + 1);
+  if (e.key === "ArrowLeft" || e.key === "a") focus(cur - 1);
+});
+
+// Raycast click straight into a 3D painting!
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+cv.addEventListener("click", e => {
+  mouse.x = (e.clientX / innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / innerHeight) * 2 + 1;
+  ray.setFromCamera(mouse, camera);
+  const hits = ray.intersectObjects(frameMeshes);
+  if (hits.length) {
+    const idx = hits[0].object.userData.idx;
+    if (idx === cur) window.location.href = PAINTINGS[idx].route;
+    else focus(idx);
+  }
+});
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  camera.position.z = innerWidth < 680 ? 10.6 : 8.8;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener("resize", resize); resize();
+
+function animate(now) {
+  const t = now * 0.001;
+  curRot += (targetRot - curRot) * 0.08;
+  galleryGroup.rotation.y = curRot;
+  torus.rotation.x = Math.sin(t * 0.7) * 0.35;
+  torus.rotation.y = t * 0.6;
+  torusGold.rotation.x = Math.cos(t * 0.5) * 0.6;
+  torusGold.rotation.z = -t * 0.4;
+  camera.lookAt(0, 1.9, 0);
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+focus(0);
+
+const KEY = "mdht_awwwards_islamic_picks_v1", ID = "A03", pb = document.getElementById("pick-btn");
+const sync = () => { const on = JSON.parse(localStorage.getItem(KEY) || "[]").includes(ID); pb.textContent = on ? "★" : "☆"; };
+pb.addEventListener("click", () => { const s = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); s.has(ID) ? s.delete(ID) : s.add(ID); localStorage.setItem(KEY, JSON.stringify([...s])); sync(); });
+sync();
+</script>
+</body>
+</html>
