@@ -3,229 +3,186 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>10 · ديوان المناظرة — Lando × Ādāb al-Baḥth Edition | mdht.me</title>
+<title>10 · المناظرة — Brutalist Kinetic Manṭiq Arena | mdht.me</title>
 <link rel="stylesheet" href="./lando.css" />
 <style>
-  html, body { transition: background .6s cubic-bezier(.16,1,.3,1), color .4s; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  .shader-bg { position: fixed; inset: 0; z-index: 0; }
+  .shader-bg canvas { width: 100%; height: 100%; display: block; }
 
-  .home-watermark {
-    position: fixed; inset: auto 0 96px 0; z-index: 0; pointer-events: none;
-    text-align: center; overflow: hidden;
-    font-family: 'Inter', -apple-system, sans-serif; font-weight: 900;
-    font-size: clamp(72px, 14vw, 220px); line-height: 0.85; letter-spacing: -0.05em;
-    color: transparent; -webkit-text-stroke: 1.5px var(--stroke);
-    text-transform: uppercase; user-select: none;
+  /* Giant Kinetic Edge-to-Edge Telemetry Ticker at Very Top */
+  .marquee-band {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 15;
+    border-bottom: 2px solid var(--accent); background: rgba(0,0,0,0.34);
+    backdrop-filter: blur(8px); overflow: hidden; white-space: nowrap;
+    padding: 9px 0; font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .marquee-track { display: inline-block; animation: marq 24s linear infinite; }
+  .marquee-track span { margin-right: 36px; color: var(--accent); }
+  @keyframes marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .arena {
+    position: relative; z-index: 10; height: 100svh; max-width: 1380px; margin: 0 auto;
+    padding: 62px 28px 94px;
+    display: flex; flex-direction: column; justify-content: space-between;
   }
 
-  .home-shell {
-    position: relative; z-index: 2;
-    min-height: calc(100svh - 56px);
-    max-width: 1360px; margin: 0 auto;
-    padding: 28px 28px 24px;
-    display: grid; grid-template-rows: 1fr auto; gap: 22px;
+  .top-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .stamp {
+    display: inline-block; background: var(--accent); color: var(--accent-ink);
+    padding: 5px 11px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
   }
-
-  .stage {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    align-items: center;
-    gap: 44px;
+  .chap-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cp {
+    background: rgba(0,0,0,0.35); border: 1.5px solid var(--line); color: var(--ink);
+    padding: 6px 10px; font: inherit; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
   }
+  .cp.on, .cp:hover { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
 
-  .manifesto { display: flex; flex-direction: column; }
-  .proof-block {
-    border-left: 2px solid var(--accent);
-    padding: 6px 0 6px 18px;
-    max-width: 580px; margin-top: 20px;
+  .center-claim { max-width: 980px; transition: transform .15s; }
+  .center-claim.shake { animation: glitchShake 0.28s linear 2; }
+  @keyframes glitchShake {
+    0% { transform: translate(0,0); } 25% { transform: translate(-6px, 2px); }
+    50% { transform: translate(6px, -2px); } 75% { transform: translate(-4px, 1px); } 100% { transform: translate(0,0); }
   }
-  .stance-kicker { font-size: 10.5px; letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; font-weight: 600; }
-  .stance-text { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(19px, 2vw, 24px); line-height: 1.44; color: var(--ink); }
-  .stance-text .hl { color: var(--accent); font-weight: 600; }
+  .claim-ar { font-size: clamp(30px, 4.6vw, 62px); color: var(--accent); font-weight: 700; text-shadow: 0 4px 20px rgba(0,0,0,0.32); }
+  .claim-en { font-size: clamp(34px, 6.2vw, 88px); margin-top: 8px; }
+  .claim-en .hl { color: var(--accent); }
 
-  .moves { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-top: 22px; }
-  .mv {
-    background: none; border: none; color: var(--muted); font: inherit; font-size: 11px; font-weight: 600;
-    letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; padding: 6px 0;
-    border-bottom: 2px solid transparent; text-decoration: none;
+  .duel-deck {
+    display: grid; grid-template-columns: 1.25fr auto; gap: 22px; align-items: end;
+    border-top: 2px solid var(--line); padding-top: 18px;
   }
-  .mv:hover, .mv.on { color: var(--accent); border-bottom-color: var(--accent); }
+  .proof-box { max-width: 680px; }
+  .proof-lbl { font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em; color: var(--accent); margin-bottom: 6px; }
+  .proof-txt { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(20px, 2.2vw, 27px); line-height: 1.38; font-weight: 600; }
+  .duel-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 
-  .stage .ln-plate { max-width: 430px; aspect-ratio: 1 / 1.02; cursor: pointer; }
-
-  .chapters {
-    border-top: 1px solid var(--line);
-    padding-top: 16px;
-    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;
-  }
-  .ch {
-    background: none; border: 1px solid transparent; border-top: 2px solid transparent;
-    color: var(--muted); font: inherit; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em;
-    cursor: pointer; padding: 10px 8px; text-transform: uppercase; text-align: left;
-    transition: color .2s, border-color .2s, background .2s;
-  }
-  .ch span { display: block; font-size: 9px; font-weight: 400; opacity: 0.78; margin-top: 3px; letter-spacing: 0.08em; }
-  .ch:hover { color: var(--ink); border-color: var(--line); }
-  .ch.on { color: var(--accent); border-top-color: var(--accent); background: rgba(255, 255, 255, 0.06); }
-
-  @media (max-width: 920px) {
-    .home-watermark { display: none; }
-    .home-shell { min-height: auto; padding: 20px 16px 32px; gap: 20px; }
-    .stage { grid-template-columns: 1fr; gap: 18px; }
-    .stage .ln-plate { order: -1; justify-self: center; max-width: 280px; margin: 0 auto; }
-    .ln-ar { font-size: 28px; margin-top: 18px; }
-    .ln-h1 { font-size: 24px; }
-    .proof-block { margin-top: 14px; }
-    .stance-text { font-size: 17.5px; }
-    .moves { margin-top: 16px; gap: 12px; }
-    .chapters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 14px; }
-    .ch { border: 1px solid var(--line); padding: 9px 6px; font-size: 9.5px; text-align: center; }
-    .ch span { display: none; }
-    .ch.on { border-color: var(--accent); }
+  @media (max-width: 820px) {
+    .arena { padding: 52px 14px 78px; }
+    .claim-ar { font-size: 25px; }
+    .claim-en { font-size: 32px; }
+    .duel-deck { grid-template-columns: 1fr; gap: 14px; }
+    .proof-txt { font-size: 18px; }
+    .duel-btns .k-btn { flex: 1; padding: 9px 10px; font-size: 9.5px; }
   }
 </style>
 </head>
 <body>
-<div class="home-watermark"><span id="gw">AL-ASTURLAB</span></div>
+<div class="shader-bg"><canvas id="gl"></canvas></div>
 
-<nav class="ln-nav">
-  <a class="ln-brand" href="./index.html"><span class="ln-brand-ar" lang="ar"><bdi dir="rtl">المناظرة</bdi></span><span>10 · MDHT.ME</span></a>
-  <div class="ln-links">
-    <a class="on" href="./index.html">Home</a>
-    <a href="./foods.html">Foods</a>
-    <a href="./weight.html">Weight</a>
-    <a href="./posts.html">Posts</a>
-    <a href="./oss.html">OSS</a>
-    <a href="./hire.html">Hire</a>
-    <a href="./about.html">About</a>
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee-track">
+    <span>−37.2 KG SHIFT-INVARIANT</span><span>30× AWS → SFTPGO</span><span>48-TOOL O16G MCP</span><span>10-STATE GO AI AGENT</span><span>CAIRO 30°N · ĀDĀB AL-BAḤTH</span>
+    <span>−37.2 KG SHIFT-INVARIANT</span><span>30× AWS → SFTPGO</span><span>48-TOOL O16G MCP</span><span>10-STATE GO AI AGENT</span><span>CAIRO 30°N · ĀDĀB AL-BAḤTH</span>
   </div>
-  <div style="display:flex;gap:8px;align-items:center">
-    <a class="ln-switch" href="../index.html" style="background:none;border:1px solid var(--line);color:var(--muted)">Hub</a>
-    <a class="ln-switch" href="../07/index.html">⇄ 07</a>
+</div>
+
+<main class="arena">
+  <div class="top-meta">
+    <span class="stamp" id="st-badge">CLAIM 01 · ELECTRIC COBALT</span>
+    <div class="chap-pills" id="cpills"></div>
   </div>
-</nav>
 
-<main class="home-shell">
-  <section class="stage">
-    <div class="manifesto">
-      <div class="ln-tags">
-        <span class="ln-kicker" id="t-num">CHAPTER 01 · ĀDĀB AL-BAḤTH</span>
-        <span class="ln-badge" id="m-badge">48-TOOL MCP</span>
-      </div>
-      <div class="ln-ar" id="t-ar" lang="ar"></div>
-      <h1 class="ln-h1" id="t-en"></h1>
-
-      <div class="proof-block">
-        <div class="stance-kicker" id="s-k">DALĪL · AUDITED PROOF</div>
-        <p class="stance-text" id="s-txt"></p>
-      </div>
-
-      <div class="moves">
-        <button class="mv" id="m-man" type="button">Challenge (مَنع)</button>
-        <button class="mv on" id="m-dalil" type="button">Proof (دَليل)</button>
-        <a class="ln-btn solid" id="m-go" href="./oss.html">Enter OSS ↗</a>
-      </div>
-    </div>
-
-    <div class="ln-plate" id="plate-box" title="Click to enter chapter · Scroll to switch">
-      <canvas id="art"></canvas>
-    </div>
+  <section class="center-claim" id="claim-box">
+    <div class="k-ar claim-ar" id="c-ar" lang="ar"></div>
+    <h1 class="k-disp claim-en" id="c-en"></h1>
   </section>
 
-  <nav class="chapters" id="chaps" aria-label="Disputation chapters"></nav>
+  <section class="duel-deck">
+    <div class="proof-box">
+      <div class="proof-lbl" id="p-lbl">DALĪL · AUDITED PROOF (HARMONIC LOCK)</div>
+      <p class="proof-txt" id="p-txt"></p>
+    </div>
+    <div class="duel-btns">
+      <button class="k-btn" id="btn-man" type="button">⚡ Challenge (مَنع)</button>
+      <button class="k-btn solid" id="btn-dal" type="button">✦ Proof (دَليل)</button>
+      <a class="k-btn" id="btn-enter" href="./hire.html">Enter →</a>
+    </div>
+  </section>
 </main>
 
 <script type="module">
-import { mountArt } from "../shared/art-engine.js";
+import { mountPitDock } from "./dock.js";
+import { mountShader } from "../shared/gl-shaders.js";
 import { playTone } from "../shared/site-data.js";
 
-const CHAPTERS = [
-  { key:"astrolabe", tab:"01 OSS", sub:"Sapphire", word:"AL-ASTURLAB", badge:"48-TOOL MCP",
-    bg:"#08122b", ink:"#f7f2e8", muted:"#cdd9f4", accent:"#f7bd38", accentInk:"#08122b",
-    line:"rgba(255,255,255,0.22)", stroke:"rgba(247,189,56,0.14)", lightMode:false, route:"./oss.html", freq:392,
-    ar:"أَجْوَدُ الآلَاتِ أَبْسَطُهَا وَجْهًا", en:`Deterministic Go automata &amp; <span class="hl">48-tool MCP</span>.`,
-    man:"Objection (Manʿ): Why forge custom Go tooling instead of stacking managed SaaS?",
-    dalil:`sftpgo-manager, shapeshifter, rabbitmq-super-stream &amp; o16g eliminate vendor sprawl with <span class="hl">zero cloud tax</span>.` },
-  { key:"mizan", tab:"02 Weight", sub:"Emerald", word:"AL-MIZAN", badge:"−37.2 KG Δ",
-    bg:"#0a2b23", ink:"#f7f2e8", muted:"#bce2d6", accent:"#6ef0ba", accentInk:"#061e18",
-    line:"rgba(255,255,255,0.22)", stroke:"rgba(110,240,186,0.13)", lightMode:false, route:"./weight.html", freq:369.99,
-    ar:"العِبْرَةُ بِالتَّغْيِيرِ لَا بِالرَّقْمِ المُطْلَق", en:`Shift-invariant <span class="hl">−37.2 kg</span> over 48 weeks proves discipline.`,
-    man:"Objection (Manʿ): Why omit absolute weights from the public ledger?",
-    dalil:`Every delta, slope, and <span class="hl">3.2×</span> avg-dieter ratio stays auditable while preserving complete personal privacy.` },
-  { key:"maidah", tab:"03 Foods", sub:"Cinnabar", word:"AL-MAIDAH", badge:"1,620 KCAL",
-    bg:"#7a1f17", ink:"#fbf6eb", muted:"#f5cfc5", accent:"#fbd97b", accentInk:"#2a0a06",
-    line:"rgba(255,255,255,0.24)", stroke:"rgba(251,217,123,0.14)", lightMode:false, route:"./foods.html", freq:293.66,
-    ar:"قُوتٌ مَوْزُونٌ يُصَفِّي الذِّهْن", en:`<span class="hl">1,620 kcal</span> &amp; <span class="hl">154g protein</span> fuel deep focus.`,
-    man:"Objection (Manʿ): Isn’t logging every single meal heavy daily friction?",
-    dalil:`One Base64URL link from chat appends today’s food directly into <span class="hl">/api/days</span> in one tap.` },
-  { key:"warraq", tab:"04 Posts", sub:"Limestone", word:"AL-WARRAQ", badge:"ESSAYS",
-    bg:"#ede5d5", ink:"#16120e", muted:"#3f362d", accent:"#a6281c", accentInk:"#fbf6eb",
-    line:"rgba(22,18,14,0.24)", stroke:"rgba(166,40,28,0.13)", lightMode:true, route:"./posts.html", freq:311.13,
-    ar:"الكِتَابَةُ تَكْشِفُ خَلَلَ النَّظَر", en:`Writing <span class="hl">visualized postmortems</span> beats silent assumptions.`,
-    man:"Objection (Manʿ): Doesn’t shipped code already speak for itself?",
-    dalil:`Field notes on Claude Code, LLM context, and rate limiting turn debugging wins into durable blueprints.` },
-  { key:"majlis", tab:"05 Hire", sub:"Royal Lapis", word:"AL-MAJLIS", badge:"30× LEANER",
-    bg:"#0b225e", ink:"#f7f2e8", muted:"#cedbf5", accent:"#f7bd38", accentInk:"#0b225e",
-    line:"rgba(255,255,255,0.22)", stroke:"rgba(247,189,56,0.14)", lightMode:false, route:"./hire.html", freq:440,
-    ar:"الصَّنْعَةُ تَغْلِبُ الفَاتُورَةَ ثَلَاثِينَ ضِعْفًا", en:`Calm Go systems beat managed cloud sprawl <span class="hl">30×</span> over.`,
-    man:"Objection (Manʿ): Doesn’t managed cloud reduce operational risk?",
-    dalil:`Replacing AWS Transfer Family with SFTPGo cut monthly spend <span class="hl">30×</span> and jumped throughput <span class="hl">10×</span>.` },
-  { key:"khizanah", tab:"06 About", sub:"Royal Plum", word:"AL-KHIZANAH", badge:"CAIRO 30°N",
-    bg:"#2d113b", ink:"#fbf6ff", muted:"#e0cbe8", accent:"#f4c78e", accentInk:"#2d113b",
-    line:"rgba(255,255,255,0.22)", stroke:"rgba(244,199,142,0.13)", lightMode:false, route:"./about.html", freq:466.16,
-    ar:"مِنَ الكَلَامِ وَالمَنْطِقِ إِلَى الأَنْظِمَةِ المُوزَّعَة", en:`Go backends, <span class="hl">Category Theory</span>, Isagoge &amp; Kalām.`,
-    man:"Objection (Manʿ): What connects classical logic to distributed Go systems?",
-    dalil:`Separating essential invariants from transient state prevents the hardest failure modes in production.` }
+mountPitDock("home", "../07/index.html");
+
+const WORLDS = [
+  { id:"hire", lbl:"01 Hire", badge:"CLAIM 01 · 30× LEANER INFRA", bg:"#0b22c9", accent:"#ffe033", accentInk:"#0b1138", ink:"#faf6ec", line:"rgba(255,255,255,0.28)", mode:0, route:"./hire.html",
+    ar:"الصَّنْعَةُ تَغْلِبُ الفَاتُورَةَ ثَلَاثِينَ ضِعْفًا", en:`GO SYSTEMS CRUSH <span class="hl">CLOUD SPRAWL 30×</span>.`,
+    man:"MANʿ (CHALLENGE): Doesn't AWS Transfer Family reduce operational headaches compared to self-hosting?",
+    dal:"Replacing AWS Transfer with sftpgo-manager + MinIO cut monthly transfer cost 30× and jumped throughput 10×." },
+  { id:"weight", lbl:"02 Weight", badge:"CLAIM 02 · F1 TELEMETRY", bg:"#042e22", accent:"#5effa9", accentInk:"#032018", ink:"#f5fbf8", line:"rgba(94,255,169,0.28)", mode:1, route:"./weight.html",
+    ar:"العِبْرَةُ بِالتَّغْيِيرِ لَا بِالرَّقْمِ المُطْلَق", en:`<span class="hl">−37.2 KG DELTA</span> LAPS THE AVG DIETER 3.2×.`,
+    man:"MANʿ (CHALLENGE): Why hide absolute scale numbers on a public transformation tracker?",
+    dal:"Shift-invariant deltas preserve 100% personal privacy while keeping every weekly slope & 82% win-rate auditable." },
+  { id:"foods", lbl:"03 Foods", badge:"CLAIM 03 · GRAVITY KITCHEN", bg:"#b82218", accent:"#ffe066", accentInk:"#2a0604", ink:"#fdf7ef", line:"rgba(255,224,102,0.32)", mode:2, route:"./foods.html",
+    ar:"قُوتٌ مَوْزُونٌ يُصَفِّي الذِّهْن", en:`<span class="hl">1,620 KCAL</span> + 154G PROTEIN = ZERO FOG.`,
+    man:"MANʿ (CHALLENGE): Isn't tracking every single meal in Cairo too high-friction to sustain?",
+    dal:"One Base64URL link from chat appends today's food straight into /api/days — printed on a live thermal receipt." },
+  { id:"posts", lbl:"04 Posts", badge:"CLAIM 04 · LIMESTONE PRESS", bg:"#efe6d4", accent:"#b82218", accentInk:"#faf5eb", ink:"#14110e", line:"rgba(20,17,14,0.24)", mode:0, route:"./posts.html",
+    ar:"الكِتَابَةُ تَكْشِفُ خَلَلَ النَّظَر", en:`THE MODEL ONLY SEES <span class="hl">EXACT TOKENS</span>.`,
+    man:"MANʿ (CHALLENGE): Doesn't shipped production code already speak for itself without essays?",
+    dal:"Visualized dissections of Claude Code, context rot, and rate limiters expose bugs before they reach prod." },
+  { id:"oss", lbl:"05 OSS", badge:"CLAIM 05 · PATCH-BAY", bg:"#0c0c10", accent:"#ffb800", accentInk:"#0c0c10", ink:"#f5f0e6", line:"rgba(255,184,0,0.28)", mode:1, route:"./oss.html",
+    ar:"أَجْوَدُ الآلَاتِ أَبْسَطُهَا وَجْهًا", en:`<span class="hl">48-TOOL MCP</span> &amp; 10-STATE GO FSM.`,
+    man:"MANʿ (CHALLENGE): Why build bespoke Go middleware and OAuth PKCE MCP servers from scratch?",
+    dal:"Zero vendor lock-in: shapeshifter, rabbitmq-super-stream, context-engineer & o16g run lean across 8 IDEs." },
+  { id:"about", lbl:"06 About", badge:"CLAIM 06 · QIYĀS ENGINE", bg:"#2b0a3d", accent:"#ffb36b", accentInk:"#240733", ink:"#fbf4ff", line:"rgba(255,179,107,0.28)", mode:2, route:"./about.html",
+    ar:"مِنَ المَنْطِقِ وَالكَلَامِ إِلَى الأَنْظِمَةِ", en:`CATEGORY THEORY <span class="hl">× KALĀM × GO</span>.`,
+    man:"MANʿ (CHALLENGE): What do classical Isagoge logic and Ashʿarī Kalām have to do with Go backends?",
+    dal:"Rigorous separation of essential invariants from accidental state eliminates entire classes of distributed failures." }
 ];
 
-const engine = mountArt(document.getElementById("art"), "astrolabe", { transparent: true, gold: "#f7bd38", accent: "#4cd3e0" });
-let cur = 0, mode = "dalil";
+const shader = mountShader(document.getElementById("gl"), "kaleidoDisputation", {
+  bg: WORLDS[0].bg, accent: WORLDS[0].accent, ink: WORLDS[0].ink, glitch: 0, mode: 0
+});
 
-const chaps = document.getElementById("chaps");
-chaps.innerHTML = CHAPTERS.map((c, i) => `<button class="ch ${i===0?'on':''}" type="button" data-i="${i}">${c.tab}<span>${c.sub}</span></button>`).join("");
+const cpills = document.getElementById("cpills");
+cpills.innerHTML = WORLDS.map((w, i) => `<button class="cp ${i===0?'on':''}" type="button" data-i="${i}">${w.lbl}</button>`).join("");
 
-function render(sound = false) {
-  const c = CHAPTERS[cur];
-  if (sound) playTone(c.freq, 0.25, "triangle", 0.045);
-  const root = document.documentElement.style;
-  root.setProperty("--bg", c.bg);
-  root.setProperty("--ink", c.ink);
-  root.setProperty("--muted", c.muted);
-  root.setProperty("--accent", c.accent);
-  root.setProperty("--accent-ink", c.accentInk);
-  root.setProperty("--line", c.line);
-  root.setProperty("--stroke", c.stroke);
+let cur = 0, stance = "dal";
+function apply(sound = false) {
+  const w = WORLDS[cur];
+  const r = document.documentElement.style;
+  r.setProperty("--bg", w.bg); r.setProperty("--ink", w.ink);
+  r.setProperty("--accent", w.accent); r.setProperty("--accent-ink", w.accentInk); r.setProperty("--line", w.line);
+  shader.setColors({ bg: w.bg, accent: w.accent, ink: w.ink });
+  shader.setUniform("mode", w.mode);
+  shader.setUniform("glitch", stance === "man" ? 0.92 : 0.0);
 
-  engine.setKind(c.key);
-  engine.setPalette({ transparent: true, lightMode: c.lightMode, gold: c.accent, crimson: c.accent, ink: c.ink, accent: c.lightMode ? "#16120e" : "#6ef0ba" });
+  document.getElementById("st-badge").textContent = w.badge;
+  document.getElementById("c-ar").innerHTML = `<bdi dir="rtl">${w.ar}</bdi>`;
+  document.getElementById("c-en").innerHTML = w.en;
+  document.getElementById("p-lbl").textContent = stance === "man" ? "MANʿ · CHALLENGE ACTIVE (SHADER FRACTURED!)" : "DALĪL · AUDITED PROOF (HARMONIC LOCK)";
+  document.getElementById("p-txt").textContent = stance === "man" ? w.man : w.dal;
+  document.getElementById("btn-man").classList.toggle("solid", stance === "man");
+  document.getElementById("btn-dal").classList.toggle("solid", stance === "dal");
+  document.getElementById("btn-enter").href = w.route;
+  document.getElementById("btn-enter").textContent = `Enter ${w.lbl.slice(3)} →`;
+  cpills.querySelectorAll(".cp").forEach((b, j) => b.classList.toggle("on", j === cur));
 
-  document.getElementById("gw").textContent = c.word;
-  document.getElementById("m-badge").textContent = c.badge;
-  document.getElementById("t-num").textContent = `CHAPTER 0${cur+1} · DAʿWĀ`;
-  document.getElementById("t-ar").innerHTML = `<bdi dir="rtl">${c.ar}</bdi>`;
-  document.getElementById("t-en").innerHTML = c.en;
-  document.getElementById("m-go").href = c.route;
-  document.getElementById("m-go").textContent = `Enter ${c.tab.slice(3)} ↗`;
-  document.getElementById("s-k").textContent = mode === "man" ? "MANʿ · CHALLENGE RAISED" : "DALĪL · AUDITED PROOF";
-  document.getElementById("s-txt").innerHTML = mode === "man" ? c.man : c.dalil;
-  document.getElementById("m-man").classList.toggle("on", mode === "man");
-  document.getElementById("m-dalil").classList.toggle("on", mode === "dalil");
-  chaps.querySelectorAll(".ch").forEach((b, i) => b.classList.toggle("on", i === cur));
+  if (sound) playTone(stance === "man" ? 185 : 392 + cur * 30, 0.24, stance === "man" ? "sawtooth" : "triangle", 0.05);
 }
 
-chaps.querySelectorAll(".ch").forEach(b => b.addEventListener("click", () => { cur = +b.dataset.i; mode = "dalil"; render(true); }));
-document.getElementById("m-man").addEventListener("click", () => { mode = "man"; render(false); });
-document.getElementById("m-dalil").addEventListener("click", () => { mode = "dalil"; render(false); });
-document.getElementById("plate-box").addEventListener("click", () => { window.location.href = CHAPTERS[cur].route; });
+cpills.querySelectorAll(".cp").forEach(b => b.addEventListener("click", () => { cur = +b.dataset.i; stance = "dal"; apply(true); }));
+document.getElementById("btn-man").addEventListener("click", () => {
+  stance = "man"; apply(true);
+  const box = document.getElementById("claim-box");
+  box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+});
+document.getElementById("btn-dal").addEventListener("click", () => { stance = "dal"; apply(true); });
 
-let wheelLock = 0;
+let wLock = 0;
 window.addEventListener("wheel", e => {
-  if (window.innerWidth <= 920) return;
-  if (Date.now() - wheelLock < 280) return;
-  wheelLock = Date.now();
-  cur = (cur + (e.deltaY > 0 ? 1 : -1) + CHAPTERS.length) % CHAPTERS.length;
-  mode = "dalil"; render(false);
+  if (Date.now() - wLock < 280) return;
+  wLock = Date.now();
+  cur = (cur + (e.deltaY > 0 ? 1 : -1) + WORLDS.length) % WORLDS.length;
+  stance = "dal"; apply(false);
 }, { passive: true });
-render(false);
+apply(false);
 </script>
 </body>
 </html>

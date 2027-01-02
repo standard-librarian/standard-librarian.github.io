@@ -3,79 +3,149 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>10 · الأسطرلاب — Open-Source Automata & MCP | mdht.me</title>
+<title>10 · الأسطرلاب — Hardware Patch-Bay & Live Rate-Limiter Simulator | mdht.me</title>
 <link rel="stylesheet" href="./lando.css" />
 <style>
-  :root { --bg:#100f14; --ink:#f5efe2; --muted:#c5bfd2; --accent:#f2be54; --accent-ink:#100f14; }
+  :root { --bg: #0c0c10; --ink: #f5f0e6; --muted: #b8b2c4; --accent: #ffb800; --accent-ink: #0c0c10; --line: rgba(255,184,0,0.3); }
+
+  /* TEENAGE-ENGINEERING HARDWARE PATCH-BAY + LIVE INTERACTIVE TOKEN-BUCKET PACKET SIMULATOR */
+  .rack-wrap { max-width: 1340px; margin: 0 auto; padding: 24px 28px 98px; display: flex; flex-direction: column; gap: 24px; }
+
+  .sim-rack {
+    border: 2px solid var(--accent); background: #131318; padding: 22px;
+    display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: center;
+  }
+  .sim-screen { width: 100%; height: 190px; background: #070709; border: 1px solid var(--line); position: relative; overflow: hidden; }
+  .sim-screen canvas { width: 100%; height: 100%; display: block; }
+  .led-row { display: flex; gap: 14px; margin-top: 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; }
+
+  /* 6 Hardware Synth Rack Modules */
+  .patch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .module {
+    border: 2px solid rgba(255,255,255,0.16); background: #131318; padding: 20px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s;
+    position: relative;
+  }
+  .module:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .screws { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); letter-spacing: 0.14em; }
+  .jack { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--accent); display: inline-block; background: #070709; }
+  .mod-name { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 24px; letter-spacing: -0.03em; margin-top: 4px; }
+  .mod-badge { display: inline-block; background: rgba(255,184,0,0.14); color: var(--accent); padding: 3px 8px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; margin-top: 6px; }
+  .mod-desc { font-family: 'Cormorant Garamond', serif; font-size: 19px; color: var(--muted); line-height: 1.42; }
+
+  @media (max-width: 960px) {
+    .rack-wrap { padding: 16px 14px 86px; }
+    .sim-rack { grid-template-columns: 1fr; }
+    .patch-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
-<nav class="ln-nav">
-  <a class="ln-brand" href="./index.html"><span class="ln-brand-ar" lang="ar"><bdi dir="rtl">المناظرة</bdi></span><span>10 · MDHT.ME</span></a>
-  <div class="ln-links">
-    <a href="./index.html">Home</a>
-    <a href="./foods.html">Foods</a>
-    <a href="./weight.html">Weight</a>
-    <a href="./posts.html">Posts</a>
-    <a class="on" href="./oss.html">OSS</a>
-    <a href="./hire.html">Hire</a>
-    <a href="./about.html">About</a>
-  </div>
-  <div style="display:flex;gap:8px;align-items:center">
-    <a class="ln-switch" href="../index.html" style="background:none;border:1px solid var(--line);color:var(--muted)">Hub</a>
-    <a class="ln-switch" href="../07/oss.html">⇄ 07</a>
-  </div>
-</nav>
-
-<main class="ln-wrap">
-  <header class="ln-hero">
+<main class="rack-wrap">
+  <header style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap">
     <div>
-      <div class="ln-tags"><span class="ln-kicker">CHAPTER 01 · AL-ASṬURLĀB</span><span class="ln-badge">48-TOOL MCP</span></div>
-      <div class="ln-ar" lang="ar"><bdi dir="rtl">أَجْوَدُ الآلَاتِ أَبْسَطُهَا وَجْهًا</bdi></div>
-      <h1 class="ln-h1">Al-Asṭurlāb · <span class="hl">Open-Source Automata</span></h1>
-      <p class="ln-lead">Self-hosted Go infrastructure, versioned HTTP contract middleware, PHP+Go messaging sidecars, and OAuth 2.0 PKCE MCP servers built for deterministic production speed.</p>
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.2em;color:var(--accent)">MODULAR HARDWARE PATCH-BAY · GITHUB.COM/STANDARD-LIBRARIAN</div>
+      <h1 class="k-disp" style="font-size:clamp(32px,5vw,64px);margin-top:4px">AL-ASṬURLĀB RACK.</h1>
     </div>
-    <div class="ln-plate"><canvas id="art"></canvas></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="k-btn solid" href="https://github.com/standard-librarian" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="k-btn" href="/oss">Live PR Feed ↗</a>
+    </div>
   </header>
 
-  <section class="ln-stats">
-    <div class="ln-st"><div class="ln-stk">CLOUD COST</div><div class="ln-stv">30×</div><div class="ln-sts">AWS → SFTPGO</div></div>
-    <div class="ln-st"><div class="ln-stk">MCP TOOLS</div><div class="ln-stv">48</div><div class="ln-sts">O16G ACROSS 8 IDES</div></div>
-    <div class="ln-st"><div class="ln-stk">AI AGENT FSM</div><div class="ln-stv">10 States</div><div class="ln-sts">ZERO HALLUCINATIONS</div></div>
-    <div class="ln-st"><div class="ln-stk">REPOS</div><div class="ln-stv" style="font-size:24px;padding-top:10px">standard-librarian</div><div class="ln-sts">GITHUB.COM</div></div>
+  <section class="sim-rack">
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.16em;color:var(--accent)">LIVE TOKEN-BUCKET RATE-LIMITER</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--muted);margin-top:6px;line-height:1.4">
+        Hammer the burst button to fire Go/Redis traffic packets through a live token bucket (cap: 12 tokens, refill: 4/sec).
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="k-btn solid" id="burst-btn" type="button">⚡ BURST +8 PACKETS</button>
+        <button class="k-btn" id="refill-btn" type="button">↺ REFILL BUCKET</button>
+      </div>
+      <div class="led-row">
+        <span style="color:#5effa9">PASS: <strong id="p-ok">0</strong></span>
+        <span style="color:#ff5e57">429 DROP: <strong id="p-drop">0</strong></span>
+        <span style="color:var(--accent)">TOKENS: <strong id="p-tok">12</strong></span>
+      </div>
+    </div>
+    <div class="sim-screen"><canvas id="sim"></canvas></div>
   </section>
 
-  <section id="oss-list"></section>
-
-  <div class="cta-group" style="margin-top:36px">
-    <a class="ln-btn solid cta-primary" href="https://github.com/standard-librarian" target="_blank" rel="noopener">GitHub Profile ↗</a>
-    <a class="ln-btn" href="/oss">Live PR &amp; Repo Feed ↗</a>
-  </div>
+  <section class="patch-grid" id="rack"></section>
 </main>
 
-<footer class="ln-foot">
-  <span>EDITION 10 · LANDO × ĀDĀB AL-BAḤTH</span>
-  <span>LIVE STEREOGRAPHIC ASTROLABE ENGINE</span>
-  <a href="./hire.html">Next: Al-Majlis (Hire) →</a>
-</footer>
-
 <script type="module">
-import { mountArt } from "../shared/art-engine.js";
-import { OSS_REPOS } from "../shared/site-data.js";
+import { mountPitDock } from "./dock.js";
+import { OSS_REPOS, playTone } from "../shared/site-data.js";
 
-mountArt(document.getElementById("art"), "astrolabe", { transparent: true, gold: "#f2be54", accent: "#4cd3e0" });
+mountPitDock("oss", "../07/oss.html");
 
-document.getElementById("oss-list").innerHTML = OSS_REPOS.map(r => `
-  <a class="ln-row" href="${r.href}" ${r.href.startsWith("http")?'target="_blank" rel="noopener"':''}>
-    <span class="ln-num">${r.num}</span>
+document.getElementById("rack").innerHTML = OSS_REPOS.map(r => `
+  <a class="module" href="${r.href}" ${r.href.startsWith("http")?'target="_blank" rel="noopener"':''}>
     <div>
-      <span class="ln-rar" lang="ar"><bdi dir="rtl">${r.ar}</bdi></span>
-      <span class="ln-ren">${r.name}</span>
-      <div style="font-size:10.5px;color:var(--muted);margin-top:5px">${r.lang}</div>
+      <div class="screws"><span>MOD-${r.num} · ${r.lang}</span><span class="jack"></span></div>
+      <div class="k-ar" style="font-size:20px;color:var(--accent);margin-top:8px" lang="ar"><bdi dir="rtl">${r.ar}</bdi></div>
+      <h2 class="mod-name">${r.name}</h2>
+      <div class="mod-badge">${r.metric}</div>
+      <p class="mod-desc" style="margin-top:10px">${r.desc}</p>
     </div>
-    <p class="ln-rdesc">${r.desc}</p>
-    <span class="ln-rmeta">${r.metric} ↗</span>
+    <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;color:var(--accent);border-top:1px solid rgba(255,255,255,0.12);padding-top:10px">PATCH IN ↗</div>
   </a>`).join("");
+
+// Real-Time Interactive Token-Bucket Packet Visualizer
+const cv = document.getElementById("sim");
+const ctx = cv.getContext("2d");
+let W = 600, H = 190, tokens = 12, passed = 0, dropped = 0, pkts = [];
+function rs() {
+  const r = cv.parentElement.getBoundingClientRect();
+  const d = Math.min(window.devicePixelRatio || 1, 2);
+  W = Math.max(240, r.width); H = Math.max(160, r.height);
+  cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+}
+new ResizeObserver(rs).observe(cv.parentElement); rs();
+
+function firePacket() {
+  const ok = tokens >= 1;
+  if (ok) { tokens--; passed++; } else { dropped++; }
+  pkts.push({ x: 20, y: 30 + Math.random() * (H - 60), vx: 5.5 + Math.random() * 2.5, ok, hit: false });
+}
+setInterval(() => { if (tokens < 12) tokens++; firePacket(); }, 340);
+
+function drawSim() {
+  ctx.fillStyle = "#070709"; ctx.fillRect(0, 0, W, H);
+  // Gate line in center
+  const gx = W * 0.48;
+  ctx.strokeStyle = "#ffb800"; ctx.lineWidth = 2; ctx.setLineDash([5, 5]);
+  ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); ctx.setLineDash([]);
+
+  // Token slots bar
+  for (let i = 0; i < 12; i++) {
+    ctx.fillStyle = i < tokens ? "#ffb800" : "rgba(255,255,255,0.1)";
+    ctx.fillRect(gx - 28, H - 14 - i * 13, 14, 9);
+  }
+
+  pkts = pkts.filter(p => p.x < W + 20 && p.y < H + 30);
+  pkts.forEach(p => {
+    p.x += p.vx;
+    if (!p.ok && p.x >= gx - 6) { p.vx = -2.2; p.y += 5.5; }
+    ctx.fillStyle = p.ok ? "#5effa9" : "#ff5e57";
+    ctx.fillRect(p.x, p.y, 12, 6);
+  });
+
+  document.getElementById("p-ok").textContent = passed;
+  document.getElementById("p-drop").textContent = dropped;
+  document.getElementById("p-tok").textContent = tokens;
+  requestAnimationFrame(drawSim);
+}
+requestAnimationFrame(drawSim);
+
+document.getElementById("burst-btn").addEventListener("click", () => {
+  for (let i = 0; i < 8; i++) setTimeout(firePacket, i * 35);
+  playTone(520, 0.14, "square", 0.04);
+});
+document.getElementById("refill-btn").addEventListener("click", () => { tokens = 12; playTone(392, 0.14, "triangle", 0.04); });
 </script>
 </body>
 </html>

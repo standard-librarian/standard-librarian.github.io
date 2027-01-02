@@ -3,202 +3,153 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>07 · مقياس ابن مقلة — Obys × Ibn Muqla Edition | mdht.me</title>
+<title>07 · مقياس — The Living 3D Observatory | mdht.me</title>
 <link rel="stylesheet" href="./obys.css" />
 <style>
-  .home-shell {
-    position: relative; z-index: 2;
-    min-height: calc(100svh - 56px);
-    max-width: 1380px; margin: 0 auto;
-    padding: 28px 28px 24px;
-    display: grid;
-    grid-template-rows: 1fr auto;
-    gap: 20px;
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  .stage-3d { position: fixed; inset: 0; z-index: 1; cursor: grab; }
+  .stage-3d:active { cursor: grabbing; }
+  .stage-3d canvas { width: 100%; height: 100%; display: block; }
+
+  /* Subtle vignette so bottom-left monument & right dial pop over live 3D brass */
+  .vignette {
+    position: fixed; inset: 0; z-index: 2; pointer-events: none;
+    background: radial-gradient(circle at 50% 48%, transparent 32%, rgba(5,5,7,0.72) 100%);
   }
 
-  .stage-grid {
-    display: grid;
-    grid-template-columns: 1fr minmax(280px, 410px) 1fr;
-    align-items: center;
-    gap: 28px;
+  .monument {
+    position: fixed; left: 26px; bottom: 26px; z-index: 20; max-width: 470px;
+    pointer-events: none;
+  }
+  .monument > * { pointer-events: auto; }
+  .m-ar { font-size: clamp(34px, 4.8vw, 66px); margin-top: 8px; }
+  .m-en { font-size: clamp(28px, 3.8vw, 52px); margin-top: 2px; }
+  .m-meta { font-size: 11px; color: var(--muted); letter-spacing: 0.14em; margin-top: 10px; line-height: 1.55; }
+  .m-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+  .mode-bar {
+    position: fixed; left: 26px; top: 76px; z-index: 20;
+    display: flex; gap: 6px;
+  }
+  .mode-btn {
+    background: var(--glass); border: 1px solid var(--line-soft); color: var(--muted);
+    padding: 5px 10px; font: inherit; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Floating Celestial Room Rail on Right Edge */
+  .room-rail {
+    position: fixed; right: 24px; top: 50%; transform: translateY(-50%); z-index: 20;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .rr-btn {
+    background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line-soft); color: var(--muted);
+    padding: 10px 14px; font: inherit; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    cursor: pointer; text-align: right; display: flex; justify-content: space-between; gap: 16px; min-width: 175px;
+    transition: all .2s;
+  }
+  .rr-btn:hover, .rr-btn.on { border-color: var(--gold); color: var(--gold); transform: translateX(-6px); }
+  .rr-btn .rr-n { color: var(--dim); }
+  .rr-btn.on .rr-n { color: var(--jade); }
+
+  .drag-tip {
+    position: fixed; bottom: 26px; right: 26px; z-index: 20;
+    font-size: 9.5px; letter-spacing: 0.18em; color: var(--dim); text-transform: uppercase; pointer-events: none;
   }
 
-  .edge-left {
-    display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
-  }
-  .el-kicker { font-size: 10px; letter-spacing: 0.2em; color: var(--dim); text-transform: uppercase; }
-  .el-ar {
-    font-family: 'Amiri', serif; font-size: clamp(38px, 4.6vw, 68px); color: var(--gold);
-    line-height: 1.48; margin-top: 12px; text-align: left;
-  }
-  .el-en {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: clamp(30px, 3.6vw, 54px); font-style: italic; color: var(--ink); line-height: 1.02;
-  }
-  .el-meta { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); margin-top: 8px; text-transform: uppercase; line-height: 1.5; }
-  .el-actions { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-
-  .aperture {
-    position: relative; width: 100%; aspect-ratio: 1 / 1.24;
-    cursor: pointer; overflow: hidden;
-    border: 1px solid rgba(235, 193, 104, 0.45);
-    background: transparent;
-    transition: border-color .3s;
-  }
-  .aperture:hover { border-color: var(--gold); }
-  .aperture canvas { width: 100%; height: 100%; display: block; }
-  .ap-hint {
-    position: absolute; bottom: 10px; left: 12px; right: 12px;
-    display: flex; justify-content: space-between; pointer-events: none;
-    font-size: 9.5px; letter-spacing: 0.16em; color: rgba(246, 240, 228, 0.62); text-transform: uppercase;
-  }
-
-  .edge-counter {
-    display: flex; flex-direction: column; align-items: flex-end; text-align: right;
-    justify-self: end;
-  }
-  .ec-num {
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: clamp(72px, 14vh, 148px); font-weight: 300; line-height: 0.88;
-    color: var(--ink); letter-spacing: -0.055em; font-variant-numeric: tabular-nums;
-  }
-  .ec-of { font-size: 11.5px; letter-spacing: 0.22em; color: var(--gold); margin-top: 10px; }
-  .ec-sub { font-size: 10px; letter-spacing: 0.14em; color: var(--dim); margin-top: 14px; text-transform: uppercase; max-width: 190px; line-height: 1.55; }
-
-  .bot-nav {
-    border-top: 1px solid var(--line);
-    padding-top: 16px;
-    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;
-  }
-  .bn-btn {
-    background: none; border: 1px solid transparent; border-top: 1.5px solid transparent;
-    color: var(--muted); font: inherit; font-size: 10.5px; letter-spacing: 0.14em;
-    cursor: pointer; padding: 10px 8px; text-transform: uppercase; text-align: left;
-    transition: color .2s, border-color .2s, background .2s;
-  }
-  .bn-btn span { display: block; font-size: 9px; color: var(--dim); margin-top: 3px; letter-spacing: 0.1em; }
-  .bn-btn:hover { color: var(--ink); border-color: var(--line); }
-  .bn-btn.on { color: var(--gold); border-top-color: var(--gold); background: rgba(235, 193, 104, 0.06); }
-  .bn-btn.on span { color: var(--muted); }
-
-  @media (max-width: 960px) {
-    .home-shell { min-height: auto; padding: 20px 16px 32px; gap: 20px; }
-    .stage-grid { grid-template-columns: 1fr; gap: 18px; }
-    .aperture { order: 1; max-width: 310px; margin: 0 auto; aspect-ratio: 1 / 1.04; }
-    .edge-left { order: 2; }
-    .el-ar { font-size: 32px; margin-top: 8px; }
-    .el-en { font-size: 28px; }
-    .edge-counter {
-      order: 3; justify-self: stretch; flex-direction: row;
-      align-items: baseline; justify-content: space-between;
-      border-top: 1px solid var(--line); padding-top: 14px; text-align: left;
+  @media (max-width: 860px) {
+    .mode-bar { top: 62px; left: 12px; }
+    .room-rail {
+      top: auto; bottom: 14px; left: 12px; right: 12px; transform: none;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
     }
-    .ec-num { font-size: 40px; }
-    .ec-of { margin-top: 0; }
-    .ec-sub { display: none; }
-    .bot-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 14px; }
-    .bn-btn { border: 1px solid var(--line); padding: 9px 8px; font-size: 9.5px; text-align: center; }
-    .bn-btn span { display: none; }
-    .bn-btn.on { border-color: var(--gold); }
+    .rr-btn { min-width: 0; padding: 8px 6px; justify-content: center; gap: 4px; font-size: 9px; text-align: center; }
+    .rr-btn:hover, .rr-btn.on { transform: none; }
+    .rr-btn .rr-n { display: none; }
+    .monument { left: 14px; right: 14px; bottom: 106px; max-width: none; }
+    .m-ar { font-size: 30px; }
+    .m-en { font-size: 26px; }
+    .m-meta { font-size: 10px; }
+    .drag-tip { display: none; }
   }
 </style>
 </head>
 <body>
-<div class="swiss-grid home-grid"></div>
+<div class="stage-3d" id="stage"><canvas id="gl"></canvas></div>
+<div class="vignette"></div>
 
-<nav class="ob-nav">
-  <a class="ob-brand" href="./index.html"><span class="ob-brand-ar" lang="ar"><bdi dir="rtl">مقياس</bdi></span><span>07 · MDHT.ME</span></a>
-  <div class="ob-links">
-    <a class="on" href="./index.html">Home</a>
-    <a href="./foods.html">Foods</a>
-    <a href="./weight.html">Weight</a>
-    <a href="./posts.html">Posts</a>
-    <a href="./oss.html">OSS</a>
-    <a href="./hire.html">Hire</a>
-    <a href="./about.html">About</a>
+<div class="mode-bar" role="group" aria-label="3D Material Mode">
+  <button class="mode-btn on" data-mode="brass" type="button">Brass 3D</button>
+  <button class="mode-btn" data-mode="wireframe" type="button">Blueprint</button>
+  <button class="mode-btn" data-mode="eclipse" type="button">Eclipse</button>
+</div>
+
+<section class="monument">
+  <div class="kicker" id="k-tag">INSTRUMENT 01 · DRAG TO ORBIT 3D ASTROLABE</div>
+  <div class="ar-disp m-ar" id="m-ar" lang="ar"><bdi dir="rtl">الأَسْطُرْلَاب</bdi></div>
+  <h1 class="en-disp m-en" id="m-en">Al-Asṭurlāb · <em>OSS</em></h1>
+  <p class="m-meta" id="m-meta">3D AL-JAZARĪ AUTOMATA · 48-TOOL MCP · SFTPGO 30× LEANER</p>
+  <div class="m-actions">
+    <a class="btn solid" id="m-enter" href="./oss.html">Dive Into OSS ↗</a>
+    <button class="btn" id="m-spin" type="button">Rotate Alidade →</button>
   </div>
-  <div style="display:flex;gap:8px;align-items:center">
-    <a class="ob-switch" href="../index.html" style="border-color:var(--line);color:var(--muted)">Hub</a>
-    <a class="ob-switch" href="../10/index.html">⇄ 10</a>
-  </div>
-</nav>
+</section>
 
-<main class="home-shell">
-  <section class="stage-grid">
-    <div class="edge-left">
-      <div class="el-kicker" id="el-kicker">IBN MUQLA PROPORTIONAL APERTURE · CAIRO</div>
-      <div class="el-ar" id="el-ar" lang="ar"><bdi dir="rtl">الأَسْطُرْلَاب</bdi></div>
-      <h1 class="el-en" id="el-en">Al-Asṭurlāb</h1>
-      <div class="el-meta" id="el-meta">OSS · GO · 48-TOOL MCP · SFTPGO 30× LEANER</div>
-      <div class="el-actions">
-        <a class="ob-btn solid" id="el-go" href="./oss.html">Enter OSS ↗</a>
-        <button class="ob-btn" id="next-btn" type="button">Next Plate →</button>
-      </div>
-    </div>
-
-    <div class="aperture" id="ap-box" title="Click to enter room · Scroll or use arrows to switch">
-      <canvas id="art"></canvas>
-      <div class="ap-hint"><span>LIVE GEOMETRY</span><span id="ap-tag">PLATE 01</span></div>
-    </div>
-
-    <div class="edge-counter">
-      <div class="ec-num" id="ec-num">01</div>
-      <div class="ec-of">/ 06 ROOMS</div>
-      <div class="ec-sub">Scroll, press ← → or tap any plate below. Zero raster images.</div>
-    </div>
-  </section>
-
-  <nav class="bot-nav" id="bnav" aria-label="Gallery chapters"></nav>
-</main>
+<nav class="room-rail" id="rail" aria-label="3D Astrolabe Rooms"></nav>
+<div class="drag-tip">DRAG 3D INSTRUMENT · SCROLL TO AIM ALIDADE</div>
 
 <script type="module">
-import { mountArt } from "../shared/art-engine.js";
+import { mountCompass } from "./compass.js";
+import { mountAstrolabe3D } from "../shared/three-worlds.js";
 import { playTone } from "../shared/site-data.js";
 
-const PLATES = [
-  { key:"astrolabe", code:"01", lbl:"01 OSS", sub:"Astrolabe", ar:"الأَسْطُرْلَاب", en:"Al-Asṭurlāb", meta:"GO · 48-TOOL MCP · SFTPGO 30× LEANER", route:"./oss.html", freq:392 },
-  { key:"maidah", code:"02", lbl:"02 Foods", sub:"Shamsa", ar:"المَائِدَة", en:"Al-Māʾidah", meta:"LIVE /API/DAYS · 1,620 KCAL · 154G PROTEIN", route:"./foods.html", freq:293.66 },
-  { key:"mizan", code:"03", lbl:"03 Weight", sub:"Balance", ar:"المِيزَان", en:"Al-Mīzān", meta:"SHIFT-INVARIANT · −37.2 KG · 48 WEEKS", route:"./weight.html", freq:369.99 },
-  { key:"warraq", code:"04", lbl:"04 Posts", sub:"Alif Canon", ar:"الوَرَّاق", en:"Al-Warrāq", meta:"CLAUDE CODE · CONTEXT · RATE LIMITING", route:"./posts.html", freq:311.13 },
-  { key:"majlis", code:"05", lbl:"05 Hire", sub:"Mihrab", ar:"المَجْلِس", en:"Al-Majlis", meta:"GO MICROSERVICES · AI AGENTS · MCP SPRINTS", route:"./hire.html", freq:440 },
-  { key:"khizanah", code:"06", lbl:"06 About", sub:"Armillary", ar:"الخِزَانَة", en:"Al-Khizānah", meta:"TECHNICAL · MATH · KALĀM · CAIRO", route:"./about.html", freq:466.16 }
+mountCompass("home", "../10/index.html");
+
+const ROOMS = [
+  { num:"01", name:"OSS", ar:"الأَسْطُرْلَاب", en:"Al-Asṭurlāb · <em>OSS</em>", meta:"3D AL-JAZARĪ GEARWORK · 48-TOOL MCP · SFTPGO 30× LEANER", href:"./oss.html", freq:392 },
+  { num:"02", name:"Foods", ar:"المَائِدَة", en:"Al-Māʾidah · <em>Foods</em>", meta:"GLSL LIQUID-GOLD VESSEL · LIVE /API/DAYS · 1,620 KCAL · 154G P", href:"./foods.html", freq:293.66 },
+  { num:"03", name:"Weight", ar:"المِيزَان", en:"Al-Mīzān · <em>Weight</em>", meta:"3D SCULPTED 48-WEEK CANYON · −37.2 KG SHIFT-INVARIANT", href:"./weight.html", freq:369.99 },
+  { num:"04", name:"Posts", ar:"الوَرَّاق", en:"Al-Warrāq · <em>Posts</em>", meta:"QALAM INK VELLUM SHADER · UNFOLDING MANUSCRIPT SCROLLS", href:"./posts.html", freq:311.13 },
+  { num:"05", name:"Hire", ar:"المَجْلِس", en:"Al-Majlis · <em>Hire</em>", meta:"RAYMARCHED MUQARNAS DOME · 3D AWS VS SFTPGO MONOLITH", href:"./hire.html", freq:440 },
+  { num:"06", name:"About", ar:"الخِزَانَة", en:"Al-Khizānah · <em>About</em>", meta:"3D ARMILLARY STARFIELD · GO · CATEGORY THEORY · KALĀM", href:"./about.html", freq:466.16 }
 ];
 
-const engine = mountArt(document.getElementById("art"), "astrolabe", { transparent: true });
-const bnav = document.getElementById("bnav");
-bnav.innerHTML = PLATES.map((p, i) => `<button class="bn-btn ${i===0?'on':''}" type="button" data-i="${i}">${p.lbl}<span>${p.sub}</span></button>`).join("");
+const astro = mountAstrolabe3D(document.getElementById("gl"), { bg: 0x050507, camZ: 7.4 });
+const rail = document.getElementById("rail");
+rail.innerHTML = ROOMS.map((r, i) => `<button class="rr-btn ${i===0?'on':''}" type="button" data-i="${i}"><span class="rr-n">${r.num}</span><span>${r.name}</span></button>`).join("");
 
 let cur = 0;
-function select(i, sound = false) {
-  cur = (i + PLATES.length) % PLATES.length;
-  const p = PLATES[cur];
-  engine.setKind(p.key);
-  if (sound) playTone(p.freq, 0.26, "triangle", 0.045);
-  bnav.querySelectorAll(".bn-btn").forEach((b, j) => b.classList.toggle("on", j === cur));
-  document.getElementById("ec-num").textContent = p.code;
-  document.getElementById("ap-tag").textContent = `PLATE ${p.code}`;
-  document.getElementById("el-ar").innerHTML = `<bdi dir="rtl">${p.ar}</bdi>`;
-  document.getElementById("el-en").textContent = p.en;
-  document.getElementById("el-meta").textContent = p.meta;
-  document.getElementById("el-go").href = p.route;
-  document.getElementById("el-go").textContent = `Enter ${p.lbl.slice(3)} ↗`;
+function pick(i, sound = false) {
+  cur = (i + ROOMS.length) % ROOMS.length;
+  const r = ROOMS[cur];
+  astro.selectChapter(cur);
+  if (sound) playTone(r.freq, 0.3, "triangle", 0.05);
+  rail.querySelectorAll(".rr-btn").forEach((b, j) => b.classList.toggle("on", j === cur));
+  document.getElementById("k-tag").textContent = `INSTRUMENT ${r.num} · DRAG TO ORBIT 3D ASTROLABE`;
+  document.getElementById("m-ar").innerHTML = `<bdi dir="rtl">${r.ar}</bdi>`;
+  document.getElementById("m-en").innerHTML = r.en;
+  document.getElementById("m-meta").textContent = r.meta;
+  document.getElementById("m-enter").href = r.href;
+  document.getElementById("m-enter").textContent = `Dive Into ${r.name} ↗`;
 }
 
-bnav.querySelectorAll(".bn-btn").forEach(b => b.addEventListener("click", () => select(+b.dataset.i, true)));
-document.getElementById("next-btn").addEventListener("click", () => select(cur + 1, true));
-document.getElementById("ap-box").addEventListener("click", () => { window.location.href = PLATES[cur].route; });
+rail.querySelectorAll(".rr-btn").forEach(b => b.addEventListener("click", () => pick(+b.dataset.i, true)));
+document.getElementById("m-spin").addEventListener("click", () => pick(cur + 1, true));
+document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".mode-btn").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  astro.setMode(b.dataset.mode);
+  playTone(523.25, 0.16, "sine", 0.04);
+}));
 
-let wheelLock = 0;
+let wLock = 0;
 window.addEventListener("wheel", e => {
-  if (window.innerWidth <= 960) return;
-  if (Date.now() - wheelLock < 260) return;
-  wheelLock = Date.now();
-  select(cur + (e.deltaY > 0 ? 1 : -1), false);
+  if (Date.now() - wLock < 260) return;
+  wLock = Date.now();
+  pick(cur + (e.deltaY > 0 ? 1 : -1), false);
 }, { passive: true });
-window.addEventListener("keydown", e => {
-  if (e.key === "ArrowRight") select(cur + 1, true);
-  if (e.key === "ArrowLeft") select(cur - 1, true);
-});
+pick(0, false);
 </script>
 </body>
 </html>

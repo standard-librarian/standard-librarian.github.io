@@ -3,157 +3,178 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>07 · المائدة — Foods & Daily Sustenance | mdht.me</title>
+<title>07 · المائدة — Liquid-Gold Metabolic Vessel | mdht.me</title>
 <link rel="stylesheet" href="./obys.css" />
 <style>
-  .day-tabs { display:flex; gap:10px; overflow-x:auto; padding-bottom:14px; padding-right:28px; margin-bottom:24px; border-bottom:1px solid var(--line); scrollbar-width:none; -webkit-mask-image:linear-gradient(to right,#000 92%,transparent 100%); mask-image:linear-gradient(to right,#000 92%,transparent 100%); }
-  .day-tabs::-webkit-scrollbar { display:none; }
-  .d-tab { flex:0 0 auto; background:none; border:1px solid var(--line); color:var(--muted); padding:8px 13px; font:inherit; font-size:10.5px; cursor:pointer; font-variant-numeric:tabular-nums; }
-  .d-tab.on, .d-tab:hover { border-color:var(--gold); color:var(--gold); }
+  /* FULL-BLEED LIQUID-GOLD METABOLIC TANK HERO (ZERO 2-COL HERO! ZERO 4-KPI BOX STRIP!) */
+  .vessel-stage {
+    position: relative; width: 100%; height: 66svh; min-height: 440px;
+    border-bottom: 1px solid var(--line); overflow: hidden;
+  }
+  .vessel-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .vessel-overlay {
+    position: relative; z-index: 5; height: 100%; max-width: 1320px; margin: 0 auto;
+    padding: 86px 28px 28px; display: flex; flex-direction: column; justify-content: space-between;
+    pointer-events: none;
+  }
+  .vessel-overlay > * { pointer-events: auto; }
+  .v-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+  .v-big {
+    font-family: 'Inter', sans-serif; font-weight: 300; font-size: clamp(54px, 9vw, 120px);
+    line-height: 0.88; letter-spacing: -0.05em; font-variant-numeric: tabular-nums;
+    text-shadow: 0 4px 28px rgba(5,5,7,0.72);
+  }
+  .v-big span { font-size: clamp(18px, 2.2vw, 28px); color: var(--gold); letter-spacing: 0; margin-left: 6px; }
+  .v-meta-col { text-align: right; background: var(--glass); border: 1px solid var(--line); padding: 14px 18px; backdrop-filter: blur(10px); }
+  .v-stat { font-size: 11px; color: var(--ink); letter-spacing: 0.14em; line-height: 1.8; }
+  .v-stat strong { color: var(--jade); }
 
-  .macro-grid { display:grid; grid-template-columns:1.25fr 0.75fr; gap:36px; align-items:start; }
-  .meal-row { display:grid; grid-template-columns:64px 1fr auto; gap:16px; padding:18px 0; border-bottom:1px solid var(--line); align-items:baseline; }
-  .m-time { font-size:11px; color:var(--gold); letter-spacing:0.1em; font-variant-numeric:tabular-nums; }
-  .m-title { font-family:'Cormorant Garamond',Georgia,serif; font-size:24px; line-height:1.15; }
-  .m-note { font-size:11px; color:var(--muted); margin-top:4px; line-height:1.45; }
-  .m-cal { font-size:11.5px; color:var(--ink); text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .m-cal span { display:block; color:var(--jade); font-size:10.5px; margin-top:2px; }
+  /* Bottom Bar Inside Vessel: Interactive "Pour Cairo Meal" Liquid Simulator + Day Picker */
+  .sim-bar {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap;
+  }
+  .sim-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pour-btn {
+    background: var(--glass-strong); border: 1px solid var(--gold); color: var(--ink);
+    padding: 8px 13px; font: inherit; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+  }
+  .pour-btn:hover { background: var(--gold); color: #050507; font-weight: 600; }
 
-  .seq-box { border:1px solid var(--line); padding:22px; background:var(--surface); }
-  .bar-wrap { margin:14px 0; }
-  .bar-head { display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted); margin-bottom:6px; letter-spacing:0.1em; }
-  .bar-track { height:4px; background:rgba(246,240,228,0.14); width:100%; }
-  .bar-fill { height:100%; background:var(--gold); transition:width .5s cubic-bezier(.16,1,.3,1); }
-  .bar-fill.jade { background:var(--jade); }
+  /* LOWER DECK: Horizontal Chronological Feeding-Window Timeline */
+  .deck { max-width: 1320px; margin: 0 auto; padding: 32px 28px 64px; }
+  .day-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 18px; margin-bottom: 24px; border-bottom: 1px solid var(--line-soft); scrollbar-width: none; }
+  .day-strip::-webkit-scrollbar { display: none; }
+  .d-btn { flex: 0 0 auto; background: none; border: 1px solid var(--line-soft); color: var(--muted); padding: 7px 12px; font: inherit; font-size: 10px; cursor: pointer; }
+  .d-btn.on, .d-btn:hover { border-color: var(--gold); color: var(--gold); }
 
-  @media (max-width: 860px) { .macro-grid { grid-template-columns:1fr; } }
+  .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .meal-node {
+    border-top: 2px solid var(--gold); background: rgba(255,255,255,0.025);
+    padding: 18px 18px 20px; cursor: pointer; transition: background .2s, transform .2s;
+  }
+  .meal-node:hover { background: rgba(235, 193, 104, 0.08); transform: translateY(-3px); }
+  .mn-time { font-size: 10.5px; color: var(--gold); letter-spacing: 0.16em; display: flex; justify-content: space-between; }
+  .mn-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 25px; line-height: 1.15; margin-top: 10px; }
+  .mn-note { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+  .mn-bar { height: 3px; background: rgba(255,255,255,0.1); margin-top: 14px; }
+  .mn-fill { height: 100%; background: var(--jade); }
+
+  @media (max-width: 720px) {
+    .vessel-stage { height: auto; min-height: 480px; }
+    .vessel-overlay { padding: 74px 14px 20px; gap: 20px; }
+    .v-meta-col { text-align: left; width: 100%; }
+    .deck { padding: 22px 14px 52px; }
+  }
 </style>
 </head>
 <body>
-<div class="swiss-grid"></div>
-<nav class="ob-nav">
-  <a class="ob-brand" href="./index.html"><span class="ob-brand-ar" lang="ar"><bdi dir="rtl">مقياس</bdi></span><span>07 · MDHT.ME</span></a>
-  <div class="ob-links">
-    <a href="./index.html">Home</a>
-    <a class="on" href="./foods.html">Foods</a>
-    <a href="./weight.html">Weight</a>
-    <a href="./posts.html">Posts</a>
-    <a href="./oss.html">OSS</a>
-    <a href="./hire.html">Hire</a>
-    <a href="./about.html">About</a>
-  </div>
-  <div style="display:flex;gap:8px;align-items:center">
-    <a class="ob-switch" href="../index.html" style="border-color:var(--line);color:var(--muted)">Hub</a>
-    <a class="ob-switch" href="../10/foods.html">⇄ 10</a>
-  </div>
-</nav>
-
-<main class="page-wrap">
-  <header class="ob-hero">
-    <div>
-      <div class="ob-kicker">PLATE 02 · LIVE /API/DAYS TELEMETRY</div>
-      <div class="ob-ar" lang="ar"><bdi dir="rtl">المَائِدَةُ وَالقُوتُ المَوْزُون</bdi></div>
-      <h1 class="ob-h1">Daily <em>Sustenance</em> Ledger</h1>
-      <p class="ob-lead">Live nutrition telemetry logged from Cairo: strict protein floor, zero liquid calories, and a 24-petal generative Shamsa pulsing to today’s macro balance.</p>
-    </div>
-    <div class="ob-art-box"><canvas id="art"></canvas></div>
-  </header>
-
-  <section class="stat-strip">
-    <div class="stat-cell"><div class="st-k">DAY CALORIES</div><div class="st-v gold" id="st-kcal" dir="ltr">1,620</div><div class="st-sub">CAP · 1,700 KCAL</div></div>
-    <div class="stat-cell"><div class="st-k">PROTEIN FLOOR</div><div class="st-v jade" id="st-prot" dir="ltr">154g</div><div class="st-sub">TARGET · 150G+</div></div>
-    <div class="stat-cell"><div class="st-k">HYDRATION</div><div class="st-v" id="st-water" dir="ltr">3.5L</div><div class="st-sub">ZERO LIQUID CAL</div></div>
-    <div class="stat-cell"><div class="st-k">WALK / WINDOW</div><div class="st-v" id="st-walk" dir="ltr">60m</div><div class="st-sub">12:30 – 20:00 EET</div></div>
-  </section>
-
-  <div class="day-tabs" id="day-tabs"></div>
-
-  <section class="macro-grid">
-    <div>
-      <div class="ob-kicker" style="margin-bottom:10px">LOGGED MEALS · CHRONOLOGICAL</div>
-      <div id="meals"></div>
+<section class="vessel-stage">
+  <canvas id="gl"></canvas>
+  <div class="vessel-overlay">
+    <div class="v-top">
+      <div>
+        <div class="kicker">LIVE GLSL LIQUID-GOLD METABOLIC VESSEL · /API/DAYS</div>
+        <div class="ar-disp" style="font-size:clamp(26px,3.6vw,44px);margin-top:6px" lang="ar"><bdi dir="rtl">المَائِدَةُ وَالقُوتُ المَوْزُون</bdi></div>
+        <div class="v-big" id="big-kcal" dir="ltr">1,620<span>/ 1,700 KCAL</span></div>
+      </div>
+      <div class="v-meta-col">
+        <div class="v-stat">PROTEIN: <strong id="v-pro">154g</strong> / 150g</div>
+        <div class="v-stat">WATER: <strong id="v-wat">3.5L</strong> · ZERO LIQUID CAL</div>
+        <div class="v-stat">WALK: <strong id="v-wlk">60m</strong> · 12:30–20:00 EET</div>
+      </div>
     </div>
 
-    <aside class="seq-box">
-      <div class="ob-kicker">MACRO HARMONICS &amp; AUDIO SYNTH</div>
-      <div class="bar-wrap" style="margin-top:18px">
-        <div class="bar-head"><span>CALORIE CAP (1,700)</span><span id="p-cal">95%</span></div>
-        <div class="bar-track"><div class="bar-fill" id="b-cal" style="width:95%"></div></div>
+    <div class="sim-bar">
+      <div class="sim-pills">
+        <button class="pour-btn" data-cal="150" data-pro="13" type="button">+ Pour 2 Eggs (150 kcal)</button>
+        <button class="pour-btn" data-cal="220" data-pro="42" type="button">+ Pour Chicken 150g (42g P)</button>
+        <button class="pour-btn" data-cal="120" data-pro="24" type="button">+ Pour Whey Scoop</button>
+        <button class="pour-btn" id="reset-sim" type="button" style="border-color:var(--line-soft);color:var(--muted)">↺ Reset Live Day</button>
       </div>
-      <div class="bar-wrap">
-        <div class="bar-head"><span>PROTEIN FLOOR (150G)</span><span id="p-pro">100%</span></div>
-        <div class="bar-track"><div class="bar-fill jade" id="b-pro" style="width:100%"></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn solid" id="synth-btn" type="button">▶ Play Hijaz Macros</button>
+        <a class="btn" href="/days/ingest">Gemini Ingest ↗</a>
       </div>
-      <p style="font-family:'Cormorant Garamond',serif;font-size:18.5px;color:var(--muted);line-height:1.5;margin:18px 0">
-        Sonify today’s meal cadence into a Hijaz acoustic sequence — each meal’s calories map to pitch and protein to resonance.
-      </p>
-      <div class="cta-group" style="margin-top:14px">
-        <button class="ob-btn solid cta-primary" id="play-btn" type="button">▶ Play Today’s Macros</button>
-        <a class="ob-btn" href="/days/ingest">Ingest via Gemini ↗</a>
-        <a class="ob-btn" href="/foods">Live /foods ↗</a>
-      </div>
-    </aside>
-  </section>
+    </div>
+  </div>
+</section>
+
+<main class="deck">
+  <div class="day-strip" id="day-strip"></div>
+  <div class="kicker" style="margin-bottom:14px">TAP ANY MEAL TO SEND A PHYSICAL SPLASH INTO THE VESSEL</div>
+  <section class="timeline" id="meals"></section>
 </main>
 
-<footer class="ob-foot">
-  <span>EDITION 07 · OBYS × IBN MUQLA</span>
-  <span>LIVE DATA FROM <a href="/foods">/FOODS</a></span>
-  <a href="./weight.html">Next: 03 Al-Mīzān →</a>
-</footer>
-
 <script type="module">
-import { mountArt } from "../shared/art-engine.js";
+import { mountCompass } from "./compass.js";
+import { mountShader } from "../shared/gl-shaders.js";
 import { loadFoods, playTone } from "../shared/site-data.js";
 
-mountArt(document.getElementById("art"), "maidah", { transparent: true });
+mountCompass("foods", "../10/foods.html");
+
+const vessel = mountShader(document.getElementById("gl"), "liquidVessel", {
+  bg: "#050507", gold: "#ebc168", accent: "#38c9a8", fill: 0.78, protein: 0.95
+});
 
 const data = await loadFoods();
 const days = (data.days || []).slice(0, 7);
-let curIdx = 0;
+let curIdx = 0, extraCal = 0, extraPro = 0;
 
-function renderDay(idx) {
-  curIdx = idx;
-  const d = days[idx] || days[0];
-  if (!d) return;
-  document.querySelectorAll(".d-tab").forEach((b, i) => b.classList.toggle("on", i === idx));
-  const kcal = Math.round(d.total_calories || 0);
-  const prot = Math.round(d.total_protein || 0);
-  document.getElementById("st-kcal").textContent = kcal.toLocaleString();
-  document.getElementById("st-prot").textContent = `${prot}g`;
-  document.getElementById("st-water").textContent = d.water_liters ? `${d.water_liters}L` : "3.5L";
-  document.getElementById("st-walk").textContent = d.walk_minutes ? `${d.walk_minutes}m` : "60m";
-
-  const calPct = Math.min(100, Math.round((kcal / 1700) * 100));
-  const proPct = Math.min(100, Math.round((prot / 150) * 100));
-  document.getElementById("p-cal").textContent = `${calPct}%`;
-  document.getElementById("b-cal").style.width = `${calPct}%`;
-  document.getElementById("p-pro").textContent = `${proPct}%`;
-  document.getElementById("b-pro").style.width = `${proPct}%`;
-
-  const items = d.items || [];
-  document.getElementById("meals").innerHTML = items.length ? items.map(it => `
-    <div class="meal-row">
-      <div class="m-time">${it.time || "—"}</div>
-      <div>
-        <div class="m-title">${it.title}</div>
-        ${it.note ? `<div class="m-note">${it.note}</div>` : ""}
-      </div>
-      <div class="m-cal" dir="ltr">${Math.round(it.calories || 0).toLocaleString()} kcal<span>${it.protein_g || 0}g P</span></div>
-    </div>`).join("") : `<p style="color:var(--muted);padding:24px 0">No meals logged for this date yet.</p>`;
+function updateVessel(kcal, prot) {
+  const totCal = kcal + extraCal;
+  const totPro = prot + extraPro;
+  document.getElementById("big-kcal").innerHTML = `${totCal.toLocaleString()}<span>/ 1,700 KCAL</span>`;
+  document.getElementById("v-pro").textContent = `${totPro}g`;
+  vessel.setUniform("fill", Math.min(0.95, Math.max(0.14, (totCal / 1700) * 0.92)));
+  vessel.setUniform("protein", Math.min(1.0, totPro / 150));
+  vessel.pulseWave(0.9);
 }
 
-document.getElementById("day-tabs").innerHTML = days.map((d, i) => `
-  <button class="d-tab ${i===0?'on':''}" type="button" data-i="${i}">${d.date} · ${Math.round(d.total_calories || 0).toLocaleString()} kcal</button>`).join("");
-document.querySelectorAll(".d-tab").forEach(b => b.addEventListener("click", () => renderDay(+b.dataset.i)));
+function renderDay(idx) {
+  curIdx = idx; extraCal = 0; extraPro = 0;
+  const d = days[idx] || days[0]; if (!d) return;
+  document.querySelectorAll(".d-btn").forEach((b, i) => b.classList.toggle("on", i === idx));
+  const kcal = Math.round(d.total_calories || 0), prot = Math.round(d.total_protein || 0);
+  document.getElementById("v-wat").textContent = d.water_liters ? `${d.water_liters}L` : "3.5L";
+  document.getElementById("v-wlk").textContent = d.walk_minutes ? `${d.walk_minutes}m` : "60m";
+  updateVessel(kcal, prot);
+
+  const items = d.items || [];
+  document.getElementById("meals").innerHTML = items.map((it, i) => `
+    <article class="meal-node" data-cal="${it.calories||0}" data-i="${i}">
+      <div class="mn-time"><span>${it.time || "—"}</span><span style="color:var(--jade)">${it.protein_g || 0}g P</span></div>
+      <h2 class="mn-title">${it.title}</h2>
+      ${it.note ? `<p class="mn-note">${it.note}</p>` : ""}
+      <div style="font-size:11px;color:var(--gold);margin-top:10px" dir="ltr">${Math.round(it.calories||0).toLocaleString()} kcal</div>
+      <div class="mn-bar"><div class="mn-fill" style="width:${Math.min(100, Math.round(((it.protein_g||0)/60)*100))}%"></div></div>
+    </article>`).join("");
+
+  document.querySelectorAll(".meal-node").forEach(el => el.addEventListener("click", () => {
+    const c = +el.dataset.cal;
+    vessel.pulseWave(1.1);
+    playTone(260 + Math.min(420, c * 0.55), 0.32, "triangle", 0.06);
+  }));
+}
+
+document.getElementById("day-strip").innerHTML = days.map((d, i) =>
+  `<button class="d-btn ${i===0?'on':''}" type="button" data-i="${i}">${d.date} · ${Math.round(d.total_calories||0).toLocaleString()} kcal</button>`).join("");
+document.querySelectorAll(".d-btn").forEach(b => b.addEventListener("click", () => renderDay(+b.dataset.i)));
 renderDay(0);
 
-document.getElementById("play-btn").addEventListener("click", () => {
+document.querySelectorAll(".pour-btn[data-cal]").forEach(b => b.addEventListener("click", () => {
+  extraCal += +b.dataset.cal; extraPro += +b.dataset.pro;
+  const d = days[curIdx] || days[0];
+  updateVessel(Math.round(d.total_calories || 0), Math.round(d.total_protein || 0));
+  playTone(392, 0.25, "sine", 0.06);
+}));
+document.getElementById("reset-sim").addEventListener("click", () => renderDay(curIdx));
+document.getElementById("synth-btn").addEventListener("click", () => {
   const items = (days[curIdx] && days[curIdx].items) || [];
-  const scale = [293.66, 311.13, 369.99, 392.00, 440.00, 466.16, 587.33];
-  items.forEach((it, i) => {
-    setTimeout(() => playTone(scale[Math.min(scale.length - 1, Math.floor((it.calories || 100) / 140))], 0.34, "triangle", 0.06), i * 240);
-  });
+  const sc = [293.66, 311.13, 369.99, 392, 440, 466.16, 587.33];
+  items.forEach((it, i) => setTimeout(() => {
+    vessel.pulseWave(0.95);
+    playTone(sc[Math.min(sc.length - 1, Math.floor((it.calories || 100) / 140))], 0.34, "triangle", 0.06);
+  }, i * 260));
 });
 </script>
 </body>

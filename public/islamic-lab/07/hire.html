@@ -3,104 +3,132 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>07 · المجلس — Advisory & Systems Consulting | mdht.me</title>
+<title>07 · المجلس — Muqarnas Dome & 3D Scope Configurator | mdht.me</title>
 <link rel="stylesheet" href="./obys.css" />
 <style>
-  .offer-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); border-top:1px solid var(--line); }
-  .offer { padding:32px 26px; border-bottom:1px solid var(--line); border-right:1px solid var(--line); display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
-  .offer:nth-child(2n) { border-right:none; }
-  .of-price { font-size:11px; color:var(--jade); letter-spacing:0.12em; text-transform:uppercase; }
-  .of-list { list-style:none; display:flex; flex-direction:column; gap:7px; font-size:11.5px; color:var(--muted); line-height:1.5; }
-  .of-list li::before { content:"— "; color:var(--gold); }
-  .of-proof { font-size:10.5px; color:var(--gold); border-top:1px solid var(--line); padding-top:12px; letter-spacing:0.06em; }
+  /* FULL-BLEED RAYMARCHED 3D MUQARNAS CAUSTICS VAULT BEHIND INTERACTIVE SCOPE + 3D MONOLITHS */
+  .dome-bg { position: fixed; inset: 0; z-index: 0; opacity: 0.9; }
+  .dome-bg canvas { width: 100%; height: 100%; display: block; }
 
-  .calc-box { margin-top:36px; border:1px solid var(--gold); padding:26px; background:var(--surface); }
-  .calc-row { display:grid; grid-template-columns:1fr auto auto; gap:24px; align-items:center; margin-top:16px; }
-  input[type="range"] { width:100%; accent-color:#ebc168; cursor:pointer; }
+  .majlis-wrap {
+    position: relative; z-index: 5; max-width: 1260px; margin: 0 auto; padding: 92px 28px 64px;
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: start;
+  }
+  .glass-panel {
+    background: rgba(6, 6, 9, 0.82); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--line); padding: 28px;
+  }
 
-  @media (max-width: 860px) {
-    .offer-grid { grid-template-columns:1fr; }
-    .offer { border-right:none; padding:26px 0; }
-    .calc-row { grid-template-columns:1fr; gap:12px; }
+  .scope-list { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .scope-chip {
+    border: 1px solid var(--line-soft); background: rgba(255,255,255,0.02);
+    padding: 15px 16px; cursor: pointer; text-align: left; color: var(--ink); font: inherit;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px; transition: all .2s;
+  }
+  .scope-chip:hover, .scope-chip.on { border-color: var(--gold); background: rgba(235,193,104,0.11); }
+  .sc-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 500; display: block; }
+  .sc-ar { font-family: 'Amiri', serif; font-size: 18px; color: var(--gold); display: block; }
+  .sc-price { font-size: 10px; color: var(--jade); white-space: nowrap; }
+
+  .monolith-box { width: 100%; height: 250px; border: 1px solid var(--line-soft); margin: 16px 0; position: relative; overflow: hidden; }
+  .monolith-box canvas { width: 100%; height: 100%; display: block; }
+  .mono-labels {
+    position: absolute; bottom: 10px; left: 14px; right: 14px; display: flex; justify-content: space-between;
+    font-size: 10px; letter-spacing: 0.14em; pointer-events: none;
+  }
+  input[type="range"] { width: 100%; accent-color: #ebc168; cursor: pointer; margin: 10px 0; }
+
+  .dispatch-box { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line-soft); display: flex; flex-direction: column; gap: 10px; }
+  .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cta-row .full { grid-column: 1 / -1; }
+
+  @media (max-width: 920px) {
+    .majlis-wrap { grid-template-columns: 1fr; padding: 76px 14px 48px; }
+    .glass-panel { padding: 20px; }
   }
 </style>
 </head>
 <body>
-<div class="swiss-grid"></div>
-<nav class="ob-nav">
-  <a class="ob-brand" href="./index.html"><span class="ob-brand-ar" lang="ar"><bdi dir="rtl">مقياس</bdi></span><span>07 · MDHT.ME</span></a>
-  <div class="ob-links">
-    <a href="./index.html">Home</a>
-    <a href="./foods.html">Foods</a>
-    <a href="./weight.html">Weight</a>
-    <a href="./posts.html">Posts</a>
-    <a href="./oss.html">OSS</a>
-    <a class="on" href="./hire.html">Hire</a>
-    <a href="./about.html">About</a>
-  </div>
-  <div style="display:flex;gap:8px;align-items:center">
-    <a class="ob-switch" href="../index.html" style="border-color:var(--line);color:var(--muted)">Hub</a>
-    <a class="ob-switch" href="../10/hire.html">⇄ 10</a>
-  </div>
-</nav>
+<div class="dome-bg"><canvas id="dome"></canvas></div>
 
-<main class="page-wrap">
-  <header class="ob-hero">
-    <div>
-      <div class="ob-kicker">PLATE 05 · AVAILABLE FOR SPRINTS &amp; RETAINERS · CAIRO GMT+2</div>
-      <div class="ob-ar" lang="ar"><bdi dir="rtl">المَجْلِسُ وَالاسْتِشَارَةُ الهَنْدَسِيَّة</bdi></div>
-      <h1 class="ob-h1">Production Go, AI &amp; <em>MCP</em></h1>
-      <p class="ob-lead">Senior backend &amp; AI systems engineer (ex-4Sale International, ex-Opream). Deterministic microservices, custom MCP servers, and self-hosted infra shipped without bloat.</p>
-      <div class="cta-group">
-        <a class="ob-btn solid cta-primary" href="mailto:mdht.muhd@gmail.com?subject=Consulting%20Inquiry">mdht.muhd@gmail.com ↗</a>
-        <a class="ob-btn" href="https://wa.me/201032123841?text=Hi%20Medhat%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp ↗</a>
-        <a class="ob-btn" href="/resume">Resume ↗</a>
-      </div>
-    </div>
-    <div class="ob-art-box"><canvas id="art"></canvas></div>
-  </header>
+<main class="majlis-wrap">
+  <section class="glass-panel">
+    <div class="kicker">RAYMARCHED MUQARNAS CAUSTICS · CAIRO GMT+2 · AVAILABLE NOW</div>
+    <div class="ar-disp" style="font-size:clamp(28px,3.8vw,48px);margin-top:8px" lang="ar"><bdi dir="rtl">المَجْلِسُ وَصِيَاغَةُ العَقْد</bdi></div>
+    <h1 class="en-disp" style="font-size:clamp(32px,4.4vw,58px);margin-top:2px">Configure Your <em>Sprint</em></h1>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--muted);line-height:1.48;margin-top:10px">
+      Toggle the exact systems engagements you need (ex-4Sale International, ex-Opream). Watch your brief assemble live below.
+    </p>
 
-  <section class="offer-grid" id="offers"></section>
-
-  <section class="calc-box">
-    <div class="ob-kicker">INTERACTIVE PROOF · AWS TRANSFER FAMILY VS SFTPGO-MANAGER</div>
-    <div class="calc-row">
-      <div>
-        <div style="font-size:11px;color:var(--muted);margin-bottom:8px">MONTHLY TRANSFER VOLUME: <strong id="gb-lbl" style="color:var(--gold)">5,000 GB / mo</strong></div>
-        <input type="range" id="gb-rng" min="500" max="25000" step="500" value="5000" />
-      </div>
-      <div><div class="st-k">AWS TRANSFER</div><div class="st-v" id="aws-v" style="color:var(--crimson)">$1,719/mo</div></div>
-      <div><div class="st-k">SFTPGO SELF-HOSTED</div><div class="st-v jade" id="sftp-v">$45/mo</div></div>
-    </div>
+    <div class="scope-list" id="scopes"></div>
   </section>
+
+  <aside class="glass-panel">
+    <div class="kicker">3D LIVE PROOF · AWS TRANSFER VS SFTPGO MONOLITHS</div>
+    <div class="monolith-box">
+      <canvas id="monoliths"></canvas>
+      <div class="mono-labels">
+        <span style="color:var(--crimson)">AWS: <strong id="aws-v">$1,719/mo</strong></span>
+        <span style="color:var(--jade)">SFTPGO: <strong id="sftp-v">$45/mo (38×)</strong></span>
+      </div>
+    </div>
+    <div style="font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between">
+      <span>MONTHLY TRANSFER VOLUME</span>
+      <strong id="gb-lbl" style="color:var(--gold)">5,000 GB / mo</strong>
+    </div>
+    <input type="range" id="gb-rng" min="500" max="25000" step="500" value="5000" />
+
+    <div class="dispatch-box">
+      <div class="kicker">SELECTED ENGAGEMENT BRIEF</div>
+      <div id="brief-txt" style="font-family:'Cormorant Garamond',serif;font-size:18.5px;color:var(--ink);line-height:1.45"></div>
+      <div class="cta-row">
+        <a class="btn solid full" id="mail-go" href="mailto:mdht.muhd@gmail.com">Dispatch Brief via Email ↗</a>
+        <a class="btn" id="wa-go" href="https://wa.me/201032123841" target="_blank" rel="noopener">WhatsApp ↗</a>
+        <a class="btn" href="/resume">Resume ↗</a>
+      </div>
+    </div>
+  </aside>
 </main>
 
-<footer class="ob-foot">
-  <span>EDITION 07 · OBYS × IBN MUQLA</span>
-  <span>CAIRO GMT+2 · EU / GCC / US EAST OVERLAP</span>
-  <a href="./about.html">Next: 07 Al-Khizānah →</a>
-</footer>
-
 <script type="module">
-import { mountArt } from "../shared/art-engine.js";
-import { HIRE_OFFERS } from "../shared/site-data.js";
+import { mountCompass } from "./compass.js";
+import { mountShader } from "../shared/gl-shaders.js";
+import { mountCostMonolith3D } from "../shared/three-worlds.js";
+import { HIRE_OFFERS, playTone } from "../shared/site-data.js";
 
-mountArt(document.getElementById("art"), "majlis", { transparent: true });
+mountCompass("hire", "../10/hire.html");
+mountShader(document.getElementById("dome"), "muqarnasCaustics", { bg: "#050507", gold: "#ebc168", accent: "#38c9a8" });
+const mono = mountCostMonolith3D(document.getElementById("monoliths"));
 
-document.getElementById("offers").innerHTML = HIRE_OFFERS.map(o => `
-  <article class="offer">
+const selected = new Set([0]);
+const scEl = document.getElementById("scopes");
+scEl.innerHTML = HIRE_OFFERS.map((o, i) => `
+  <button class="scope-chip ${i===0?'on':''}" type="button" data-i="${i}">
     <div>
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
-        <span class="ed-num">${o.num}</span>
-        <span class="of-price">${o.price}</span>
-      </div>
-      <span class="ed-title-ar" lang="ar" style="margin-top:16px"><bdi dir="rtl">${o.ar}</bdi></span>
-      <h2 class="ed-title-en" style="margin-top:4px">${o.name}</h2>
-      <p class="ed-desc" style="margin-top:10px">${o.summary}</p>
-      <ul class="of-list" style="margin-top:14px">${o.deliverables.map(d => `<li>${d}</li>`).join("")}</ul>
+      <span class="sc-ar" lang="ar"><bdi dir="rtl">${o.ar}</bdi></span>
+      <span class="sc-title">${o.name}</span>
+      <div style="font-size:10px;color:var(--muted);margin-top:4px">${o.proof}</div>
     </div>
-    <div class="of-proof">PROOF · ${o.proof}</div>
-  </article>`).join("");
+    <span class="sc-price">${o.price.split("·")[0]}</span>
+  </button>`).join("");
+
+function syncBrief() {
+  const picks = [...selected].map(i => HIRE_OFFERS[i]);
+  const names = picks.length ? picks.map(p => p.name).join(" + ") : "3-Day Architecture Audit";
+  document.getElementById("brief-txt").textContent = `Scope: ${names}. Cairo GMT+2 overlap with EU, GCC & US East.`;
+  const msg = encodeURIComponent(`Hi Medhat — I'd like to discuss: ${names}.`);
+  document.getElementById("mail-go").href = `mailto:mdht.muhd@gmail.com?subject=${encodeURIComponent("Sprint Inquiry: " + names)}&body=${msg}`;
+  document.getElementById("wa-go").href = `https://wa.me/201032123841?text=${msg}`;
+}
+
+scEl.querySelectorAll(".scope-chip").forEach(b => b.addEventListener("click", () => {
+  const i = +b.dataset.i;
+  if (selected.has(i) && selected.size > 1) selected.delete(i); else selected.add(i);
+  b.classList.toggle("on", selected.has(i));
+  playTone(360 + i * 50, 0.2, "triangle", 0.045);
+  syncBrief();
+}));
+syncBrief();
 
 const rng = document.getElementById("gb-rng");
 function calc() {
@@ -109,7 +137,8 @@ function calc() {
   const sftp = Math.round(25 + Math.ceil(gb / 5000) * 20);
   document.getElementById("gb-lbl").textContent = `${gb.toLocaleString()} GB / mo`;
   document.getElementById("aws-v").textContent = `$${aws.toLocaleString()}/mo`;
-  document.getElementById("sftp-v").textContent = `$${sftp}/mo (${Math.round(aws/sftp)}× cheaper)`;
+  document.getElementById("sftp-v").textContent = `$${sftp}/mo (${Math.round(aws/sftp)}×)`;
+  mono.setRatio(aws, sftp);
 }
 rng.addEventListener("input", calc); calc();
 </script>

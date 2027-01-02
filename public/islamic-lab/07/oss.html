@@ -3,77 +3,126 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>07 · الأسطرلاب — Open-Source Machines & MCP | mdht.me</title>
+<title>07 · الأسطرلاب — 3D Al-Jazarī Automata & Exploded Inspector | mdht.me</title>
 <link rel="stylesheet" href="./obys.css" />
+<style>
+  /* ASYMMETRIC 58/42 SPLIT: LIVE 3D INTERLOCKING GEARWORK ON LEFT, EXPLODED BLUEPRINT ON RIGHT */
+  .oss-shell {
+    min-height: 100svh; display: grid; grid-template-columns: 1.25fr 0.95fr;
+  }
+  .gear-stage {
+    position: sticky; top: 0; height: 100svh; border-right: 1px solid var(--line);
+    overflow: hidden; cursor: grab;
+  }
+  .gear-stage canvas { width: 100%; height: 100%; display: block; }
+  .gear-caption {
+    position: absolute; left: 24px; bottom: 24px; right: 24px; z-index: 10; pointer-events: none;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+  }
+
+  .inspector {
+    padding: 88px 28px 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+    background: #07070a;
+  }
+  .mod-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+  .m-tab {
+    background: none; border: 1px solid var(--line-soft); color: var(--muted);
+    padding: 10px 8px; font: inherit; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; text-align: left; transition: all .2s;
+  }
+  .m-tab span { display: block; color: var(--gold); font-size: 10px; margin-bottom: 3px; }
+  .m-tab.on, .m-tab:hover { border-color: var(--gold); background: rgba(235,193,104,0.09); color: var(--ink); }
+
+  .blueprint {
+    border: 1px solid var(--line); padding: 24px; background: rgba(255,255,255,0.02);
+  }
+  .bp-ar { font-size: 28px; margin-top: 8px; }
+  .bp-name { font-size: clamp(30px, 3.6vw, 46px); margin-top: 2px; }
+  .bp-metric {
+    display: inline-block; margin-top: 12px; border: 1px solid var(--jade); color: var(--jade);
+    padding: 4px 10px; font-size: 10px; letter-spacing: 0.14em;
+  }
+  .bp-desc { font-family: 'Cormorant Garamond', serif; font-size: 21px; color: var(--muted); line-height: 1.5; margin-top: 14px; }
+  .bp-stack { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-soft); font-size: 10.5px; color: var(--dim); letter-spacing: 0.14em; }
+
+  @media (max-width: 960px) {
+    .oss-shell { grid-template-columns: 1fr; }
+    .gear-stage { position: relative; height: 48svh; min-height: 320px; border-right: none; border-bottom: 1px solid var(--line); }
+    .inspector { padding: 24px 16px 48px; }
+    .mod-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
 </head>
 <body>
-<div class="swiss-grid"></div>
-<nav class="ob-nav">
-  <a class="ob-brand" href="./index.html"><span class="ob-brand-ar" lang="ar"><bdi dir="rtl">مقياس</bdi></span><span>07 · MDHT.ME</span></a>
-  <div class="ob-links">
-    <a href="./index.html">Home</a>
-    <a href="./foods.html">Foods</a>
-    <a href="./weight.html">Weight</a>
-    <a href="./posts.html">Posts</a>
-    <a class="on" href="./oss.html">OSS</a>
-    <a href="./hire.html">Hire</a>
-    <a href="./about.html">About</a>
-  </div>
-  <div style="display:flex;gap:8px;align-items:center">
-    <a class="ob-switch" href="../index.html" style="border-color:var(--line);color:var(--muted)">Hub</a>
-    <a class="ob-switch" href="../10/oss.html">⇄ 10</a>
-  </div>
-</nav>
-
-<main class="page-wrap">
-  <header class="ob-hero">
-    <div>
-      <div class="ob-kicker">PLATE 01 · AL-ASṬURLĀB · OPEN-SOURCE AUTOMATA</div>
-      <div class="ob-ar" lang="ar"><bdi dir="rtl">الأَسْطُرْلَابُ وَصِنَاعَةُ الحِيَل</bdi></div>
-      <h1 class="ob-h1">Open-Source <em>Machines</em></h1>
-      <p class="ob-lead">Deterministic Go binaries, custom OAuth 2.0 PKCE MCP servers, and self-hosted infrastructure built to erase cloud sprawl and brittle glue code.</p>
+<div class="oss-shell">
+  <section class="gear-stage">
+    <canvas id="gl"></canvas>
+    <div class="gear-caption">
+      <div>
+        <div class="kicker">AL-JAZARĪ 3D AUTOMATA · DRAG TO ORBIT</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:4px">SELECT ANY MODULE TO BOOST ITS 3D ROTOR TORQUE</div>
+      </div>
+      <span style="font-size:10px;color:var(--gold)" id="g-idx">GEAR 01 / 06</span>
     </div>
-    <div class="ob-art-box"><canvas id="art"></canvas></div>
-  </header>
-
-  <section class="stat-strip">
-    <div class="stat-cell"><div class="st-k">CLOUD REDUCTION</div><div class="st-v gold">30×</div><div class="st-sub">AWS TRANSFER → SFTPGO</div></div>
-    <div class="stat-cell"><div class="st-k">MCP TOOLING</div><div class="st-v jade">48 Tools</div><div class="st-sub">O16G ACROSS 8 IDES</div></div>
-    <div class="stat-cell"><div class="st-k">AGENT ENGINE</div><div class="st-v">10 States</div><div class="st-sub">DETERMINISTIC GO FSM</div></div>
-    <div class="stat-cell"><div class="st-k">GITHUB HANDLE</div><div class="st-v" style="font-size:24px;padding-top:10px">standard-librarian</div><div class="st-sub">OPEN REPOSITORIES</div></div>
   </section>
 
-  <section id="oss-list"></section>
+  <aside class="inspector">
+    <div>
+      <div class="kicker">EXPLODED SYSTEM BLUEPRINT · GITHUB.COM/STANDARD-LIBRARIAN</div>
+      <div class="mod-tabs" id="tabs"></div>
+    </div>
 
-  <div class="cta-group" style="margin-top:36px">
-    <a class="ob-btn solid cta-primary" href="https://github.com/standard-librarian" target="_blank" rel="noopener">GitHub Profile ↗</a>
-    <a class="ob-btn" href="/oss">Live PR &amp; Repo Feed ↗</a>
-  </div>
-</main>
+    <div class="blueprint" id="bp">
+      <div class="kicker" id="bp-num">ASSEMBLY 01</div>
+      <div class="ar-disp bp-ar" id="bp-ar" lang="ar"></div>
+      <h1 class="en-disp bp-name" id="bp-name"></h1>
+      <div class="bp-metric" id="bp-metric"></div>
+      <p class="bp-desc" id="bp-desc"></p>
+      <div class="bp-stack" id="bp-stack"></div>
+      <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn solid" id="bp-link" href="#" target="_blank" rel="noopener">Inspect Repository ↗</a>
+        <a class="btn" href="/oss">Live PR Feed ↗</a>
+      </div>
+    </div>
 
-<footer class="ob-foot">
-  <span>EDITION 07 · OBYS × IBN MUQLA</span>
-  <span>LIVE STEREOGRAPHIC ASTROLABE ENGINE</span>
-  <a href="./hire.html">Next: 06 Al-Majlis (Hire) →</a>
-</footer>
+    <div style="font-size:10px;color:var(--dim);letter-spacing:0.14em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <span>30× CLOUD REDUCTION · 48 MCP TOOLS · 10-STATE GO FSM</span>
+      <a href="./hire.html" style="color:var(--gold);text-decoration:none">Next: 05 Al-Majlis →</a>
+    </div>
+  </aside>
+</div>
 
 <script type="module">
-import { mountArt } from "../shared/art-engine.js";
-import { OSS_REPOS } from "../shared/site-data.js";
+import { mountCompass } from "./compass.js";
+import { mountAutomata3D } from "../shared/three-worlds.js";
+import { OSS_REPOS, playTone } from "../shared/site-data.js";
 
-mountArt(document.getElementById("art"), "astrolabe", { transparent: true });
+mountCompass("oss", "../10/oss.html");
+const auto = mountAutomata3D(document.getElementById("gl"), OSS_REPOS.length);
 
-document.getElementById("oss-list").innerHTML = OSS_REPOS.map(r => `
-  <a class="ed-row" href="${r.href}" ${r.href.startsWith("http")?'target="_blank" rel="noopener"':''}>
-    <span class="ed-num">${r.num}</span>
-    <div>
-      <span class="ed-title-ar" lang="ar"><bdi dir="rtl">${r.ar}</bdi></span>
-      <span class="ed-title-en">${r.name}</span>
-      <div style="font-size:10.5px;color:var(--dim);margin-top:5px">${r.lang}</div>
-    </div>
-    <p class="ed-desc">${r.desc}</p>
-    <span class="ed-meta">${r.metric} ↗</span>
-  </a>`).join("");
+const tabs = document.getElementById("tabs");
+tabs.innerHTML = OSS_REPOS.map((r, i) =>
+  `<button class="m-tab ${i===0?'on':''}" type="button" data-i="${i}"><span>${r.num}</span>${r.name}</button>`).join("");
+
+function select(i, sound = false) {
+  const r = OSS_REPOS[i];
+  auto.focus(i);
+  if (sound) playTone(320 + i * 48, 0.22, "triangle", 0.05);
+  tabs.querySelectorAll(".m-tab").forEach((b, j) => b.classList.toggle("on", j === i));
+  document.getElementById("g-idx").textContent = `GEAR ${r.num} / 06`;
+  document.getElementById("bp-num").textContent = `ASSEMBLY ${r.num} · DETERMINISTIC MODULE`;
+  document.getElementById("bp-ar").innerHTML = `<bdi dir="rtl">${r.ar}</bdi>`;
+  document.getElementById("bp-name").textContent = r.name;
+  document.getElementById("bp-metric").textContent = r.metric;
+  document.getElementById("bp-desc").textContent = r.desc;
+  document.getElementById("bp-stack").textContent = `ARCHITECTURE · ${r.lang}`;
+  const lnk = document.getElementById("bp-link");
+  lnk.href = r.href;
+  lnk.textContent = r.href.startsWith("http") ? "Open on GitHub ↗" : "View Architecture ↗";
+}
+
+tabs.querySelectorAll(".m-tab").forEach(b => b.addEventListener("click", () => select(+b.dataset.i, true)));
+select(0, false);
 </script>
 </body>
 </html>

@@ -3,126 +3,266 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>10 · المائدة — Foods & Daily Sustenance | mdht.me</title>
+<title>10 · المائدة — Thermal Cairo Receipt & Physics Gravity Jar | mdht.me</title>
 <link rel="stylesheet" href="./lando.css" />
 <style>
-  :root { --bg:#7a1f17; --ink:#fbf6eb; --muted:#f5cfc5; --accent:#fbd97b; --accent-ink:#2a0a06; }
-  .day-tabs { display:flex; gap:10px; overflow-x:auto; padding-bottom:14px; padding-right:28px; margin-bottom:24px; border-bottom:1px solid var(--line); scrollbar-width:none; -webkit-mask-image:linear-gradient(to right,#000 92%,transparent 100%); mask-image:linear-gradient(to right,#000 92%,transparent 100%); }
-  .day-tabs::-webkit-scrollbar { display:none; }
-  .d-tab { flex:0 0 auto; background:none; border:1px solid var(--line); color:var(--muted); padding:8px 13px; font:inherit; font-size:10.5px; cursor:pointer; font-variant-numeric:tabular-nums; }
-  .d-tab.on, .d-tab:hover { border-color:var(--accent); color:var(--accent); }
-  .grid-2 { display:grid; grid-template-columns:1.25fr 0.75fr; gap:36px; align-items:start; }
-  .meal-row { display:grid; grid-template-columns:64px 1fr auto; gap:16px; padding:18px 0; border-bottom:1px solid var(--line); align-items:baseline; }
-  .panel { border:1px solid var(--accent); padding:24px; background:var(--surface); }
-  .bar-track { height:5px; background:rgba(255,255,255,0.16); margin:6px 0 16px; }
-  .bar-fill { height:100%; background:var(--accent); transition:width .4s ease; }
-  @media (max-width: 860px) { .grid-2 { grid-template-columns:1fr; } }
+  :root { --bg: #c42318; --ink: #fdf6ea; --muted: #ffd8cc; --accent: #ffe066; --accent-ink: #290704; --line: rgba(255,224,102,0.32); }
+
+  /* SPLIT BRUTALIST STUDIO: REAL SERRATED THERMAL RECEIPT ON LEFT + RIGID-BODY GRAVITY PHYSICS JAR ON RIGHT! */
+  .kitchen-grid {
+    min-height: 100svh; max-width: 1340px; margin: 0 auto;
+    padding: 28px 28px 96px;
+    display: grid; grid-template-columns: 440px 1fr; gap: 32px; align-items: start;
+  }
+
+  /* Physical Serrated Thermal Butcher/Kitchen Receipt */
+  .receipt-col { display: flex; flex-direction: column; gap: 14px; }
+  .day-pills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .day-pills::-webkit-scrollbar { display: none; }
+  .dp { flex: 0 0 auto; background: rgba(0,0,0,0.28); border: 1.5px solid var(--line); color: var(--ink); padding: 6px 10px; font: inherit; font-size: 9.5px; font-weight: 700; cursor: pointer; }
+  .dp.on, .dp:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+  .receipt {
+    background: #f8f2e4; color: #16120e; padding: 26px 24px 32px;
+    box-shadow: 0 22px 50px rgba(0,0,0,0.42);
+    position: relative;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), 96% 100%, 92% calc(100% - 10px), 88% 100%, 84% calc(100% - 10px), 80% 100%, 76% calc(100% - 10px), 72% 100%, 68% calc(100% - 10px), 64% 100%, 60% calc(100% - 10px), 56% 100%, 52% calc(100% - 10px), 48% 100%, 44% calc(100% - 10px), 40% 100%, 36% calc(100% - 10px), 32% 100%, 28% calc(100% - 10px), 24% 100%, 20% calc(100% - 10px), 16% 100%, 12% calc(100% - 10px), 8% 100%, 4% calc(100% - 10px), 0 100%);
+  }
+  .rc-head { text-align: center; border-bottom: 2px dashed #16120e; padding-bottom: 14px; margin-bottom: 14px; }
+  .rc-ar { font-family: 'Amiri', serif; font-size: 28px; font-weight: 700; color: #b82218; }
+  .rc-sub { font-size: 10px; letter-spacing: 0.16em; margin-top: 2px; }
+  .rc-line { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px dotted rgba(22,18,14,0.28); font-size: 11.5px; }
+  .rc-line strong { font-weight: 700; display: block; font-size: 12px; }
+  .rc-totals { margin-top: 14px; padding-top: 12px; border-top: 2px dashed #16120e; display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; }
+  .barcode {
+    height: 36px; margin-top: 16px;
+    background: repeating-linear-gradient(90deg, #16120e 0 3px, transparent 3px 5px, #16120e 5px 6px, transparent 6px 9px, #16120e 9px 13px, transparent 13px 16px);
+  }
+
+  /* RIGHT SIDE: Interactive 2D Gravity Physics Jar where Meals Drop & Bounce! */
+  .jar-panel {
+    display: flex; flex-direction: column; gap: 14px; height: 100%;
+  }
+  .jar-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+  .jar-stage {
+    width: 100%; height: 540px; background: #140808;
+    border: 3px solid var(--accent); position: relative; overflow: hidden; cursor: grab;
+  }
+  .jar-stage:active { cursor: grabbing; }
+  .jar-stage canvas { width: 100%; height: 100%; display: block; }
+  .jar-cap {
+    position: absolute; top: 14%; left: 0; right: 0; border-top: 2px dashed rgba(255,224,102,0.55);
+    padding: 4px 12px; font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 0.14em; pointer-events: none;
+  }
+
+  @media (max-width: 960px) {
+    .kitchen-grid { grid-template-columns: 1fr; padding: 18px 14px 86px; }
+    .jar-stage { height: 390px; }
+  }
 </style>
 </head>
 <body>
-<nav class="ln-nav">
-  <a class="ln-brand" href="./index.html"><span class="ln-brand-ar" lang="ar"><bdi dir="rtl">المناظرة</bdi></span><span>10 · MDHT.ME</span></a>
-  <div class="ln-links">
-    <a href="./index.html">Home</a>
-    <a class="on" href="./foods.html">Foods</a>
-    <a href="./weight.html">Weight</a>
-    <a href="./posts.html">Posts</a>
-    <a href="./oss.html">OSS</a>
-    <a href="./hire.html">Hire</a>
-    <a href="./about.html">About</a>
-  </div>
-  <div style="display:flex;gap:8px;align-items:center">
-    <a class="ln-switch" href="../index.html" style="background:none;border:1px solid var(--line);color:var(--muted)">Hub</a>
-    <a class="ln-switch" href="../07/foods.html">⇄ 07</a>
-  </div>
-</nav>
-
-<main class="ln-wrap">
-  <header class="ln-hero">
-    <div>
-      <div class="ln-tags"><span class="ln-kicker">CHAPTER 03 · LIVE /API/DAYS</span><span class="ln-badge">1,700 KCAL CAP</span></div>
-      <div class="ln-ar" lang="ar"><bdi dir="rtl">قُوتٌ مَوْزُونٌ يُصَفِّي الذِّهْن</bdi></div>
-      <h1 class="ln-h1">Al-Māʾidah · <span class="hl">Daily Sustenance</span></h1>
-      <p class="ln-lead">High-protein Cairo nutrition discipline: zero liquid calories, one-tap Gemini Base64URL ingestion, and a generative 24-petal Shamsa macro mandala.</p>
+<main class="kitchen-grid">
+  <section class="receipt-col">
+    <div class="day-pills" id="dpills"></div>
+    <div class="receipt" id="receipt-el">
+      <div class="rc-head">
+        <div class="rc-ar" lang="ar"><bdi dir="rtl">مَطْبَخُ القَاهِرَةِ — المَائِدَة</bdi></div>
+        <div class="rc-sub" id="rc-date">CAIRO LIVE LEDGER · 2027-01-01</div>
+      </div>
+      <div id="rc-items"></div>
+      <div class="rc-totals"><span>TOTAL / CAP 1,700</span><span id="rc-tot" dir="ltr">1,620 KCAL · 154G P</span></div>
+      <div style="font-size:10px;margin-top:6px;display:flex;justify-content:space-between">
+        <span id="rc-water">WATER: 3.5L</span><span id="rc-walk">WALK: 60M · 0 LIQUID CAL</span>
+      </div>
+      <div class="barcode"></div>
+      <div style="text-align:center;font-size:9px;letter-spacing:0.2em;margin-top:6px">MDHT.ME/FOODS · /API/DAYS</div>
     </div>
-    <div class="ln-plate"><canvas id="art"></canvas></div>
-  </header>
-
-  <section class="ln-stats">
-    <div class="ln-st"><div class="ln-stk">CALORIES</div><div class="ln-stv" id="st-kcal" dir="ltr">1,620</div><div class="ln-sts">CAP 1,700 KCAL</div></div>
-    <div class="ln-st"><div class="ln-stk">PROTEIN</div><div class="ln-stv" id="st-prot" dir="ltr">154g</div><div class="ln-sts">FLOOR 150G+</div></div>
-    <div class="ln-st"><div class="ln-stk">WATER</div><div class="ln-stv" id="st-water" dir="ltr">3.5L</div><div class="ln-sts">ZERO LIQUID CAL</div></div>
-    <div class="ln-st"><div class="ln-stk">WALK</div><div class="ln-stv" id="st-walk" dir="ltr">60m</div><div class="ln-sts">12:30–20:00 EET</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="k-btn solid" id="dl-png" type="button" style="flex:1">↓ Save Receipt PNG</button>
+      <a class="k-btn" href="/days/ingest">Gemini Ingest ↗</a>
+    </div>
   </section>
 
-  <div class="day-tabs" id="day-tabs"></div>
-
-  <section class="grid-2">
-    <div id="meals"></div>
-    <aside class="panel">
-      <div class="ln-kicker">MACRO HARMONICS</div>
-      <div style="margin-top:16px;font-size:10.5px;display:flex;justify-content:space-between"><span>CALORIES</span><span id="p-cal">95%</span></div>
-      <div class="bar-track"><div class="bar-fill" id="b-cal" style="width:95%"></div></div>
-      <div style="font-size:10.5px;display:flex;justify-content:space-between"><span>PROTEIN FLOOR</span><span id="p-pro">100%</span></div>
-      <div class="bar-track"><div class="bar-fill" id="b-pro" style="width:100%"></div></div>
-      <div class="cta-group" style="margin-top:18px">
-        <button class="ln-btn solid cta-primary" id="play-btn" type="button">▶ Play Macro Synth</button>
-        <a class="ln-btn" href="/days/ingest">Ingest Meal ↗</a>
-        <a class="ln-btn" href="/foods">Live /foods ↗</a>
+  <section class="jar-panel">
+    <div class="jar-head">
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.18em;color:var(--accent)">INTERACTIVE GRAVITY PHYSICS JAR · DRAG &amp; TOSS MEAL BLOCKS</div>
+        <h1 class="k-disp" style="font-size:clamp(30px,4.5vw,58px);margin-top:4px">DROP YOUR MACROS.</h1>
       </div>
-    </aside>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="k-btn solid" id="drop-egg" type="button">+ Drop Egg</button>
+        <button class="k-btn" id="drop-chk" type="button">+ Drop Chicken</button>
+        <button class="k-btn" id="shake-jar" type="button">⚡ Shake Jar</button>
+      </div>
+    </div>
+
+    <div class="jar-stage" id="jar-box">
+      <canvas id="phy"></canvas>
+      <div class="jar-cap">1,700 KCAL CEILING LINE — DRAG OR THROW ANY BLOCK</div>
+    </div>
   </section>
 </main>
 
-<footer class="ln-foot">
-  <span>EDITION 10 · LANDO × ĀDĀB AL-BAḤTH</span>
-  <span>LIVE FROM <a href="/foods">/FOODS</a></span>
-  <a href="./weight.html">Next: Al-Mīzān →</a>
-</footer>
-
 <script type="module">
-import { mountArt } from "../shared/art-engine.js";
+import { mountPitDock } from "./dock.js";
 import { loadFoods, playTone } from "../shared/site-data.js";
 
-mountArt(document.getElementById("art"), "maidah", { transparent: true, gold: "#fbd97b", accent: "#6ef0ba" });
+mountPitDock("foods", "../07/foods.html");
 
 const data = await loadFoods();
 const days = (data.days || []).slice(0, 7);
-let curIdx = 0;
 
-function renderDay(idx) {
-  curIdx = idx;
-  const d = days[idx] || days[0]; if (!d) return;
-  document.querySelectorAll(".d-tab").forEach((b, i) => b.classList.toggle("on", i === idx));
-  const kcal = Math.round(d.total_calories || 0), prot = Math.round(d.total_protein || 0);
-  document.getElementById("st-kcal").textContent = kcal.toLocaleString();
-  document.getElementById("st-prot").textContent = `${prot}g`;
-  document.getElementById("st-water").textContent = d.water_liters ? `${d.water_liters}L` : "3.5L";
-  document.getElementById("st-walk").textContent = d.walk_minutes ? `${d.walk_minutes}m` : "60m";
-  const cp = Math.min(100, Math.round(kcal/1700*100)), pp = Math.min(100, Math.round(prot/150*100));
-  document.getElementById("p-cal").textContent = `${cp}%`; document.getElementById("b-cal").style.width = `${cp}%`;
-  document.getElementById("p-pro").textContent = `${pp}%`; document.getElementById("b-pro").style.width = `${pp}%`;
+// Lightweight 60fps Rigid-Body Box Physics Engine (Gravity, Elastic Bounce, Floor/Wall/Block Collisions, Pointer Toss!)
+const cv = document.getElementById("phy");
+const ctx = cv.getContext("2d");
+let W = 600, H = 540, blocks = [], drag = null, dragOff = { x: 0, y: 0 }, lastP = { x: 0, y: 0 };
 
-  const items = d.items || [];
-  document.getElementById("meals").innerHTML = items.map(it => `
-    <div class="meal-row">
-      <div style="font-size:11px;color:var(--accent);font-variant-numeric:tabular-nums">${it.time || "—"}</div>
-      <div>
-        <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600">${it.title}</div>
-        ${it.note ? `<div style="font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45">${it.note}</div>` : ""}
-      </div>
-      <div style="text-align:right;font-size:11.5px;white-space:nowrap;font-variant-numeric:tabular-nums" dir="ltr">${Math.round(it.calories || 0).toLocaleString()} kcal<div style="color:var(--accent)">${it.protein_g || 0}g P</div></div>
-    </div>`).join("");
+function resizeJar() {
+  const r = cv.parentElement.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = Math.max(260, r.width); H = Math.max(320, r.height);
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+new ResizeObserver(resizeJar).observe(cv.parentElement);
+resizeJar();
+
+const COLORS = ["#ffe066", "#5effa9", "#f8f2e4", "#ff8474", "#4cd3e0"];
+function spawnBlock(title, kcal, prot, idx = 0) {
+  const bw = Math.max(115, Math.min(230, 95 + (kcal || 120) * 0.2));
+  const bh = Math.max(52, Math.min(96, 44 + (kcal || 120) * 0.085));
+  blocks.push({
+    x: 40 + Math.random() * Math.max(60, W - bw - 80),
+    y: 40 + (idx * -70),
+    vx: (Math.random() - 0.5) * 4,
+    vy: 1 + Math.random() * 2,
+    w: bw, h: bh,
+    title: title.slice(0, 22),
+    kcal: Math.round(kcal || 0),
+    prot: Math.round(prot || 0),
+    col: COLORS[blocks.length % COLORS.length]
+  });
 }
 
-document.getElementById("day-tabs").innerHTML = days.map((d, i) => `<button class="d-tab ${i===0?'on':''}" type="button" data-i="${i}">${d.date} · ${Math.round(d.total_calories || 0).toLocaleString()} kcal</button>`).join("");
-document.querySelectorAll(".d-tab").forEach(b => b.addEventListener("click", () => renderDay(+b.dataset.i)));
+function stepPhysics() {
+  ctx.fillStyle = "#140808"; ctx.fillRect(0, 0, W, H);
+  // Subtle blueprint grid inside jar
+  ctx.strokeStyle = "rgba(255,224,102,0.07)"; ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (b !== drag) {
+      b.vy += 0.42;
+      b.x += b.vx; b.y += b.vy;
+      b.vx *= 0.992;
+      if (b.x < 8) { b.x = 8; b.vx = Math.abs(b.vx) * 0.65; }
+      if (b.x + b.w > W - 8) { b.x = W - 8 - b.w; b.vx = -Math.abs(b.vx) * 0.65; }
+      if (b.y + b.h > H - 8) { b.y = H - 8 - b.h; b.vy = -Math.abs(b.vy) * 0.45; b.vx *= 0.88; }
+    }
+    // Simple AABB separation against other blocks
+    for (let j = i + 1; j < blocks.length; j++) {
+      const o = blocks[j];
+      const ox = Math.min(b.x + b.w, o.x + o.w) - Math.max(b.x, o.x);
+      const oy = Math.min(b.y + b.h, o.y + o.h) - Math.max(b.y, o.y);
+      if (ox > 0 && oy > 0) {
+        if (oy < ox) {
+          const dir = b.y < o.y ? -1 : 1;
+          if (b !== drag) { b.y += dir * oy * 0.5; b.vy *= -0.35; }
+          if (o !== drag) { o.y -= dir * oy * 0.5; o.vy *= -0.35; }
+        } else {
+          const dir = b.x < o.x ? -1 : 1;
+          if (b !== drag) { b.x += dir * ox * 0.5; b.vx *= -0.4; }
+          if (o !== drag) { o.x -= dir * ox * 0.5; o.vx *= -0.4; }
+        }
+      }
+    }
+
+    // Draw brutalist typographic macro block
+    ctx.fillStyle = b.col;
+    ctx.fillRect(b.x, b.y, b.w, b.h);
+    ctx.strokeStyle = "#140808"; ctx.lineWidth = 2.5;
+    ctx.strokeRect(b.x, b.y, b.w, b.h);
+
+    ctx.fillStyle = "#140808";
+    ctx.font = "700 11px 'IBM Plex Mono', monospace";
+    ctx.fillText(b.title.toUpperCase(), b.x + 10, b.y + 22);
+    ctx.font = "900 16px 'Inter', sans-serif";
+    ctx.fillText(`${b.kcal} KCAL · ${b.prot}G P`, b.x + 10, b.y + b.h - 12);
+  }
+  requestAnimationFrame(stepPhysics);
+}
+requestAnimationFrame(stepPhysics);
+
+cv.addEventListener("pointerdown", e => {
+  const r = cv.getBoundingClientRect();
+  const px = e.clientX - r.left, py = e.clientY - r.top;
+  for (let i = blocks.length - 1; i >= 0; i--) {
+    const b = blocks[i];
+    if (px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h) {
+      drag = b; dragOff = { x: px - b.x, y: py - b.y }; lastP = { x: px, y: py }; break;
+    }
+  }
+});
+window.addEventListener("pointermove", e => {
+  if (!drag) return;
+  const r = cv.getBoundingClientRect();
+  const px = e.clientX - r.left, py = e.clientY - r.top;
+  drag.vx = (px - lastP.x) * 0.7; drag.vy = (py - lastP.y) * 0.7;
+  drag.x = px - dragOff.x; drag.y = py - dragOff.y;
+  lastP = { x: px, y: py };
+});
+window.addEventListener("pointerup", () => { drag = null; });
+
+let curDay = days[0];
+function renderDay(idx) {
+  curDay = days[idx] || days[0]; if (!curDay) return;
+  document.querySelectorAll(".dp").forEach((b, i) => b.classList.toggle("on", i === idx));
+  document.getElementById("rc-date").textContent = `CAIRO LIVE LEDGER · ${curDay.date}`;
+  const items = curDay.items || [];
+  document.getElementById("rc-items").innerHTML = items.map(it => `
+    <div class="rc-line">
+      <div><strong>${it.time || "—"} · ${it.title}</strong>${it.note ? `<span style="font-size:10px;opacity:0.75">${it.note}</span>` : ""}</div>
+      <div style="text-align:right;white-space:nowrap" dir="ltr"><strong>${Math.round(it.calories||0)} kcal</strong><span>${it.protein_g||0}g P</span></div>
+    </div>`).join("");
+  document.getElementById("rc-tot").textContent = `${Math.round(curDay.total_calories||0).toLocaleString()} KCAL · ${Math.round(curDay.total_protein||0)}G P`;
+  document.getElementById("rc-water").textContent = `WATER: ${curDay.water_liters || 3.5}L`;
+  document.getElementById("rc-walk").textContent = `WALK: ${curDay.walk_minutes || 60}M · 0 LIQUID CAL`;
+
+  blocks = [];
+  items.forEach((it, i) => spawnBlock(it.title, it.calories, it.protein_g, i));
+}
+
+document.getElementById("dpills").innerHTML = days.map((d, i) =>
+  `<button class="dp ${i===0?'on':''}" type="button" data-i="${i}">${d.date}</button>`).join("");
+document.querySelectorAll(".dp").forEach(b => b.addEventListener("click", () => renderDay(+b.dataset.i)));
 renderDay(0);
 
-document.getElementById("play-btn").addEventListener("click", () => {
-  const items = (days[curIdx] && days[curIdx].items) || [];
-  const sc = [293.66, 311.13, 369.99, 392, 440, 466.16, 587.33];
-  items.forEach((it, i) => setTimeout(() => playTone(sc[Math.min(sc.length-1, Math.floor((it.calories||100)/140))], 0.34, "triangle", 0.06), i * 240));
+document.getElementById("drop-egg").addEventListener("click", () => { spawnBlock("2 Boiled Eggs", 150, 13, 0); playTone(392, 0.16, "triangle", 0.05); });
+document.getElementById("drop-chk").addEventListener("click", () => { spawnBlock("Grilled Chicken", 260, 48, 0); playTone(440, 0.16, "triangle", 0.05); });
+document.getElementById("shake-jar").addEventListener("click", () => {
+  blocks.forEach(b => { b.vy = -12 - Math.random() * 8; b.vx = (Math.random() - 0.5) * 18; });
+  playTone(220, 0.22, "sawtooth", 0.05);
+});
+
+// Pure Canvas PNG Receipt Exporter!
+document.getElementById("dl-png").addEventListener("click", () => {
+  const c = document.createElement("canvas"); c.width = 720; c.height = 880;
+  const g = c.getContext("2d");
+  g.fillStyle = "#f8f2e4"; g.fillRect(0, 0, 720, 880);
+  g.fillStyle = "#b82218"; g.font = "bold 32px serif"; g.fillText("CAIRO KITCHEN · AL-MAIDAH", 40, 70);
+  g.fillStyle = "#16120e"; g.font = "bold 18px monospace"; g.fillText(`DATE: ${curDay.date} · MDHT.ME/FOODS`, 40, 110);
+  let y = 170;
+  (curDay.items || []).forEach(it => {
+    g.fillText(`${it.time || ""}  ${it.title.slice(0, 30)}`, 40, y);
+    g.fillText(`${it.calories||0} kcal / ${it.protein_g||0}g P`, 500, y);
+    y += 46;
+  });
+  g.font = "bold 26px monospace";
+  g.fillText(`TOTAL: ${Math.round(curDay.total_calories||0)} KCAL · ${Math.round(curDay.total_protein||0)}G PROTEIN`, 40, y + 60);
+  const a = document.createElement("a"); a.download = `mdht-foods-${curDay.date}.png`; a.href = c.toDataURL("image/png"); a.click();
 });
 </script>
 </body>
