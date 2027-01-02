@@ -958,6 +958,7 @@ html[data-theme="platinum"] .btn.primary:hover {
 html[data-theme="platinum"] .swiss-footer {
   background: #0a0a0c;
   border-top: 1px solid #3a393d;
+  padding-bottom: 64px;
 }
 
 html[data-theme="platinum"] .swiss-footer .sf-monument-wrap {
@@ -1014,11 +1015,15 @@ html[data-theme="platinum"] .os9-reveal.is-shown {
 @media (max-width: 960px) {
   .os9-hero {
     min-height: auto;
-    padding: 24px 0 36px;
+    padding: 20px 0 28px;
   }
 
   .os9-sky {
-    height: 220px;
+    height: 195px;
+  }
+
+  .os9-hero-text {
+    margin-top: -22px;
   }
 
   .os9-news-win {
@@ -1026,11 +1031,8 @@ html[data-theme="platinum"] .os9-reveal.is-shown {
     top: auto;
     right: auto;
     width: 100%;
-    margin: 22px auto 0;
-  }
-
-  .os9-hero-text {
-    margin-top: -54px;
+    margin: 26px auto 0;
+    transform: none !important;
   }
 
   .os9-hero-stack {

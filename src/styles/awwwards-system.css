@@ -1360,7 +1360,7 @@
 .swiss-footer {
   border-top: 1px solid var(--line);
   background: #040406;
-  padding: 48px 0 28px;
+  padding: 48px 0 64px;
   margin-top: 40px;
   overflow: hidden;
 }

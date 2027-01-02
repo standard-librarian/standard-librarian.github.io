@@ -466,7 +466,7 @@
                   </div>
                   <div>
                     <dt>Engine</dt>
-                    <dd>Astro 5 · Svelte 5 · SW v13</dd>
+                    <dd>Astro 5 · Svelte 5 · SW v14</dd>
                   </div>
                   {#if latestPostSlug && latestPostTitle}
                     <div>

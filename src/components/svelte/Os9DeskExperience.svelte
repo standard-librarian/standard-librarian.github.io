@@ -351,7 +351,7 @@
       ctx.fillText("MDHT 2.0 CORE", cx, cy - 2);
       ctx.fillStyle = "#72f5d8";
       ctx.font = '500 9.5px "JetBrains Mono", monospace';
-      ctx.fillText("GO · ASTRO 5 · SW v13", cx, cy + 16);
+      ctx.fillText("GO · ASTRO 5 · SW v14", cx, cy + 16);
 
       ctx.fillStyle = "#adaca6";
       ctx.font = '600 10px "JetBrains Mono", monospace';
@@ -394,44 +394,6 @@
     <div class="os9-hero-wrap">
       <div class="os9-sky">
         <canvas class="os9-globe-cv" width="960" height="360" bind:this={globeCv} aria-hidden="true"></canvas>
-
-        {#if !newsClosed}
-          <div
-            class={`os9-win os9-win-shadow os9-t-desk os9-news-win ${wins.news.dragging ? "is-dragging" : ""}`}
-            style={`transform: translate3d(${wins.news.x}px, ${wins.news.y}px, 0); z-index: ${wins.news.z};`}
-            onpointerdown={() => focusWin("news")}
-          >
-            <div class="os9-win-frame">
-              <div class="os9-win-title">
-                <button
-                  type="button"
-                  class="os9-win-close"
-                  onclick={() => { newsClosed = true; }}
-                  aria-label="Close news window"
-                >
-                  [■]
-                </button>
-                <span
-                  class="os9-win-drag"
-                  role="button"
-                  tabindex="0"
-                  onpointerdown={(e) => startDrag("news", e)}
-                >
-                  Mdht news
-                </span>
-              </div>
-              <div class="os9-news-body">
-                <span>Cairo · SW v13 · 0 KB React</span>
-                <a href="/hire" class="os9-news-link">Available for Go &amp; AI/MCP Sprints →</a>
-                {#if latestPostSlug && latestPostTitle}
-                  <a href={`/posts/${latestPostSlug}`} style="font-size: 11px; color: #28282c;">
-                    Latest: {latestPostTitle} ↗
-                  </a>
-                {/if}
-              </div>
-            </div>
-          </div>
-        {/if}
       </div>
 
       <div class="os9-hero-text">
@@ -454,6 +416,44 @@
           <a href="/posts" class="os9-btn-ghost">Writing ({postCount})</a>
         </div>
       </div>
+
+      {#if !newsClosed}
+        <div
+          class={`os9-win os9-win-shadow os9-t-desk os9-news-win ${wins.news.dragging ? "is-dragging" : ""}`}
+          style={`transform: translate3d(${wins.news.x}px, ${wins.news.y}px, 0); z-index: ${wins.news.z};`}
+          onpointerdown={() => focusWin("news")}
+        >
+          <div class="os9-win-frame">
+            <div class="os9-win-title">
+              <button
+                type="button"
+                class="os9-win-close"
+                onclick={() => { newsClosed = true; }}
+                aria-label="Close news window"
+              >
+                [■]
+              </button>
+              <span
+                class="os9-win-drag"
+                role="button"
+                tabindex="0"
+                onpointerdown={(e) => startDrag("news", e)}
+              >
+                Mdht news
+              </span>
+            </div>
+            <div class="os9-news-body">
+              <span>Cairo · SW v14 · 0 KB React</span>
+              <a href="/hire" class="os9-news-link">Available for Go &amp; AI/MCP Sprints →</a>
+              {#if latestPostSlug && latestPostTitle}
+                <a href={`/posts/${latestPostSlug}`} style="font-size: 11px; color: #28282c;">
+                  Latest: {latestPostTitle} ↗
+                </a>
+              {/if}
+            </div>
+          </div>
+        </div>
+      {/if}
     </div>
 
     <div class="os9-hero-stack">
@@ -658,7 +658,7 @@
             <div>
               <div style="font-size: 10px; color: #adaca6;">CACHE TTFB</div>
               <div style="font-size: 18px; font-weight: 700; color: #fbfbf8;">~1 ms</div>
-              <div style="font-size: 10px; color: #adaca6;">SW v13</div>
+              <div style="font-size: 10px; color: #adaca6;">SW v14</div>
             </div>
           </div>
 
