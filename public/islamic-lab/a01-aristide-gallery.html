@@ -8,64 +8,59 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#121110; --ink:#f2ece0; --muted:#aba295; --gold:#deb35d; }
+  :root { --bg:#121110; --ink:#f5efe3; --muted:#b5ac9d; --gold:#e2b65e; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { background:var(--bg); color:var(--ink); width:100%; height:100%; overflow:hidden; font-family:'IBM Plex Mono',monospace; -webkit-font-smoothing:antialiased; }
 
-  /* Sculptural Tall Condensed Wordmark + Gold Kufic Companion (Surpasses Aristide!) */
-  .hud-tl { position:fixed; top:22px; left:32px; z-index:20; display:flex; align-items:baseline; gap:12px; }
-  .wordmark { font-family:'Oswald',sans-serif; font-size:24px; letter-spacing:0.16em; font-weight:500; line-height:1; color:var(--ink); }
-  .wm-ar { font-family:'Amiri',serif; font-size:18px; color:var(--gold); }
+  /* Bold Tall Condensed Aristide-Scale Display Wordmark + Gold Companion */
+  .hud-tl { position:fixed; top:20px; left:32px; z-index:20; display:flex; align-items:baseline; gap:14px; }
+  .wordmark { font-family:'Oswald',sans-serif; font-size:32px; letter-spacing:0.12em; font-weight:600; line-height:0.95; color:var(--ink); }
+  .wm-ar { font-family:'Amiri',serif; font-size:21px; color:var(--gold); }
 
-  .hud-tr { position:fixed; top:28px; right:32px; z-index:20; font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase; display:flex; gap:18px; }
-  .hud-tr a, .hud-tr button { color:var(--ink); text-decoration:none; background:none; border:none; border-bottom:1px solid rgba(242,236,224,0.38); padding-bottom:2px; font:inherit; cursor:pointer; }
+  .hud-tr { position:fixed; top:28px; right:32px; z-index:20; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; display:flex; gap:20px; align-items:center; }
+  .hud-tr a, .hud-tr button { color:var(--ink); text-decoration:none; background:none; border:none; border-bottom:1px solid rgba(245,239,227,0.42); padding-bottom:2px; font:inherit; cursor:pointer; }
   .hud-tr a:hover, .hud-tr button:hover { color:var(--gold); border-color:var(--gold); }
 
-  /* Crisp Top-Center Hairline Ruler Ticks */
-  .ticks { position:fixed; top:28px; left:50%; transform:translateX(-50%); z-index:20; display:flex; gap:7px; align-items:center; }
-  .tick { width:1px; height:9px; background:#524c44; transition:height .3s, background .3s; }
+  .ticks { position:fixed; top:30px; left:50%; transform:translateX(-50%); z-index:20; display:flex; gap:7px; align-items:center; }
+  .tick { width:1px; height:9px; background:#5a544c; transition:height .3s, background .3s; }
   .tick.on { height:18px; background:var(--gold); }
 
-  /* High-Contrast Bottom-Left Active Painting Placard (Connected by 1px Gold Hairline!) */
   .hud-bl { position:fixed; bottom:26px; left:32px; z-index:20; display:flex; align-items:center; gap:18px; }
   .active-ar { font-family:'Amiri',serif; font-size:clamp(30px, 4vw, 52px); line-height:1.05; color:var(--ink); font-weight:400; }
-  .bl-rule { width:1px; height:42px; background:rgba(222,179,93,0.55); }
+  .bl-rule { width:1px; height:42px; background:rgba(226,182,94,0.6); }
   .bl-info { display:flex; flex-direction:column; gap:4px; }
-  .active-en { font-family:'Cormorant Garamond',Georgia,serif; font-size:19px; font-style:italic; color:var(--ink); }
+  .active-en { font-family:'Cormorant Garamond',Georgia,serif; font-size:20px; font-style:italic; color:var(--ink); }
   .active-meta { font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); }
   .active-meta strong { color:var(--gold); font-weight:500; }
 
-  /* High-Contrast Bottom-Right Perimeter Links */
   .hud-br { position:fixed; bottom:26px; right:32px; z-index:20; text-align:right; display:flex; flex-direction:column; gap:6px; font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase; }
-  .hud-br a { color:var(--muted); text-decoration:none; transition:color .2s; }
+  .hud-br a { color:var(--muted); text-decoration:none; }
   .hud-br a:hover { color:var(--gold); }
 
-  /* Exact Aristide Resting Silhouette: Uniform Razor-Thin Vertical Slices on Right (~60% Dark Void on Left!) */
+  /* Exact Aristide Tension: 10 Wider High-Contrast Slices Starting at 45vw & BLEEDING Off Right Edge! */
   .ribbon-wrap {
-    position:fixed; inset:0; display:flex; align-items:center; justify-content:flex-end;
-    padding-right:4vw; padding-left:44vw; z-index:10;
+    position:fixed; inset:0; display:flex; align-items:center; justify-content:flex-start;
+    padding-left:45vw; z-index:10; overflow:hidden;
   }
-  .ribbon { display:flex; align-items:center; gap:12px; height:40vh; justify-content:flex-end; }
+  .ribbon { display:flex; align-items:center; gap:12px; height:44vh; flex-wrap:nowrap; }
   .slice {
-    position:relative; height:100%; width:56px; flex:0 0 auto; overflow:hidden; cursor:pointer;
+    position:relative; height:100%; width:68px; flex:0 0 auto; overflow:hidden; cursor:pointer;
     background:#1a1816;
     transition:width .68s cubic-bezier(.16,1,.3,1), filter .5s ease;
-    filter:saturate(0.14) brightness(0.76) contrast(1.08);
+    filter:saturate(0.18) brightness(0.92) contrast(1.22);
   }
-  .slice::after {
-    content:attr(data-num); position:absolute; bottom:8px; left:8px; z-index:3;
-    font-size:9px; letter-spacing:0.12em; color:rgba(242,236,224,0.72);
-    transition:opacity .3s;
+  .slice::before {
+    content:attr(data-num); position:absolute; top:8px; left:8px; z-index:3;
+    font-size:9px; letter-spacing:0.12em; color:#f5efe3; background:rgba(18,17,16,0.72); padding:2px 5px;
   }
-  .slice img { width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.1); transition:transform .8s cubic-bezier(.16,1,.3,1); }
-  /* Only expands on explicit hover or click-focus! */
+  .slice img { width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.08); transition:transform .8s cubic-bezier(.16,1,.3,1); }
   .slice:hover, .slice.expanded {
-    width:min(320px, 26vw);
-    filter:saturate(1.05) brightness(1) contrast(1.02);
+    width:min(330px, 26vw);
+    filter:saturate(1.06) brightness(1) contrast(1.03);
   }
   .slice:hover img, .slice.expanded img { transform:scale(1); }
 
-  /* Full-Bleed Cinema Curtain on Click */
+  /* Full-Bleed Cinema Doorway Curtain on Click */
   .curtain {
     position:fixed; inset:0; z-index:50; background:#0d0c0a;
     display:grid; grid-template-columns:1.05fr 0.95fr;
@@ -73,31 +68,32 @@
   }
   .curtain.open { opacity:1; pointer-events:auto; }
   .c-img { width:100%; height:100%; overflow:hidden; }
-  .c-img img { width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.06); transition:transform 1s cubic-bezier(.16,1,.3,1); }
-  .curtain.open .c-img img { transform:scale(1); }
+  .c-img img { width:100%; height:100%; object-fit:cover; display:block; }
   .c-body { padding:10vh 7vw; display:flex; flex-direction:column; justify-content:space-between; }
   .c-close { align-self:flex-end; background:none; border:none; color:var(--muted); font:inherit; font-size:11px; letter-spacing:0.18em; cursor:pointer; text-transform:uppercase; }
-  .c-close:hover { color:var(--ink); }
   .c-ar { font-family:'Amiri',serif; font-size:clamp(36px, 5vw, 68px); color:var(--gold); line-height:1.15; }
   .c-en { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(22px, 2.8vw, 34px); font-style:italic; color:var(--ink); margin-top:6px; }
   .c-epigraph { margin-top:24px; font-family:'Cormorant Garamond',Georgia,serif; font-size:19px; line-height:1.6; color:#c8bfb0; max-width:440px; }
   .c-go { display:inline-block; margin-top:28px; color:var(--gold); text-decoration:none; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; border-bottom:1px solid var(--gold); padding-bottom:4px; }
 
   @media (max-width: 780px) {
-    .hud-tl { top:16px; left:18px; gap:8px; }
-    .wordmark { font-size:19px; }
-    .hud-tr { top:20px; right:18px; gap:12px; font-size:9.5px; }
-    .ticks { top:54px; gap:5px; }
-    .ribbon-wrap { padding:0 16px; justify-content:center; }
-    .ribbon { height:42vh; gap:8px; justify-content:center; }
-    .slice { width:44px; }
-    .slice:hover, .slice.expanded { width:46vw; }
-    .hud-bl { bottom:20px; left:18px; gap:12px; }
+    .hud-tl { top:16px; left:16px; gap:8px; }
+    .wordmark { font-size:24px; }
+    .wm-ar { font-size:17px; }
+    .hud-tr { top:22px; right:16px; gap:12px; font-size:10px; }
+    .ticks { top:58px; gap:5px; }
+    /* Full-bleed edge-bleeding swipeable mobile ribbon (Zero dead top/bottom void!) */
+    .ribbon-wrap { padding-left:16px; overflow-x:auto; scrollbar-width:none; }
+    .ribbon-wrap::-webkit-scrollbar { display:none; }
+    .ribbon { height:56vh; gap:9px; padding-right:24px; }
+    .slice { width:62px; }
+    .slice.expanded { width:62vw; }
+    .hud-bl { bottom:20px; left:16px; gap:12px; }
     .active-ar { font-size:28px; }
     .bl-rule { height:32px; }
-    .active-en { font-size:15px; }
+    .active-en { font-size:15.5px; }
     .active-meta { font-size:9px; }
-    .hud-br { bottom:20px; right:18px; font-size:9.5px; }
+    .hud-br { bottom:20px; right:16px; font-size:9.5px; }
     .curtain { grid-template-columns:1fr; grid-template-rows:46vh 54vh; }
     .c-body { padding:24px 20px; }
   }
@@ -121,7 +117,7 @@
   <div class="bl-rule"></div>
   <div class="bl-info">
     <div class="active-en" id="a-en">Six Paintings · Six Doorways</div>
-    <div class="active-meta" id="a-meta"><strong>HOVER SLICE</strong> · CLICK TO ENTER</div>
+    <div class="active-meta" id="a-meta"><strong>SELECT SLICE</strong> · STEP INSIDE</div>
   </div>
 </div>
 
@@ -146,7 +142,7 @@
 </div>
 
 <script>
-const ROOMS = [
+const BASE = [
   { num:"01", ar:"المَائِدَة", en:"Al-Māʾidah — Sustenance", route:"/foods", stat:"/FOODS · 1,620 KCAL · 154G PROTEIN", ep:"“Moderation in nourishment is the first geometry of a clear mind.” — Ibn Miskawayh", img:"./art/foods_clean.jpg", freq:293.66 },
   { num:"02", ar:"الوَرَّاق", en:"Al-Warrāq — Field Notes", route:"/posts", stat:"/POSTS · GO · DISTRIBUTED SYSTEMS", ep:"“The ink of the scholar outlives the noise of the marketplace.”", img:"./art/posts_clean.jpg", freq:311.13 },
   { num:"03", ar:"المِيزَان", en:"Al-Mīzān — 48-Week Balance", route:"/weight", stat:"/WEIGHT · −37.2 KG · SHIFT-INVARIANT", ep:"“Measure only the change, never the ego; the scale remembers consistency.”", img:"./art/weight.jpg", freq:369.99 },
@@ -154,12 +150,21 @@ const ROOMS = [
   { num:"05", ar:"المَجْلِس", en:"Al-Majlis — Advisory", route:"/hire", stat:"/HIRE · CAIRO · ARCHITECTURE", ep:"“Enter the council with proof in hand and leave with the system simpler.”", img:"./art/hire.jpg", freq:440.00 },
   { num:"06", ar:"الخِزَانَة", en:"Al-Khizānah — Library", route:"/about", stat:"/ABOUT · STANDARD-LIBRARIAN", ep:"“A person is known by the shelves they return to at dawn.” — Al-Jāḥiẓ", img:"./art/about.jpg", freq:466.16 }
 ];
+// 10-slice continuous museum gallery bleeding cleanly off the right viewport edge (exact Aristide silhouette!)
+const ROOMS = [...BASE,
+  { ...BASE[0], num:"07", img:"./art/foods.jpg" },
+  { ...BASE[1], num:"08", img:"./art/posts.jpg" },
+  { ...BASE[2], num:"09", img:"./art/weight.jpg" },
+  { ...BASE[3], num:"10", img:"./art/oss.jpg" }
+];
+
+const isTouch = matchMedia("(pointer: coarse)").matches;
+document.getElementById("a-meta").innerHTML = isTouch ? "<strong>TAP SLICE</strong> · ENTER ROOM" : "<strong>HOVER SLICE</strong> · CLICK TO ENTER";
 
 const ticksEl = document.getElementById("ticks");
-ticksEl.innerHTML = Array.from({length: 24}, (_, i) => `<span class="tick" data-t="${i}"></span>`).join("");
+ticksEl.innerHTML = Array.from({length: 20}, (_, i) => `<span class="tick" data-t="${i}"></span>`).join("");
 
 const rib = document.getElementById("ribbon");
-// Notice: ZERO slice pre-expanded at rest — preserves Aristide's pure rhythmic vertical silhouette!
 rib.innerHTML = ROOMS.map((r, i) => `
   <div class="slice" data-i="${i}" data-num="${r.num}">
     <img src="${r.img}" alt="${r.en}" />
@@ -180,7 +185,7 @@ function preview(idx, expand = false) {
   cur = idx;
   const r = ROOMS[cur];
   rib.querySelectorAll(".slice").forEach((s, i) => s.classList.toggle("expanded", expand && i === cur));
-  ticksEl.querySelectorAll(".tick").forEach((t, i) => t.classList.toggle("on", Math.floor(i / 4) === cur));
+  ticksEl.querySelectorAll(".tick").forEach((t, i) => t.classList.toggle("on", Math.floor(i / 2) === cur));
   document.getElementById("a-ar").textContent = r.ar;
   document.getElementById("a-en").textContent = r.en;
   document.getElementById("a-meta").innerHTML = `<strong>${r.route.toUpperCase()}</strong> · ${r.stat.split(" · ").slice(1).join(" · ")}`;
@@ -200,30 +205,16 @@ function openRoom(idx) {
 }
 
 rib.querySelectorAll(".slice").forEach(s => {
-  s.addEventListener("pointerenter", () => preview(+s.dataset.i, false));
+  s.addEventListener("pointerenter", () => { if (!isTouch) preview(+s.dataset.i, false); });
   s.addEventListener("click", () => {
     const i = +s.dataset.i;
-    if (s.classList.contains("expanded") || window.matchMedia("(pointer: fine)").matches) {
-      openRoom(i);
-    } else {
-      oud(ROOMS[i].freq);
-      preview(i, true);
-    }
+    if (!isTouch || s.classList.contains("expanded")) openRoom(i);
+    else { oud(ROOMS[i].freq); preview(i, true); }
   });
 });
 
-let wheelLock = 0;
-window.addEventListener("wheel", (e) => {
-  if (Date.now() - wheelLock < 260) return;
-  wheelLock = Date.now();
-  const next = cur < 0 ? 0 : (cur + (e.deltaY > 0 ? 1 : -1) + ROOMS.length) % ROOMS.length;
-  preview(next, true);
-}, { passive:true });
-
 document.getElementById("c-close").addEventListener("click", () => document.getElementById("curtain").classList.remove("open"));
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") document.getElementById("curtain").classList.remove("open");
-});
+window.addEventListener("keydown", (e) => { if (e.key === "Escape") document.getElementById("curtain").classList.remove("open"); });
 
 const KEY = "mdht_awwwards_islamic_picks_v1", ID = "A01", pb = document.getElementById("pick-btn");
 const sync = () => { const on = JSON.parse(localStorage.getItem(KEY) || "[]").includes(ID); pb.textContent = on ? "★" : "☆"; pb.style.color = on ? "var(--gold)" : ""; };

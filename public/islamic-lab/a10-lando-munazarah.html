@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@800;900&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0a1c4d; --ink:#f7f2e8; --muted:#c4d2f0; --accent:#f5b731; }
+  :root { --bg:#0a1c4d; --ink:#f7f2e8; --muted:#c8d5f2; --accent:#f7bd38; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body {
     width:100%; height:100%; overflow:hidden;
@@ -22,35 +22,53 @@
   .hud-tr a, .hud-tr button { color:var(--ink); text-decoration:none; background:none; border:none; font:inherit; cursor:pointer; }
   .hud-tr a:hover { color:var(--accent); }
 
-  /* Outlined Kinetic Editorial Display Sweeping High Above the Reading Plane (Zero Text Interference!) */
+  /* Full-Bleed Kinetic Outlined Display Anchored Flush to Bottom Edge (ZERO Tangent Collision with Photo!) */
   .giant-bg {
-    position:fixed; top:8vh; left:0; right:0; z-index:1; display:flex; justify-content:center;
+    position:fixed; bottom:-2.5vh; left:0; right:0; z-index:1; display:flex; justify-content:center;
     pointer-events:none; overflow:hidden;
   }
   .giant-word {
-    font-family:'Inter',sans-serif; font-weight:900; font-size:clamp(74px, 14vw, 210px);
-    letter-spacing:-0.05em; line-height:0.86; text-transform:uppercase; white-space:nowrap;
-    color:transparent; -webkit-text-stroke:1.2px rgba(245,183,49,0.22);
+    font-family:'Inter',sans-serif; font-weight:900; font-size:clamp(80px, 16vw, 240px);
+    letter-spacing:-0.055em; line-height:0.82; text-transform:uppercase; white-space:nowrap;
+    color:transparent; -webkit-text-stroke:1.4px rgba(247,189,56,0.22);
     will-change:transform; transition:transform .3s ease-out;
   }
 
+  /* Bold Lando-Style Asymmetric 60/40 Manifesto + Towering 3:4 Portrait Arch (Killed the Static 3-Col Brochure!) */
   .stage {
     position:fixed; inset:0; z-index:5; display:grid;
-    grid-template-columns:1fr minmax(270px, 350px) 1fr; align-items:center; gap:40px; padding:40px 44px 30px;
+    grid-template-columns:1.25fr 0.78fr; align-items:center; gap:52px; padding:56px 56px 76px;
+    max-width:1380px; margin:0 auto;
   }
-  .col-l { text-align:left; }
+
+  .manifesto { display:flex; flex-direction:column; gap:18px; }
+  .top-tag { display:flex; align-items:center; gap:14px; }
   .thesis-num { font-size:11px; letter-spacing:0.2em; color:var(--accent); text-transform:uppercase; font-weight:500; }
-  .thesis-ar { font-family:'Amiri',serif; font-size:clamp(30px, 3.8vw, 52px); line-height:1.25; margin-top:8px; font-weight:700; }
-  .thesis-en { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(22px, 2.5vw, 32px); line-height:1.2; margin-top:10px; }
+  .metric-badge { background:var(--accent); color:#0a1228; padding:3px 9px; font-size:10.5px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; }
+
+  .thesis-ar { font-family:'Amiri',serif; font-size:clamp(34px, 4.4vw, 62px); line-height:1.18; font-weight:700; }
+  .thesis-en { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(24px, 2.8vw, 38px); line-height:1.16; max-width:620px; }
   .hl { color:var(--accent); font-weight:600; }
 
-  /* 2.5D Depth-Parallax Architectural Frame with Gold Corner Ticks + Pulsing Lantern Glow */
+  .proof-block { border-left:2px solid var(--accent); padding:4px 0 4px 18px; max-width:580px; }
+  .stance-kicker { font-size:10.5px; letter-spacing:0.18em; color:var(--accent); text-transform:uppercase; margin-bottom:6px; }
+  .stance-text { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(19px, 2vw, 24px); line-height:1.42; color:var(--ink); }
+
+  .moves { display:flex; gap:20px; flex-wrap:wrap; margin-top:6px; }
+  .mv {
+    background:none; border:none; color:var(--muted); font:inherit; font-size:11px;
+    letter-spacing:0.14em; text-transform:uppercase; cursor:pointer; padding-bottom:4px;
+    border-bottom:1.5px solid transparent; text-decoration:none;
+  }
+  .mv:hover, .mv.on { color:var(--accent); border-bottom-color:var(--accent); }
+
+  /* Towering 3:4 Portrait 2.5D Arch Plate on Right */
   .center-plate {
-    width:100%; aspect-ratio:3/4; position:relative; padding:8px;
-    border:1px solid rgba(245,183,49,0.55); perspective:900px;
+    width:100%; max-width:410px; justify-self:end; aspect-ratio:3/4; position:relative; padding:9px;
+    border:1px solid rgba(247,189,56,0.58); perspective:900px;
   }
   .center-plate::before, .center-plate::after {
-    content:""; position:absolute; width:14px; height:14px; border-color:var(--accent); border-style:solid; pointer-events:none;
+    content:""; position:absolute; width:16px; height:16px; border-color:var(--accent); border-style:solid; pointer-events:none;
   }
   .center-plate::before { top:-3px; left:-3px; border-width:2px 0 0 2px; }
   .center-plate::after { bottom:-3px; right:-3px; border-width:0 2px 2px 0; }
@@ -58,39 +76,36 @@
   .cp-inner img { width:106%; height:106%; margin:-3% 0 0 -3%; object-fit:cover; display:block; }
   .lantern-glow {
     position:absolute; inset:0; pointer-events:none;
-    background:radial-gradient(circle at 50% 42%, rgba(245,183,49,0.34), transparent 55%);
+    background:radial-gradient(circle at 50% 42%, rgba(247,189,56,0.36), transparent 55%);
     mix-blend-mode:screen; animation:pulseLantern 3.8s ease-in-out infinite;
   }
   @keyframes pulseLantern { 0%,100% { opacity:0.55; } 50% { opacity:1; } }
 
-  .col-r { display:flex; flex-direction:column; gap:18px; }
-  .stance-kicker { font-size:11px; letter-spacing:0.18em; color:var(--accent); text-transform:uppercase; font-weight:500; }
-  .stance-text { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(20px, 2.1vw, 26px); line-height:1.45; min-height:110px; }
-  .moves { display:flex; gap:18px; flex-wrap:wrap; border-top:1px solid rgba(255,255,255,0.28); padding-top:14px; }
-  .mv {
-    background:none; border:none; color:var(--muted); font:inherit; font-size:11px;
-    letter-spacing:0.14em; text-transform:uppercase; cursor:pointer; padding-bottom:3px;
-    border-bottom:1.5px solid transparent; text-decoration:none;
-  }
-  .mv:hover, .mv.on { color:var(--accent); border-bottom-color:var(--accent); }
-
   .chapters {
-    position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:20;
-    display:flex; gap:20px; font-size:11px; letter-spacing:0.16em;
+    position:fixed; bottom:22px; left:28px; z-index:20;
+    display:flex; gap:18px; font-size:11px; letter-spacing:0.16em;
   }
   .ch { background:none; border:none; color:var(--muted); font:inherit; cursor:pointer; padding-bottom:2px; }
   .ch.on, .ch:hover { color:var(--accent); border-bottom:1.5px solid var(--accent); }
 
   @media (max-width: 900px) {
     .giant-bg { display:none; }
-    .stage { grid-template-columns:1fr; align-content:center; gap:14px; padding:54px 18px 56px; }
-    .center-plate { max-width:240px; aspect-ratio:4/3; margin:0 auto; }
-    .thesis-ar { font-size:24px; }
-    .thesis-en { font-size:20px; margin-top:4px; }
-    .stance-text { font-size:18px; min-height:0; }
-    .hud-tl { top:16px; left:16px; font-size:9px; }
+    .hud-tl { top:14px; left:16px; font-size:9px; }
     .hud-tl .desk-only { display:none; }
-    .hud-tr { top:16px; right:16px; gap:10px; font-size:9.5px; }
+    .hud-tr { top:14px; right:16px; gap:10px; font-size:9.5px; }
+    /* Tight Authoritative Mobile Composition: Tall 3:4 Arch Above + Zero Dead Navy Void! */
+    .stage {
+      grid-template-columns:1fr; align-content:space-between; gap:14px;
+      padding:46px 18px 54px;
+    }
+    .center-plate { order:-1; justify-self:center; width:auto; height:36vh; aspect-ratio:3/4; padding:6px; }
+    .manifesto { gap:10px; }
+    .thesis-ar { font-size:24px; line-height:1.25; }
+    .thesis-en { font-size:19px; }
+    .stance-text { font-size:16.5px; }
+    .moves { gap:14px; }
+    .mv { font-size:10px; }
+    .chapters { bottom:16px; left:18px; gap:14px; }
   }
 </style>
 </head>
@@ -106,26 +121,30 @@
 <div class="giant-bg"><div class="giant-word" id="gw">AL-MAJLIS</div></div>
 
 <main class="stage">
-  <div class="col-l">
-    <div class="thesis-num" id="t-num">CHAPTER 01 · DAʿWĀ</div>
+  <section class="manifesto">
+    <div class="top-tag">
+      <span class="thesis-num" id="t-num">CHAPTER 01 · DAʿWĀ</span>
+      <span class="metric-badge" id="m-badge">30× LEANER</span>
+    </div>
     <div class="thesis-ar" id="t-ar" dir="rtl"></div>
     <h1 class="thesis-en" id="t-en"></h1>
-  </div>
+
+    <div class="proof-block">
+      <div class="stance-kicker" id="s-k">DALĪL · AUDITED PROOF</div>
+      <p class="stance-text" id="s-txt"></p>
+    </div>
+
+    <div class="moves">
+      <button class="mv" id="m-man" type="button">Challenge (مَنع)</button>
+      <button class="mv on" id="m-dalil" type="button">Proof (دَليل)</button>
+      <a class="mv" id="m-go" href="/hire" style="color:var(--accent)">Enter /hire ↗</a>
+    </div>
+  </section>
 
   <div class="center-plate">
     <div class="cp-inner" id="cp-inner">
       <img id="p-img" src="./art/hire.jpg" alt="" />
       <div class="lantern-glow"></div>
-    </div>
-  </div>
-
-  <div class="col-r">
-    <div class="stance-kicker" id="s-k">DALĪL · AUDITED PROOF</div>
-    <p class="stance-text" id="s-txt"></p>
-    <div class="moves">
-      <button class="mv" id="m-man" type="button">مَنع · Challenge</button>
-      <button class="mv on" id="m-dalil" type="button">دَليل · Proof</button>
-      <a class="mv" id="m-go" href="/hire" style="color:var(--accent)">تَسليم · /hire ↗</a>
     </div>
   </div>
 </main>
@@ -134,26 +153,26 @@
 
 <script>
 const CHAPTERS = [
-  { word:"AL-MAJLIS", bg:"#0a1c4d", ink:"#f7f2e8", muted:"#c4d2f0", accent:"#f5b731", route:"/hire", img:"./art/hire.jpg",
+  { word:"AL-MAJLIS", badge:"30× LEANER", bg:"#0a1c4d", ink:"#f7f2e8", muted:"#c8d5f2", accent:"#f7bd38", route:"/hire", img:"./art/hire.jpg",
     ar:"الصَّنْعَةُ تَغْلِبُ الفَاتُورَةَ ثَلَاثِينَ ضِعْفًا", en:`Calm Go systems beat managed cloud sprawl <span class="hl">30×</span> over.`,
     man:"Objection: Doesn’t managed cloud reduce ops burden?",
-    dalil:`Proof: Replacing AWS Transfer Family with SFTPGo cut monthly spend <span class="hl">30×</span> and jumped throughput <span class="hl">10×</span>.` },
-  { word:"AL-MIZAN", bg:"#0b2d25", ink:"#f7f2e8", muted:"#bce2d6", accent:"#6ef0ba", route:"/weight", img:"./art/weight.jpg",
+    dalil:`Replacing AWS Transfer Family with SFTPGo cut monthly spend <span class="hl">30×</span> and jumped throughput <span class="hl">10×</span>.` },
+  { word:"AL-MIZAN", badge:"−37.2 KG Δ", bg:"#0b2d25", ink:"#f7f2e8", muted:"#bce2d6", accent:"#6ef0ba", route:"/weight", img:"./art/weight.jpg",
     ar:"العِبْرَةُ بِالتَّغْيِيرِ لَا بِالرَّقْمِ المُطْلَق", en:`Shift-invariant <span class="hl">−37.2 kg</span> over 48 weeks proves discipline.`,
     man:"Objection: Why omit absolute weights from the public chart?",
-    dalil:`Proof: Every delta, slope, and <span class="hl">5.4×</span> benchmark stays verifiable while preserving full personal privacy.` },
-  { word:"AL-MAIDAH", bg:"#92261c", ink:"#fbf6eb", muted:"#f5cfc5", accent:"#fbd97b", route:"/foods", img:"./art/foods_clean.jpg",
+    dalil:`Every delta, slope, and <span class="hl">5.4×</span> benchmark stays verifiable while preserving full personal privacy.` },
+  { word:"AL-MAIDAH", badge:"1,620 KCAL", bg:"#92261c", ink:"#fbf6eb", muted:"#f5cfc5", accent:"#fbd97b", route:"/foods", img:"./art/foods_clean.jpg",
     ar:"قُوتٌ مَوْزُونٌ يُصَفِّي الذِّهْن", en:`<span class="hl">1,620 kcal</span> & <span class="hl">154g protein</span> fuel deep engineering focus.`,
     man:"Objection: Isn’t logging every single meal heavy friction?",
-    dalil:`Proof: One Base64URL link from chat appends today’s food directly into <span class="hl">mdht.me/foods</span> in one tap.` },
-  { word:"AL-WARRAQ", bg:"#ede5d5", ink:"#181410", muted:"#594f43", accent:"#a6281c", route:"/posts", img:"./art/posts_clean.jpg",
+    dalil:`One Base64URL link from chat appends today’s food directly into <span class="hl">mdht.me/foods</span> in one tap.` },
+  { word:"AL-WARRAQ", badge:"SYSTEMS NOTES", bg:"#ede5d5", ink:"#181410", muted:"#594f43", accent:"#a6281c", route:"/posts", img:"./art/posts_clean.jpg",
     ar:"الكِتَابَةُ تَكْشِفُ خَلَلَ النَّظَر", en:`Writing architectural postmortems beats silent assumptions.`,
     man:"Objection: Doesn’t shipped code already speak for itself?",
-    dalil:`Proof: Written benchmarks turn one-off debugging wins into reusable public systems blueprints.` },
-  { word:"AL-ASTURLAB", bg:"#111015", ink:"#f5efe2", muted:"#beb8cb", accent:"#f0bd59", route:"/oss", img:"./art/oss.jpg",
+    dalil:`Written benchmarks turn one-off debugging wins into reusable public systems blueprints.` },
+  { word:"AL-ASTURLAB", badge:"7-TOOL MCP", bg:"#111015", ink:"#f5efe2", muted:"#beb8cb", accent:"#f0bd59", route:"/oss", img:"./art/oss.jpg",
     ar:"أَجْوَدُ الآلَاتِ أَبْسَطُهَا وَجْهًا", en:`<span class="hl">7-tool MCP</span> & <span class="hl">sub-10ms</span> local architectures.`,
     man:"Objection: Why build custom tooling instead of heavy frameworks?",
-    dalil:`Proof: Zero-bloat Astro + Svelte + local CLIs hit instant edge loads with zero runtime waste.` }
+    dalil:`Zero-bloat Astro + Svelte + local CLIs hit instant edge loads with zero runtime waste.` }
 ];
 
 let cur = 0, mode = "dalil";
@@ -167,12 +186,13 @@ function render() {
   document.documentElement.style.setProperty("--muted", c.muted);
   document.documentElement.style.setProperty("--accent", c.accent);
   document.getElementById("gw").textContent = c.word;
+  document.getElementById("m-badge").textContent = c.badge;
   document.getElementById("t-num").textContent = `CHAPTER 0${cur+1} · DAʿWĀ`;
   document.getElementById("t-ar").textContent = c.ar;
   document.getElementById("t-en").innerHTML = c.en;
   document.getElementById("p-img").src = c.img;
   document.getElementById("m-go").href = c.route;
-  document.getElementById("m-go").textContent = `تَسليم · ${c.route} ↗`;
+  document.getElementById("m-go").textContent = `Enter ${c.route} ↗`;
   document.getElementById("s-k").textContent = mode === "man" ? "MANʿ · CHALLENGE RAISED" : "DALĪL · AUDITED PROOF";
   document.getElementById("s-txt").innerHTML = mode === "man" ? c.man : c.dalil;
   document.getElementById("m-man").classList.toggle("on", mode === "man");
@@ -180,12 +200,11 @@ function render() {
   chaps.querySelectorAll(".ch").forEach((b, i) => b.classList.toggle("on", i === cur));
 }
 
-// Live 2.5D cursor depth parallax on the central painting plate + outlined background word
 const cpInner = document.getElementById("cp-inner"), gw = document.getElementById("gw");
 window.addEventListener("pointermove", e => {
   const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
   cpInner.style.transform = `rotateY(${(nx * 10).toFixed(2)}deg) rotateX(${(-ny * 10).toFixed(2)}deg)`;
-  gw.style.transform = `translate3d(${(-nx * 36).toFixed(1)}px, 0, 0)`;
+  gw.style.transform = `translate3d(${(-nx * 44).toFixed(1)}px, 0, 0)`;
 }, { passive:true });
 
 chaps.querySelectorAll(".ch").forEach(b => b.addEventListener("click", () => { cur = +b.dataset.i; mode = "dalil"; render(); }));

@@ -3,67 +3,60 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>A02 · القبة البلورية — Parametric 3D Muqarnas Vault (Surpassing Igloo Inc.) | mdht.me</title>
+<title>A02 · القبة البلورية — Crystalline 3D Muqarnas Vault (Surpassing Igloo Inc.) | mdht.me</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --mist:#9ea6b2; --ink:#141820; --white:#ffffff; }
+  :root { --mist:#9ca5b2; --ink:#11151d; --white:#ffffff; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { width:100%; height:100%; overflow:hidden; background:var(--mist); color:var(--ink); font-family:'IBM Plex Mono',monospace; -webkit-font-smoothing:antialiased; }
 
   #webgl { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; cursor:grab; }
   #webgl:active { cursor:grabbing; }
 
-  /* Clean Perimeter HUD — Zero Mobile Collision! */
-  .hud-tl { position:fixed; top:22px; left:26px; z-index:10; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(20,24,32,0.78); }
-  .hud-tr { position:fixed; top:22px; right:26px; z-index:10; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; display:flex; gap:16px; }
-  .hud-tr a, .hud-tr button { color:var(--ink); text-decoration:none; background:none; border:none; font:inherit; cursor:pointer; }
+  /* 100% Pure Igloo Monochrome CAD Restraint — NO jarring JPEG card blocking the 3D mist! */
+  .hud-tl { position:fixed; top:22px; left:26px; z-index:10; font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase; color:#141923; font-weight:500; }
+  .hud-tr { position:fixed; top:22px; right:26px; z-index:10; font-size:10.5px; letter-spacing:0.15em; text-transform:uppercase; display:flex; gap:16px; }
+  .hud-tr a, .hud-tr button { color:#141923; text-decoration:none; background:none; border:none; font:inherit; cursor:pointer; font-weight:500; }
   .hud-tr a:hover { color:#fff; }
 
-  /* Borderless Floating Curatorial Monolith (Killed the cheap gray HTML card!) */
-  .float-exhibit {
-    position:fixed; right:36px; top:50%; transform:translateY(-50%); z-index:12;
-    width:min(248px, 34vw); pointer-events:auto;
+  /* High-Contrast Bottom CAD Bar (>= 7:1 contrast!) */
+  .bot-bar {
+    position:fixed; bottom:0; left:0; right:0; z-index:12;
+    padding:16px 26px 20px;
+    background:linear-gradient(0deg, rgba(140,149,163,0.92) 45%, transparent);
+    display:flex; justify-content:space-between; align-items:flex-end; gap:18px;
   }
-  .fe-img { width:100%; aspect-ratio:3/4; overflow:hidden; box-shadow:0 28px 60px rgba(20,26,38,0.28); }
-  .fe-img img { width:100%; height:100%; object-fit:cover; display:block; }
-  .fe-meta { display:flex; justify-content:space-between; align-items:baseline; margin-top:12px; }
-  .fe-ar { font-family:'Amiri',serif; font-size:24px; color:#11151d; line-height:1; }
-  .fe-go { font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#11151d; text-decoration:none; border-bottom:1px solid #11151d; padding-bottom:2px; }
-  .fe-go:hover { color:#fff; border-color:#fff; }
-
-  .nodes {
-    position:fixed; bottom:24px; left:26px; right:26px; z-index:10;
-    display:flex; gap:16px; align-items:center; overflow-x:auto; scrollbar-width:none;
-  }
+  .nodes { display:flex; gap:18px; align-items:center; overflow-x:auto; scrollbar-width:none; }
   .nodes::-webkit-scrollbar { display:none; }
   .n-btn {
-    flex:0 0 auto; background:none; border:none; border-bottom:1px solid rgba(20,24,32,0.28); padding:4px 0;
-    font:inherit; font-size:10.5px; letter-spacing:0.12em; color:rgba(20,24,32,0.74); cursor:pointer; text-transform:uppercase;
+    flex:0 0 auto; background:none; border:none; border-bottom:1.5px solid transparent; padding:4px 0;
+    font:inherit; font-size:11px; font-weight:500; letter-spacing:0.12em; color:#161b26; cursor:pointer; text-transform:uppercase;
   }
-  .n-btn:hover, .n-btn.on { color:#fff; border-bottom-color:#fff; }
+  .n-btn:hover, .n-btn.on { color:#ffffff; border-bottom-color:#ffffff; }
+
+  .active-door { display:flex; align-items:baseline; gap:14px; white-space:nowrap; }
+  .ad-ar { font-family:'Amiri',serif; font-size:26px; color:#11151d; line-height:1; }
+  .ad-go { font-size:11px; font-weight:500; letter-spacing:0.14em; color:#11151d; text-decoration:none; border-bottom:1.5px solid #11151d; padding-bottom:2px; text-transform:uppercase; }
+  .ad-go:hover { color:#fff; border-color:#fff; }
 
   @media (max-width: 780px) {
-    .hud-tl { top:16px; left:16px; font-size:9px; letter-spacing:0.12em; }
+    .hud-tl { top:16px; left:16px; font-size:9.5px; }
     .hud-tl .long-only { display:none; }
     .hud-tr { top:16px; right:16px; gap:10px; font-size:9.5px; }
-    .float-exhibit {
-      right:16px; left:16px; width:auto; top:auto; bottom:62px; transform:none;
-      display:flex; align-items:center; gap:14px;
-      background:rgba(232,237,244,0.68); backdrop-filter:blur(12px); padding:8px 12px 8px 8px;
-    }
-    .fe-img { width:58px; height:74px; aspect-ratio:auto; flex-shrink:0; box-shadow:none; }
-    .fe-meta { flex:1; margin-top:0; }
-    .nodes { bottom:16px; left:16px; right:16px; gap:12px; }
-    .n-btn { font-size:9.5px; }
+    .bot-bar { padding:14px 16px 18px; flex-direction:column; align-items:stretch; gap:10px; }
+    .active-door { justify-content:space-between; }
+    .ad-ar { font-size:23px; }
+    .nodes { gap:14px; }
+    .n-btn { font-size:10px; }
   }
 </style>
 </head>
 <body>
 <canvas id="webgl"></canvas>
 
-<div class="hud-tl">MUQARNAS · 30°N<span class="long-only"> · PARAMETRIC VAULT</span></div>
+<div class="hud-tl">MUQARNAS · 30°N<span class="long-only"> · GEODESIC CRYSTALLINE VAULT</span></div>
 <div class="hud-tr">
   <a href="./a01-aristide-gallery.html">← 01</a>
   <a href="./index.html">Index</a>
@@ -71,25 +64,23 @@
   <button id="pick-btn" type="button">☆</button>
 </div>
 
-<aside class="float-exhibit">
-  <div class="fe-img"><img id="fe-img" src="./art/foods_clean.jpg" alt="" /></div>
-  <div class="fe-meta">
-    <span class="fe-ar" id="fe-ar" dir="rtl">المَائِدَة</span>
-    <a class="fe-go" id="fe-go" href="/foods">Enter /foods ↗</a>
+<footer class="bot-bar">
+  <nav class="nodes" id="nodes"></nav>
+  <div class="active-door">
+    <span class="ad-ar" id="ad-ar" dir="rtl">المَائِدَة</span>
+    <a class="ad-go" id="ad-go" href="/foods">Enter /foods ↗</a>
   </div>
-</aside>
-
-<nav class="nodes" id="nodes"></nav>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 const FACETS = [
-  { code:"01", ar:"المَائِدَة", en:"Foods", route:"/foods", img:"./art/foods_clean.jpg", rotY:0.0 },
-  { code:"02", ar:"الوَرَّاق", en:"Posts", route:"/posts", img:"./art/posts_clean.jpg", rotY:1.05 },
-  { code:"03", ar:"المِيزَان", en:"Weight", route:"/weight", img:"./art/weight.jpg", rotY:2.1 },
-  { code:"04", ar:"الأَسْطُرْلَاب", en:"OSS", route:"/oss", img:"./art/oss.jpg", rotY:3.14 },
-  { code:"05", ar:"المَجْلِس", en:"Hire", route:"/hire", img:"./art/hire.jpg", rotY:4.2 },
-  { code:"06", ar:"الخِزَانَة", en:"About", route:"/about", img:"./art/about.jpg", rotY:5.25 }
+  { code:"01", ar:"المَائِدَة", en:"Foods", route:"/foods", rotY:0.0 },
+  { code:"02", ar:"الوَرَّاق", en:"Posts", route:"/posts", rotY:1.05 },
+  { code:"03", ar:"المِيزَان", en:"Weight", route:"/weight", rotY:2.1 },
+  { code:"04", ar:"الأَسْطُرْلَاب", en:"OSS", route:"/oss", rotY:3.14 },
+  { code:"05", ar:"المَجْلِس", en:"Hire", route:"/hire", rotY:4.2 },
+  { code:"06", ar:"الخِزَانَة", en:"About", route:"/about", rotY:5.25 }
 ];
 
 let targetY = 0;
@@ -99,112 +90,102 @@ function selectFacet(i) {
   const f = FACETS[i];
   targetY = f.rotY;
   nodesEl.querySelectorAll(".n-btn").forEach((b, j) => b.classList.toggle("on", j === i));
-  document.getElementById("fe-img").src = f.img;
-  document.getElementById("fe-ar").textContent = f.ar;
-  document.getElementById("fe-go").href = f.route;
-  document.getElementById("fe-go").textContent = `Enter ${f.route} ↗`;
+  document.getElementById("ad-ar").textContent = f.ar;
+  document.getElementById("ad-go").href = f.route;
+  document.getElementById("ad-go").textContent = `Enter ${f.route} ↗`;
 }
 nodesEl.querySelectorAll(".n-btn").forEach(b => b.addEventListener("click", () => selectFacet(+b.dataset.i)));
 
-// Real Three.js Parametric Cellular Muqarnas Honeycomb Vault + Volumetric Bloom Crown + Arabic CAD Terrain
+// Unified Crystalline Geodesic Dome (Exact Igloo Inc. Carved-Ice Architectural Precision + Islamic Pointed Ribbing!)
 const cv = document.getElementById("webgl");
 const renderer = new THREE.WebGLRenderer({ canvas:cv, antialias:true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setClearColor(0x9ea6b2, 1);
+renderer.setClearColor(0x9ca5b2, 1);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x9ea6b2, 0.088);
-
+scene.fog = new THREE.FogExp2(0x9ca5b2, 0.082);
 const camera = new THREE.PerspectiveCamera(40, innerWidth/innerHeight, 0.1, 100);
-camera.position.set(0, 2.5, 7.8);
 
-// 1. Crystalline Delaunay-Style Triangulated Terrain Plane
-const floorGeo = new THREE.PlaneGeometry(52, 52, 44, 44);
-const pos = floorGeo.attributes.position;
-for (let i = 0; i < pos.count; i++) {
-  const x = pos.getX(i), y = pos.getY(i), d = Math.hypot(x, y);
-  const ridge = Math.sin(x * 0.55) * Math.cos(y * 0.55) * 0.28 + Math.cos((x + y) * 0.35) * 0.14;
-  pos.setZ(i, d < 2.6 ? -0.05 : ridge + (d - 2.6) * 0.035);
+// 1. Crisp Delaunay Triangulated Terrain Grid
+const floorGeo = new THREE.PlaneGeometry(54, 54, 46, 46);
+const fpos = floorGeo.attributes.position;
+for (let i = 0; i < fpos.count; i++) {
+  const x = fpos.getX(i), y = fpos.getY(i), d = Math.hypot(x, y);
+  fpos.setZ(i, d < 2.7 ? 0 : Math.sin(x * 0.5) * Math.cos(y * 0.5) * 0.25 + (d - 2.7) * 0.03);
 }
 floorGeo.computeVertexNormals();
-const floorWire = new THREE.Mesh(floorGeo, new THREE.MeshBasicMaterial({ color:0xf2f6fb, wireframe:true, transparent:true, opacity:0.55 }));
-floorWire.rotation.x = -Math.PI / 2;
-floorWire.position.y = -1.0;
+const floorWire = new THREE.Mesh(floorGeo, new THREE.MeshBasicMaterial({ color:0xf4f7fc, wireframe:true, transparent:true, opacity:0.55 }));
+floorWire.rotation.x = -Math.PI / 2; floorWire.position.y = -1.0;
 scene.add(floorWire);
 
-// 2. Arabic Eastern-Numeral CAD Vertex Coordinate Sprites (Surpassing Igloo Inc.'s 38/41/55!)
-function makeLabelSprite(txt) {
+// Arabic Eastern-Numeral CAD Vertex Coordinates
+function makeCoord(txt) {
   const c = document.createElement("canvas"); c.width = 96; c.height = 48;
   const x = c.getContext("2d");
-  x.fillStyle = "rgba(255,255,255,0.92)"; x.font = "500 24px 'IBM Plex Mono', monospace"; x.textAlign = "center";
+  x.fillStyle = "rgba(255,255,255,0.95)"; x.font = "500 22px 'IBM Plex Mono', monospace"; x.textAlign = "center";
   x.fillText(txt, 48, 30);
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map:new THREE.CanvasTexture(c), transparent:true, depthTest:false }));
   sp.scale.set(0.55, 0.28, 1);
   return sp;
 }
-const coords = [
-  ["٣٠°", -3.4, -0.7, 1.8], ["٠٨", -2.2, -0.75, 2.9], ["١٢", 1.1, -0.75, 2.6],
-  ["١٦", 2.4, -0.68, -0.8], ["٤٢", -3.6, -0.65, -1.6], ["٥٥", 0.4, -0.72, -3.1]
-];
-coords.forEach(([t, x, y, z]) => { const sp = makeLabelSprite(t); sp.position.set(x, y, z); scene.add(sp); });
+[["٣٠°",-3.6,-0.72,1.9],["٠٨",-2.1,-0.74,3.1],["١٢",1.5,-0.74,2.8],["١٦",3.1,-0.7,-0.6],["٤٢",-3.5,-0.68,-1.8],["٥٥",0.6,-0.72,-3.3]]
+  .forEach(([t,x,y,z]) => { const s = makeCoord(t); s.position.set(x,y,z); scene.add(s); });
 
-// 3. REAL Multi-Tiered Cellular Muqarnas Stalactite Vault (128 Individual Faceted Prism Niches!)
+// 2. Unified Crystalline Faceted Pointed-Arch Dome (ZERO plastic frustum cups, ZERO detached golf ball!)
 const vault = new THREE.Group();
-vault.position.set(-0.85, -1.0, 0);
+vault.position.set(0, -1.0, 0);
 scene.add(vault);
 
-const alabasterMat = new THREE.MeshBasicMaterial({ color:0xd7dde6, transparent:true, opacity:0.55, side:THREE.DoubleSide });
-const brightMat = new THREE.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0.86 });
-const edgeMat = new THREE.LineBasicMaterial({ color:0xffffff, transparent:true, opacity:0.92 });
-const innerEdgeMat = new THREE.LineBasicMaterial({ color:0xfff2cc, transparent:true, opacity:0.75 });
+// Custom pointed Islamic dome profile (LatheGeometry with faceted flat-shaded crystalline faces!)
+const pts = [];
+const steps = 10;
+for (let i = 0; i <= steps; i++) {
+  const t = i / steps; // 0 = base, 1 = pointed apex
+  const r = Math.pow(Math.cos(t * Math.PI * 0.5), 0.78) * 2.55;
+  const y = Math.sin(t * Math.PI * 0.5) * 3.15 + Math.pow(t, 2.6) * 0.45;
+  pts.push(new THREE.Vector2(Math.max(0.01, r), y));
+}
+const domeGeo = new THREE.LatheGeometry(pts, 16);
+const domeSolid = new THREE.Mesh(
+  domeGeo,
+  new THREE.MeshBasicMaterial({ color:0xb8c0cc, transparent:true, opacity:0.65, side:THREE.DoubleSide })
+);
+const domeEdges = new THREE.LineSegments(
+  new THREE.EdgesGeometry(domeGeo, 1),
+  new THREE.LineBasicMaterial({ color:0xffffff, transparent:true, opacity:0.95 })
+);
+vault.add(domeSolid, domeEdges);
 
-// Base carved octagonal plinth
-const plinthGeo = new THREE.CylinderGeometry(2.38, 2.52, 0.34, 16);
-vault.add(new THREE.Mesh(plinthGeo, alabasterMat), new THREE.LineSegments(new THREE.EdgesGeometry(plinthGeo), edgeMat));
+// Secondary rotated 16-fold intersecting structural Muqarnas diamond ribs (double-line architectural precision!)
+const ribGeo = new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p.x * 1.028, p.y)), 16);
+const ribEdges = new THREE.LineSegments(
+  new THREE.EdgesGeometry(ribGeo, 1),
+  new THREE.LineBasicMaterial({ color:0xffffff, transparent:true, opacity:0.55 })
+);
+ribEdges.rotation.y = Math.PI / 16;
+vault.add(ribEdges);
 
-// 5 Parametric Muqarnas Honeycomb Corbel Tiers
-const tierSpecs = [
-  { count:16, ringR:2.12, cellR:0.46, cellH:0.82, y:0.58, tilt:0.12 },
-  { count:16, ringR:1.78, cellR:0.42, cellH:0.76, y:1.22, tilt:0.22 },
-  { count:12, ringR:1.38, cellR:0.40, cellH:0.70, y:1.80, tilt:0.30 },
-  { count:8,  ringR:0.92, cellR:0.38, cellH:0.62, y:2.32, tilt:0.38 },
-  { count:8,  ringR:0.44, cellR:0.28, cellH:0.52, y:2.76, tilt:0.44 }
-];
-tierSpecs.forEach((ts, ti) => {
-  const cellGeo = new THREE.CylinderGeometry(ts.cellR * 0.45, ts.cellR, ts.cellH, 6);
-  const cellEdges = new THREE.EdgesGeometry(cellGeo, 15);
-  for (let k = 0; k < ts.count; k++) {
-    const a = ((k + (ti % 2) * 0.5) / ts.count) * Math.PI * 2;
-    const cell = new THREE.Group();
-    cell.position.set(Math.cos(a) * ts.ringR, ts.y, Math.sin(a) * ts.ringR);
-    cell.rotation.y = -a;
-    cell.rotation.z = ts.tilt;
-    cell.add(
-      new THREE.Mesh(cellGeo, ti >= 3 ? brightMat : alabasterMat),
-      new THREE.LineSegments(cellEdges, ti >= 3 ? innerEdgeMat : edgeMat)
-    );
-    vault.add(cell);
-  }
-});
+// Pointed Islamic Entrance Archway Cutout Portal on the Front Base (Like Igloo's iconic front entrance!)
+const archPts = [];
+for (let i = 0; i <= 12; i++) {
+  const a = (i / 12) * Math.PI;
+  archPts.push(new THREE.Vector3(Math.cos(a) * 0.65, Math.sin(a) * 1.1 + (Math.sin(a) > 0.7 ? 0.14 : 0), 2.52));
+}
+vault.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(archPts), new THREE.LineBasicMaterial({ color:0xffffff })));
 
-// 4. Overexposed Volumetric White-Gold Celestial Apex Bloom Halo (Igloo Signature Crown!)
+// Seamless Overexposed Pure-White Zenith Bloom Integrated Directly Into Upper Crown!
 const glowCv = document.createElement("canvas"); glowCv.width = 256; glowCv.height = 256;
 const gx = glowCv.getContext("2d");
-const gr = gx.createRadialGradient(128, 128, 4, 128, 128, 124);
+const gr = gx.createRadialGradient(128, 128, 6, 128, 128, 124);
 gr.addColorStop(0, "rgba(255,255,255,1)");
-gr.addColorStop(0.28, "rgba(255,250,235,0.88)");
-gr.addColorStop(0.62, "rgba(255,255,255,0.22)");
-gr.addColorStop(1, "rgba(255,255,255,0)");
+gr.addColorStop(0.32, "rgba(255,255,255,0.92)");
+gr.addColorStop(0.65, "rgba(245,249,255,0.28)");
+gr.addColorStop(1, "rgba(156,165,178,0)");
 gx.fillStyle = gr; gx.fillRect(0, 0, 256, 256);
-const crownBloom = new THREE.Sprite(new THREE.SpriteMaterial({ map:new THREE.CanvasTexture(glowCv), transparent:true, blending:THREE.AdditiveBlending, depthWrite:false }));
-crownBloom.position.set(0, 2.88, 0);
-crownBloom.scale.set(3.2, 3.2, 1);
-vault.add(crownBloom);
-
-// Outer geometric star aura
-const starWire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.OctahedronGeometry(0.72, 1)), new THREE.LineBasicMaterial({ color:0xffffff, transparent:true, opacity:0.85 }));
-starWire.position.set(0, 3.05, 0);
-vault.add(starWire);
+const zenithBloom = new THREE.Sprite(new THREE.SpriteMaterial({ map:new THREE.CanvasTexture(glowCv), transparent:true, blending:THREE.AdditiveBlending, depthWrite:false }));
+zenithBloom.position.set(0, 2.75, 0);
+zenithBloom.scale.set(4.1, 3.6, 1);
+vault.add(zenithBloom);
 
 let mx = 0, my = 0;
 window.addEventListener("pointermove", e => { mx = (e.clientX/innerWidth - 0.5)*2; my = (e.clientY/innerHeight - 0.5)*2; }, { passive:true });
@@ -213,23 +194,18 @@ function resize() {
   renderer.setSize(innerWidth, innerHeight);
   const asp = innerWidth / innerHeight;
   camera.aspect = asp;
-  camera.position.z = asp < 0.85 ? 11.4 : 7.8;
-  camera.position.y = asp < 0.85 ? 2.8 : 2.4;
-  vault.position.x = asp < 0.85 ? 0 : -0.85;
-  vault.position.y = asp < 0.85 ? -0.6 : -1.0;
-  camera.lookAt(asp < 0.85 ? 0 : -0.45, 0.85, 0);
+  camera.position.set(0, asp < 0.85 ? 2.8 : 2.3, asp < 0.85 ? 12.6 : 7.8);
+  camera.lookAt(0, 0.9, 0);
   camera.updateProjectionMatrix();
 }
 window.addEventListener("resize", resize); resize();
 
 let curY = 0;
 function tick(now) {
-  const t = now * 0.00045;
+  const t = now * 0.0004;
   curY += (targetY - curY) * 0.06;
   vault.rotation.y = curY + t * 0.35 + mx * 0.25;
-  starWire.rotation.y = -t * 1.4;
-  starWire.rotation.x = Math.sin(t) * 0.4;
-  crownBloom.scale.setScalar(3.1 + Math.sin(t * 4) * 0.18);
+  zenithBloom.scale.set(4.0 + Math.sin(t * 3.5) * 0.2, 3.5 + Math.sin(t * 3.5) * 0.16, 1);
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
 }

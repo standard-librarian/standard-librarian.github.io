@@ -8,11 +8,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#050506; --ink:#f5efe3; --muted:#a69e92; --gold:#e6bd67; --grid:rgba(245,239,227,0.12); }
+  :root { --bg:#060607; --ink:#f5efe3; --muted:#c4bcb0; --gold:#ebc168; --grid:rgba(245,239,227,0.14); }
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); color:var(--ink); font-family:'IBM Plex Mono',monospace; -webkit-font-smoothing:antialiased; }
 
-  /* Obys-Style Architectural Swiss Hairline Structural Grid + Crosshair Ticks */
   .swiss-grid {
     position:fixed; inset:0; pointer-events:none; z-index:2;
     background-image:
@@ -20,59 +19,61 @@
       linear-gradient(0deg, transparent 49.9%, var(--grid) 50%, transparent 50.1%);
   }
 
-  .hud-tl { position:fixed; top:24px; left:28px; z-index:20; font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); }
-  .hud-tr { position:fixed; top:24px; right:28px; z-index:20; font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase; display:flex; gap:16px; }
+  .hud-tl { position:fixed; top:24px; left:28px; z-index:20; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); }
+  .hud-tr { position:fixed; top:24px; right:28px; z-index:20; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; display:flex; gap:16px; }
   .hud-tr a, .hud-tr button { color:var(--ink); text-decoration:none; background:none; border:none; font:inherit; cursor:pointer; }
   .hud-tr a:hover { color:var(--gold); }
 
-  /* Centered Proportional 1:1.414 Aperture Running Etched Ibn Muqla GLSL Shader */
+  /* Commanding Larger Centered Proportional GLSL Aperture (Eliminates empty black voids!) */
   .aperture-stage { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:5; }
   .aperture {
-    position:relative; width:min(380px, 72vw); aspect-ratio:1 / 1.38;
-    cursor:pointer; overflow:hidden; border:1px solid rgba(230,189,103,0.42);
+    position:relative; width:min(430px, 78vw); aspect-ratio:1 / 1.36;
+    cursor:pointer; overflow:hidden; border:1px solid rgba(235,193,104,0.58);
   }
   canvas#gl { width:100%; height:100%; display:block; }
 
-  /* Overlapping Monumental Obys-Scale Editorial Title Crossing Left Aperture Edge */
+  /* Unified Monumental Typographic Block Overlapping Left Aperture Edge (Obys Grid Tension!) */
   .edge-left {
-    position:fixed; left:4vw; top:50%; transform:translateY(-50%); z-index:15;
-    display:flex; flex-direction:column; gap:6px; max-width:34vw;
+    position:fixed; left:4.5vw; top:50%; transform:translateY(-50%); z-index:15;
+    display:flex; flex-direction:column; align-items:flex-start; gap:8px; max-width:34vw;
   }
-  .el-ar { font-family:'Amiri',serif; font-size:clamp(36px, 5vw, 72px); color:var(--gold); line-height:1.05; }
-  .el-en { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(28px, 3.8vw, 54px); font-style:italic; color:var(--ink); line-height:1.02; }
-  .el-meta { font-size:10.5px; letter-spacing:0.14em; color:var(--muted); margin-top:6px; text-transform:uppercase; }
+  .el-ar { font-family:'Amiri',serif; font-size:clamp(38px, 5.2vw, 76px); color:var(--gold); line-height:1.1; }
+  .el-en { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(30px, 4vw, 58px); font-style:italic; color:var(--ink); line-height:1.0; }
+  .el-meta { font-size:11px; letter-spacing:0.14em; color:var(--muted); margin-top:4px; text-transform:uppercase; }
   .el-go {
-    margin-top:10px; font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
-    color:var(--gold); text-decoration:none; border-bottom:1px solid var(--gold); padding-bottom:3px; width:fit-content;
+    margin-top:8px; font-size:11.5px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--gold); text-decoration:none; border-bottom:1.5px solid var(--gold); padding-bottom:3px;
   }
   .el-go:hover { color:#fff; border-color:#fff; }
 
-  /* Far-Right Midline Monumental Counter (Exact Obys Signature!) */
   .edge-counter {
-    position:fixed; right:26px; top:50%; transform:translateY(-50%); z-index:15;
+    position:fixed; right:3vw; top:50%; transform:translateY(-50%); z-index:15;
     text-align:right; pointer-events:none;
   }
-  .ec-num { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(60px, 15vh, 148px); font-weight:400; line-height:0.84; color:var(--ink); letter-spacing:-0.04em; }
-  .ec-of { font-size:11px; letter-spacing:0.2em; color:var(--muted); margin-top:8px; }
+  .ec-num { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(64px, 16vh, 158px); font-weight:400; line-height:0.84; color:var(--ink); letter-spacing:-0.04em; }
+  .ec-of { font-size:11.5px; letter-spacing:0.2em; color:var(--muted); margin-top:8px; }
 
   .bot-nav {
     position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:20;
-    display:flex; gap:18px; font-size:11px; letter-spacing:0.16em;
+    display:flex; gap:20px; font-size:11.5px; letter-spacing:0.16em;
   }
-  .bn-btn { background:none; border:none; color:var(--muted); font:inherit; cursor:pointer; padding:4px 0; transition:color .2s; }
-  .bn-btn:hover, .bn-btn.on { color:var(--gold); border-bottom:1px solid var(--gold); }
+  .bn-btn { background:none; border:none; color:var(--muted); font:inherit; cursor:pointer; padding:4px 0; }
+  .bn-btn:hover, .bn-btn.on { color:var(--gold); border-bottom:1.5px solid var(--gold); }
 
   @media (max-width: 820px) {
     .hud-tl { top:16px; left:16px; font-size:9.5px; letter-spacing:0.12em; }
     .hud-tl .desk-only { display:none; }
     .hud-tr { top:16px; right:16px; gap:10px; font-size:9.5px; }
-    .aperture { width:70vw; margin-top:-64px; }
-    .edge-counter { right:16px; top:10vh; transform:none; }
+    .aperture-stage { align-items:flex-start; padding-top:64px; }
+    .aperture { width:74vw; max-height:50vh; }
+    .edge-counter { right:16px; top:auto; bottom:66px; transform:none; }
     .ec-num { font-size:48px; }
-    .edge-left { left:16px; right:16px; max-width:none; top:auto; bottom:62px; transform:none; gap:2px; }
+    .ec-of { font-size:10px; margin-top:4px; }
+    .edge-left { left:16px; right:90px; max-width:none; top:auto; bottom:66px; transform:none; gap:3px; align-items:flex-start; }
     .el-ar { font-size:30px; }
     .el-en { font-size:24px; }
-    .bot-nav { bottom:18px; gap:14px; }
+    .el-meta { font-size:9.5px; }
+    .bot-nav { bottom:18px; gap:14px; font-size:10.5px; }
   }
 </style>
 </head>
@@ -87,7 +88,7 @@
 </div>
 
 <div class="edge-left">
-  <div class="el-ar" id="el-ar" dir="rtl">الأَسْطُرْلَاب</div>
+  <div class="el-ar" id="el-ar">الأَسْطُرْلَاب</div>
   <div class="el-en" id="el-en">Al-Asṭurlāb</div>
   <div class="el-meta" id="el-meta">7-TOOL MCP · 30× LEANER</div>
   <a class="el-go" id="el-go" href="/oss">Open /oss ↗</a>
@@ -107,7 +108,6 @@
 <nav class="bot-nav" id="bnav"></nav>
 
 <script>
-// Distinct lead artwork (oss.jpg Astrolabe — zero duplicate chicken with A06!)
 const PLATES = [
   { ar:"الأَسْطُرْلَاب", en:"Al-Asṭurlāb", meta:"7-TOOL MCP · 30× LEANER", route:"/oss", img:"./art/oss.jpg" },
   { ar:"المَائِدَة", en:"Al-Māʾidah", meta:"1,620 KCAL · 154G PROTEIN", route:"/foods", img:"./art/foods_clean.jpg" },
@@ -120,7 +120,6 @@ const PLATES = [
 const bnav = document.getElementById("bnav");
 bnav.innerHTML = PLATES.map((_, i) => `<button class="bn-btn ${i===0?'on':''}" type="button" data-i="${i}">0${i+1}</button>`).join("");
 
-// Custom GLSL Shader: Barrel Lens Refraction + Etched Ibn Muqla Proportional Circle & Rhombic Nuqta Grid + Liquid Gold Ripple + Film Grain!
 const cv = document.getElementById("gl");
 const gl = cv.getContext("webgl", { antialias:true });
 const vs = `attribute vec2 p; varying vec2 vUv; void main(){ vUv = vec2(p.x*0.5+0.5, 0.5-p.y*0.5); gl_Position = vec4(p,0.0,1.0); }`;
@@ -136,35 +135,34 @@ float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); 
 
 void main(){
   vec2 uv = vUv;
-  // Subtle optical barrel refraction
-  vec2 centered = uv - 0.5;
+  // Overscan UV inside [0.06, 0.94] BEFORE distortion so ZERO edge-clamp smearing EVER occurs!
+  vec2 safeUv = (uv - 0.5) * 0.88 + 0.5;
+  vec2 centered = safeUv - 0.5;
   float r2 = dot(centered, centered);
-  vec2 refr = 0.5 + centered * (1.0 + 0.09 * r2);
+  vec2 refr = 0.5 + centered * (1.0 + 0.08 * r2);
 
-  // Continuous ambient shimmer + pointer liquid ripple
   float d = distance(uv, uMouse);
-  float ripple = sin(d * 22.0 - uTime * 3.8) * exp(-d * 3.6) * (0.014 + uWave * 0.055);
-  vec2 disp = refr + normalize(uv - uMouse + 0.0001) * ripple;
-  disp.x += sin(uv.y * 12.0 + uTime * 1.4) * (0.003 + uWave * 0.04);
+  float ripple = sin(d * 20.0 - uTime * 3.6) * exp(-d * 3.8) * (0.012 + uWave * 0.042);
+  vec2 disp = clamp(refr + normalize(uv - uMouse + 0.0001) * ripple, 0.01, 0.99);
 
-  float r = texture2D(uTex, clamp(disp + vec2(0.003 + uWave * 0.012, 0.0), 0.0, 1.0)).r;
-  float g = texture2D(uTex, clamp(disp, 0.0, 1.0)).g;
-  float b = texture2D(uTex, clamp(disp - vec2(0.003 + uWave * 0.012, 0.0), 0.0, 1.0)).b;
+  float r = texture2D(uTex, disp + vec2(0.002 + uWave * 0.008, 0.0)).r;
+  float g = texture2D(uTex, disp).g;
+  float b = texture2D(uTex, disp - vec2(0.002 + uWave * 0.008, 0.0)).b;
   vec3 col = vec3(r, g, b);
 
-  // Etched Ibn Muqla Proportional Construction Geometry right inside the GLSL shader!
-  vec2 p = (uv - 0.5) * vec2(1.0, 1.38);
-  float circ = smoothstep(0.0045, 0.001, abs(length(p) - 0.42));
-  float alif = smoothstep(0.003, 0.0008, abs(p.x)) * step(abs(p.y), 0.42);
-  float diag1 = smoothstep(0.0035, 0.001, abs(abs(p.x) + abs(p.y) - 0.42));
-  float crossH = smoothstep(0.0025, 0.0008, abs(p.y)) * step(abs(p.x), 0.42);
-  float etch = max(max(circ, alif * 0.75), max(diag1 * 0.7, crossH * 0.5));
-  vec3 gold = vec3(0.92, 0.76, 0.42);
-  col = mix(col, gold, etch * 0.42);
+  // Crisp Luminous Etched Ibn Muqla Proportional Geometry + Specular Brass Sweep!
+  vec2 p = (uv - 0.5) * vec2(1.0, 1.36);
+  float circ = smoothstep(0.0055, 0.0012, abs(length(p) - 0.43));
+  float alif = smoothstep(0.0035, 0.001, abs(p.x)) * step(abs(p.y), 0.43);
+  float diag = smoothstep(0.004, 0.001, abs(abs(p.x) + abs(p.y) - 0.43));
+  float etch = max(circ, max(alif * 0.8, diag * 0.75));
+  vec3 gold = vec3(0.95, 0.80, 0.45);
+  col = mix(col, gold, etch * 0.55);
 
-  // Subtle warm gold ripple crest + analog film grain
-  col += gold * abs(ripple) * 3.8;
-  col += (hash(uv * 400.0 + uTime) - 0.5) * 0.032;
+  // Animated diagonal specular brass sheen sweeping softly across the astrolabe plate
+  float sheen = smoothstep(0.18, 0.0, abs((uv.x + uv.y) - mod(uTime * 0.25, 2.4) + 0.2));
+  col += gold * sheen * 0.16;
+  col += (hash(uv * 380.0 + uTime) - 0.5) * 0.025;
   gl_FragColor = vec4(col, 1.0);
 }`;
 
@@ -191,7 +189,7 @@ gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
 gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
 
-let cur = 0, wave = 0.55, mx = 0.5, my = 0.5;
+let cur = 0, wave = 0.5, mx = 0.5, my = 0.5;
 const loadedImgs = PLATES.map((p, idx) => {
   const im = new Image(); im.crossOrigin = "anonymous";
   im.onload = () => { if (idx === cur) uploadTex(im); };
@@ -204,7 +202,7 @@ function uploadTex(im) {
 
 function select(i) {
   cur = (i + PLATES.length) % PLATES.length;
-  wave = 1.0;
+  wave = 0.9;
   const p = PLATES[cur];
   if (loadedImgs[cur].complete) uploadTex(loadedImgs[cur]);
   bnav.querySelectorAll(".bn-btn").forEach((b, j) => b.classList.toggle("on", j === cur));
@@ -221,7 +219,7 @@ document.getElementById("ap-box").addEventListener("pointermove", e => {
   const r = cv.getBoundingClientRect();
   mx = (e.clientX - r.left) / r.width;
   my = (e.clientY - r.top) / r.height;
-  wave = Math.min(0.6, wave + 0.08);
+  wave = Math.min(0.55, wave + 0.08);
 });
 let wheelLock = 0;
 window.addEventListener("wheel", e => {

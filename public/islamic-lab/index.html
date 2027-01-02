@@ -8,36 +8,34 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0d0c0b; --ink:#f5efe3; --muted:#a69c8d; --dim:#7a7165; --gold:#deb35d; --line:rgba(245,239,227,0.14); }
+  :root { --bg:#0d0c0b; --ink:#f5efe3; --muted:#b2a898; --gold:#e2b65e; --line:rgba(245,239,227,0.14); }
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Mono',monospace; min-height:100%; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
 
-  /* Top Perimeter Bar */
   .top-bar {
     position:fixed; top:0; left:0; right:0; z-index:40;
     padding:18px 28px; display:flex; justify-content:space-between; align-items:center; gap:12px;
-    background:linear-gradient(180deg, rgba(13,12,11,0.92), rgba(13,12,11,0));
+    background:linear-gradient(180deg, rgba(13,12,11,0.95), rgba(13,12,11,0));
     font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase;
   }
   .tb-l { display:flex; align-items:baseline; gap:14px; min-width:0; }
-  .tb-ar { font-family:'Amiri',serif; font-size:20px; letter-spacing:0; color:var(--gold); white-space:nowrap; }
+  .tb-ar { font-family:'Amiri',serif; font-size:21px; letter-spacing:0; color:var(--gold); white-space:nowrap; }
   .tb-sub { color:var(--muted); white-space:nowrap; }
-  .tb-r a { color:var(--ink); text-decoration:none; border-bottom:1px solid rgba(222,179,93,0.45); padding-bottom:2px; white-space:nowrap; }
+  .tb-r a { color:var(--ink); text-decoration:none; border-bottom:1px solid rgba(226,182,94,0.55); padding-bottom:2px; white-space:nowrap; }
   .tb-r a:hover { color:var(--gold); border-color:var(--gold); }
 
-  /* Opaque Frosted Bottom Utility Dock — NEVER overlaps Row 08/10! */
   .bot-bar {
     position:fixed; bottom:0; left:0; right:0; z-index:40;
     padding:14px 28px; display:flex; justify-content:space-between; align-items:center; gap:12px;
-    background:rgba(13,12,11,0.94); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-    border-top:1px solid rgba(222,179,93,0.22);
+    background:rgba(13,12,11,0.96); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-top:1px solid rgba(226,182,94,0.26);
     font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted);
   }
   .bot-r { display:flex; align-items:center; gap:16px; }
   .hud-btn { background:none; border:none; border-bottom:1px solid var(--gold); color:var(--gold); font:inherit; cursor:pointer; padding-bottom:2px; text-transform:uppercase; letter-spacing:0.12em; }
   .hud-btn:hover { color:var(--ink); border-color:var(--ink); }
 
-  .stage { max-width:1360px; margin:0 auto; padding:96px 28px 104px; }
+  .stage { max-width:1360px; margin:0 auto; padding:96px 28px 124px; }
   .masthead { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; padding-bottom:32px; border-bottom:1px solid var(--line); }
   .m-title { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(38px, 6.2vw, 88px); font-weight:400; line-height:0.95; letter-spacing:-0.025em; }
   .m-title em { font-style:italic; color:var(--gold); }
@@ -45,40 +43,41 @@
 
   .index-list { list-style:none; }
   .row {
-    position:relative; display:grid; grid-template-columns:56px 1.3fr 1fr 0.95fr 84px;
-    align-items:center; gap:20px; padding:22px 0;
+    position:relative; display:grid; grid-template-columns:52px 1.2fr 0.95fr 1.15fr 84px;
+    align-items:center; gap:20px; padding:21px 0;
     border-bottom:1px solid var(--line); transition:opacity .28s ease;
   }
-  .index-list:hover .row { opacity:0.35; }
+  .index-list:hover .row { opacity:0.38; }
   .index-list .row:hover { opacity:1; }
 
   .r-num { font-size:11px; color:var(--gold); letter-spacing:0.14em; }
-  .r-main { text-decoration:none; color:var(--ink); display:flex; flex-direction:column; gap:3px; min-width:0; }
-  .r-head { display:flex; align-items:baseline; gap:14px; }
-  .r-ar { font-family:'Amiri',serif; font-size:clamp(22px, 2.4vw, 31px); color:var(--ink); line-height:1.2; transition:transform .35s cubic-bezier(.16,1,.3,1), color .25s; }
+  .r-main { text-decoration:none; color:var(--ink); display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:0; }
+  .r-ar { font-family:'Amiri',serif; font-size:clamp(22px, 2.3vw, 30px); color:var(--ink); line-height:1.2; transition:transform .35s cubic-bezier(.16,1,.3,1), color .25s; }
   .row:hover .r-ar { transform:translateX(6px); color:var(--gold); }
-  .r-en { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(18px, 1.8vw, 23px); color:#c2b7a6; font-style:italic; }
-  .r-ref { font-size:10.5px; letter-spacing:0.1em; color:#dfd6c7; text-transform:uppercase; }
+  .r-en { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(18px, 1.75vw, 23px); color:#cfc5b4; font-style:italic; }
+  .r-mob-tech { display:none; font-size:9.5px; color:var(--muted); letter-spacing:0.06em; margin-top:3px; }
+  .r-ref { font-size:10.5px; letter-spacing:0.1em; color:#ebe3d5; text-transform:uppercase; }
   .r-ref span { display:block; color:var(--muted); margin-top:3px; font-size:10px; }
-  .r-tech { font-size:10.5px; color:var(--muted); letter-spacing:0.05em; line-height:1.45; }
+  .r-tech { font-size:10.5px; color:var(--muted); letter-spacing:0.05em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
-  .r-act { display:flex; justify-content:flex-end; align-items:center; gap:14px; }
-  .r-pick { background:none; border:none; color:var(--muted); font:inherit; font-size:13px; cursor:pointer; }
+  .r-act { display:flex; justify-content:flex-end; align-items:center; gap:16px; }
+  .r-pick { background:none; border:none; color:#c8beae; font:inherit; font-size:16px; cursor:pointer; transition:color .2s; }
   .r-pick:hover, .r-pick.on { color:var(--gold); }
-  .r-go { color:var(--ink); text-decoration:none; font-size:15px; }
+  .r-go { color:var(--ink); text-decoration:none; font-size:16px; transition:color .2s; }
+  .r-go:hover { color:var(--gold); }
 
-  /* Floating Spring-Physics Artwork Preview Plate on Desktop */
   .float-preview {
-    position:fixed; top:0; left:0; width:230px; height:306px; pointer-events:none; z-index:30;
-    overflow:hidden; border:1px solid rgba(222,179,93,0.48);
+    position:fixed; top:0; left:0; width:236px; height:314px; pointer-events:none; z-index:30;
+    overflow:hidden; border:1px solid rgba(226,182,94,0.58);
     opacity:0; transition:opacity .26s ease; will-change:transform;
   }
   .float-preview.show { opacity:1; }
   .float-preview img { width:100%; height:100%; object-fit:cover; display:block; }
 
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .row { grid-template-columns:36px 1fr 64px; gap:12px; padding:18px 0; }
     .r-ref, .r-tech { display:none; }
+    .r-mob-tech { display:block; }
     .float-preview { display:none; }
     .masthead { flex-direction:column; align-items:flex-start; }
     .m-meta { text-align:left; }
@@ -86,12 +85,11 @@
   @media (max-width: 600px) {
     .top-bar { padding:14px 16px; }
     .tb-sub { display:none; }
-    .bot-bar { padding:12px 16px; font-size:9.5px; }
-    .stage { padding:72px 16px 96px; }
-    .row { grid-template-columns:30px 1fr 56px; gap:10px; padding:15px 0; }
-    .r-main { gap:2px; }
+    .bot-bar { padding:13px 16px; font-size:9.5px; }
+    .stage { padding:72px 16px 118px; }
+    .row { grid-template-columns:28px 1fr 58px; gap:10px; padding:15px 0; }
     .r-ar { font-size:21px; }
-    .r-en { font-size:16px; color:#b8ad9c; }
+    .r-en { font-size:16.5px; }
   }
 </style>
 </head>
@@ -107,7 +105,7 @@
   <header class="masthead">
     <h1 class="m-title">Ten <em>Awwwards</em><br/>Islamic Worlds.</h1>
     <div class="m-meta">
-      SURPASSING 10 SOTD/SOTY WINNERS<br/>
+      BENCHMARKED AGAINST 10 SOTD/SOTY WINNERS<br/>
       THREE.JS · GLSL SHADERS · ZERO TEMPLATES
     </div>
   </header>
@@ -124,16 +122,16 @@
 
 <script>
 const WORLDS = [
-  { id:"A01", href:"./a01-aristide-gallery.html", ar:"رِواق السُّكون", en:"The Quiet Slice Gallery (Your Seed Idea)", ref:"Aristide Benoist", refSub:"SOTM · Indep. Dev of the Year", tech:"Uniform resting slices · Spring reveal · Hijaz oud", img:"./art/foods_clean.jpg" },
-  { id:"A02", href:"./a02-igloo-muqarnas.html", ar:"القُبَّة البَلُّورِيَّة", en:"Parametric 3D Muqarnas Honeycomb Dome", ref:"Igloo Inc.", refSub:"SOTM · SOTY Nominee", tech:"Multi-tier Three.js Muqarnas · Bloom core · Arabic CAD terrain", img:"./art/oss.jpg" },
-  { id:"A03", href:"./a03-bruno-sanctuary.html", ar:"سَاحَة الأَثَر", en:"3D Isometric Walkable Painting Courtyard", ref:"Bruno Simon", refSub:"SOTM · Legendary 3D World", tech:"Hexagonal 3D monolith courtyard · Glowing floor ring · Girih grid", img:"./art/weight.jpg" },
-  { id:"A04", href:"./a04-freight-void.html", ar:"مَتْحَف الفَرَاغ", en:"Asymmetric 5-Col Museum-White Void Wall", ref:"Studio Freight", refSub:"SOTD · Agency Excellence", tech:"Varied museum ratios · Kufic crest · Calligraphic axis", img:"./art/posts_clean.jpg" },
-  { id:"A05", href:"./a05-dennis-curtain.html", ar:"مَعْرِض الجِهَات", en:"Arched Parallax Portal & Velocity Marquee", ref:"Dennis Snellenberg", refSub:"SOTD · Developer Award", tech:"Pointed Mamluk arch portal · Grotesk marquee · Magnetic trail", img:"./art/hire.jpg" },
-  { id:"A06", href:"./a06-locomotive-optic.html", ar:"بَصَر الكَلَام", en:"Full-Bleed Macro + Girih Optical Band", ref:"Locomotive", refSub:"Agency of the Year", tech:"8-fold luminous Girih optical lattice · Kalām table · Scrims", img:"./art/foods_clean.jpg" },
-  { id:"A07", href:"./a07-obys-aperture.html", ar:"مِقْيَاس ابن مُقْلَة", en:"Pitch-Black Proportional GLSL Aperture", ref:"Obys Agency", refSub:"Studio of the Year", tech:"Etched Ibn Muqla GLSL shader · Barrel refraction · 14vh counter", img:"./art/oss.jpg" },
-  { id:"A08", href:"./a08-active-jawhar.html", ar:"الجَوْهَر الفَرْد", en:"6,000-Atom Volumetric 3D Kalām Portal", ref:"Active Theory", refSub:"Multi-Time Studio of the Year", tech:"Custom GLSL Gaussian bokeh atoms · 3D depth morph · Safe HUD", img:"./art/weight.jpg" },
-  { id:"A09", href:"./a09-lusion-caustics.html", ar:"نُور المَشْرَبِيَّة", en:"Luminous Cairo Solar Mashrabiya Shader", ref:"Homunculus / Lusion", refSub:"SOTM · WebGL Shader Craft", tech:"Soft additive golden sunbeam shafts · Fluid silk GLSL", img:"./art/about.jpg" },
-  { id:"A10", href:"./a10-lando-munazarah.html", ar:"دِيوَان المُنَاظَرَة", en:"Color-Blocked 2.5D Editorial Disputation", ref:"Lando Norris", refSub:"Awwwards Site of the Year", tech:"2.5D depth parallax · Outlined kinetic type · Playable Manṭiq", img:"./art/hire.jpg" }
+  { id:"A01", href:"./a01-aristide-gallery.html", ar:"رِواق السُّكون", en:"The Quiet Slice Gallery", ref:"Aristide Benoist", refSub:"SOTM · Indep. Dev of the Year", tech:"Edge-bleeding slices · Spring reveal · Hijaz oud", img:"./art/foods_clean.jpg" },
+  { id:"A02", href:"./a02-igloo-muqarnas.html", ar:"القُبَّة البَلُّورِيَّة", en:"Crystalline 3D Muqarnas Vault", ref:"Igloo Inc.", refSub:"SOTM · SOTY Nominee", tech:"Faceted 3D dome · Zenith bloom · Arabic CAD grid", img:"./art/oss.jpg" },
+  { id:"A03", href:"./a03-bruno-sanctuary.html", ar:"سَاحَة الأَثَر", en:"3D Isometric Painting Courtyard", ref:"Bruno Simon", refSub:"SOTM · Legendary 3D World", tech:"Hex 3D courtyard · Electric beacon · Walkable orb", img:"./art/weight.jpg" },
+  { id:"A04", href:"./a04-freight-void.html", ar:"مَتْحَف الفَرَاغ", en:"Asymmetric Museum-White Void Wall", ref:"Studio Freight", refSub:"SOTD · Agency Excellence", tech:"10-plate 5-col mosaic · Kufic crest · Sacred void", img:"./art/posts_clean.jpg" },
+  { id:"A05", href:"./a05-dennis-curtain.html", ar:"مَعْرِض الجِهَات", en:"Arched Parallax Portal & Marquee", ref:"Dennis Snellenberg", refSub:"SOTD · Developer Award", tech:"Mamluk arch parallax · Velocity marquee · Trail", img:"./art/hire.jpg" },
+  { id:"A06", href:"./a06-locomotive-optic.html", ar:"بَصَر الكَلَام", en:"Full-Bleed Macro & Cobalt Prism", ref:"Locomotive", refSub:"Agency of the Year", tech:"Electric cobalt Girih lens · Kalām table · Scrims", img:"./art/foods_clean.jpg" },
+  { id:"A07", href:"./a07-obys-aperture.html", ar:"مِقْيَاس ابن مُقْلَة", en:"Proportional GLSL Aperture", ref:"Obys Agency", refSub:"Studio of the Year", tech:"Etched Ibn Muqla shader · Swiss grid · 14vh dial", img:"./art/oss.jpg" },
+  { id:"A08", href:"./a08-active-jawhar.html", ar:"الجَوْهَر الفَرْد", en:"6,000-Atom Volumetric Kalām Portal", ref:"Active Theory", refSub:"Multi-Time Studio of the Year", tech:"GLSL bokeh atoms · Geodesic rings · 3D shockwave", img:"./art/weight.jpg" },
+  { id:"A09", href:"./a09-lusion-caustics.html", ar:"نُور المَشْرَبِيَّة", en:"Cairo Solar Caustics Shader", ref:"Homunculus / Lusion", refSub:"SOTM · WebGL Shader Craft", tech:"Voronoi golden caustics · Solar prayer scrubber", img:"./art/about.jpg" },
+  { id:"A10", href:"./a10-lando-munazarah.html", ar:"دِيوَان المُنَاظَرَة", en:"Color-Blocked 2.5D Disputation", ref:"Lando Norris", refSub:"Awwwards Site of the Year", tech:"Asymmetric manifesto · 2.5D arch · Playable Manṭiq", img:"./art/hire.jpg" }
 ];
 
 const KEY = "mdht_awwwards_islamic_picks_v1";
@@ -159,8 +157,9 @@ function render() {
     <li class="row" data-img="${w.img}">
       <span class="r-num">${String(i+1).padStart(2,"0")}</span>
       <a class="r-main" href="${w.href}">
-        <span class="r-ar" dir="rtl">${w.ar}</span>
+        <span class="r-ar">${w.ar}</span>
         <span class="r-en">${w.en}</span>
+        <span class="r-mob-tech">${w.ref} · ${w.tech}</span>
       </a>
       <div class="r-ref">${w.ref}<span>${w.refSub}</span></div>
       <div class="r-tech">${w.tech}</div>

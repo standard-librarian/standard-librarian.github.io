@@ -12,9 +12,8 @@
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { background:var(--stone); color:var(--white); font-family:'Plus Jakarta Sans',-apple-system,sans-serif; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
 
-  .hero { position:relative; width:100%; height:100vh; overflow:hidden; background:radial-gradient(circle at 50% 42%, #9ea2a5, #7d8185 75%); }
+  .hero { position:relative; width:100%; height:100vh; overflow:hidden; background:radial-gradient(circle at 50% 42%, #9da1a5, #777b80 78%); }
 
-  /* Clean Top Perimeter HUD */
   .top-hud {
     position:absolute; top:0; left:0; right:0; z-index:20; padding:26px 34px;
     display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:500;
@@ -23,50 +22,53 @@
   .top-nav { display:flex; gap:24px; align-items:center; }
   .top-nav a:hover { opacity:0.7; }
 
-  /* Pointed Mamluk Islamic Arch Silhouette Portal with Live 2.5D Cursor Parallax (Beats static PNG cutout!) */
+  /* Sculpted Pointed Mamluk Arch with Multi-Layer Ambient Occlusion & Subtle Gold Bevel */
   .arch-portal {
     position:absolute; bottom:0; left:50%; transform:translateX(-50%); z-index:2;
-    height:88vh; width:min(540px, 78vw);
+    height:88vh; width:min(540px, 76vw);
     border-radius:300px 300px 0 0; overflow:hidden;
-    box-shadow:0 30px 90px rgba(20,22,26,0.34), inset 0 0 0 1px rgba(255,255,255,0.22);
+    box-shadow:
+      0 42px 96px rgba(14,16,20,0.48),
+      0 12px 32px rgba(14,16,20,0.34),
+      0 0 0 1px rgba(240,201,117,0.38);
   }
   .arch-portal img {
     width:108%; height:108%; margin:-4% 0 0 -4%; object-fit:cover; display:block;
     will-change:transform; transition:transform .25s ease-out;
   }
-  /* Bottom subtle scrim inside hero so giant white marquee is 100% razor-sharp over courtyard tiles */
+  .arch-portal::after {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    box-shadow:inset 0 24px 60px rgba(10,12,16,0.45);
+  }
   .hero::after {
-    content:""; position:absolute; left:0; right:0; bottom:0; height:32vh; z-index:6; pointer-events:none;
-    background:linear-gradient(180deg, transparent, rgba(20,22,26,0.52));
+    content:""; position:absolute; left:0; right:0; bottom:0; height:36vh; z-index:6; pointer-events:none;
+    background:linear-gradient(180deg, transparent, rgba(16,18,22,0.68));
   }
 
-  /* Mid-Left Bleeding Charcoal Location Capsule (Visible on BOTH Desktop & Mobile!) */
   .loc-tab {
     position:absolute; left:0; top:42%; z-index:12;
     background:#1c1d20; color:var(--white); padding:13px 16px 13px 26px;
     border-radius:0 999px 999px 0; display:flex; align-items:center; gap:16px;
+    box-shadow:0 12px 28px rgba(0,0,0,0.28);
   }
   .loc-txt { font-size:13px; line-height:1.35; }
   .globe { width:44px; height:44px; border-radius:50%; background:#3c3e44; display:flex; align-items:center; justify-content:center; }
   .globe svg { width:24px; height:24px; animation:spin 14s linear infinite; }
   @keyframes spin { to { transform:rotate(360deg); } }
 
-  /* Mid-Right Role Lockup */
   .role { position:absolute; right:6vw; top:38%; z-index:12; }
-  .role-arrow { font-size:22px; margin-bottom:18px; display:block; }
+  .role-arrow { font-size:22px; margin-bottom:16px; display:block; }
   .role-ar { font-family:'Amiri',serif; font-size:32px; line-height:1.2; color:var(--white); }
-  .role-en { font-size:22px; font-weight:500; line-height:1.28; margin-top:4px; color:rgba(255,255,255,0.95); }
+  .role-en { font-size:22px; font-weight:500; line-height:1.28; margin-top:4px; color:rgba(255,255,255,0.96); }
 
-  /* Crisp Architectural Grotesk Marquee — ZERO double dashes, ZERO clipping! */
-  .marquee-wrap { position:absolute; bottom:3vh; left:0; width:100%; overflow:hidden; z-index:10; pointer-events:none; }
+  /* Generous Bottom Padding + Clean Unclipped English/Cairo Marquee (Zero broken Arabic ligature splits!) */
+  .marquee-wrap { position:absolute; bottom:24px; left:0; width:100%; overflow:hidden; z-index:10; pointer-events:none; }
   .marquee {
-    display:flex; white-space:nowrap; will-change:transform;
-    font-family:'Plus Jakarta Sans',sans-serif; font-size:15vh; line-height:0.95; font-weight:500; letter-spacing:-0.035em; color:var(--white);
+    display:flex; white-space:nowrap; will-change:transform; direction:ltr;
+    font-family:'Plus Jakarta Sans',sans-serif; font-size:14.5vh; line-height:0.95; font-weight:500; letter-spacing:-0.035em; color:var(--white);
   }
   .marquee span { padding-right:3.5vw; }
-  .marquee .ar-m { font-family:'Amiri',serif; font-size:14.5vh; font-weight:400; letter-spacing:0; }
 
-  /* Section 2: Sculptural Full-Width Index with Magnetic Floating Painting Preview */
   .index-sec { background:#f5f2eb; color:var(--ink); padding:13vh 6vw 15vh; position:relative; }
   .idx-head { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#6b675f; padding-bottom:22px; border-bottom:1px solid rgba(23,24,26,0.16); }
   .idx-row {
@@ -88,19 +90,24 @@
     .top-hud { padding:16px 16px; font-size:11px; }
     .top-nav .desk-only { display:none; }
     .top-nav { gap:12px; }
-    .arch-portal { width:84vw; height:76vh; border-radius:220px 220px 0 0; }
-    .role { right:auto; left:18px; top:11vh; }
-    .role-arrow { display:none; }
-    .role-ar { font-size:24px; }
-    .role-en { font-size:16px; }
-    .loc-tab { top:auto; bottom:17vh; padding:8px 12px 8px 16px; gap:10px; }
-    .loc-txt { font-size:11px; }
-    .globe { width:32px; height:32px; }
-    .marquee { font-size:13.5vw; }
-    .marquee .ar-m { font-size:13vw; }
+    /* Cleanly place role + Cairo capsule ABOVE the arch so ZERO overlap on masonry! */
+    .role { right:16px; left:16px; top:70px; display:flex; justify-content:space-between; align-items:flex-end; }
+    .role-arrow { margin-bottom:4px; font-size:18px; }
+    .role-ar { font-size:22px; }
+    .role-en { font-size:14.5px; }
+    .loc-tab { position:static; display:none; }
+    .mob-loc {
+      position:absolute; right:16px; top:76px; z-index:12;
+      background:#1c1d20; color:#fff; padding:6px 12px; border-radius:999px;
+      font-size:10px; letter-spacing:0.06em;
+    }
+    .arch-portal { width:84vw; height:68vh; border-radius:210px 210px 0 0; }
+    .marquee-wrap { bottom:22px; }
+    .marquee { font-size:10.5vw; }
     .idx-row { flex-direction:column; gap:6px; padding:22px 0; }
     .mag-card { display:none; }
   }
+  @media (min-width: 821px) { .mob-loc { display:none; } }
 </style>
 </head>
 <body>
@@ -118,6 +125,8 @@
     </nav>
   </div>
 
+  <div class="mob-loc">Cairo · 30°02'N</div>
+
   <div class="arch-portal"><img id="arch-img" src="./art/hire.jpg" alt="Al-Majlis Mamluk Arch" /></div>
 
   <div class="loc-tab">
@@ -132,15 +141,17 @@
   </div>
 
   <div class="role">
-    <span class="role-arrow">↘</span>
-    <div class="role-ar" dir="rtl">مُهندس ومُعماري أنظمة</div>
-    <div class="role-en">Systems Architect<br/>& Living Archive</div>
+    <div>
+      <span class="role-arrow">↘</span>
+      <div class="role-ar" dir="rtl">مُهندس ومُعماري أنظمة</div>
+      <div class="role-en">Systems Architect<br/>& Living Archive</div>
+    </div>
   </div>
 
   <div class="marquee-wrap">
     <div class="marquee" id="mq">
-      <span>Medhat Mohammed</span><span>—</span><span class="ar-m" dir="rtl">معرض مدحت</span><span>—</span>
-      <span>Medhat Mohammed</span><span>—</span><span class="ar-m" dir="rtl">معرض مدحت</span><span>—</span>
+      <span>Medhat Mohammed</span><span>—</span><span>Al-Majlis</span><span>—</span>
+      <span>Medhat Mohammed</span><span>—</span><span>Al-Majlis</span><span>—</span>
     </div>
   </div>
 </section>
@@ -182,7 +193,7 @@ document.querySelectorAll(".idx-row").forEach(r => {
 });
 
 (function loop(){
-  x += (1.15 + boost) * dir;
+  x += (1.05 + boost) * dir;
   boost *= 0.92;
   const half = mq.scrollWidth / 2 || 1000;
   if (x <= -half) x += half;
